@@ -13,7 +13,8 @@
 ## Behaviour
 
 A newer push or dispatch replaces an active run of the same repo, workflow
-and branch only when the commits differ. Identified PRs keep separate scopes
+and branch only when the commits differ. A run by hand gets replaced only by a
+newer run by hand, since it may be the nightly Play bundle. Identified PRs keep separate scopes
 so forks with the same branch name cannot stop each other. Closing a PR alone stops no build.
 A run with no commit id keeps building. Manual reruns of the same commit
 are not replacements. Other products and build types keep running.
@@ -119,3 +120,9 @@ their active commits even past the displayed recent-run limit.
 - **Changes** `status/superseded.ts` gets `finishOnceStarted`: `Shuttrix release` and `Shuttrix checks` of `memories`. A newer commit replaces their run only while no job of it has started. Their workflows set `cancel-in-progress: false`, so GitHub keeps one running build and the newest waiting push.
 - **Test** `status/superseded.test.ts` keeps a run with a started job and cancels a run whose jobs all wait. A started run of another workflow still gets cancelled.
 - **Docs** architecture and changelog.
+
+### 2026-11-29 a push keeps the nightly Play bundle
+
+- **Problem** from 2026-11-29 the Store release job of the workspace starts each nightly Play bundle with `workflow_dispatch`. A push to `main` while the bundle waited for a `heavy` runner or built would have replaced it, as a newer commit of the same workflow and branch.
+- **Changes** `replaced` in `status/superseded.ts` matches a `workflow_dispatch` run only with a newer `workflow_dispatch` run. A push run still gets replaced by a newer push or run by hand.
+- **Test** `status/superseded.test.ts` keeps a run by hand beside a newer push, and replaces it with a newer run by hand.
