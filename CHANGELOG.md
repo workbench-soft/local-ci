@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **A push keeps the nightly Play bundle** a run started by hand, such as the nightly Play bundle the workspace starts, gets cancelled only for a newer run by hand. A push to `main` no longer replaces it.
+
 - **Apps and sites move to Archon** the status page shows Status and Trends only, and Status opens first. The Releases tab built its app list from CI runs, so apps such as Guitar Upscale went missing, and its Release on CI, Build locally, Install and Deploy site buttons repeated Archon's Apps and Sites tabs. A line under the tabs points there. Clean old APK releases & artifacts moves to the Status tab.
 
 - **The page leaves the GitHub limit to the agents** every GitHub read of the status page sends its ETag, so the run history, the workflow files and the Blacksmith count get free 304 answers too. A repeat history pass fell from 62 paid calls to 4. With no tab open it reloads every 60 s, below 30% of the quota every 2 minutes with the background counts paused, and `dashboard.log` shows the calls paid by kind every 10 minutes. The page took about 4600 of the 5000 calls an hour on 2026-11-26, and agents on the same token hit the rate limit.

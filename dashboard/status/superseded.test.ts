@@ -63,12 +63,21 @@ test('schedule and workflow_run builds do not replace one another', () => {
     assert.deepEqual(replacementRuns([run(1, { event }), run(2, { event })]), []);
 });
 
-test('a different commit replaces a manual build with a push build and vice versa', () => {
-  for (const event of ['push', 'workflow_dispatch']) {
-    const old = run(1, { event });
-    const replacement = run(2, { event: event === 'push' ? 'workflow_dispatch' : 'push' });
-    assert.deepEqual(replacementRuns([old, replacement]), [{ run: old, replacement }]);
-  }
+test('a different commit replaces a push build with a manual build', () => {
+  const old = run(1, { event: 'push' });
+  const replacement = run(2, { event: 'workflow_dispatch' });
+  assert.deepEqual(replacementRuns([old, replacement]), [{ run: old, replacement }]);
+});
+
+test('only a newer manual build replaces a manual build, since it may be the nightly Play bundle', () => {
+  const bundle = run(1, { event: 'workflow_dispatch' });
+  assert.deepEqual(replacementRuns([bundle, run(2, { event: 'push' })]), []);
+  const replacement = run(3, { event: 'workflow_dispatch' });
+  const push = run(2, { event: 'push' });
+  assert.deepEqual(replacementRuns([bundle, push, replacement]), [
+    { run: bundle, replacement },
+    { run: push, replacement },
+  ]);
 });
 
 test('fork PRs with the same branch name keep their separate scope', () => {

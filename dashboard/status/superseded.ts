@@ -75,13 +75,16 @@ export function cancelledByGitHub<T extends RunKey & Pick<WorkflowRun, 'createdA
 
 function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean): { run: T; replacement: T }[] {
   const newest = new Map<string, T>();
+  // A run by hand may build the nightly Play bundle, so only a newer run by hand replaces it, never a push.
+  const newestByHand = new Map<string, T>();
   for (const run of runs) {
     if (!run.headSha || !replaceableEvents.has(run.event) || run.conclusion === 'skipped') continue;
     const key = groupOf(run);
     if ((newest.get(key)?.id ?? 0) < run.id) newest.set(key, run);
+    if (run.event === 'workflow_dispatch' && (newestByHand.get(key)?.id ?? 0) < run.id) newestByHand.set(key, run);
   }
   return runs.flatMap((run) => {
-    const replacement = newest.get(groupOf(run));
+    const replacement = (run.event === 'workflow_dispatch' ? newestByHand : newest).get(groupOf(run));
     return stopped(run) && run.headSha && replacement && replacement.id > run.id && replacement.headSha !== run.headSha
       ? [{ run, replacement }]
       : [];
