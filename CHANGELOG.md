@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **The status page says whether CI is fine** a band at the top reads CI is fine, building, needs a hand or down, with Building now, Waiting, Failed in 24 h and the failed share of 7 days beside it. Needs a hand lists each failed newest run, stopped runner and long wait, with its fix as a button: Copy the restart command, Retry failed jobs, Open the log line. A failed run now links to the log line of its failed step. The page takes the house look of Archon, in light and dark, and the runs table turns into cards on a phone.
+- **Kept app folders stop piling up** the job start hook removes a folder an app keeps between jobs in the tool caches, such as node_modules or a native build of one runner, once it goes unused for 7 days, or for a day on a low disk. They held 94 GB of C: on 2026-11-30 with no rule that removed one. The `setup-*` tools stay.
 
 - **C: gets its space back, builds stay on the SSD** the update task prunes the uv cache once a week, at a moment when no program runs from it. The old cache reached 86 GB. `scripts\person-steps\free-c-drive.ps1` deletes the stale build folders of the org PC, and leaves each one a runner or a running program still uses. Defender skips the folders in `GRADLE_USER_HOME` and `UV_CACHE_DIR`. D: of the org PC is a hard disk on USB, so no build folder moves there.
 
