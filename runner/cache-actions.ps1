@@ -51,7 +51,7 @@ foreach ($entry in $wanted.Keys | Sort-Object) {
 	Write-Host "Downloading $repo@$ref ($sha)"
 	$tmp = "$file.tmp"
 	try {
-		Invoke-WebRequest -UseBasicParsing -Headers $headers -Uri "https://api.github.com/repos/$repo/zipball/$sha" -OutFile $tmp -TimeoutSec 600
+		Invoke-WebRequest -UseBasicParsing -Headers $headers -Uri "https://api.github.com/repos/$repo/zipball/$sha" -OutFile $tmp -TimeoutSec 120
 		Move-Item -LiteralPath $tmp -Destination $file -Force
 		$done++
 	} catch {

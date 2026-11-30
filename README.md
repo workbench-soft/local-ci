@@ -171,8 +171,13 @@ runner. The runner scripts also work alone:
   stops fetching `checkout` and the rest for each job. The runner only reads
   the folder. `runner/cache-actions.ps1` fills it from the `uses:` lines of
   the workflows under `DEV_DIR` and from the runner logs, through the GitHub
-  API with the `gh` login. `runner/install.ps1` runs it. Run it again after
-  a workflow pins a new action version.
+  API with the `gh` login. `runner/install.ps1` runs it and stops it after
+  15 minutes, or `RUNNER_CACHE_MINUTES`. Run it again after a workflow pins
+  a new action version.
+- **Busy runners** `runner/install.ps1` restarts an idle runner at once. A
+  runner with a job restarts through `runner/restart-when-idle.ps1` once
+  the job ends, in the background, so the install and the update task go on.
+  Its log is `restart-when-idle.log` in the runner's folder.
 
 ## Start the CI
 
