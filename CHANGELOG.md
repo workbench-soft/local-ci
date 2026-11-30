@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **This PC starts the nightly Play bundles** the status page server starts the `bundles` job of the workspace `Store release` every 15 minutes, from 19:00 to 08:59 Sydney time, and logs each tick in `dashboard.log`. The GitHub cron fired once on the night of 2026-11-29, hours late, and 14 apps got no Play bundle. `PLAY_TICK=off` stops it.
+
 - **Low disk at 100 GB** the job start hook treats a drive under 100 GB free as low, up from 60 GB: it keeps only the current checkout and drops kept app folders unused for a day. `RUNNER_CLEAN_MIN_FREE_GB` still changes it.
 
 - **A busy runner no longer holds the update** a runner install restarts a runner with a job in the background once the job ends, and goes on. On 2026-11-30 the waits for two busy runners held the update task for over 40 minutes, so the new status page didn't install. The action cache step stops after 15 minutes, and each download after 2.
