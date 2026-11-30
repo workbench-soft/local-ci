@@ -40,6 +40,11 @@ machine with several runners builds several jobs at once.
   folder. One registration token registers them all.
 - **Labels** every runner on a machine has the same labels, so any of them
   takes a job.
+- **Drive** on Windows `RUNNER_WORK_ROOT` names the work root, and `C:\ci`
+  is the fallback. The org PC sets it to `D:\ci` as a user variable, so
+  checkouts, the tool cache, the jobs' mise and the pnpm store sit on the
+  drive with room. `GRADLE_USER_HOME` and `UV_CACHE_DIR` are user variables
+  too, and the runners read them at their start.
 - **Clean** before each job `runner/clean-work.ps1` deletes the runner's
   repo checkouts unused for 3 days, and all but the current one under 60 GB
   free. `CLEAN-CI.cmd` runs `windows/clean-ci.ps1`, which empties every work
@@ -51,9 +56,13 @@ machine with several runners builds several jobs at once.
   jobs, a `matrix`, or runs of several repos.
 - **Shared machine** jobs at the same time share ports, the Android emulator
   and the Gradle cache. A test on a fixed port can fail when 2 jobs run it.
-- **Disk** each runner keeps its own work folder in `C:\ci\<n>` with
-  checkouts and `node_modules`. The job started hook deletes the old ones,
-  and `CLEAN-CI.cmd` empties them all.
+- **Disk** each runner keeps its own work folder in `<work root>\<n>` with
+  checkouts and `node_modules`, `D:\ci\<n>` on the org PC. The job started
+  hook deletes the old ones, and `CLEAN-CI.cmd` empties them all. The hook
+  reads the free space of the work root's drive only.
+- **Still on C:** the runner programs in `~/actions-runner`, the Android
+  SDK and the AVDs, the jobs' `%TEMP%`, and the PC's own pnpm store and
+  mise tools.
 - **Fewer runners** on Windows a lower count removes the runners numbered
   above it: from GitHub, their boot task and their folder. A runner on a job
   goes once the job ends. On a Mac a lower `RUNNER_COUNT` leaves the extra
@@ -520,3 +529,61 @@ machine with several runners builds several jobs at once.
   2. `runner/clean-work.ps1`, its test, and its copy in
      `~/actions-runner/hooks`.
   3. Docs and changelog.
+
+### 2026-11-30 Build folders move to D:
+
+- **Why** C: of the org PC hit 0 GB free on 2026-11-16, 2026-11-23 and
+  2026-11-30, and builds died on "not enough space on the disk", such as
+  memories run 46211064707. C: has 934 GB and D: had 1,485 GB free. The
+  clean hook frees only its own runner's folder, and under 60 GB free it
+  deletes every other checkout, so each job began from a fresh clone.
+- **Measured on C:** `%LOCALAPPDATA%\uv` 86.5 GB, `C:\ci` 58 GB,
+  `~/actions-runner/_tool` 32.6 GB, the old `_work` folders 28 GB,
+  `~/.gradle` 25.6 GB, `~/.android` 14 GB.
+- **Moves, by size** each row goes through a variable, so a PC with one
+  drive keeps the old place.
+
+  | What                               | To            | Through               |
+  | ---------------------------------- | ------------- | --------------------- |
+  | uv cache of the PC and the jobs    | `D:\uv-cache` | `UV_CACHE_DIR`        |
+  | Work root: checkouts, mise, pnpm   | `D:\ci`       | `RUNNER_WORK_ROOT`    |
+  | Tool cache of the runners          | `D:\ci\_tool` | follows the work root |
+  | Gradle home of the PC and the jobs | `D:\gradle`   | `GRADLE_USER_HOME`    |
+
+- **Tool cache** `RUNNER_TOOL_CACHE` was `~/actions-runner/_tool`. Apps
+  keep `node_modules` and native build folders there, 32.6 GB by now, so it
+  follows the work root as `<work root>\_tool`. `CLEAN-CI.cmd` then empties
+  it with the rest.
+- **Hardlinks** pnpm and uv link from their store only on the same drive.
+  The jobs' pnpm store and the uv cache now share D: with the checkouts. A
+  venv in a workspace clone on C: gets copies from `D:\uv-cache`. The PC's
+  pnpm store in `%LOCALAPPDATA%\pnpm` stays on C: with the clones it links
+  to.
+- **One uv cache** jobs and sessions share `D:\uv-cache`, so a wheel such
+  as torch downloads once. It has no clean rule: `uv cache prune` trims it,
+  and D: has room.
+- **Gradle** `D:\gradle` starts with `gradle.properties` and `init.d` of
+  the old home. The first build of each repo downloads its packages again.
+- **Stays on C:** the AVDs, 14 GB with `~/.android`. An `.ini` holds the
+  full path of its AVD, launch checks ran during the move, and
+  `restore.json` of `workspace` names AVD paths under `~/.android`. The
+  PC's mise tools stay too, since the PATH and `JAVA_HOME` name them.
+- **Clean hook** it reads the drive of the work root. With D: over 60 GB
+  free, a checkout now goes only after 3 unused days, so a job finds its
+  repo and `node_modules` from the run before.
+- **Defender** `windows/defender-exclusions.ps1` adds `GRADLE_USER_HOME`
+  and `UV_CACHE_DIR` when they are set.
+- **Old folders** `scripts/person-steps/free-c-drive.ps1` deletes what the
+  move left on C: and in `D:\moved-from-c`. Each step checks first that no
+  runner and no program still uses the folder. Auto mode denies a folder
+  delete to an agent, so the person runs it.
+- **Not touched** `C:\Programming`, Docker, `%LOCALAPPDATA%\Packages` and
+  `%TEMP%\claude`. The person's script prints their sizes.
+- **Restore** the variables sit in `restore.json` of `workspace`. They hold
+  no workspace path, so `move-root.ps1` needs no step.
+- **Steps**
+  1. This spec.
+  2. `runner/install.ps1`, `windows/defender-exclusions.ps1`, the trash
+     script and the sync test.
+  3. `scripts/person-steps/free-c-drive.ps1` and `TODO.md`.
+  4. Docs and changelog.
