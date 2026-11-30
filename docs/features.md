@@ -75,6 +75,11 @@ runner for `workbench-soft`. Private repos then build on it for 0 minutes.
   has under 60 GB free, so `C:\ci` stops filling the disk.
 - **Clean by hand** `CLEAN-CI.cmd` in the repo root empties `C:\ci` at once.
   The runners pause for a few seconds, and the delete runs in the background.
+- **uv cache stays small** the update task prunes the uv cache once a week,
+  at a moment when no program runs from it. The old cache reached 86 GB.
+- **Free C:** `scripts\person-steps\free-c-drive.ps1` deletes the stale
+  build folders of the org PC, and leaves each one a runner or a running
+  program still uses.
 
 Spec: [ci-runner](../specs/ci-runner.md).
 

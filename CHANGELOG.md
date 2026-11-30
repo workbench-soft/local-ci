@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **C: gets its space back, builds stay on the SSD** the update task prunes the uv cache once a week, at a moment when no program runs from it. The old cache reached 86 GB. `scripts\person-steps\free-c-drive.ps1` deletes the stale build folders of the org PC, and leaves each one a runner or a running program still uses. Defender skips the folders in `GRADLE_USER_HOME` and `UV_CACHE_DIR`. D: of the org PC is a hard disk on USB, so no build folder moves there.
+
 - **A push keeps the nightly Play bundle** a run started by hand, such as the nightly Play bundle the workspace starts, gets cancelled only for a newer run by hand. A push to `main` no longer replaces it.
 
 - **Apps and sites move to Archon** the status page shows Status and Trends only, and Status opens first. The Releases tab built its app list from CI runs, so apps such as Guitar Upscale went missing, and its Release on CI, Build locally, Install and Deploy site buttons repeated Archon's Apps and Sites tabs. A line under the tabs points there. Clean old APK releases & artifacts moves to the Status tab.

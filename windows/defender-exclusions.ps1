@@ -28,6 +28,8 @@ $paths = @(
 	# The media-organizer release builds Rust here, outside the checkout.
 	(Join-Path $env:LOCALAPPDATA 'media-organizer')
 )
+# A PC that keeps the Gradle home or the uv cache on another drive names the folder in these variables.
+$paths += @($env:GRADLE_USER_HOME, $env:UV_CACHE_DIR) | Where-Object { $_ }
 
 # Another antivirus switches Defender off, and Add-MpPreference then fails.
 try {

@@ -40,6 +40,13 @@ machine with several runners builds several jobs at once.
   folder. One registration token registers them all.
 - **Labels** every runner on a machine has the same labels, so any of them
   takes a job.
+- **Drive** on Windows `RUNNER_WORK_ROOT` names the work root, and `C:\ci`
+  is the fallback. The work root, the tool cache, the Gradle home and the
+  pnpm store MUST sit on an SSD. On the org PC that is C:, since D: is a
+  hard disk on USB.
+- **uv cache** `UV_CACHE_DIR` and `%APPDATA%\uv\uv.toml` name one cache
+  outside AppData, `C:\uv-cache` on the org PC. `windows/update.ps1` prunes
+  it once a week, at a moment when no program runs from it.
 - **Clean** before each job `runner/clean-work.ps1` deletes the runner's
   repo checkouts unused for 3 days, and all but the current one under 60 GB
   free. `CLEAN-CI.cmd` runs `windows/clean-ci.ps1`, which empties every work
@@ -54,6 +61,9 @@ machine with several runners builds several jobs at once.
 - **Disk** each runner keeps its own work folder in `C:\ci\<n>` with
   checkouts and `node_modules`. The job started hook deletes the old ones,
   and `CLEAN-CI.cmd` empties them all.
+- **One SSD** the org PC has one SSD of 954 GB. Builds, the workspace
+  clones and the sessions' temp files share it, so stale folders have to
+  go: no build folder can move to the USB disk without slower builds.
 - **Fewer runners** on Windows a lower count removes the runners numbered
   above it: from GitHub, their boot task and their folder. A runner on a job
   goes once the job ends. On a Mac a lower `RUNNER_COUNT` leaves the extra
@@ -520,3 +530,62 @@ machine with several runners builds several jobs at once.
   2. `runner/clean-work.ps1`, its test, and its copy in
      `~/actions-runner/hooks`.
   3. Docs and changelog.
+
+### 2026-11-30 Build folders stay on the SSD, stale folders go
+
+- **Why** C: of the org PC hit 0 GB free on 2026-11-16, 2026-11-23 and
+  2026-11-30, and builds died on "not enough space on the disk", such as
+  memories run 46211064707. Under 60 GB free the clean hook deletes every
+  other checkout, so each job began from a fresh clone.
+- **Measured on C:** `%LOCALAPPDATA%\uv` 86.5 GB, `C:\ci` 58 GB,
+  `~/actions-runner/_tool` 32.6 GB, the old `_work` folders 28 GB,
+  `~/.gradle` 25.6 GB, `~/.android` 14 GB.
+- **First plan, dropped** move the work root, the Gradle home and the uv
+  cache to D:, which had 1,485 GB free. `Get-PhysicalDisk` shows D: as a
+  WD My Passport, a hard disk on USB, and C: as the PC's only SSD. With 3
+  robocopy moves running, D: sat at 1,639 % disk time, and `mise install`
+  into `D:\ci\_mise` took 15 minutes for 7 tools. CI there would run far
+  slower, against the goal of faster builds.
+- **Picked** the hot folders stay on C:. The space comes from deleting
+  what is stale, and from a cache that stops growing.
+
+  | Folder                              | Size  | What happens                       |
+  | ----------------------------------- | ----- | ---------------------------------- |
+  | Old uv cache in `%LOCALAPPDATA%`    | 71 GB | replaced by `C:\uv-cache`, deleted |
+  | Old `_work` of each runner          | 28 GB | deleted, the runners use `C:\ci`   |
+  | Old Gradle caches, half moved       | 20 GB | deleted, Gradle fills new ones     |
+  | `D:\ci`, `D:\gradle`, `D:\uv-cache` | small | deleted, left by the first plan    |
+
+- **uv cache** it held a month of environments of uvx MCP servers, one per
+  server version. The new cache is `C:\uv-cache`, outside AppData, so the
+  Claude app can't redirect it into its own package folder. The variable
+  `UV_CACHE_DIR` names it, and `%APPDATA%\uv\uv.toml` holds the same
+  `cache-dir`: the MCP gateway starts its servers without the user
+  variables, and 20 `mcp-reddit` servers ran from the old cache an hour
+  after the variable was set.
+- **Weekly prune** `windows/update.ps1` runs `uv cache prune` at most once
+  a week. A prune waits while a uv program holds the cache, so the task
+  starts it only when no program runs from the cache, in practice right
+  after a boot.
+- **Gradle** `GRADLE_USER_HOME` was set to `D:\gradle` from 10:47 to 12:02
+  on 2026-11-30, and builds in that time used the USB disk. It is unset
+  again, and each runner restarted without it. A robocopy had moved part
+  of `~/.gradle/caches` away by then, so the rest got the name
+  `caches-half-moved` and Gradle fills a new `caches` on the SSD.
+- **Defender** `windows/defender-exclusions.ps1` adds the folders in
+  `GRADLE_USER_HOME` and `UV_CACHE_DIR` when they are set.
+- **Old folders** `scripts/person-steps/free-c-drive.ps1` deletes the
+  stale folders above. Each step checks first that no runner and no
+  running program uses its folder, and skips a junction or a folder under
+  one. `-DryRun` prints the plan and deletes no file. Auto mode denies a
+  folder delete to an agent, so the person runs it.
+- **Not touched** `C:\Programming`, Docker, `%LOCALAPPDATA%\Packages` and
+  `%TEMP%\claude`. Another session moves the cold ones to D:.
+- **Trash script** `scripts/person-steps/delete-ci-trash.ps1` reads
+  `RUNNER_WORK_ROOT` as the install does.
+- **Steps**
+  1. This spec.
+  2. `windows/update.ps1`, `windows/defender-exclusions.ps1`, the trash
+     script and the sync test.
+  3. `scripts/person-steps/free-c-drive.ps1` and `TODO.md`.
+  4. Docs and changelog.

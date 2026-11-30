@@ -51,6 +51,16 @@ test('runner/install.ps1 gives the jobs their own mise, and CLEAN-CI.cmd keeps i
   assert.match(cleanCi, /Where-Object Name -ne '_mise'/);
 });
 
+// The uv cache sits outside AppData, and the old one grew to 86 GB with no prune.
+test('Defender skips a moved cache, the updater prunes the uv cache, the trash script reads the work root', () => {
+  assert.match(read('windows/defender-exclusions.ps1'), /\$paths \+= @\(\$env:GRADLE_USER_HOME, \$env:UV_CACHE_DIR\)/);
+  // A prune waits while a uv program holds the cache, so the updater checks for one first.
+  assert.match(read('windows/update.ps1'), /if \(-not \$busy\) \{[^}]*Start-Process uv -ArgumentList 'cache', 'prune'/);
+  assert.ok(
+    read('scripts/person-steps/delete-ci-trash.ps1').includes(line(install, 'workRoot')!.replace('$workRoot', '$root')),
+  );
+});
+
 // A job running mise holds _mise\bin\mise.exe, and a copy over it stopped the whole install.
 test('runner/install.ps1 goes on when a job holds the jobs mise.exe', () => {
   assert.match(install, /try \{\s*Copy-Item [^\n]*-Destination \$miseExe\s*\} catch \{/);

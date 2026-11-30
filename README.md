@@ -112,8 +112,21 @@ runner. The runner scripts also work alone:
   connection to GitHub failed, and returns any HTTP error at once.
 - **Defender** `windows\defender-exclusions.ps1` holds every Defender
   exclusion: the runner folders, `C:\ci`, `DEV_DIR`, and the Gradle, Cargo,
-  sccache, pnpm, npm and mise caches. The runner script calls it, and it also runs
+  sccache, pnpm, npm and mise caches, plus the folders in `GRADLE_USER_HOME`
+  and `UV_CACHE_DIR`. The runner script calls it, and it also runs
   alone. Add a path there. `RUNNER_DEFENDER_EXCLUSIONS=off` skips it.
+- **Keep builds on the SSD** the work root, the tool cache, the Gradle home
+  and the pnpm store hold many small files, so keep them on an SSD. On the
+  org PC that is C:, since D: is a hard disk on USB. `RUNNER_WORK_ROOT`
+  names another work root on a PC with a second SSD.
+- **uv cache** the update task runs `uv cache prune` once a week, when no
+  program runs from the cache, in practice right after a boot. The org PC
+  keeps the cache in `C:\uv-cache`, through `UV_CACHE_DIR` and
+  `%APPDATA%\uv\uv.toml`.
+- **Free C:** `scripts\person-steps\free-c-drive.ps1` deletes the stale
+  folders of the org PC: old `_work` folders, old uv and Gradle caches. It
+  skips a folder that a runner or a running program still uses, and
+  `-DryRun` prints the plan.
 - **Long paths** the script sets `git config --global core.longpaths true`
   and, in an admin run, `LongPathsEnabled` in the registry. `node_modules`
   and the `.open-next` cache hold paths over 260 characters.
