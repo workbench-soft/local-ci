@@ -48,7 +48,7 @@ machine with several runners builds several jobs at once.
   outside AppData, `C:\uv-cache` on the org PC. `windows/update.ps1` prunes
   it once a week, at a moment when no program runs from it.
 - **Clean** before each job `runner/clean-work.ps1` deletes the runner's
-  repo checkouts unused for 3 days, and all but the current one under 60 GB
+  repo checkouts unused for 3 days, and all but the current one under 100 GB
   free. `CLEAN-CI.cmd` runs `windows/clean-ci.ps1`, which empties every work
   folder at once.
 
@@ -640,3 +640,17 @@ machine with several runners builds several jobs at once.
     folder goes right after.
 - **Test** the next update installs the newest tag within 5 minutes of a
   busy runner, and the busy runner restarts after its job.
+
+### 2026-11-30 The low disk limit moves from 60 GB to 100 GB
+
+- **Why** C: of the org PC fell from 130.6 GB to 61.4 GB free in an hour on
+  2026-11-30, and the hook acted only under 60 GB. The person picked 100 GB.
+- **Change** `RUNNER_CLEAN_MIN_FREE_GB` defaults to 100. Under it each job
+  start keeps only its current checkout and drops kept app folders unused
+  for a day.
+- **Cost** while C: stays under 100 GB, each runner clones its other repos
+  anew and rebuilds their kept folders. A Docker disk compact through
+  `free-disk.ps1` of workspace gives back about 45 GB for that.
+- **Steps**
+  1. This spec.
+  2. `runner/clean-work.ps1`, README and features docs, changelog.

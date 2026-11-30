@@ -133,7 +133,7 @@ runner. The runner scripts also work alone:
   and the `.open-next` cache hold paths over 260 characters.
 - **Work folder clean** before each job, `runner\clean-work.ps1` deletes the
   runner's repo checkouts in `C:\ci\<n>` unused for 3 days, and all but the
-  current one when the drive has under 60 GB free. `RUNNER_CLEAN_DAYS` and
+  current one when the drive has under 100 GB free. `RUNNER_CLEAN_DAYS` and
   `RUNNER_CLEAN_MIN_FREE_GB` change the limits. One background delete per
   runner empties its `_trash-*` folders, at below normal priority while the
   drive has room. WMI starts it, so it outlives the job, and it logs each
@@ -143,7 +143,7 @@ runner. The runner scripts also work alone:
 - **Kept app folders** the hook also removes the folders apps keep between
   jobs in `~/actions-runner/_tool` and `C:\ci\<n>\_tool`, such as
   `tickalot-modules\NIFELHEIM-2`, once unused for 7 days, or for a day under
-  60 GB free. `RUNNER_TOOL_CLEAN_DAYS` changes the limit, and the
+  100 GB free. `RUNNER_TOOL_CLEAN_DAYS` changes the limit, and the
   `setup-*` tools stay.
 - **Automatic emergency cleanup** when the C: drive drops below 2 GB free, the
   five-minute update task runs the existing CI cleanup, but only while all CI

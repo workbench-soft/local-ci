@@ -41,7 +41,7 @@ try {
 	if (-not $Workspace) { throw 'RUNNER_WORKSPACE is not set' }
 	$root = Split-Path -Parent $Workspace
 	$days = if ($env:RUNNER_CLEAN_DAYS) { [int]$env:RUNNER_CLEAN_DAYS } else { 3 }
-	$minFreeGb = if ($env:RUNNER_CLEAN_MIN_FREE_GB) { [int]$env:RUNNER_CLEAN_MIN_FREE_GB } else { 60 }
+	$minFreeGb = if ($env:RUNNER_CLEAN_MIN_FREE_GB) { [int]$env:RUNNER_CLEAN_MIN_FREE_GB } else { 100 }
 	$keep = @('_actions', '_temp', '_tool', '_PipelineMapping', (Split-Path -Leaf $Workspace))
 
 	# A checkout leaves the top folder's time as it was, so the hook marks the last use itself.
