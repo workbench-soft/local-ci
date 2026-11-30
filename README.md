@@ -139,6 +139,11 @@ runner. The runner scripts also work alone:
   folder to `clean-work-trash.log` in `C:\ci\<n>`. It also
   deletes the emulator's `.qcow2` overlays in `%LOCALAPPDATA%\Temp\AndroidEmulator`
   untouched for a day.
+- **Kept app folders** the hook also removes the folders apps keep between
+  jobs in `~/actions-runner/_tool` and `C:\ci\<n>\_tool`, such as
+  `tickalot-modules\NIFELHEIM-2`, once unused for 7 days, or for a day under
+  60 GB free. `RUNNER_TOOL_CLEAN_DAYS` changes the limit, and the
+  `setup-*` tools stay.
 - **Automatic emergency cleanup** when the C: drive drops below 2 GB free, the
   five-minute update task runs the existing CI cleanup, but only while all CI
   workers are idle. It never kills an active build, and waits at least 30 minutes

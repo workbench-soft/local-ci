@@ -589,3 +589,30 @@ machine with several runners builds several jobs at once.
      script and the sync test.
   3. `scripts/person-steps/free-c-drive.ps1` and `TODO.md`.
   4. Docs and changelog.
+
+### 2026-11-30 Kept app folders in the tool caches get a clean rule
+
+- **Why** apps keep node_modules, native builds and cargo targets between
+  jobs, one folder per runner: tickalot, memoire and spotthecam in
+  `~/actions-runner/_tool`, memories, shuttrix and servohop in
+  `C:\ci\<n>\_tool`. They held 44 GB and about 50 GB on 2026-11-30, the
+  shared one up from 32.6 GB that morning, and no rule removed one.
+- **Rule** the job start hook removes a kept folder unused for
+  `RUNNER_TOOL_CLEAN_DAYS` days, 7 by default, or for 1 day on a drive under
+  `RUNNER_CLEAN_MIN_FREE_GB`. In the shared cache a kept folder is a child of
+  a top folder, such as `tickalot-modules\NIFELHEIM-2`. In the runner's own
+  `_tool` it is the top folder, such as `shuttrix-android-apk`.
+- **Last use** the newest time of the folder and its children. A keep
+  script moves its folders out at the start of a job and back at the end,
+  so each use changes a child.
+- **Stays** a `setup-*` tool, found by a `*\*.complete` marker under its top
+  folder, such as `node\24.22.1\x64.complete`, and `bundletool`, a file.
+- **Delete** a move to `_trash-*` in the runner's work folder, which the
+  trash delete empties. A folder on another drive or held by a process
+  stays until a later job.
+- **Cost** a removed folder makes the next job of that app on that runner
+  build it from zero, a few minutes once a week at most.
+- **Steps**
+  1. This spec.
+  2. `runner/clean-work.ps1` and its test.
+  3. README and changelog.
