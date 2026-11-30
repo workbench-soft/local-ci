@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Build folders move off C:** the runners' tool cache follows the work root, so `RUNNER_WORK_ROOT=D:\ci` moves checkouts, the tool cache, the jobs' mise and the pnpm store to D:. Defender skips the folders in `GRADLE_USER_HOME` and `UV_CACHE_DIR`. `scripts\person-steps\free-c-drive.ps1` deletes the old folders on C: once no runner and no program uses them.
+- **C: gets its space back, builds stay on the SSD** the update task prunes the uv cache once a week, at a moment when no program runs from it. The old cache reached 86 GB. `scripts\person-steps\free-c-drive.ps1` deletes the stale build folders of the org PC, and leaves each one a runner or a running program still uses. Defender skips the folders in `GRADLE_USER_HOME` and `UV_CACHE_DIR`. D: of the org PC is a hard disk on USB, so no build folder moves there.
 
 - **A push keeps the nightly Play bundle** a run started by hand, such as the nightly Play bundle the workspace starts, gets cancelled only for a newer run by hand. A push to `main` no longer replaces it.
 

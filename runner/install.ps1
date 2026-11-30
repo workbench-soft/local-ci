@@ -367,9 +367,7 @@ $ghRetryDir = Join-Path $HOME 'actions-runner\bin'
 New-Item -ItemType Directory -Force -Path $ghRetryDir | Out-Null
 Copy-Item -Force -LiteralPath (Join-Path $PSScriptRoot 'gh') -Destination $ghRetryDir
 $toolDirs = Get-ToolDirs
-# Apps keep node_modules and native build folders here, 33 GB by 2026-11-30, so it sits on the
-# work root's drive. It sat in ~\actions-runner before, which filled the system drive.
-$toolCache = Join-Path $workRoot '_tool'
+$toolCache = Join-Path $HOME 'actions-runner\_tool'
 New-Item -ItemType Directory -Force -Path $toolCache | Out-Null
 $actionCache = if ($env:RUNNER_ACTION_CACHE) { $env:RUNNER_ACTION_CACHE } else { Join-Path $HOME 'actions-runner\_actions-cache' }
 New-Item -ItemType Directory -Force -Path $actionCache | Out-Null

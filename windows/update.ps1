@@ -132,6 +132,21 @@ if (-not $FromStart -and $tasks -like 'GitHub Actions runner (*') {
     }
 }
 
+# The uv cache grew to 86 GB in a month, since each version of a uvx MCP server keeps its
+# environment there. A prune waits while a uv program holds the cache, so it starts only when
+# no program runs from the cache, in practice right after a boot, and at most once a week.
+$uvCache = if ($env:UV_CACHE_DIR) { $env:UV_CACHE_DIR } else { Join-Path $env:LOCALAPPDATA 'uv\cache' }
+$lastPrune = Join-Path $stateDir 'last-uv-prune'
+$pruned = (Test-Path -LiteralPath $lastPrune) -and (Get-Item -LiteralPath $lastPrune).LastWriteTime -gt (Get-Date).AddDays(-7)
+if (-not $FromStart -and -not $pruned -and (Get-Command uv -ErrorAction SilentlyContinue)) {
+	$busy = Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'uv.exe', 'uvx.exe' -or "$($_.ExecutablePath)".StartsWith($uvCache, [StringComparison]::OrdinalIgnoreCase) }
+	if (-not $busy) {
+		Write-Log "Pruning the uv cache in $uvCache"
+		Set-Content -LiteralPath $lastPrune -Encoding ascii -Value (Get-Date -Format 'o')
+		Start-Process uv -ArgumentList 'cache', 'prune' -WindowStyle Hidden
+	}
+}
+
 # The task leaves a checkout it can't move alone. START.cmd still installs the code on disk.
 if (-not (Update-Checkout) -and -not $FromStart) { exit 0 }
 

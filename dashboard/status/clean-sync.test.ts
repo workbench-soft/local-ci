@@ -51,12 +51,11 @@ test('runner/install.ps1 gives the jobs their own mise, and CLEAN-CI.cmd keeps i
   assert.match(cleanCi, /Where-Object Name -ne '_mise'/);
 });
 
-// The tool cache filled the system drive from ~\actions-runner, so it moves with the work root.
-test('runner/install.ps1 keeps the tool cache under the work root, and Defender skips the moved caches', () => {
-  assert.match(install, /\$toolCache = Join-Path \$workRoot '_tool'/);
-  assert.match(install, /RUNNER_TOOL_CACHE = \$toolCache/);
+// The uv cache sits outside AppData, and the old one grew to 86 GB with no prune.
+test('Defender skips a moved cache, the updater prunes the uv cache, the trash script reads the work root', () => {
   assert.match(read('windows/defender-exclusions.ps1'), /\$paths \+= @\(\$env:GRADLE_USER_HOME, \$env:UV_CACHE_DIR\)/);
-  // The person's scripts read the work root as the install does.
+  // A prune waits while a uv program holds the cache, so the updater checks for one first.
+  assert.match(read('windows/update.ps1'), /if \(-not \$busy\) \{[^}]*Start-Process uv -ArgumentList 'cache', 'prune'/);
   assert.ok(read('scripts/person-steps/delete-ci-trash.ps1').includes(line(install, 'workRoot')!.replace('$workRoot', '$root')));
 });
 

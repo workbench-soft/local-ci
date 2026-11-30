@@ -11,7 +11,7 @@
 
 ## Setup
 
-- [ ] Delete the folders the move to D: left on C: (denied): the old `C:\ci`, tool cache, uv cache, Gradle caches and `D:\moved-from-c`. The script skips a folder a runner or a program still uses, so run it after a restart of the PC. In PowerShell: [build-folders-to-d]
+- [ ] Delete the stale build folders on C: (denied): the old `_work` folders, the old uv cache, the old Gradle caches and what the dropped move left on D:. The script skips a folder a runner or a program still uses, so run it after a restart of the PC. In PowerShell: [build-folders-to-d]
 
   ```powershell
   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\local-ci\scripts\person-steps\free-c-drive.ps1"
@@ -23,6 +23,6 @@
   3. Run `./install.sh`, then `./runner/install.sh`. The second one registers the Mac runner in workbench-soft.
   4. Check that `~/actions-runner/install.log` shows "Filling the action cache" end within a few minutes.
   5. Open `https://github.com/organizations/workbench-soft/settings/actions/runners` and check that the Mac runner shows "Idle".
-- [ ] Surfshark on this PC (security setting): open Surfshark, then Settings, then VPN settings, then Bypasser. Add `D:\ci`, `%USERPROFILE%\actions-runner` and `gh.exe`, or turn Surfshark off. Its drops on 2026-11-08 to 2026-11-10 lined up with TLS timeouts in CI jobs. [ci-runner]
+- [ ] Surfshark on this PC (security setting): open Surfshark, then Settings, then VPN settings, then Bypasser. Add `C:\ci`, `%USERPROFILE%\actions-runner` and `gh.exe`, or turn Surfshark off. Its drops on 2026-11-08 to 2026-11-10 lined up with TLS timeouts in CI jobs. [ci-runner]
 - [ ] Memories desktop signing key (secret): copy the key and its password from `%USERPROFILE%\.config\memories` into the password manager. Then reinstall the Memories desktop app once with the install command (key rotated 2026-10-30, memories#42). [accounts]
 - [ ] A fine-grained token for the status page in place of the `gh` login (secret: a person makes the PAT). [accounts]

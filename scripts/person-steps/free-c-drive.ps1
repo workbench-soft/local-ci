@@ -1,5 +1,5 @@
-# Deletes the folders that the move of the build folders to D: left behind.
-# "Build folders move to D:" in specs/ci-runner.md has the design.
+# Deletes the stale build folders of the org PC, so drive C: gets its space back.
+# "Build folders stay on the SSD" in specs/ci-runner.md has the design.
 # Safe to run again: each step skips a folder that is gone, and leaves a folder
 # that a runner or a running program still uses. -DryRun deletes no file and prints the plan.
 param([switch]$DryRun)
@@ -17,15 +17,15 @@ function Test-Under([string]$path, [string]$folder) {
 function Get-Users([string]$folder) {
 	@($procs | Where-Object { $_.ProcessId -ne $PID -and ((Test-Under $_.ExecutablePath $folder) -or $_.CommandLine -like "*$folder\*") })
 }
-function Get-Blocker([string]$folder, [string]$variable) {
-	if ($variable) {
-		$value = Get-UserVar $variable
-		if (-not $value -or (Test-Under $value $folder)) { return "the user variable $variable does not name another folder yet" }
-	}
+# -NeedsVariable: the folder is the default place, so it is stale only once the variable names another one.
+function Get-Blocker([string]$folder, [string]$variable, [switch]$NeedsVariable) {
+	$value = if ($variable) { Get-UserVar $variable }
+	if ($value -and (Test-Under $value $folder)) { return "the user variable $variable still names it" }
+	if ($NeedsVariable -and -not $value) { return "the user variable $variable names no other folder yet" }
 	$users = @(Get-Users $folder)
 	if ($users.Count) { return "$($users.Count) programs still use it, such as $($users[0].Name). Restart the PC, then run this again" }
 }
-# A junction to the new drive, at the folder or above it: a delete through it would empty the new folder.
+# A junction at the folder or above it: a delete through it would empty the folder it points at.
 function Test-Linked([string]$folder) {
 	for ($at = $folder; $at -and (Split-Path $at); $at = Split-Path $at) {
 		$item = Get-Item -LiteralPath $at -Force -ErrorAction SilentlyContinue
@@ -44,64 +44,52 @@ function Remove-Stale([string]$name, [string]$folder, [string]$blocker) {
 	if (Test-Path -LiteralPath $folder) { [void]$report.Add("left  $name, a program holds a file in $folder") }
 	else { [void]$report.Add("done  $name") }
 }
-function Get-SizeGb([string]$folder) {
-	$line = robocopy $folder NUL /L /E /XJ /R:0 /W:0 /NFL /NDL /NJH /NC /NP /BYTES | Select-String '^\s*Bytes :'
-	if ($line) { [double](($line.Line -split '\s+')[3]) / 1GB } else { 0 }
-}
 
 $before = Get-FreeGb
 Write-Host ('{0:N1} GB free on {1} before' -f $before, $env:SystemDrive)
 
-# Each runner's folder, with the work folder and the tool cache it uses now.
+# Each runner's folder, with the work folder it uses now.
 $runners = @(Get-ChildItem -Directory -LiteralPath (Join-Path $HOME 'actions-runner') -Filter "$org*" -ErrorAction SilentlyContinue |
 	Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName '.runner') } |
 	ForEach-Object {
 		$work = (Get-Content -Raw -LiteralPath (Join-Path $_.FullName '.runner') | ConvertFrom-Json).workFolder
-		$tool = (Get-Content -LiteralPath (Join-Path $_.FullName '.env') -ErrorAction SilentlyContinue | Where-Object { $_ -like 'RUNNER_TOOL_CACHE=*' }) -replace '^RUNNER_TOOL_CACHE=', ''
-		[pscustomobject]@{ Dir = $_.FullName; Work = if ([IO.Path]::IsPathRooted($work)) { $work } else { Join-Path $_.FullName $work }; Tool = "$tool" }
+		[pscustomobject]@{ Dir = $_.FullName; Work = if ([IO.Path]::IsPathRooted($work)) { $work } else { Join-Path $_.FullName $work } }
 	})
-function Get-RunnerBlocker([string]$folder, [string]$property) {
-	$on = @($runners | Where-Object { Test-Under $_.$property $folder })
-	if ($on) { return "$($on.Count) runners still use it. Run runner\install.ps1, then this again" }
+function Get-RunnerBlocker([string]$folder) {
+	$on = @($runners | Where-Object { Test-Under $_.Work $folder })
+	if ($on.Count) { return "$($on.Count) runners still work there" }
 }
 
 # Folders an agent moved off C: with robocopy, since auto mode denies it a delete.
 $moving = @($procs | Where-Object { $_.Name -eq 'robocopy.exe' -and $_.CommandLine -like '*moved-from-c*' })
 $movingNote = if ($moving) { 'a robocopy still moves files there. Run this again once it ends' }
-Remove-Stale 'D:\moved-from-c' 'D:\moved-from-c' $movingNote
+Remove-Stale 'old _work folders moved to D:' 'D:\moved-from-c\actions-runner' $movingNote
+Remove-Stale 'old Gradle caches moved to D:' 'D:\moved-from-c\gradle' $movingNote
 
-$oldRoot = Join-Path $env:SystemDrive 'ci'
-$blocker = Get-RunnerBlocker $oldRoot 'Work'
-if (-not $blocker) { $blocker = Get-Blocker $oldRoot 'RUNNER_WORK_ROOT' }
-Remove-Stale 'old work root' $oldRoot $blocker
-
+# Each runner works in C:\ci\<n> since 2026-10-30, and its first work folder stayed.
 foreach ($runner in $runners) {
 	$work = Join-Path $runner.Dir '_work'
-	$blocker = if ($moving) { $movingNote } else { Get-RunnerBlocker $work 'Work' }
+	$blocker = if ($moving) { $movingNote } else { Get-RunnerBlocker $work }
 	Remove-Stale "old _work of $(Split-Path -Leaf $runner.Dir)" $work $blocker
 }
 
-$oldTool = Join-Path $HOME 'actions-runner\_tool'
-$blocker = Get-RunnerBlocker $oldTool 'Tool'
-if (-not $blocker) { $blocker = Get-Blocker $oldTool '' }
-Remove-Stale 'old tool cache' $oldTool $blocker
+# The rest of the Gradle caches that the move to D: left behind. Gradle fills a new caches folder.
+$halfCaches = Join-Path $HOME '.gradle\caches-half-moved'
+Remove-Stale 'old Gradle caches' $halfCaches (Get-Blocker $halfCaches '')
 
+# The uv cache before C:\uv-cache, a month of environments of uvx MCP servers.
 $oldUv = Join-Path $env:LOCALAPPDATA 'uv\cache'
-Remove-Stale 'old uv cache' $oldUv (Get-Blocker $oldUv 'UV_CACHE_DIR')
+Remove-Stale 'old uv cache' $oldUv (Get-Blocker $oldUv 'UV_CACHE_DIR' -NeedsVariable)
 
-# gradle.properties and init.d stay: the new home holds a copy, and they are small.
-$oldGradle = Join-Path $HOME '.gradle'
-$blocker = Get-Blocker $oldGradle 'GRADLE_USER_HOME'
-foreach ($part in 'caches', 'wrapper', 'daemon', 'native', '.tmp') { Remove-Stale "old Gradle $part" (Join-Path $oldGradle $part) $blocker }
+# What the dropped plan left on D:, a hard disk on USB that is too slow for builds.
+$blocker = Get-RunnerBlocker 'D:\ci'
+if (-not $blocker) { $blocker = Get-Blocker 'D:\ci' 'RUNNER_WORK_ROOT' }
+Remove-Stale 'work root on D:' 'D:\ci' $blocker
+Remove-Stale 'Gradle home on D:' 'D:\gradle' (Get-Blocker 'D:\gradle' 'GRADLE_USER_HOME')
+Remove-Stale 'uv cache on D:' 'D:\uv-cache' (Get-Blocker 'D:\uv-cache' 'UV_CACHE_DIR')
 
 Remove-Stale 'old APKs' (Join-Path $env:TEMP 'local-ci-apk') ''
 
 Write-Host ''
 $report | ForEach-Object { Write-Host $_ }
 Write-Host ('{0:N1} GB free on {1} before, {2:N1} GB now' -f $before, $env:SystemDrive, (Get-FreeGb))
-
-if ($DryRun) { return }
-Write-Host "`nLeft alone, yours to look at. Counting the sizes takes a few minutes:"
-foreach ($folder in (Join-Path $env:SystemDrive 'Programming'), (Join-Path $env:LOCALAPPDATA 'Docker'), (Join-Path $env:LOCALAPPDATA 'Packages'), (Join-Path $env:TEMP 'claude')) {
-	if (Test-Path -LiteralPath $folder) { Write-Host ('{0,7:N1} GB  {1}' -f (Get-SizeGb $folder), $folder) }
-}

@@ -50,17 +50,12 @@ runner for `workbench-soft`. Private repos then build on it for 0 minutes.
   step copies an action in place of downloading it. codeload.github.com gave
   8 runners 10 KB/s and the downloads timed out.
 - **Shared tool cache** the runners of a machine keep `setup-*` downloads in
-  `<work root>\_tool` on Windows. Node of one version downloads once for all
-  of them.
+  `~/actions-runner/_tool`. Node of one version downloads once for all of
+  them.
 - **Shared pnpm store** every job installs from the machine's pnpm store,
   so a package downloads once for all runners and runs. On Windows the runners
-  use `<work root>\_pnpm-store` and copy from it, so a delete of an old checkout
+  use `C:\ci\_pnpm-store` and copy from it, so a delete of an old checkout
   can't fail a read with `EBUSY`.
-- **Builds off the system drive** on Windows `RUNNER_WORK_ROOT` moves the
-  checkouts, the tool cache, the jobs' mise and the pnpm store to another
-  drive, `GRADLE_USER_HOME` the Gradle home and `UV_CACHE_DIR` the uv cache.
-  The org PC keeps them in `D:\ci`, `D:\gradle` and `D:\uv-cache`, so builds
-  stop filling C:.
 - **Android SDK** on Windows the runners build with the SDK in
   `C:\Android\Sdk`. `runner\install.ps1` copies it there from
   `%LOCALAPPDATA%\Android\Sdk` on the first run and installs the parts the
@@ -77,9 +72,14 @@ runner for `workbench-soft`. Private repos then build on it for 0 minutes.
   checkout can delete a deep `node_modules` or build cache.
 - **Work folder clean** before each job a runner deletes its own repo
   checkouts unused for 3 days, and all but the current one when the drive
-  has under 60 GB free, so the work root stops filling the disk.
-- **Clean by hand** `CLEAN-CI.cmd` in the repo root empties the work root at once.
+  has under 60 GB free, so `C:\ci` stops filling the disk.
+- **Clean by hand** `CLEAN-CI.cmd` in the repo root empties `C:\ci` at once.
   The runners pause for a few seconds, and the delete runs in the background.
+- **uv cache stays small** the update task prunes the uv cache once a week,
+  at a moment when no program runs from it. The old cache reached 86 GB.
+- **Free C:** `scripts\person-steps\free-c-drive.ps1` deletes the stale
+  build folders of the org PC, and leaves each one a runner or a running
+  program still uses.
 
 Spec: [ci-runner](../specs/ci-runner.md).
 
