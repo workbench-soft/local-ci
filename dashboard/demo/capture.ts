@@ -29,4 +29,6 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, loc
 await shot(page, '01-status', site);
 await shot(page, '02-latest-runs', site, 'Latest runs');
 await shot(page, '05-trends', `${site}?tab=trends`);
+await page.setViewportSize({ width: 390, height: 844 });
+await shot(page, '03-phone', site);
 await browser.close();

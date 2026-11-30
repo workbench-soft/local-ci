@@ -168,16 +168,25 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   history and billing counts wait for the reset. `dashboard.log` gets a line
   every 10 minutes with the calls paid by kind and the quota left.
 
-- **Headline** counts jobs on this PC first, then jobs on other runners, then
-  jobs waiting on GitHub. Red when a runner of this PC is down, or sits idle
-  while a job it fits waits on GitHub over a minute.
-- **Running now** the top card, with a blue frame and the count of jobs
-  that build. A column per place. Building on this PC lists every runner of
-  this PC with the job it builds, or idle, or stopped, and counts busy runners
-  out of all. Then the jobs queued on GitHub with the labels they ask for, and
-  the jobs on another runner. Each job links to its GitHub log. A column
-  longer than 420 px scrolls inside the card. The frame turns red, with a
-  line on what to do, when a runner of this PC sits idle while jobs wait.
+- **Look** the house look of the Workbench Soft tools, the tokens of Archon,
+  in light and dark. A top bar holds the name, the Status and Trends tabs,
+  the machine pick and the refresh time.
+- **Verdict** the band at the top answers one question. CI is fine in green,
+  CI is building in the accent, CI needs a hand in amber when a newest run
+  failed or a job waits over 10 minutes, and CI is down in red when a runner
+  of this PC is stopped, no runner is online, a runner sits idle while a job
+  it fits waits, or GitHub is out of reach. The line under it counts jobs on
+  this PC, on other runners and waiting on GitHub. Beside it: Building now,
+  Waiting, Failed in the last 24 h, and the failed share of 7 days with a 14
+  day line and the change on the 7 days before.
+- **Needs a hand** the card under the band, one row per problem with its fix:
+  Copy the restart command for a stopped or stuck runner, Rerun build, Retry
+  failed jobs and Open the log line for a failed newest run, Open the run for
+  a long wait. With no problem it says so and what will show up there.
+- **Running now** one list: jobs on this PC, in the cloud, then waiting. A
+  row shows the repo, the workflow, where it builds or what it waits for, the
+  step, a bar and the time left, with Stop and Purge. The runners of this PC
+  follow as chips: building, idle or stopped.
 - **Progress** a running job gets a bar with its step, such as
   `step 4 of 9: Build`, and `about 3 min left`. The time comes from the
   same job in the 10 latest finished runs of its workflow. A successful job
@@ -186,14 +195,13 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   oldest out, so more fast runs lower the time and more slow ones raise it. A
   job past that time turns yellow and says how long over. A workflow with no
   finished run yet fills the bar by finished steps.
-- **Runners** a full width card with one entry per runner of the org, in
-  columns at least 240 px wide. Each entry says whether the
-  runner lives on this PC or another machine, and its state on each side:
-  `this PC` from the runner folder and processes, `GitHub` from the API. An entry
-  whose sides disagree turns yellow, with a hint on what to check. Runners of
-  this PC also show their boot task and when their last job started. The
-  list stops at 420 px and scrolls. Each entry names the job its runner
-  builds, linked to the log, or says `No job`.
+- **Runners** a card beside Cloud runners with one entry per runner of the
+  org. Each entry says Idle, Building, Stopped or Offline, whether it lives on
+  this PC or another machine, and the job it builds, linked to the log, or
+  when its last job started. An entry whose sides disagree shows a hint on
+  what to check. Details folds the boot task, the state on this PC and on
+  GitHub, and the labels. Each machine, last 14 days, gives the runs, the
+  failed share with a bar, the build time and the wait.
 - **Runner count** on Windows the top of the Runners card has a field for
   the number of runners and the count this PC suits, such as
   `16 logical processors and 31 GB of memory suit 4 runners`. Use 4 fills the
@@ -204,16 +212,16 @@ icon: a white loop arrow round a check on a teal to violet gradient.
 - **Limit** Apply needs a person logged on, and one run of
   `runner\install.ps1` after this change to add the task it starts. Mac
   runners change only through `RUNNER_COUNT`.
-- **Colors** each color means one thing, and a key under the tabs says it:
+- **Colors** each color means one thing, and a key in Housekeeping says it:
   green worked, red broke, gray stopped or not needed, blue builds, yellow
   waits or looks worse. Red marks errors only. A released app or a deployed
   site gets a green row with a solid green chip. A cancelled run reads
   `stopped` and a skipped one `not needed`, both gray, each with a hover
   line on why.
-- **Machine filter** chips under the tabs show one machine: This PC, Oracle,
+- **Machine filter** chips in the top bar show one machine: This PC, Oracle,
   Blacksmith or GitHub, or All. The pick sits in `?machine=` and a cookie,
   so it stays on each tab. Runs, releases, sites, live jobs, runners and
-  trends keep what touched that machine. The headline counts every machine.
+  trends keep what touched that machine. The verdict counts every machine.
 - **Machine** each run names the machines of its jobs: This PC blue, Oracle
   teal, Blacksmith purple, GitHub pink. A queued run names the machine
   it waits for, and the hover says built, builds or waits. The Cloud filter
@@ -252,8 +260,8 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   stays.
 - **Old runs die** the page server stops replaced runs and releases whose
   Checks failed. The Build cancellation section below has the rules.
-- **Stale page** when refreshes hang for 45 seconds, the line under the
-  headline turns red and says when the page last updated. A stopped server
+- **Stale page** when refreshes hang for 45 seconds, the refresh time in the
+  top bar turns red and says when the page last updated. A stopped server
   shows the browser's error page instead, since Next reloads the tab. A
   hidden tab skips its refreshes.
 - **Instant tabs** a click on Status or Trends marks the tab and
@@ -263,7 +271,7 @@ icon: a white loop arrow round a check on a teal to violet gradient.
 - **Release** the Release column links to the release a run published, on the
   one run of its repo that ended nearest to it.
 - **Apps and sites** live in Archon, the launcher in `workspace`. A line
-  under the tabs points to its Apps and Sites tabs.
+  in Housekeeping points to its Apps and Sites pages.
 - **Cancel reason** a run stopped by Local CI says why in Cancellation
   history, with links to the causing run, commit and PR. The reasons come from
   `dashboard\cancel-reasons.jsonl`, where each force cancel lands with its

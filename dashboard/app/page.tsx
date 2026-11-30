@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { CancellationHistory } from '@/cards/cancellation-history';
 import { AutoRefresh } from '@/cards/auto-refresh';
@@ -5,11 +6,12 @@ import { CloudCard } from '@/cards/cloud-card';
 import { LatestRunsTable, type RunRow } from '@/cards/latest-runs-table';
 import { LiveJobsCard } from '@/cards/live-jobs-card';
 import { ColorKey, MachineFilter } from '@/cards/machine-filter';
+import { NeedsAHand } from '@/cards/needs-a-hand';
 import { RunnersCard } from '@/cards/runners-card';
-import { StatusDot } from '@/cards/status-dot';
 import { StorageCleanupButton } from '@/cards/storage-cleanup-button';
 import { TabBody, TabLinks, TabSwitch } from '@/cards/tab-switch';
 import { TrendsView } from '@/cards/trends/trends-view';
+import { VerdictBand } from '@/cards/verdict-band';
 import { readCancels } from '@/status/cancel-log';
 import { routerState } from '@/status/cloud-router';
 import { runDuration } from '@/status/durations';
@@ -23,6 +25,7 @@ import { computeTrends } from '@/status/trends';
 import { machineCookie, machineOf, touches } from '@/status/machine-filter';
 import { kindsOfRun } from '@/status/runner-kind';
 import { readRunnerCount, readThisPc } from '@/status/this-pc';
+import { problemsOf, verdictNumbers, verdictOf } from '@/status/verdict';
 
 /** The tab, repo and period of the address, so a machine chip keeps them. */
 const keptQuery = (query: Record<string, string | string[] | undefined>) =>
@@ -46,7 +49,7 @@ export default async function StatusPage({
     readCancels(),
     cookies(),
   ]);
-  // One machine, or all of them. The headline still counts every machine.
+  // One machine, or all of them. The verdict still counts every machine.
   const machine = machineOf(query.machine, jar.get(machineCookie)?.value);
   const tab = query.tab === 'trends' ? 'trends' : 'status';
   const fullHistory = await readRunHistory();
@@ -68,6 +71,9 @@ export default async function StatusPage({
   const allLive = liveJobs(allRuns, local);
   const stuck = idleWhileQueued(org.ok ? org.runners : null, local, allLive, now);
   const headline = summarizeCi(pc, org, allLive, stuck);
+  const problems = problemsOf(pc, org, allLive, stuck, now);
+  const verdict = verdictOf(problems, allLive);
+  const numbers = verdictNumbers(allLive, fullHistory.history.runs, now);
   const runs = allRuns.filter((run) => touches(kindsOfRun(run.jobs, local), machine));
   const live = allLive.filter((job) => touches([job.kind], machine));
   // The table runs in the browser, so it gets each run without its jobs.
@@ -87,15 +93,14 @@ export default async function StatusPage({
   });
   return (
     <TabSwitch tab={tab}>
-      <main>
-        <div className="page-head">
-          <header>
-            <h1>
-              <StatusDot tone={headline.tone} />
-              {headline.text}
-            </h1>
-            <AutoRefresh renderedAt={new Date(now).toISOString()} />
-          </header>
+      <header className="topbar">
+        <div className="topbar-in">
+          <Link className="brand" href="/">
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M4 12h4l2-5 4 10 2-5h4" />
+            </svg>
+            Local CI
+          </Link>
           <TabLinks
             links={[
               { tab: 'status', href: '/', label: 'Status' },
@@ -118,34 +123,44 @@ export default async function StatusPage({
               },
             ]}
           />
-          <p className="archon-note muted">Apps and sites live in Archon: Apps and Sites tabs.</p>
-          <div className="filter-bar">
-            <MachineFilter pick={machine} query={keptQuery(query)} />
-            <ColorKey />
-          </div>
+          <MachineFilter pick={machine} query={keptQuery(query)} />
+          <AutoRefresh renderedAt={new Date(now).toISOString()} />
         </div>
+      </header>
+      <main>
+        <VerdictBand verdict={verdict} line={headline.text} numbers={numbers} />
         <TabBody tab={tab}>
           {tab === 'trends' ? (
             <TrendsView state={history} repo={trendRepo} days={trendDays} now={now} />
           ) : (
-            <div className="grid">
-              {org.ok && <LiveJobsCard jobs={live} slots={runnerSlots(pc, live)} stuck={stuck} now={now} />}
-              <CloudCard state={routerState()} now={now} />
-              <RunnersCard
-                pc={pc}
-                org={org}
-                jobs={live}
-                count={count}
-                now={now}
-                machine={machine}
-                machines={computeTrends(history.history.runs, { now, days: 14 }).machines}
-              />
+            <div className="stack">
+              <NeedsAHand problems={problems} />
+              {org.ok && <LiveJobsCard jobs={live} slots={runnerSlots(pc, live)} now={now} />}
               {org.ok && <LatestRunsTable runs={rows} now={now} />}
-              <StorageCleanupButton />
+              <div className="pair">
+                <RunnersCard
+                  pc={pc}
+                  org={org}
+                  jobs={live}
+                  count={count}
+                  now={now}
+                  machine={machine}
+                  machines={computeTrends(history.history.runs, { now, days: 14 }).machines}
+                />
+                <CloudCard state={routerState()} now={now} />
+              </div>
             </div>
           )}
         </TabBody>
-        <CancellationHistory entries={[...cancels.values()]} />
+        <footer className="card housekeeping" aria-labelledby="house-title">
+          <div className="card-head">
+            <h2 id="house-title">Housekeeping</h2>
+          </div>
+          <StorageCleanupButton />
+          <CancellationHistory entries={[...cancels.values()]} />
+          <ColorKey />
+          <p className="muted small">Apps and sites live in Archon, on its Apps and Sites pages.</p>
+        </footer>
       </main>
     </TabSwitch>
   );

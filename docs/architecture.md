@@ -164,7 +164,8 @@ The server renders the page for each request.
 - **Runners** `status/runners.ts` joins the runner folders of this PC with
   the org runners on GitHub by name, and adds a hint where the two disagree.
 - **Headline** `status/headline.ts` turns all that into the headline and the
-  dot colors. The cards in `cards/` draw the rest. The runs table filters and
+  dot colors. `status/verdict.ts` turns the same data into the verdict, the
+  problems of Needs a hand with their fixes, and the four numbers. The cards in `cards/` draw the rest. The runs table filters and
   sorts in the browser.
 - **Open at logon** the boot task runs without a desktop. A shortcut in the
   Startup folder runs `dashboard/open.ps1`, which waits for the port and opens
