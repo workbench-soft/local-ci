@@ -10,4 +10,6 @@ export async function register() {
   startRunHistory();
   const { startBudgetLog } = await import('./status/github-budget.ts');
   startBudgetLog();
+  const { startPlayTick } = await import('./status/play-tick.ts');
+  startPlayTick();
 }
