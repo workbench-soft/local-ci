@@ -9,7 +9,8 @@
 param(
 	[string]$Workspace = $env:RUNNER_WORKSPACE,
 	[string]$DeleteTrash,
-	[string]$EmulatorTemp = (Join-Path $env:LOCALAPPDATA 'Temp\AndroidEmulator')
+	[string]$EmulatorTemp = (Join-Path $env:LOCALAPPDATA 'Temp\AndroidEmulator'),
+	[string]$ToolCache = $env:RUNNER_TOOL_CACHE
 )
 
 # The second run, started below: deletes the trash of one runner, one run at a time per runner.
@@ -63,6 +64,28 @@ try {
 				Write-Host "clean-work: $($_.Exception.Message) It stays until a later job."
 			}
 		}
+
+	# Apps keep node_modules, native builds and cargo targets between jobs in a folder per runner, in the
+	# shared tool cache and in _tool of the work folder: 44 GB and 50 GB on 2026-11-30, and no rule removed
+	# one. A keep script moves its folders in and out each job, so the time of the folder or a child shows
+	# its last use. One unused for RUNNER_TOOL_CLEAN_DAYS days goes, or for a day on a low disk, and the next
+	# job builds it again. A setup-* tool, such as node\24.22.1 beside its x64.complete, stays.
+	$toolDays = if ($freeGb -lt $minFreeGb) { 1 } elseif ($env:RUNNER_TOOL_CLEAN_DAYS) { [int]$env:RUNNER_TOOL_CLEAN_DAYS } else { 7 }
+	$cached = @(Get-ChildItem -LiteralPath (Join-Path $root '_tool') -Directory -Force -ErrorAction SilentlyContinue)
+	if ($ToolCache) {
+		$cached += Get-ChildItem -LiteralPath $ToolCache -Directory -Force -ErrorAction SilentlyContinue |
+			Where-Object { -not (Get-ChildItem -Path (Join-Path $_.FullName '*\*.complete') -File -Force -ErrorAction SilentlyContinue) } |
+			ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Directory -Force -ErrorAction SilentlyContinue }
+	}
+	foreach ($folder in $cached) {
+		$used = (@($folder) + @(Get-ChildItem -LiteralPath $folder.FullName -Force -ErrorAction SilentlyContinue) |
+			Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
+		if ($used -ge (Get-Date).AddDays(-$toolDays)) { continue }
+		Write-Host "clean-work: removing kept $($folder.FullName), last used $used"
+		# A move within the drive is instant. One to another drive, or of a held folder, fails and waits.
+		try { [IO.Directory]::Move($folder.FullName, (Join-Path $root "_trash-$stamp-$($folder.Parent.Name)-$($folder.Name)")) }
+		catch { Write-Host "clean-work: $($_.Exception.Message) It stays until a later job." }
+	}
 
 	if (Get-ChildItem -LiteralPath $root -Directory -Force -Filter '_trash-*') {
 		# One delete per runner: a new one each job piled up 530 starved deletes at idle priority.

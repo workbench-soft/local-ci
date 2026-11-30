@@ -17,7 +17,13 @@ function workFolder() {
 }
 
 // The emulator folder sits in the test folder, so a test run leaves the PC's own overlays alone.
-function runHook(root: string, minFreeGb: number, emulatorTemp = join(root, 'emulator')) {
+// The tool cache sits there too, since a runner job sets RUNNER_TOOL_CACHE to the real one.
+function runHook(
+  root: string,
+  minFreeGb: number,
+  emulatorTemp = join(root, 'emulator'),
+  toolCache = join(root, 'tool-cache'),
+) {
   return new Promise<string>((resolve, reject) =>
     execFile(
       'powershell',
@@ -31,6 +37,8 @@ function runHook(root: string, minFreeGb: number, emulatorTemp = join(root, 'emu
         join(root, 'current'),
         '-EmulatorTemp',
         emulatorTemp,
+        '-ToolCache',
+        toolCache,
       ],
       { env: { ...process.env, RUNNER_CLEAN_MIN_FREE_GB: String(minFreeGb) } },
       (error, out) => (error ? reject(error) : resolve(out)),
@@ -69,6 +77,25 @@ test('the hook removes emulator overlays older than a day', { skip: process.plat
   await runHook(root, 0, emulator);
   assert.deepEqual(readdirSync(emulator).sort(), ['fresh.tmp.qcow2', 'old.dat']);
 });
+
+test(
+  'the hook removes kept app folders unused for 7 days and keeps setup tools',
+  { skip: process.platform !== 'win32' },
+  async () => {
+    const root = workFolder();
+    const cache = mkdtempSync(join(tmpdir(), 'clean-tool-'));
+    const old = new Date(Date.now() - 8 * 24 * 3600 * 1000);
+    const shared = ['app-modules/RUNNER-1', 'app-modules/RUNNER-2', 'node/24.0.0/x64'].map((path) => join(cache, path));
+    const own = ['app-apk', 'app-aab'].map((name) => join(root, '_tool', name));
+    for (const folder of [...shared, ...own]) mkdirSync(folder, { recursive: true });
+    writeFileSync(join(cache, 'node', '24.0.0', 'x64.complete'), '');
+    for (const path of [shared[0], join(cache, 'node', '24.0.0'), own[0]]) utimesSync(path, old, old);
+    await runHook(root, 0, join(root, 'emulator'), cache);
+    assert.deepEqual(readdirSync(join(cache, 'app-modules')), ['RUNNER-2']);
+    assert.deepEqual(readdirSync(join(cache, 'node')), ['24.0.0']);
+    assert.deepEqual(readdirSync(join(root, '_tool')), ['app-aab']);
+  },
+);
 
 test(
   'the trash delete empties every trash folder and logs each one',
