@@ -17,6 +17,7 @@ trap {
 	break
 }
 . (Join-Path $PSScriptRoot '..\windows\boot-task.ps1')
+. (Join-Path $PSScriptRoot 'restart-when-idle.ps1')
 
 if (-not (Test-IsAdmin)) { exit (Start-AsAdmin $PSCommandPath @('-PauseOnError')) }
 
@@ -150,28 +151,6 @@ function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [strin
 	Set-Content -LiteralPath (Join-Path $runnerDir '.env') -Encoding ascii -Value ($jobVars.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" })
 }
 
-# A restart or a removal would kill the job this runner builds now.
-function Stop-RunnerWhenIdle($runner) {
-	$ownWorker = { Get-Process Runner.Worker -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$($runner.Dir)\*" } }
-	if (& $ownWorker) { Write-Host "$($runner.Name) is running a job, waiting for it to finish" }
-	# A busy queue hands the listener its next job within seconds, so a 10 s poll missed each gap
-	# and runners 2 to 4 waited over an hour on 29 Oct. A 1 s poll catches the gap, and the stop
-	# right after it ends the listener before it takes the next job.
-	while (& $ownWorker) { Start-Sleep -Seconds 1 }
-	Stop-ScheduledTask -TaskName $runner.Task -ErrorAction SilentlyContinue
-	# Stopping the task leaves its listener running.
-	Get-Process Runner.Listener, Runner.Worker -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$($runner.Dir)\*" } | Stop-Process -Force
-}
-
-# Runners registered before the short root still point at _work in their own folder.
-function Set-RunnerWork($runner) {
-	$file = Join-Path $runner.Dir '.runner'
-	$config = Get-Content -Raw -LiteralPath $file | ConvertFrom-Json
-	if ($config.workFolder -eq $runner.Work) { return }
-	$config.workFolder = $runner.Work
-	Set-Content -LiteralPath $file -Encoding utf8 -Value ($config | ConvertTo-Json)
-}
-
 # At 100% CPU a below normal listener missed its GitHub polls and the runners went
 # offline. A child of an above normal process starts at normal, so the task priority
 # can't lift the listener or the worker it spawns per job. Windows reads this key at
@@ -185,12 +164,15 @@ function Set-RunnerPriority {
 	}
 }
 
+# A busy runner restarts from a process the WMI service owns, so the install holds no lock while
+# its job runs. Its files are written already, and the restart reads them once the job ends.
 function Start-Runner($runner) {
-	Stop-RunnerWhenIdle $runner
-	Set-RunnerWork $runner
-	# Jobs reach GitHub through their GITHUB_TOKEN, since the task can't read the gh login.
-	# Priority 4 runs start.cmd at normal CPU, I/O and memory priority.
-	Register-BootTask $runner.Task (Join-Path $runner.Dir 'start.cmd') $runner.Dir 4
+	if (-not (Test-RunnerBusy $runner)) { Restart-Runner $runner; return }
+	Write-Host "$($runner.Name) is running a job, so it restarts in the background once the job ends. Its log: $($runner.Dir)\restart-when-idle.log"
+	$script = Join-Path $PSScriptRoot 'restart-when-idle.ps1'
+	$command = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`" -RunnerDir `"$($runner.Dir)`" -RunnerTask `"$($runner.Task)`" -RunnerWork `"$($runner.Work)`""
+	$result = Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{ CommandLine = $command }
+	if ($result.ReturnValue -ne 0) { Write-Host "Could not start the background restart, error $($result.ReturnValue). The next install restarts $($runner.Name)." }
 }
 
 # A runner registered before the heavy label, or moved across the heavy count, gets its labels fixed on GitHub.
@@ -372,8 +354,17 @@ New-Item -ItemType Directory -Force -Path $toolCache | Out-Null
 $actionCache = if ($env:RUNNER_ACTION_CACHE) { $env:RUNNER_ACTION_CACHE } else { Join-Path $HOME 'actions-runner\_actions-cache' }
 New-Item -ItemType Directory -Force -Path $actionCache | Out-Null
 Write-Step "Filling the action cache in $actionCache"
-# A download that fails leaves the runners to fetch that action themselves.
-try { & (Join-Path $PSScriptRoot 'cache-actions.ps1') } catch { Write-Host "The action cache stays as it is: $($_.Exception.Message)" }
+# A download that fails leaves the runners to fetch that action themselves. A job with a time cap
+# keeps a stalled download from holding the install: Invoke-WebRequest -TimeoutSec in Windows
+# PowerShell 5.1 covers the connect and the headers, not a body that stops coming.
+$cacheMinutes = if ($env:RUNNER_CACHE_MINUTES) { [int]$env:RUNNER_CACHE_MINUTES } else { 15 }
+$cacheJob = Start-Job -ScriptBlock { param($path) & $path } -ArgumentList (Join-Path $PSScriptRoot 'cache-actions.ps1')
+try {
+	$finished = Wait-Job $cacheJob -Timeout ($cacheMinutes * 60)
+	Receive-Job $cacheJob -ErrorAction Continue
+	if (-not $finished) { Write-Host "The action cache took over $cacheMinutes minutes, so it stops here. The runners fetch the rest themselves." }
+} catch { Write-Host "The action cache stays as it is: $($_.Exception.Message)" }
+Remove-Job $cacheJob -Force
 # A copy outside this clone, so a move of the repo keeps the hook path in .env valid.
 $cleanHook = Join-Path $HOME 'actions-runner\hooks\clean-work.ps1'
 New-Item -ItemType Directory -Force -Path (Split-Path $cleanHook) | Out-Null

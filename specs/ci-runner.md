@@ -616,3 +616,27 @@ machine with several runners builds several jobs at once.
   1. This spec.
   2. `runner/clean-work.ps1` and its test.
   3. README and changelog.
+
+### 2026-11-30 A busy runner no longer holds the update
+
+- **Why** on 2026-11-30 the update task started `runner\install.ps1` at
+  17:58 for v2026.11.30.2. It sat at "NIFELHEIM is running a job, waiting
+  for it to finish", then the same for NIFELHEIM-2, past 18:35.
+  `Stop-RunnerWhenIdle` waits for each busy runner in turn, and the install
+  holds the install lock all that time. v2026.11.30.3 and .4, the new status
+  page, couldn't install. The action cache step before it also had no cap:
+  `Invoke-WebRequest -TimeoutSec` in Windows PowerShell 5.1 covers the
+  connect and the headers, and a body that stalls can wait forever.
+- **Change**
+  - `runner/restart-when-idle.ps1` holds the wait, the stop and the boot
+    task of one runner. For a busy runner `runner\install.ps1` starts it
+    through `Win32_Process.Create` and goes on, so the WMI service owns the
+    wait and the Task Scheduler run of the update ends. It restarts the
+    runner once its job ends, with the files the install just wrote.
+  - `runner\install.ps1` runs `runner\cache-actions.ps1` as a child process
+    and ends its tree after 15 minutes, `RUNNER_CACHE_MINUTES`. Each zip
+    download gets 120 s in place of 600 s.
+  - A removal of a runner above the count still waits in place, since its
+    folder goes right after.
+- **Test** the next update installs the newest tag within 5 minutes of a
+  busy runner, and the busy runner restarts after its job.

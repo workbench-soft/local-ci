@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **A busy runner no longer holds the update** a runner install restarts a runner with a job in the background once the job ends, and goes on. On 2026-11-30 the waits for two busy runners held the update task for over 40 minutes, so the new status page didn't install. The action cache step stops after 15 minutes, and each download after 2.
+
 - **The status page says whether CI is fine** a band at the top reads CI is fine, building, needs a hand or down, with Building now, Waiting, Failed in 24 h and the failed share of 7 days beside it. Needs a hand lists each failed newest run, stopped runner and long wait, with its fix as a button: Copy the restart command, Retry failed jobs, Open the log line. A failed run now links to the log line of its failed step. The page takes the house look of Archon, in light and dark, and the runs table turns into cards on a phone.
 - **Kept app folders stop piling up** the job start hook removes a folder an app keeps between jobs in the tool caches, such as node_modules or a native build of one runner, once it goes unused for 7 days, or for a day on a low disk. They held 94 GB of C: on 2026-11-30 with no rule that removed one. The `setup-*` tools stay.
 
