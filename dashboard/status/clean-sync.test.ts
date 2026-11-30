@@ -51,6 +51,15 @@ test('runner/install.ps1 gives the jobs their own mise, and CLEAN-CI.cmd keeps i
   assert.match(cleanCi, /Where-Object Name -ne '_mise'/);
 });
 
+// The tool cache filled the system drive from ~\actions-runner, so it moves with the work root.
+test('runner/install.ps1 keeps the tool cache under the work root, and Defender skips the moved caches', () => {
+  assert.match(install, /\$toolCache = Join-Path \$workRoot '_tool'/);
+  assert.match(install, /RUNNER_TOOL_CACHE = \$toolCache/);
+  assert.match(read('windows/defender-exclusions.ps1'), /\$paths \+= @\(\$env:GRADLE_USER_HOME, \$env:UV_CACHE_DIR\)/);
+  // The person's scripts read the work root as the install does.
+  assert.ok(read('scripts/person-steps/delete-ci-trash.ps1').includes(line(install, 'workRoot')!.replace('$workRoot', '$root')));
+});
+
 // A job running mise holds _mise\bin\mise.exe, and a copy over it stopped the whole install.
 test('runner/install.ps1 goes on when a job holds the jobs mise.exe', () => {
   assert.match(install, /try \{\s*Copy-Item [^\n]*-Destination \$miseExe\s*\} catch \{/);

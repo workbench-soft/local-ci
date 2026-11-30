@@ -1,7 +1,7 @@
-# Deletes the _trash-* folders the runner hook left in C:\ci\<n>, when drive C fills up.
+# Deletes the _trash-* folders the runner hook left in <work root>\<n>, when its drive fills up.
 # Safe to run again: a folder already gone is skipped, and a locked one stays for a later job.
 $ErrorActionPreference = 'Stop'
-$root = 'C:\ci'
+$root = if ($env:RUNNER_WORK_ROOT) { $env:RUNNER_WORK_ROOT } else { Join-Path $env:SystemDrive 'ci' }
 $before = [IO.DriveInfo]::new($root).AvailableFreeSpace / 1GB
 $trash = @(Get-ChildItem -LiteralPath $root -Directory -Force |
 	ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Directory -Force -Filter '_trash-*' -ErrorAction SilentlyContinue })

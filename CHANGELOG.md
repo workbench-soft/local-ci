@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Build folders move off C:** the runners' tool cache follows the work root, so `RUNNER_WORK_ROOT=D:\ci` moves checkouts, the tool cache, the jobs' mise and the pnpm store to D:. Defender skips the folders in `GRADLE_USER_HOME` and `UV_CACHE_DIR`. `scripts\person-steps\free-c-drive.ps1` deletes the old folders on C: once no runner and no program uses them.
+
 - **A push keeps the nightly Play bundle** a run started by hand, such as the nightly Play bundle the workspace starts, gets cancelled only for a newer run by hand. A push to `main` no longer replaces it.
 
 - **Apps and sites move to Archon** the status page shows Status and Trends only, and Status opens first. The Releases tab built its app list from CI runs, so apps such as Guitar Upscale went missing, and its Release on CI, Build locally, Install and Deploy site buttons repeated Archon's Apps and Sites tabs. A line under the tabs points there. Clean old APK releases & artifacts moves to the Status tab.

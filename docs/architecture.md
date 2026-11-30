@@ -462,7 +462,8 @@ flowchart LR
 ### Runner speed fixes on Windows
 
 - **Picked** a shared action cache, a shared Android SDK and short work
-  folders under `C:\ci\<number>`.
+  folders under `<work root>\<number>`, `C:\ci` or the folder in
+  `RUNNER_WORK_ROOT`.
 - **Why** each one fixes a failure the runners hit:
   - **Action cache** "Set up job" took 1 to 3 minutes per job.
     `api.github.com` zipballs download at 650 KB/s against 10 KB/s from

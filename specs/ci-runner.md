@@ -571,8 +571,16 @@ machine with several runners builds several jobs at once.
 - **Clean hook** it reads the drive of the work root. With D: over 60 GB
   free, a checkout now goes only after 3 unused days, so a job finds its
   repo and `node_modules` from the run before.
+- **uv config** the MCP gateway starts its servers without the user
+  variables, so 20 `mcp-reddit` servers still ran from the old cache an
+  hour after the move. `%APPDATA%\uv\uv.toml` now holds
+  `cache-dir = "D:/uv-cache"`, which each uv start reads.
 - **Defender** `windows/defender-exclusions.ps1` adds `GRADLE_USER_HOME`
   and `UV_CACHE_DIR` when they are set.
+- **Links** another session plans junctions from old C: paths to D:. The
+  person's script skips a folder that is a junction or sits under one,
+  since a delete through it would empty the new folder. `-DryRun` prints
+  the plan and deletes no file.
 - **Old folders** `scripts/person-steps/free-c-drive.ps1` deletes what the
   move left on C: and in `D:\moved-from-c`. Each step checks first that no
   runner and no program still uses the folder. Auto mode denies a folder

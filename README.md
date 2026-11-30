@@ -95,15 +95,23 @@ runner. The runner scripts also work alone:
   `~/actions-runner/runner-count` and starts the task
   `GitHub Actions runner count (workbench-soft)`. The task runs
   `runner\install.ps1` as admin in a window on your desktop.
-- **Tool cache** the runners share `~/actions-runner/_tool`, so a `setup-*`
+- **Work root** on Windows jobs check out under the work root, `C:\ci`
+  unless `RUNNER_WORK_ROOT` names another folder. On a PC whose system drive
+  runs full, set it as a user variable to a drive with room, such as
+  `D:\ci`, then run the runner script again. The org PC does this.
+- **Other drives** the Gradle home and the uv cache move the same way,
+  through the user variables `GRADLE_USER_HOME` and `UV_CACHE_DIR`. The
+  runners read them at their start. `scripts\person-steps\free-c-drive.ps1`
+  deletes the old folders once no runner and no program uses them.
+- **Tool cache** the runners share `<work root>\_tool`, so a `setup-*`
   action downloads node, Java or Python once per machine. A rerun of the
   script moves old runners onto it.
 - **pnpm store** every job uses the machine's pnpm store through
   `pnpm_config_store_dir`, so `pnpm install` downloads a package once. On
-  Windows it is `C:\ci\_pnpm-store`, and jobs copy packages from it, since a hardlink shared with
+  Windows it is `<work root>\_pnpm-store`, and jobs copy packages from it, since a hardlink shared with
   another checkout fails reads with `EBUSY` while that checkout deletes.
 - **Own mise** jobs on Windows install and run their tools from
-  `C:\ci\_mise`, with `runner\mise-ci.toml` as their global config. The PC's
+  `<work root>\_mise`, with `runner\mise-ci.toml` as their global config. The PC's
   own mise tools stay out of the jobs, so a session that holds or swaps one
   can't fail a build. A tool every job needs without a repo pin goes in
   `mise-ci.toml`, then run the runner script again.
@@ -111,27 +119,27 @@ runner. The runner scripts also work alone:
   `%USERPROFILE%\actions-runner\bin`. It retries a `gh` call whose
   connection to GitHub failed, and returns any HTTP error at once.
 - **Defender** `windows\defender-exclusions.ps1` holds every Defender
-  exclusion: the runner folders, `C:\ci`, `DEV_DIR`, and the Gradle, Cargo,
-  sccache, pnpm, npm and mise caches. The runner script calls it, and it also runs
+  exclusion: the runner folders, the work root, `DEV_DIR`, and the Gradle, Cargo,
+  sccache, pnpm, npm, uv and mise caches. The runner script calls it, and it also runs
   alone. Add a path there. `RUNNER_DEFENDER_EXCLUSIONS=off` skips it.
 - **Long paths** the script sets `git config --global core.longpaths true`
   and, in an admin run, `LongPathsEnabled` in the registry. `node_modules`
   and the `.open-next` cache hold paths over 260 characters.
 - **Work folder clean** before each job, `runner\clean-work.ps1` deletes the
-  runner's repo checkouts in `C:\ci\<n>` unused for 3 days, and all but the
-  current one when the drive has under 60 GB free. `RUNNER_CLEAN_DAYS` and
+  runner's repo checkouts in `<work root>\<n>` unused for 3 days, and all but the
+  current one when the work root's drive has under 60 GB free. `RUNNER_CLEAN_DAYS` and
   `RUNNER_CLEAN_MIN_FREE_GB` change the limits. One background delete per
   runner empties its `_trash-*` folders, at below normal priority while the
   drive has room. WMI starts it, so it outlives the job, and it logs each
-  folder to `clean-work-trash.log` in `C:\ci\<n>`. It also
+  folder to `clean-work-trash.log` in `<work root>\<n>`. It also
   deletes the emulator's `.qcow2` overlays in `%LOCALAPPDATA%\Temp\AndroidEmulator`
   untouched for a day.
-- **Automatic emergency cleanup** when the C: drive drops below 2 GB free, the
+- **Automatic emergency cleanup** when the work root's drive drops below 2 GB free, the
   five-minute update task runs the existing CI cleanup, but only while all CI
   workers are idle. It never kills an active build, and waits at least 30 minutes
   between attempts. If the updater is not running, use `CLEAN-CI.cmd`.
 - **Clean by hand** double click `CLEAN-CI.cmd` in the repo root to empty
-  `C:\ci` at once. The runners stop for a few seconds, and the old files
+  the work root at once. The runners stop for a few seconds, and the old files
   delete in the background at idle priority.
 - **Folders** the first runner sits in `~/actions-runner/workbench-soft`, the
   next in `workbench-soft-2` and up. `RUNNER_ORG` picks another org.
