@@ -10,9 +10,11 @@ import { githubState, mergeRunners, pcState, type RunnerRow } from '@/status/run
 import { kindOfRunner, type MachinePick } from '@/status/machine-filter';
 import type { ThisPcStatus } from '@/status/this-pc';
 import { RunnerCountForm } from './runner-count-form';
-import { StatusDot } from './status-dot';
 
-/** Every runner once, with what this PC and GitHub each say about it. */
+const stateWords = { stopped: 'Stopped', busy: 'Building', idle: 'Idle', offline: 'Offline' } as const;
+const statePill = { stopped: 'danger', busy: 'going', idle: 'ok', offline: 'danger' } as const;
+
+/** Every runner once, with what this PC and GitHub each say about it, and how each machine did in 14 days. */
 export function RunnersCard({
   pc,
   org,
@@ -35,11 +37,13 @@ export function RunnersCard({
     (row) => !machine || kindOfRunner(row.here !== null, row.github) === machine,
   );
   return (
-    <section className="card wide">
-      <h2>Runners</h2>
+    <section className="card" aria-labelledby="runners-title">
+      <div className="card-head">
+        <h2 id="runners-title">Runners</h2>
+      </div>
       {pc.supported && <RunnerCountForm installed={pc.runners.length} info={count} />}
       {rows.length ? (
-        <ul className="runners">
+        <ul className="rows">
           {rows.map((row) => (
             <RunnerItem
               key={row.name}
@@ -51,41 +55,71 @@ export function RunnersCard({
           ))}
         </ul>
       ) : machine ? (
-        <p className="muted small">No runner of this machine is listed. GitHub and Blacksmith lend one per job.</p>
+        <p className="empty-line muted small">
+          No runner of this machine is listed. GitHub and Blacksmith lend one per job.
+        </p>
       ) : (
-        <p className="error">
+        <p className="banner danger small">
           No runner is installed. Run {pc.supported ? 'runner\\install.ps1' : 'runner/install.sh'}.
         </p>
       )}
       {!pc.supported && (
         <p className="muted small">
-          The checks of this PC's runners need Windows, so the card shows GitHub's view only.
+          The checks of this PC&apos;s runners need Windows, so the card shows GitHub&apos;s view only.
         </p>
       )}
       {machines.length > 0 && (
-        <ul className="machine-stats small">
-          {machines.map((row) => (
-            <li key={row.kind}>
-              <Link href="/?tab=trends" title="Runs of the last 14 days whose jobs the page read">
-                <strong>{kindNames[row.kind]}</strong> 14 days: {row.runs} runs ·{' '}
-                {Math.round((row.failed / row.runs) * 100)}% failed
-                {row.build !== null && ` · build ${formatDuration(row.build)}`}
-                {row.wait !== null && ` · wait ${formatDuration(row.wait)}`}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="machine-stats">
+          <h3>Each machine, last 14 days</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Machine</th>
+                <th className="num">Runs</th>
+                <th>Failed</th>
+                <th className="num">Build</th>
+                <th className="num">Wait</th>
+              </tr>
+            </thead>
+            <tbody>
+              {machines.map((row) => {
+                const share = row.runs ? row.failed / row.runs : 0;
+                return (
+                  <tr key={row.kind}>
+                    <td>
+                      <span className={`machine ${row.kind}`}>{kindNames[row.kind]}</span>
+                    </td>
+                    <td className="num">{row.runs}</td>
+                    <td>
+                      <span className="share">
+                        <span className={`meter thin${share >= 0.25 ? ' warn' : ''}`} aria-hidden>
+                          <span style={{ width: `${Math.round(share * 100)}%` }} />
+                        </span>
+                        {Math.round(share * 100)}%
+                      </span>
+                    </td>
+                    <td className="num">{row.build === null ? '–' : formatDuration(row.build)}</td>
+                    <td className="num">{row.wait === null ? '–' : formatDuration(row.wait)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <Link className="small" href="/?tab=trends">
+            See the trend of each day
+          </Link>
+        </div>
       )}
-      {!org.ok && <p className="error small">GitHub: {org.error}</p>}
+      {!org.ok && <p className="banner danger small">GitHub: {org.error}</p>}
       {org.ok && org.runners === null && (
-        <p className="error small">GitHub: {org.runnersError}. Listing runners needs a token with admin:org.</p>
+        <p className="banner danger small">GitHub: {org.runnersError}. Listing runners needs a token with admin:org.</p>
       )}
     </section>
   );
 }
 
 function RunnerItem({
-  row: { name, here, github, tone, hint },
+  row: { name, here, github, hint },
   job,
   listed,
   now,
@@ -95,45 +129,54 @@ function RunnerItem({
   listed: boolean;
   now: number;
 }) {
+  const state = here ? pcState(here) : github ? githubState(github) : 'offline';
   return (
-    <li className={hint ? 'runner-row has-hint' : 'runner-row'}>
-      <StatusDot tone={tone} />
-      <strong>{name}</strong> <span className="muted small">{here ? 'on this PC' : 'on another machine'}</span>
-      <div className="sides small">
-        {here && <span>this PC: {pcState(here)}</span>}
-        <span>GitHub: {github ? githubState(github) : listed ? 'not registered' : 'unknown'}</span>
+    <li className="runner">
+      <div className="runner-head">
+        <strong>{name}</strong>
+        <span className={`pill ${statePill[state]}`}>{stateWords[state]}</span>
+        <span className="muted small">{here ? 'this PC' : 'another machine'}</span>
       </div>
-      <div className="runner-job small">
+      <div className="small">
         {job ? (
           <>
-            Builds{' '}
             <a href={job.url} target="_blank" rel="noreferrer">
-              {job.repo} / {job.workflow}
-              {job.name && ` / ${job.name}`}
+              {job.repo} · {job.workflow}
             </a>
             <span className="muted">, started {formatAge(job.since, now)}</span>
           </>
         ) : (
           <span className="muted">
-            {github?.busy || here?.worker ? 'Builds a job the page has yet to read' : 'No job'}
+            {github?.busy || here?.worker
+              ? 'Builds a job the page has yet to read'
+              : here?.lastJobAt
+                ? `Last job ${formatAge(here.lastJobAt, now)}`
+                : 'No job yet'}
           </span>
         )}
       </div>
-      {hint && <div className="hint small">{hint}</div>}
-      {here && (
-        <div className="muted small">
-          Boot task {here.task ?? 'missing'}, last job {here.lastJobAt ? formatAge(here.lastJobAt, now) : 'none yet'}
-        </div>
-      )}
-      {github && github.labels.length > 0 && (
-        <div className="labels">
-          {github.labels.map((label) => (
-            <span key={label} className="label">
-              {label}
-            </span>
-          ))}
-        </div>
-      )}
+      {hint && <p className="banner warn small">{hint}</p>}
+      <details className="fold small">
+        <summary>Details</summary>
+        <dl className="facts">
+          {here && (
+            <>
+              <dt>Boot task</dt>
+              <dd>{here.task ?? 'missing'}</dd>
+              <dt>On this PC</dt>
+              <dd>{pcState(here)}</dd>
+            </>
+          )}
+          <dt>On GitHub</dt>
+          <dd>{github ? githubState(github) : listed ? 'not registered' : 'unknown'}</dd>
+          {github && github.labels.length > 0 && (
+            <>
+              <dt>Labels</dt>
+              <dd>{github.labels.join(', ')}</dd>
+            </>
+          )}
+        </dl>
+      </details>
     </li>
   );
 }

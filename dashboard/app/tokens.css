@@ -1,0 +1,76 @@
+/* The house look of the Workbench Soft tools, as archon/web/style.css of workspace holds it.
+   specs/ci-status-page.md lists each token this page adds or renames. */
+:root {
+  --bg: #f5f6fa;
+  --panel: #ffffff;
+  --sunken: #eceef4;
+  --hover: #eceef5;
+  --text: #1a1d24;
+  --muted: #5a6170;
+  --line: #e5e7ee;
+  --line-strong: #808a9d;
+  --accent: #4f5bd5;
+  --accent-soft: #eef0fd;
+  --accent-ink: #4550c8;
+  --accent-text: #ffffff;
+  --ok: #1a7a49;
+  --ok-soft: #e5f5ec;
+  --warn: #a8501c;
+  --warn-soft: #fdf1e7;
+  --danger: #c0312f;
+  --danger-soft: #fdecec;
+  --muted-soft: #eceef4;
+  --shadow: 0 1px 2px rgb(16 24 40 / 4%), 0 4px 18px rgb(16 24 40 / 6%);
+  --shadow-pop: 0 2px 6px rgb(16 24 40 / 8%), 0 12px 40px rgb(16 24 40 / 16%);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --r-chip: 6px;
+  --r-ctl: 10px;
+  --r-card: 14px;
+  --fast: 120ms;
+  --slow: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* The machine colours keep clear of the five tones, so a machine never reads as a state. */
+  --m-pc: #4f5bd5;
+  --m-oracle: #0b7a8c;
+  --m-blacksmith: #7c3aed;
+  --m-github: #c0267d;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --panel: #181b22;
+    --sunken: #12141a;
+    --hover: #20242d;
+    --text: #e7e9ee;
+    --muted: #9aa3b2;
+    --line: #272b35;
+    --line-strong: #737d90;
+    --accent: #8d95ff;
+    --accent-soft: #252850;
+    --accent-ink: #a9afff;
+    --accent-text: #0f1115;
+    --ok: #5fcf8f;
+    --ok-soft: #16301f;
+    --warn: #e9a36b;
+    --warn-soft: #3a2a1c;
+    --danger: #ff8a80;
+    --danger-soft: #3a1d1d;
+    --muted-soft: #22262f;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+    --shadow-pop: 0 2px 6px rgb(0 0 0 / 40%), 0 12px 40px rgb(0 0 0 / 50%);
+    --m-pc: #8d95ff;
+    --m-oracle: #3cc3d8;
+    --m-blacksmith: #a78bfa;
+    --m-github: #f472b6;
+    color-scheme: dark;
+  }
+}

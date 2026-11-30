@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import './tokens.css';
 import './styles.css';
-import './tabs.css';
 import './trends.css';
-import './machines.css';
 
 export const metadata: Metadata = {
   title: 'Local CI',

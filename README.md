@@ -47,9 +47,10 @@ irm https://raw.githubusercontent.com/workbench-soft/local-ci/main/bootstrap.ps1
 
 ## Screenshots
 
-<p><img src="docs/screenshots/01-status.png" width="400" alt="What builds now, on this PC and in the cloud">
+<p><img src="docs/screenshots/01-status.png" width="400" alt="Whether CI is fine, what needs a hand, and what builds now">
 <img src="docs/screenshots/02-latest-runs.png" width="400" alt="The latest runs of every repo, with where each one built"></p>
-<p><img src="docs/screenshots/05-trends.png" width="400" alt="Runs a day by result, build time and the wait for a runner"></p>
+<p><img src="docs/screenshots/05-trends.png" width="400" alt="Runs a day by result, build time and the wait for a runner">
+<img src="docs/screenshots/03-phone.png" width="200" alt="The verdict and what needs a hand, at phone width"></p>
 
 `mise run demo` takes them again from `next dev`, with made up runs and runners from `dashboard/demo/fake-github.ts`.
 
@@ -231,9 +232,13 @@ once, from the main checkout:
 .\dashboard\install.ps1
 ```
 
-- **Shows** the jobs on this PC, the jobs waiting on GitHub for a runner, the
-  org runners, the cloud routes, and the latest runs with the machine of each
-  run, a filter and sorting.
+- **Answers first** the top of the page says whether CI is fine: CI is fine,
+  CI is building, CI needs a hand or CI is down, with four numbers beside it.
+  Needs a hand lists each failed newest run, stopped runner and long wait,
+  each with its fix as a button.
+- **Shows** the jobs on this PC, in the cloud and waiting on GitHub, each with
+  its step, a bar and the time left. Then the latest runs with the machine of
+  each run, a filter and sorting, the org runners and the cloud routes.
 - **Stop and Purge** each run gets a Stop button to force cancel it, so its
   runner is free at once. The button reads Stopping, then Stopped. A Purge
   button force cancels a run and deletes it from GitHub with its logs.
@@ -253,14 +258,14 @@ once, from the main checkout:
   `dashboard\.env.local` turns it off. A rerun of the install script keeps it.
 - **Release** a run that published a release links to it in the Release
   column.
-- **Status tab** opens by default at `http://localhost:4280`. A key under
-  the tabs says what each color means, and red marks errors only. Machine
-  chips there show one machine on every tab: This PC, Oracle, Blacksmith or
-  GitHub. A stopped run says why: each force cancel, from the page or from
+- **Status tab** opens by default at `http://localhost:4280`. A key in
+  Housekeeping at the foot says what each color means, and red marks errors
+  only. Machine chips in the top bar show one machine on every tab: This PC,
+  Oracle, Blacksmith or GitHub. A stopped run says why: each force cancel, from the page or from
   the sweep, writes its reason to `dashboard\cancel-reasons.jsonl`.
 - **Apps and sites** live in Archon, the launcher in `workspace`: its Apps
   tab builds, installs and releases each app, its Sites tab deploys each
-  site. A line under the tabs points there.
+  site. A line in Housekeeping points there.
 - **Trends tab** `/?tab=trends` charts the org's CI: runs a day by result,
   the share that failed, the build time, the wait for a runner, the steps that
   fail most and each machine. It reads 90 days from the GitHub API once, then

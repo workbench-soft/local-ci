@@ -58,5 +58,7 @@ for (let day = 59; day >= 0; day--) {
 }
 
 const file = join(tmpdir(), 'local-ci-demo-run-history.json');
-writeFileSync(file, JSON.stringify({ backfilledAt: new Date(now).toISOString(), runs: runs.reverse() }));
+// DEMO_STATE=empty shows a new org with no run yet.
+const kept = process.env.DEMO_STATE === 'empty' ? [] : runs.reverse();
+writeFileSync(file, JSON.stringify({ backfilledAt: new Date(now).toISOString(), runs: kept }));
 process.env.RUN_HISTORY_FILE = file;

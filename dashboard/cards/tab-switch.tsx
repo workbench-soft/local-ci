@@ -46,7 +46,7 @@ export function TabLinks({ links }: { links: TabLink[] }) {
 
 // Wide cards in the shape of each tab, so the page doesn't jump when the real one comes.
 const shapes: Record<Tab, string[]> = {
-  status: ['wide', '', '', 'wide tall'],
+  status: ['wide', 'wide tall', 'wide tall'],
   trends: ['wide', 'wide tall', 'wide tall', 'wide'],
 };
 

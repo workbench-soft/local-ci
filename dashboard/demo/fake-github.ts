@@ -9,6 +9,8 @@ import { promisify } from 'node:util';
 import './fake-history.ts';
 
 const org = 'acme-apps';
+// The state the pictures show: busy (the default), idle, failed, down or empty.
+const state = process.env.DEMO_STATE ?? 'busy';
 process.env.RUNNER_ORG = org;
 process.env.GITHUB_TOKEN = 'demo';
 const now = Date.now();
@@ -41,6 +43,7 @@ process.env.USERPROFILE = home;
 const steps = (names: string[], done: number, failed = -1) =>
   names.map((name, i) => ({
     name,
+    number: i + 1,
     status: i < done ? 'completed' : i === done ? 'in_progress' : 'queued',
     conclusion: i < done ? (i === failed ? 'failure' : 'success') : null,
   }));
@@ -119,7 +122,7 @@ const run = (
 const heavy = ['self-hosted', 'heavy'];
 const local = ['self-hosted', 'local'];
 const cloud = ['blacksmith-2vcpu-ubuntu-2404-x64-4fd2'];
-const runs: Run[] = [
+const allRuns: Run[] = [
   // tickalot: the Release run builds on this PC, with run 103 as the usual length.
   run(101, 'tickalot', 'Release', 'feat: sort the weekly shop by aisle', 'in_progress', 7, 0, 'BUILD-PC', heavy, 6),
   run(
@@ -192,6 +195,19 @@ const runs: Run[] = [
   run(602, 'spotthecam', 'Release', 'feat: warn about the next camera', 'queued', 1, 0, null, heavy, -1),
   run(603, 'spotthecam', 'Release', 'chore: the first build', 'completed:success', 20, 11, 'BUILD-PC', heavy, 11),
 ];
+
+// Idle keeps the runs that passed, failed adds the failures back, empty has no run at all.
+const runs = allRuns.filter((r) =>
+  state === 'empty'
+    ? false
+    : state === 'idle'
+      ? r.conclusion === 'success'
+      : state === 'failed'
+        ? r.status === 'completed' && r.conclusion !== 'cancelled'
+        : true,
+);
+// Down stops the last two runners of this PC.
+const down = (i: number) => state === 'down' && i >= 2;
 
 const apiRun = (r: Run) => ({
   id: r.id,
@@ -269,8 +285,8 @@ function answer(path: string): unknown {
         id: i + 1,
         name,
         os: 'Windows',
-        status: 'online',
-        busy: name === 'BUILD-PC',
+        status: down(i) ? 'offline' : 'online',
+        busy: name === 'BUILD-PC' && runs.some((r) => r.status === 'in_progress'),
         labels: [{ name: 'self-hosted' }, { name: i ? 'local' : 'heavy' }],
       })),
     };
@@ -327,8 +343,15 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
 
 // `gh auth token` and the PowerShell read of the runner tasks and logs.
 const snapshot = {
-  tasks: folders.map((_, i) => ({ name: `GitHub Actions runner (${org}${i ? ` ${i + 1}` : ''})`, state: 'Running' })),
-  logs: folders.map((folder, i) => ({ folder, listener: true, worker: i === 0 })),
+  tasks: folders.map((_, i) => ({
+    name: `GitHub Actions runner (${org}${i ? ` ${i + 1}` : ''})`,
+    state: down(i) ? 'Ready' : 'Running',
+  })),
+  logs: folders.map((folder, i) => ({
+    folder,
+    listener: !down(i),
+    worker: i === 0 && runs.some((r) => r.status === 'in_progress'),
+  })),
 };
 const fake = async (file: string) => ({
   stdout: file === 'powershell' ? JSON.stringify(snapshot) : file === 'gh' ? 'demo\n' : '',

@@ -1,138 +1,108 @@
-import { formatAge, type StuckQueue } from '@/status/headline';
-import type { LiveJob, RunnerSlot } from '@/status/placement';
+import { formatAge } from '@/status/headline';
+import { placeOrder, type LiveJob, type RunnerSlot } from '@/status/placement';
 import { kindNames } from '@/status/runner-kind';
 import { Icon, placeIcons } from './icons';
 import { JobProgress } from './job-progress';
 import { RunControls } from './run-controls';
-import { StatusDot } from './status-dot';
 
-const columns: { place: LiveJob['place']; empty: string }[] = [
-  { place: 'local', empty: 'No runner is installed on this PC.' },
-  { place: 'waiting', empty: 'No job waits for a runner.' },
-  { place: 'elsewhere', empty: 'No job builds in the cloud.' },
-];
+/** The labels a person reads: self-hosted says nothing, so it goes. */
+const labelWords = (labels: string[]) => labels.filter((label) => label !== 'self-hosted').join(', ');
 
-/** What builds right now: every runner of this PC, the GitHub queue, and other runners. */
-export function LiveJobsCard({
-  jobs,
-  slots,
-  stuck,
-  now,
-}: {
-  jobs: LiveJob[];
-  slots: RunnerSlot[];
-  stuck: StuckQueue;
-  now: number;
-}) {
-  const running = jobs.filter((job) => job.place !== 'waiting').length;
-  const { idle } = stuck;
-  const fit = stuck.waiting.length;
+/** What builds right now, on this PC first, then in the cloud, then the GitHub queue. The runners of this PC follow. */
+export function LiveJobsCard({ jobs, slots, now }: { jobs: LiveJob[]; slots: RunnerSlot[]; now: number }) {
+  // Builds first, then the queue, so the queue reads as what comes next.
+  const rank = (job: LiveJob) => (job.place === 'waiting' ? 9 : placeOrder[job.place]);
+  const order = jobs.toSorted((a, b) => rank(a) - rank(b) || a.since.localeCompare(b.since));
+  const count = (place: LiveJob['place']) => jobs.filter((job) => job.place === place).length;
+  const summary = [
+    count('local') && `${count('local')} on this PC`,
+    count('elsewhere') && `${count('elsewhere')} in the cloud`,
+    count('waiting') && `${count('waiting')} waiting`,
+  ].filter(Boolean);
+  const runners = slots.flatMap(({ runner, job }) => (runner ? [{ runner, building: Boolean(job) }] : []));
   return (
-    <section className={`card wide running-now${idle.length ? ' stuck' : ''}`}>
-      <h2>
-        Running now <span className="count">{running}</span>
-      </h2>
-      {idle.length > 0 && (
-        <p className="error">
-          {idle.join(', ')} {idle.length === 1 ? 'sits' : 'sit'} idle while {fit}{' '}
-          {fit === 1 ? 'job waits' : 'jobs wait'} on GitHub. GitHub doesn't hand the jobs over. Restart the runner's
-          boot task, or reboot the PC.
-        </p>
-      )}
-      <div className="live">
-        {columns.map(({ place, empty }) => {
-          const inPlace = jobs.filter((job) => job.place === place);
-          const { icon, text, hint } = placeIcons[place];
-          const rows = place === 'local' ? slots.length : inPlace.length;
-          return (
-            <div key={place} className={`live-column ${place}`}>
-              <h3 title={hint}>
-                <Icon name={icon} />
-                {text}
-                <span className="count">
-                  {place === 'local' ? `${inPlace.length} / ${slots.length}` : inPlace.length}
-                </span>
-              </h3>
-              {rows ? (
-                <ul className="jobs">
-                  {place === 'local'
-                    ? slots.map((slot) => (
-                        <RunnerRow key={slot.runner?.folder ?? slot.job?.key} slot={slot} now={now} />
-                      ))
-                    : inPlace.map((job) => <JobItem key={job.key} job={job} now={now} />)}
-                </ul>
-              ) : (
-                <p className="muted small">{empty}</p>
-              )}
-            </div>
-          );
-        })}
+    <section className="card" aria-labelledby="running-title">
+      <div className="card-head">
+        <h2 id="running-title">Running now</h2>
+        <span className="muted small">{summary.length ? summary.join(' · ') : 'Nothing builds'}</span>
       </div>
+      {order.length ? (
+        <ul className="rows">
+          {order.map((job) => (
+            <JobRow key={job.key} job={job} now={now} />
+          ))}
+        </ul>
+      ) : (
+        <div className="empty">
+          <Icon name="inbox" />
+          <p>
+            <strong>Nothing builds right now.</strong>{' '}
+            <span className="muted">
+              A push to any repo shows up here within 15 s, with its step and the time left.
+            </span>
+          </p>
+        </div>
+      )}
+      {runners.length > 0 && (
+        <div className="runner-chips small">
+          <span className="muted">Runners of this PC</span>
+          {runners.map(({ runner, building }) => {
+            const state = !runner.listener ? 'stopped' : building || runner.worker ? 'building' : 'idle';
+            return (
+              <span
+                key={runner.folder}
+                className={`pill ${state === 'stopped' ? 'danger' : state === 'building' ? 'going' : 'ok'}`}
+                title={state === 'stopped' ? 'Needs a hand holds the restart command.' : undefined}
+              >
+                {runner.name ?? runner.folder} · {state}
+              </span>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
 
-/** A runner of this PC with its job, or idle, or stopped. */
-function RunnerRow({ slot: { runner, job }, now }: { slot: RunnerSlot; now: number }) {
-  const stopped = runner !== null && !runner.listener;
-  const busy = Boolean(job || runner?.worker);
-  return (
-    <li>
-      <StatusDot tone={stopped ? 'bad' : busy ? 'busy' : 'ok'} />
-      <div className="grow">
-        <strong>{runner ? (runner.name ?? runner.folder) : job?.runnerName}</strong>{' '}
-        {job ? (
-          <a href={job.url} target="_blank" rel="noreferrer">
-            {job.repo} / {job.workflow}
-            {job.name && ` / ${job.name}`}
-          </a>
-        ) : (
-          <span className="muted">{stopped ? 'stopped' : busy ? 'running a job' : 'idle'}</span>
-        )}
-        {job && (
-          <>
-            <div className="muted small">started {formatAge(job.since, now)}</div>
-            <JobProgress job={job} now={now} />
-            <RunControls
-              key={job.runId}
-              repo={job.repo}
-              runId={job.runId}
-              active
-              label={`the ${job.repo} / ${job.workflow} run`}
-            />
-          </>
-        )}
-      </div>
-    </li>
-  );
-}
-
-function JobItem({ job, now }: { job: LiveJob; now: number }) {
+function JobRow({ job, now }: { job: LiveJob; now: number }) {
+  const { icon, hint } = placeIcons[job.place];
+  const labels = labelWords(job.labels);
   const where =
     job.place === 'waiting'
-      ? `waits for ${kindNames[job.kind]}: ${job.labels.join(', ') || 'a runner'}`
-      : `${kindNames[job.kind]}: ${job.runnerName}`;
+      ? `Waits for ${kindNames[job.kind]}${labels ? `, ${labels}` : ''}`
+      : job.place === 'local'
+        ? `This PC · ${job.runnerName}`
+        : kindNames[job.kind];
   return (
-    <li>
-      <Icon name={job.place === 'waiting' ? 'queued' : 'running'} className={job.place} />
-      <div className="grow">
-        <a href={job.url} target="_blank" rel="noreferrer">
-          {job.repo} / {job.workflow}
-          {job.name && ` / ${job.name}`}
-        </a>
-        <div className="muted small">
-          {where && `${where}, `}
-          {job.place === 'waiting' ? 'queued' : 'started'} {formatAge(job.since, now)}
+    <li className={`job ${job.place}`}>
+      <div className="job-main">
+        <div className="job-title">
+          <a href={job.url} target="_blank" rel="noreferrer">
+            {job.repo}
+          </a>
+          <span className="muted">
+            {job.workflow}
+            {job.name && job.name.toLowerCase() !== job.workflow.toLowerCase() && ` · ${job.name}`}
+          </span>
+        </div>
+        <div className="job-meta small">
+          <span className={`pill ${job.place === 'waiting' ? 'warn' : 'going'}`} title={hint}>
+            <Icon name={icon} />
+            {where}
+          </span>
+          <span className="muted">
+            {job.place === 'waiting' ? 'Queued' : 'Started'} {formatAge(job.since, now)}
+          </span>
         </div>
         {job.place !== 'waiting' && <JobProgress job={job} now={now} />}
-        <RunControls
-          key={job.runId}
-          repo={job.repo}
-          runId={job.runId}
-          active
-          label={`the ${job.repo} / ${job.workflow} run`}
-        />
       </div>
+      <RunControls
+        key={job.runId}
+        repo={job.repo}
+        runId={job.runId}
+        active
+        label={`the ${job.repo} / ${job.workflow} run`}
+      />
     </li>
   );
 }

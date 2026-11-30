@@ -14,6 +14,12 @@ import {
   Trash2,
   Smartphone,
   Package,
+  CircleCheck,
+  TriangleAlert,
+  CircleX,
+  Copy,
+  ExternalLink,
+  Inbox,
 } from 'lucide-react';
 
 export type IconName =
@@ -30,7 +36,13 @@ export type IconName =
   | 'retry'
   | 'trash'
   | 'phone'
-  | 'package';
+  | 'package'
+  | 'fine'
+  | 'alert'
+  | 'down'
+  | 'copy'
+  | 'external'
+  | 'inbox';
 
 const icons = {
   success: Check,
@@ -47,6 +59,12 @@ const icons = {
   trash: Trash2,
   phone: Smartphone,
   package: Package,
+  fine: CircleCheck,
+  alert: TriangleAlert,
+  down: CircleX,
+  copy: Copy,
+  external: ExternalLink,
+  inbox: Inbox,
 } as const;
 
 export function Icon({ name, label, className = '' }: { name: IconName; label?: string; className?: string }) {
@@ -54,8 +72,8 @@ export function Icon({ name, label, className = '' }: { name: IconName; label?: 
   return (
     <Component
       className={`icon ${name} ${className}`}
-      size={24}
-      strokeWidth={2.2}
+      size={18}
+      strokeWidth={2}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}

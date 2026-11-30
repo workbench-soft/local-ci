@@ -2,7 +2,7 @@
   {
     "name": "01-status",
     "platform": "web",
-    "caption": "What builds now, on this PC and in the cloud",
+    "caption": "Whether CI is fine, what needs a hand, and what builds now",
     "steps": "the status page with the made up runs of demo/fake-github.ts"
   },
   {
@@ -10,6 +10,12 @@
     "platform": "web",
     "caption": "The latest runs of every repo, with where each one built",
     "steps": "scroll to Latest runs"
+  },
+  {
+    "name": "03-phone",
+    "platform": "web",
+    "caption": "The verdict and what needs a hand, at phone width",
+    "steps": "the status page at 390 px wide"
   },
   {
     "name": "05-trends",

@@ -43,6 +43,7 @@ export type WorkflowRun = {
 };
 
 /** The first failed job of a run and its failed step. */
+/** The failed job and step of a run. The url opens the log at the failed step when GitHub gave its number. */
 export type RunFailure = { job: string; step: string | null; url: string };
 
 /** A job of a run, with the runner that took it. A queued job has no runner yet. */
@@ -58,6 +59,8 @@ export type RunJob = {
   url: string;
   /** The first step that failed, for a failed job. */
   failedStep: string | null;
+  /** The number of that step, for the #step:<n>:1 anchor of the job log. */
+  failedStepNumber?: number | null;
   /** The step a cancelled job stopped in. */
   stoppedStep?: string | null;
   steps: StepCount;
@@ -226,6 +229,7 @@ type ApiJob = {
   html_url: string;
   steps?: {
     name: string;
+    number?: number;
     status: string;
     conclusion: string | null;
     started_at?: string | null;
@@ -421,7 +425,9 @@ const failedConclusions = new Set(['failure', 'timed_out', 'startup_failure']);
 export function failureOf(run: Pick<WorkflowRun, 'conclusion' | 'jobs'>): RunFailure | null {
   if (!failedConclusions.has(run.conclusion ?? '')) return null;
   const job = run.jobs.find((item) => failedConclusions.has(item.conclusion ?? ''));
-  return job ? { job: job.name, step: job.failedStep, url: job.url } : null;
+  if (!job) return null;
+  const anchor = job.failedStepNumber ? `#step:${job.failedStepNumber}:1` : '';
+  return { job: job.name, step: job.failedStep, url: `${job.url}${anchor}` };
 }
 
 // GitHub pages results at 100; keep older apps visible as the organisation grows.
@@ -455,6 +461,7 @@ async function listRunJobs(fullName: string, runId: number): Promise<RunJob[]> {
       completedAt: job.completed_at,
       url: job.html_url,
       failedStep: job.steps?.find((step) => failedConclusions.has(step.conclusion ?? ''))?.name ?? null,
+      failedStepNumber: job.steps?.find((step) => failedConclusions.has(step.conclusion ?? ''))?.number ?? null,
       stoppedStep:
         job.steps?.find(
           (step) =>

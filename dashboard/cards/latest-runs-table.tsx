@@ -66,8 +66,11 @@ const compareBy: Record<SortKey, (a: RunRow, b: RunRow) => number> = {
   took: (a, b) => (a.tookMs ?? -1) - (b.tookMs ?? -1),
 };
 
+// Repo and workflow share a cell, and so do branch and PR, so the title of a run gets the room.
+const headers: SortKey[][] = [['place'], ['machine'], ['repo', 'workflow'], ['branch', 'pr'], ['started'], ['took']];
+
 const columns: { key: SortKey; text: string }[] = [
-  { key: 'place', text: 'Where' },
+  { key: 'place', text: 'Result' },
   { key: 'machine', text: 'Machine' },
   { key: 'repo', text: 'Repo' },
   { key: 'workflow', text: 'Workflow' },
@@ -104,12 +107,11 @@ export function LatestRunsTable({ runs, now }: { runs: RunRow[]; now: number }) 
     );
 
   return (
-    <section className="card wide">
-      <h2>Latest runs</h2>
-      <p className="muted small">
-        Machine names where each run built: this PC, Oracle, Blacksmith or GitHub. A queued run names the machine it
-        waits for.
-      </p>
+    <section className="card" aria-labelledby="runs-title">
+      <div className="card-head">
+        <h2 id="runs-title">Latest runs</h2>
+        <span className="muted small">the latest 5 of each repo, and each unfinished one</span>
+      </div>
       <div className="toolbar">
         <div className="chips" role="group" aria-label="Filter runs">
           {(Object.keys(filters) as FilterKey[]).map((key) => (
@@ -127,6 +129,7 @@ export function LatestRunsTable({ runs, now }: { runs: RunRow[]; now: number }) 
           ))}
         </div>
         <input
+          className="field"
           type="search"
           aria-label="Search runs"
           placeholder="Search machine, repo, workflow, branch, PR"
@@ -135,39 +138,63 @@ export function LatestRunsTable({ runs, now }: { runs: RunRow[]; now: number }) 
         />
         <PurgeAllButton runs={shown} loadedAt={runs} onPurging={setPurging} />
       </div>
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              {columns.map(({ key, text }) => (
-                <th key={key} aria-sort={sort.key === key ? (sort.descending ? 'descending' : 'ascending') : undefined}>
-                  <button type="button" className="sort" onClick={() => sortBy(key)}>
-                    {text}
-                    <span className="arrow" aria-hidden>
-                      {sort.key === key ? (sort.descending ? '▼' : '▲') : ''}
-                    </span>
-                  </button>
+      {rows.length > 0 && (
+        <div className="table-scroll">
+          <table className="runs">
+            <thead>
+              <tr>
+                {headers.map((keys) => {
+                  const sorted = keys.find((key) => key === sort.key);
+                  return (
+                    <th
+                      key={keys.join()}
+                      aria-sort={sorted ? (sort.descending ? 'descending' : 'ascending') : undefined}
+                    >
+                      {keys.map((key, index) => (
+                        <Fragment key={key}>
+                          {index > 0 && <span aria-hidden> · </span>}
+                          <button type="button" className="sort" onClick={() => sortBy(key)}>
+                            {columns.find((column) => column.key === key)?.text}
+                            <span className="arrow" aria-hidden>
+                              {sort.key === key ? (sort.descending ? '▼' : '▲') : ''}
+                            </span>
+                          </button>
+                        </Fragment>
+                      ))}
+                    </th>
+                  );
+                })}
+                <th>Release</th>
+                <th>
+                  <span className="sr-only">Actions</span>
                 </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((run) => (
+                <RunRowItem key={run.id} run={run} now={now} purging={purging.has(run.id)} />
               ))}
-              <th>Release</th>
-              <th>
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((run) => (
-              <RunRowItem key={run.id} run={run} now={now} purging={purging.has(run.id)} />
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </tbody>
+          </table>
+        </div>
+      )}
       {shown.length > rowLimit && (
         <p className="muted small">
           {rowLimit} of {shown.length} runs shown. Narrow the filter to see the rest.
         </p>
       )}
-      {!shown.length && <p className="muted small">No run matches.</p>}
+      {!shown.length && (
+        <div className="empty">
+          <p>
+            <strong>{runs.length ? 'No run matches.' : 'No run yet.'}</strong>{' '}
+            <span className="muted">
+              {runs.length
+                ? 'Pick All, or clear the search.'
+                : 'Each push to a repo of the org shows up here, with where it built and how long it took.'}
+            </span>
+          </p>
+        </div>
+      )}
     </section>
   );
 }
@@ -184,8 +211,8 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
   return (
     <Fragment>
       <tr className={rowClass || undefined} aria-busy={gray || undefined}>
-        <td className="nowrap">
-          <span className={`result ${toneOfRun(run)}`} title={result.hint}>
+        <td className="result-cell" data-label="Result">
+          <span className={`pill ${pillOf[toneOfRun(run)]}`} title={result.hint}>
             <Icon name={result.icon} />
             {result.text}
           </span>
@@ -195,27 +222,26 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
               href={run.failure.url}
               target="_blank"
               rel="noreferrer"
-              title="Open the log of the failed job"
+              title="Open the log at the failed step"
             >
-              {run.failure.step ? `${run.failure.job}: ${run.failure.step}` : run.failure.job}
+              at {run.failure.step ?? run.failure.job}
             </a>
           )}
           {place && (
-            <div className={`place ${run.place}`} title={place.hint}>
-              <Icon name={place.icon} />
+            <div className="place muted small" title={place.hint}>
               {place.text}
             </div>
           )}
         </td>
-        <td className="nowrap">
+        <td className="nowrap" data-label="Machine">
           {run.machines.map((kind) => (
             <span key={kind} className={`machine ${kind}`} title={machineHint(run, kind)}>
               {kindNames[kind]}
             </span>
           ))}
         </td>
-        <td>{run.repo}</td>
-        <td>
+        <td className="run-cell" data-label="Run">
+          <strong>{run.repo}</strong>{' '}
           <a href={run.url} target="_blank" rel="noreferrer">
             {run.workflow}
           </a>
@@ -226,21 +252,21 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
             </div>
           )}
         </td>
-        <td>
+        <td data-label="Branch">
           <a href={run.branchUrl} target="_blank" rel="noreferrer">
             {run.branch}
           </a>
-          <div className="muted small">{run.event}</div>
-        </td>
-        <td className="nowrap">
           {run.pullRequests.map((pr) => (
             <a key={pr.number} className="pr-link" href={pr.url} target="_blank" rel="noreferrer">
               #{pr.number}
             </a>
           ))}
+          <div className="muted small">{run.event}</div>
         </td>
-        <td className="nowrap">{formatAge(run.createdAt, now)}</td>
-        <td>
+        <td className="nowrap" data-label="Started">
+          {formatAge(run.createdAt, now)}
+        </td>
+        <td data-label="Took" className="took-cell">
           <button
             type="button"
             className="took"
@@ -266,7 +292,7 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
             </div>
           )}
         </td>
-        <td>
+        <td data-label="Release">
           {run.release && (
             <a className="release-link" href={run.release.url} target="_blank" rel="noreferrer">
               <Icon name="package" />
@@ -274,7 +300,7 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
             </a>
           )}
         </td>
-        <td>
+        <td className="actions-cell">
           {purging ? (
             <span className="muted small nowrap">Purging</span>
           ) : (
@@ -292,7 +318,7 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
       </tr>
       {open && (
         <tr className="timings-row">
-          <td colSpan={columns.length + 2}>
+          <td colSpan={headers.length + 2}>
             <RunTimings repo={run.repo} runId={run.id} active={active} now={now} />
           </td>
         </tr>
@@ -300,6 +326,9 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
     </Fragment>
   );
 }
+
+/** The pill of each tone: green worked, accent builds, amber waits, red broke, gray ended with no result. */
+const pillOf = { ok: 'ok', busy: 'going', warn: 'warn', bad: 'danger', muted: 'quiet' } as const;
 
 function machineHint(run: RunRow, kind: RunnerKind): string {
   const verb = run.status === 'completed' ? 'built' : run.status === 'in_progress' ? 'builds' : 'waits to build';

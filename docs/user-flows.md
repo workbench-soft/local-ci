@@ -120,8 +120,9 @@ flowchart TD
    `local-ci dashboard` task.
 3. The browser opens `http://localhost:4280` once the page answers. It opens
    again at each logon.
-4. Read the headline: how many jobs build on this PC and how many wait on
-   GitHub. The Running now card lists those jobs.
+4. Read the verdict at the top: CI is fine, building, needs a hand or down.
+   Needs a hand lists what to fix, each with its button. The Running now
+   card lists the jobs, each with its step and the time left.
 5. In Latest runs, pick a filter chip, type in the search box or click a
    column head to sort.
 6. Press Stop on a run or a job to cancel its run. The button reads
@@ -130,10 +131,10 @@ flowchart TD
    To clear many runs, pick a filter or type a search, press Purge all and
    confirm. Its rows turn gray, and older runs move up and go too, until none
    match. The count of purged runs and the first error show beside it.
-7. A failed run names its failed job and step. Click it to read the log.
+7. A failed run says "at <step>". Click it to open the log at that step.
    Click the time in Took to see how long each job and step took.
 8. To build, install or release an app, or deploy a site, open Archon: its
-   Apps and Sites tabs. The line under the tabs here points there.
+   Apps and Sites tabs. The line in Housekeeping here points there.
 9. To free GitHub Actions storage, press **Clean old APK releases &
    artifacts** on the Status tab. The page counts what goes and what stays, then asks to
    confirm. Cleanup runs in small batches with progress. Runs, logs and the
@@ -160,7 +161,7 @@ flowchart TD
   H -- Stop --> I[Stopping: force cancel] --> I2[Stopped: the runner takes the next job]
   H -- Purge, confirmed --> J[force cancel, wait, delete the run]
   H -- Purge all, confirmed --> P[gray the rows, purge them 5 at a time, reload, repeat until none match]
-  F --> ST[Status tab, open by default: runners, live jobs, cloud, latest runs]
+  F --> ST[Status tab, open by default: verdict, needs a hand, running now, latest runs, runners, cloud]
   ST -- Clean, confirmed --> CL[delete old artifacts and APK releases in batches]
   H -- Apply runner count --> R[write runner-count, start the count task]
   R --> T[runner/install.ps1 as admin adds or removes runners]
