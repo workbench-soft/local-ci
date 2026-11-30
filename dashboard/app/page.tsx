@@ -128,7 +128,12 @@ export default async function StatusPage({
         </div>
       </header>
       <main>
-        <VerdictBand verdict={verdict} line={headline.text} numbers={numbers} />
+        <VerdictBand
+          verdict={verdict}
+          // "CI is up and idle" under "CI needs a hand" reads as a contradiction, so the line says what builds.
+          line={verdict.tone !== 'ok' && headline.tone === 'ok' ? 'No job builds now' : headline.text}
+          numbers={numbers}
+        />
         <TabBody tab={tab}>
           {tab === 'trends' ? (
             <TrendsView state={history} repo={trendRepo} days={trendDays} now={now} />

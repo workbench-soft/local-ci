@@ -944,6 +944,8 @@ a.action:hover {
 .machine-stats {
   display: grid;
   gap: var(--s2);
+  min-width: 0;
+  overflow-x: auto;
   padding-top: var(--s3);
   border-top: 1px solid var(--line);
 }
@@ -1390,8 +1392,13 @@ tbody tr:hover {
   }
 
   .runs .actions-cell .run-controls {
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: flex-start;
+  }
+
+  .machine-stats td.num {
+    white-space: nowrap;
   }
 
   tbody tr:hover {

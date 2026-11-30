@@ -1029,6 +1029,11 @@ follow that entry too.
   - `demo/fake-github.ts` gets `DEMO_STATE`: `busy`, `idle`, `failed`,
     `down` and `empty`. `demo/walk.ts` takes the pictures of each.
 - **Language** the page stays in English, per the 2026-11-13 entry.
+- **Phone polish** after the merge, the phone pictures showed the run
+  buttons at full width and the build time of each machine over three lines.
+  The buttons sit in a row and the times stay on one line. The line under a
+  verdict other than fine reads "No job builds now" in place of "CI is up
+  and idle".
 - **Steps** this spec, then the tokens and the styles, then the verdict and
   its test, then the cards, then the demo states and the pictures, then the
   docs.
