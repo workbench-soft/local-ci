@@ -56,7 +56,9 @@ test('Defender skips a moved cache, the updater prunes the uv cache, the trash s
   assert.match(read('windows/defender-exclusions.ps1'), /\$paths \+= @\(\$env:GRADLE_USER_HOME, \$env:UV_CACHE_DIR\)/);
   // A prune waits while a uv program holds the cache, so the updater checks for one first.
   assert.match(read('windows/update.ps1'), /if \(-not \$busy\) \{[^}]*Start-Process uv -ArgumentList 'cache', 'prune'/);
-  assert.ok(read('scripts/person-steps/delete-ci-trash.ps1').includes(line(install, 'workRoot')!.replace('$workRoot', '$root')));
+  assert.ok(
+    read('scripts/person-steps/delete-ci-trash.ps1').includes(line(install, 'workRoot')!.replace('$workRoot', '$root')),
+  );
 });
 
 // A job running mise holds _mise\bin\mise.exe, and a copy over it stopped the whole install.

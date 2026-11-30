@@ -549,12 +549,12 @@ machine with several runners builds several jobs at once.
 - **Picked** the hot folders stay on C:. The space comes from deleting
   what is stale, and from a cache that stops growing.
 
-  | Folder                          | Size    | What happens                        |
-  | ------------------------------- | ------- | ----------------------------------- |
-  | Old uv cache in `%LOCALAPPDATA%` | 71 GB   | replaced by `C:\uv-cache`, deleted  |
-  | Old `_work` of each runner      | 28 GB   | deleted, the runners use `C:\ci`    |
-  | Old Gradle caches, half moved   | 20 GB   | deleted, Gradle fills new ones      |
-  | `D:\ci`, `D:\gradle`, `D:\uv-cache` | small | deleted, left by the first plan   |
+  | Folder                              | Size  | What happens                       |
+  | ----------------------------------- | ----- | ---------------------------------- |
+  | Old uv cache in `%LOCALAPPDATA%`    | 71 GB | replaced by `C:\uv-cache`, deleted |
+  | Old `_work` of each runner          | 28 GB | deleted, the runners use `C:\ci`   |
+  | Old Gradle caches, half moved       | 20 GB | deleted, Gradle fills new ones     |
+  | `D:\ci`, `D:\gradle`, `D:\uv-cache` | small | deleted, left by the first plan    |
 
 - **uv cache** it held a month of environments of uvx MCP servers, one per
   server version. The new cache is `C:\uv-cache`, outside AppData, so the
