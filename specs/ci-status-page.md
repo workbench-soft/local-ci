@@ -893,3 +893,144 @@ browser at each logon.
 - **Docs** `README.md`, `docs/features.md`, `docs/architecture.md`,
   `docs/user-flows.md`, `specs/releases.md`, `specs/site-deploy.md`,
   `CHANGELOG.md`.
+
+### 2026-11-30 The page answers "is CI fine" first, in the house look
+
+- **Why** the person asked for a rework of each internal tool: the most
+  direct way to work with it, with a look at the level of the best design
+  studios. Archon settled the house look the same day, in the 2026-11-30
+  entry of `specs/archon-design.md` of `workspace`. This page now takes it,
+  so the tools read as one family.
+- **Each feature stays** each card, button and link of the old page is still
+  there. What changes is the order, the words and the look.
+
+#### What the walk through the old page found
+
+`dashboard/demo/walk.ts` drew the Status and Trends tabs in light and dark, at
+1440 px and at 390 px, with the made up runs of `demo/fake-github.ts`.
+
+- **First answer** the headline listed counts, such as "Building 1 job on this
+  PC, 1 on other runners, 2 waiting on GitHub". It didn't say whether CI was
+  fine, and a blue dot read like a link.
+- **What needs a hand** a failed run sat in row 5 of Latest runs, under 3
+  cards. The page had no list of what to fix.
+- **Noise on top** 3 lines sat between the tabs and the first card: the
+  Archon pointer, the machine chips and a five colour key.
+- **Code names** the Cloud runners card opened with `CI_RUNNER`,
+  `CI_HEAVY_RUNNER` and `CI_WINDOWS_RUNNER`. Runner rows showed the labels
+  `self-hosted`, `heavy` and `local`, and "this PC: idle GitHub: idle".
+  Queued jobs read "waits for This PC: self-hosted, heavy".
+- **Same weight** each run row held up to 4 buttons of one look, and Purge,
+  which deletes logs, looked like Stop.
+- **Runs** a failed run linked its job, not the log line of the failed step.
+- **Bare numbers** "This PC 14 days: 165 runs · 12% failed" gave no trend.
+- **Phone** the runs table cut off at the right edge at 390 px, so the result,
+  the time and the buttons of a run were out of view.
+- **Empty** an empty column was one grey line.
+- **Look** radius 10 px on cards and 999 px on chips, the type in 6 sizes
+  from 11 to 26 px, spacing in 2, 4, 6, 8, 10, 12, 16, 20 and 24 px, and a
+  pulse on the busy dot that ran without end.
+
+#### What the page answers, in order
+
+1. **Is CI fine** a verdict band at the top: an icon in its tone, the verdict
+   and a line under it.
+   - **Fine** "CI is fine" in green, when no runner is down, no run waits on
+     an idle runner and the newest run of each workflow passed.
+   - **Building** "CI is building" in the accent, when jobs run and no
+     problem is open.
+   - **Needs a hand** "CI needs a hand" in amber, when a newest run failed or
+     a job waits over 10 minutes.
+   - **Down** "CI is down" in red, when a runner of this PC is stopped, no
+     runner is online, a runner sits idle while a job waits, or GitHub is out
+     of reach.
+   - **The line** the old headline text, such as "Building 1 job on this PC",
+     stays under the verdict.
+2. **Four numbers** beside the verdict, each with its meaning: Building now,
+   Waiting, Failed in the last 24 h, and Failed share over 7 days with a
+   14 day line and the change against the 7 days before.
+3. **Needs a hand** a card right under the band, one row per problem, each
+   with its fix as a button:
+   - **A stopped runner** Copy the restart command, which starts the boot task
+     of that runner as admin.
+   - **An idle runner while a job waits** the same command for that runner.
+   - **A failed newest run** the repo, the workflow, "failed at <step>", Open
+     the log line, and Retry failed jobs.
+   - **A job waiting over 10 minutes** its repo, the machine it waits for and
+     Open the run.
+   - **GitHub out of reach** the error in plain words.
+   - **Empty** "Nothing needs a hand" with what will show up there.
+4. **Running now** one list: on this PC, in the cloud, then waiting. A row
+   shows the repo, the workflow and job, where it builds, the step, a bar and
+   the time left, with Stop and Purge. Idle runners of this PC follow as one
+   line of chips.
+5. **Latest runs** the table, its filter chips and search. The first column is
+   Result. A failed run says "failed at <step>" and links to the log line. At
+   phone width each row turns into a card.
+6. **Runners** and **Cloud runners** side by side on a wide window. Runner
+   rows say Idle, Building or Stopped in words, with the labels folded under
+   Details. Cloud runners shows each lane in words and the free minutes as
+   bars, and the variable names move under How it routes.
+7. **Housekeeping** the storage cleanup, the cancellation history, the colour
+   key and the Archon pointer, at the foot of the page.
+
+The top bar holds the name, the Status and Trends tabs, the machine pick and
+the refresh time, and stays at the top while the page scrolls.
+
+#### The tokens
+
+`app/tokens.css` holds the house set of `archon/web/style.css` as it is:
+`--bg`, `--panel`, `--sunken`, `--hover`, `--text`, `--muted`, `--line`,
+`--line-strong`, `--accent`, `--accent-soft`, `--accent-ink`,
+`--accent-text`, `--ok`, `--ok-soft`, `--warn`, `--warn-soft`, `--danger`,
+`--danger-soft`, `--shadow`, `--shadow-pop`, `--s1` to `--s12`, `--r-chip`,
+`--r-ctl`, `--r-card`, `--fast`, `--slow`, `--ease`. Type, focus and motion
+follow that entry too.
+
+| Old token   | Now            | Light     | Dark      | Why                                     |
+| ----------- | -------------- | --------- | --------- | --------------------------------------- |
+| `--card`    | `--panel`      | `#ffffff` | `#181b22` | the house name                          |
+| `--bad`     | `--danger`     | `#c0312f` | `#ff8a80` | the house red                           |
+| `--busy`    | `--accent`     | `#4f5bd5` | `#8d95ff` | builds now is the one accent            |
+| `--chip-on` | `--accent`     | `#4f5bd5` | `#8d95ff` | `--accent-text` keeps 4.5:1 on it       |
+| `--warn`    | `--warn`       | `#a8501c` | `#e9a36b` | the house amber, was `#8a6400`          |
+| `--ok`      | `--ok`         | `#1a7a49` | `#5fcf8f` | the house green, was `#007a4d`          |
+| `--bg`      | `--bg`         | `#f5f6fa` | `#0f1115` | the house page, was `#f6f7f9`           |
+| `--muted`   | `--muted`      | `#5a6170` | `#9aa3b2` | the house second line, was `#65697d`    |
+| `--m-pc`    | `--m-pc`       | `#4f5bd5` | `#8d95ff` | This PC takes the accent hue            |
+| none        | `--muted-soft` | `#eceef4` | `#22262f` | the ground of a stopped or skipped pill |
+
+- **Kept** `--m-oracle`, `--m-blacksmith` and `--m-github`, the machine
+  colours of the 2026-11-15 entry, and the chart colours of `app/trends.css`,
+  which follow the `dataviz` skill.
+- **Max width** 1200 px, was 1100 px, so the two cards of step 6 fit side by
+  side.
+- **Motion** a hover or a press takes 120 ms and a bar 180 ms. The busy dot
+  stops its pulse. The running icon keeps its spin and stops under reduced
+  motion.
+
+#### The work
+
+- **Changes**
+  - `app/tokens.css` new, the house tokens. `app/styles.css` rewritten on
+    them. `app/tabs.css`, `app/trends.css` and `app/machines.css` read them.
+  - `app/page.tsx` the new order, the top bar, the band and the foot.
+  - `status/verdict.ts` new, with its test: the verdict, the problems with
+    their fixes, and the four numbers.
+  - `status/org-status.ts` keeps the number of the failed step, so a link
+    opens its log line as `#step:<n>:1`.
+  - `cards/verdict-band.tsx`, `cards/needs-a-hand.tsx`,
+    `cards/copy-button.tsx` and `cards/sparkline.tsx` new.
+  - `cards/live-jobs-card.tsx`, `cards/runners-card.tsx`,
+    `cards/cloud-card.tsx`, `cards/latest-runs-table.tsx`,
+    `cards/run-controls.tsx`, `cards/job-progress.tsx`,
+    `cards/storage-cleanup-button.tsx`, `cards/cancellation-history.tsx` and
+    `cards/machine-filter.tsx` take the new words and classes.
+  - `demo/fake-github.ts` gets `DEMO_STATE`: `busy`, `idle`, `failed`,
+    `down` and `empty`. `demo/walk.ts` takes the pictures of each.
+- **Language** the page stays in English, per the 2026-11-13 entry.
+- **Steps** this spec, then the tokens and the styles, then the verdict and
+  its test, then the cards, then the demo states and the pictures, then the
+  docs.
+- **Docs** `README.md`, `docs/features.md`, `docs/user-flows.md`,
+  `docs/screenshots/`, `CHANGELOG.md`.
