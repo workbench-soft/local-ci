@@ -193,7 +193,9 @@ async function prepare(
         'LocalCI self-healing repair for ' +
         run.url +
         '\n\n' +
-        (repair.kind === 'ai' ? 'Bounded AI source correction. No test files changed. ' : 'Pinned formatter or safe lint fix only. ') +
+        (repair.kind === 'ai'
+          ? 'Bounded AI source correction. No test files changed. '
+          : 'Pinned formatter or safe lint fix only. ') +
         'No workflow, dependency, or test gate changes. ' +
         'LocalCI will merge only after the registered checks succeed on this exact revision.',
     });
@@ -269,7 +271,13 @@ async function verify(state: State, repair: Repair): Promise<void> {
     const jobs = await read<{ jobs: { steps?: { name: string; conclusion: string | null }[] }[] }>(
       base + '/actions/runs/' + source.id + '/jobs?per_page=100',
     );
-    if (!jobs.jobs.some((job) => job.steps?.some((step) => step.conclusion === 'success' && /test|typecheck|build|compile|assemble|export/i.test(step.name))))
+    if (
+      !jobs.jobs.some((job) =>
+        job.steps?.some(
+          (step) => step.conclusion === 'success' && /test|typecheck|build|compile|assemble|export/i.test(step.name),
+        ),
+      )
+    )
       return block(state, repair, 'AI repair did not run a substantive test or build step.');
   }
   // Check again immediately before the conditional merge. GitHub also enforces any branch rules.
