@@ -1,15 +1,28 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkWorkflow, classifyFailure, recoveryCandidates, repairablePath, repairBranch, verifiedChecks } from './self-heal-policy.ts';
+import {
+  checkWorkflow,
+  classifyFailure,
+  recoveryCandidates,
+  repairablePath,
+  repairBranch,
+  verifiedChecks,
+} from './self-heal-policy.ts';
 
 const sha = 'a'.repeat(40);
 const other = 'b'.repeat(40);
 
 test('recognizes the actual formatter failures before generic lint or infrastructure errors', () => {
-  assert.equal(classifyFailure('Found 0 warnings and 0 errors.\nFormat issues found in above 3 files.', 'lint', 'failure'), 'oxfmt');
+  assert.equal(
+    classifyFailure('Found 0 warnings and 0 errors.\nFormat issues found in above 3 files.', 'lint', 'failure'),
+    'oxfmt',
+  );
   assert.equal(classifyFailure('Format issues found in above 1 file.', 'lint', 'failure'), 'oxfmt');
   assert.equal(classifyFailure('Would reformat: src/a.py', 'lint', 'failure'), 'ruff-format');
-  assert.equal(classifyFailure('ruff check\nFound 1 error.\n1 fixable with the --fix option.', 'lint', 'failure'), 'ruff-lint');
+  assert.equal(
+    classifyFailure('ruff check\nFound 1 error.\n1 fixable with the --fix option.', 'lint', 'failure'),
+    'ruff-lint',
+  );
   assert.equal(classifyFailure('cargo fmt --check\nDiff in /a.rs:1:', 'lint', 'failure'), 'rustfmt');
   assert.equal(classifyFailure('ktlintCheck FAILED', 'lint', 'failure'), 'ktlint');
   assert.equal(classifyFailure('markdownlint\nREADME.md:2 MD013', 'lint', 'failure'), 'markdownlint');
@@ -27,7 +40,17 @@ test('only explicit infrastructure failures are retried; unknown test failures a
 test('repair paths cannot change policy, workflow, dependency, or executable configuration', () => {
   for (const path of ['src/a.ts', 'src/a.kt', 'web/style.css', 'tests/test_sound.py', 'docs/parity.md'])
     assert.equal(repairablePath(path), true, path);
-  for (const path of ['.github/workflows/checks.yml', '../a.ts', 'src\\a.ts', 'AGENTS.md', 'package.json', 'pnpm-lock.yaml', 'tsconfig.json', 'src/.env', 'build.gradle.kts'])
+  for (const path of [
+    '.github/workflows/checks.yml',
+    '../a.ts',
+    'src\\a.ts',
+    'AGENTS.md',
+    'package.json',
+    'pnpm-lock.yaml',
+    'tsconfig.json',
+    'src/.env',
+    'build.gradle.kts',
+  ])
     assert.equal(repairablePath(path), false, path);
   assert.equal(repairablePath('tests/test_sound.py', true), false);
   assert.equal(repairablePath('src/source.ts', true), true);
@@ -65,7 +88,10 @@ test('only the newest failing check on main is eligible', () => {
   assert.deepEqual(recoveryCandidates([original, { ...original, id: 2, status: 'queued' }], now), []);
   assert.deepEqual(recoveryCandidates([{ ...original, branch: 'feature' }], now), []);
   assert.deepEqual(recoveryCandidates([{ ...original, conclusion: 'cancelled' }], now), []);
-  assert.deepEqual(recoveryCandidates([{ ...original, createdAt: new Date(now - 49 * 3600_000).toISOString() }], now), []);
+  assert.deepEqual(
+    recoveryCandidates([{ ...original, createdAt: new Date(now - 49 * 3600_000).toISOString() }], now),
+    [],
+  );
   assert.equal(checkWorkflow('Release'), false);
   assert.equal(checkWorkflow('Shuttrix checks'), true);
 });
