@@ -515,7 +515,7 @@ export function githubStatus(error: unknown): number | null {
 /** One GitHub API call with the page's token. A status outside 2xx and 304 throws with the path in the message. */
 export async function callGitHub(
   path: string,
-  method: 'GET' | 'POST' | 'PATCH' | 'DELETE' = 'GET',
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' = 'GET',
   extra: Record<string, string> = {},
   body?: unknown,
 ): Promise<Response> {
