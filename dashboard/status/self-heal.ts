@@ -189,7 +189,9 @@ async function block(state: State, repair: Repair, reason: string): Promise<void
   await save(state);
   log(repair.repo + ': repair blocked: ' + reason);
   if (repair.pr)
-    await post(repoPath(repair.repo) + '/issues/' + repair.pr + '/comments', { body: 'Self-healing stopped: ' + reason });
+    await post(repoPath(repair.repo) + '/issues/' + repair.pr + '/comments', {
+      body: 'Self-healing stopped: ' + reason,
+    });
 }
 
 async function verify(state: State, repair: Repair): Promise<void> {
@@ -201,9 +203,11 @@ async function verify(state: State, repair: Repair): Promise<void> {
     await callGitHub(base + '/pulls/' + repair.pr, 'PATCH', {}, { state: 'closed' });
     return;
   }
-  const pr = await read<{ state: string; head: { sha: string; ref: string; repo: { full_name: string } }; base: { ref: string } }>(
-    base + '/pulls/' + repair.pr,
-  );
+  const pr = await read<{
+    state: string;
+    head: { sha: string; ref: string; repo: { full_name: string } };
+    base: { ref: string };
+  }>(base + '/pulls/' + repair.pr);
   if (
     pr.state !== 'open' ||
     pr.head.sha !== head ||
@@ -218,7 +222,12 @@ async function verify(state: State, repair: Repair): Promise<void> {
     runs.push(run);
     if (run?.status === 'completed' && run.conclusion !== 'success')
       return block(state, repair, workflow.name + ' did not pass: ' + run.html_url);
-    if (!run && workflow.dispatch && !repair.dispatched.includes(workflow.id) && Date.now() - repair.created > 2 * minute) {
+    if (
+      !run &&
+      workflow.dispatch &&
+      !repair.dispatched.includes(workflow.id) &&
+      Date.now() - repair.created > 2 * minute
+    ) {
       // Record before dispatch, so a restart or lost HTTP response does not duplicate the build.
       repair.dispatched.push(workflow.id);
       await save(state);
@@ -231,11 +240,16 @@ async function verify(state: State, repair: Repair): Promise<void> {
   }
   // Check again immediately before the conditional merge. GitHub also enforces any branch rules.
   if ((await mainSha(repair.repo)) !== repair.base) return;
-  const response = await callGitHub(base + '/pulls/' + repair.pr + '/merge', 'PUT', {}, {
-    sha: head,
-    merge_method: 'squash',
-    commit_title: 'fix: automated CI repair [ci-heal]',
-  });
+  const response = await callGitHub(
+    base + '/pulls/' + repair.pr + '/merge',
+    'PUT',
+    {},
+    {
+      sha: head,
+      merge_method: 'squash',
+      commit_title: 'fix: automated CI repair [ci-heal]',
+    },
+  );
   const merged = (await response.json()) as { merged: boolean; sha: string };
   if (!merged.merged) return block(state, repair, 'GitHub did not accept the merge.');
   repair.phase = 'merged';
