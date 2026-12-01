@@ -64,7 +64,7 @@ export function repairablePath(path: string, ai = false): boolean {
     return false;
   if (
     ai &&
-    /(?:^|\/)(?:tests?|__tests__|specs?|fixtures?|docs?|scripts?|config)(?:\/|$)|(?:\.test|\.spec|_test|test_)\b/i.test(
+    /(?:^|\/)(?:tests?|__tests__|specs?|fixtures?|docs?|scripts?|config)(?:\/|$)|(?:\.test|\.spec|_test)(?:\.|$)|(?:^|\/)test_/i.test(
       path,
     )
   )
