@@ -25,6 +25,11 @@ existing dashboard GitHub authentication and repository-pinned tools.
   registered validation workflow on the exact repair head. Missing
   dispatchable checks are started automatically. It merges only when all
   are green, the base and head are unchanged, and GitHub accepts the merge.
+  A newly exposed deterministic failure can receive another fix on the same
+  PR, up to three total passes; all checks must pass on the latest head.
+  Transient verification failures receive one retry. AI patches do not
+  receive further automatic edits. Interrupted ref updates are reconciled
+  against the recorded head; unrelated edits are never overwritten.
 - Normal main checks and releases follow the merge. Missing main checks
   are dispatched after a short grace period.
 - Source-specific compilation and test diagnostics can use the existing
