@@ -1,0 +1,119 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  checkWorkflow,
+  classifyFailure,
+  recoveryCandidates,
+  releaseCandidates,
+  safeReleaseFailure,
+  repairablePath,
+  repairBranch,
+  verifiedChecks,
+} from './self-heal-policy.ts';
+
+const sha = 'a'.repeat(40);
+const other = 'b'.repeat(40);
+
+test('recognizes the actual formatter failures before generic lint or infrastructure errors', () => {
+  assert.equal(
+    classifyFailure('Found 0 warnings and 0 errors.\nFormat issues found in above 3 files.', 'lint', 'failure'),
+    'oxfmt',
+  );
+  assert.equal(classifyFailure('Format issues found in above 1 file.', 'lint', 'failure'), 'oxfmt');
+  assert.equal(classifyFailure('Would reformat: src/a.py', 'lint', 'failure'), 'ruff-format');
+  assert.equal(
+    classifyFailure('ruff check\nFound 1 error.\n1 fixable with the --fix option.', 'lint', 'failure'),
+    'ruff-lint',
+  );
+  assert.equal(classifyFailure('cargo fmt --check\nDiff in /a.rs:1:', 'lint', 'failure'), 'rustfmt');
+  assert.equal(classifyFailure('ktlintCheck FAILED', 'lint', 'failure'), 'ktlint');
+  assert.equal(classifyFailure('markdownlint\nREADME.md:2 MD013', 'lint', 'failure'), 'markdownlint');
+  assert.equal(classifyFailure('oxlint\nFound 2 warnings and 0 errors.', 'lint', 'failure'), 'oxlint');
+  assert.equal(classifyFailure('shfmt -d\ndiff -u a b', 'lint', 'failure'), 'shfmt');
+});
+
+test('only explicit infrastructure failures are retried; unknown test failures are investigated', () => {
+  assert.equal(classifyFailure('Error: ECONNRESET', 'install', 'failure'), 'retry');
+  assert.equal(classifyFailure('Expected 1 but received 2', 'test', 'failure'), 'investigate');
+  assert.equal(classifyFailure('Tests exceeded timeout', 'test', 'timed_out'), 'investigate');
+  assert.equal(classifyFailure('Checks of abcdef0: missing', 'gate', 'failure'), 'missing-checks');
+});
+
+test('repair paths cannot change policy, workflow, dependency, or executable configuration', () => {
+  for (const path of ['src/a.ts', 'src/a.kt', 'web/style.css', 'tests/test_sound.py', 'docs/parity.md'])
+    assert.equal(repairablePath(path), true, path);
+  for (const path of [
+    '.github/workflows/checks.yml',
+    '../a.ts',
+    'src\\a.ts',
+    'AGENTS.md',
+    'package.json',
+    'pnpm-lock.yaml',
+    'tsconfig.json',
+    'src/.env',
+    'build.gradle.kts',
+  ])
+    assert.equal(repairablePath(path), false, path);
+  assert.equal(repairablePath('tests/test_sound.py', true), false);
+  assert.equal(repairablePath('src/source.ts', true), true);
+  assert.equal(repairBranch(sha), 'ci-heal/' + sha);
+  assert.throws(() => repairBranch('main'));
+});
+
+test('a repair requires every check to pass on exactly its own branch and head', () => {
+  const branch = repairBranch(sha);
+  const green = { status: 'completed', conclusion: 'success', head_sha: other, head_branch: branch };
+  assert.equal(verifiedChecks([green, green], other, branch), true);
+  assert.equal(verifiedChecks([], other, branch), false);
+  assert.equal(verifiedChecks([green, undefined], other, branch), false);
+  assert.equal(verifiedChecks([{ ...green, head_sha: sha }], other, branch), false);
+  assert.equal(verifiedChecks([{ ...green, head_branch: 'main' }], other, branch), false);
+  assert.equal(verifiedChecks([{ ...green, conclusion: 'skipped' }], other, branch), false);
+  assert.equal(verifiedChecks([{ ...green, status: 'in_progress' }], other, branch), false);
+});
+
+test('only the newest failing check on main is eligible', () => {
+  const now = Date.now();
+  const original = {
+    id: 1,
+    repo: 'sample',
+    workflow: 'Checks',
+    workflowId: 12,
+    branch: 'main',
+    headSha: sha,
+    event: 'push',
+    status: 'completed',
+    conclusion: 'failure',
+    createdAt: new Date(now - 1000).toISOString(),
+  };
+  assert.deepEqual(recoveryCandidates([original], now), [original]);
+  assert.deepEqual(recoveryCandidates([original, { ...original, id: 2, status: 'queued' }], now), []);
+  assert.deepEqual(recoveryCandidates([{ ...original, branch: 'feature' }], now), []);
+  assert.deepEqual(recoveryCandidates([{ ...original, conclusion: 'cancelled' }], now), []);
+  assert.deepEqual(
+    recoveryCandidates([{ ...original, createdAt: new Date(now - 49 * 3600_000).toISOString() }], now),
+    [],
+  );
+  assert.equal(checkWorkflow('Release'), false);
+  assert.equal(checkWorkflow('Shuttrix checks'), true);
+});
+
+test('release retry requires failure before any irreversible publication', () => {
+  const fail = (name: string) => ({ conclusion: 'failure', steps: [{ name, conclusion: 'failure' }] });
+  assert.equal(safeReleaseFailure([fail('Check that Checks passed on this commit')]), 'gate');
+  assert.equal(safeReleaseFailure([fail('Run actions/checkout')]), 'infrastructure');
+  assert.equal(safeReleaseFailure([fail('Send the bundle to Google Play')]), null);
+  assert.equal(
+    safeReleaseFailure([
+      {
+        conclusion: 'failure',
+        steps: [
+          { name: 'Publish release', conclusion: 'success' },
+          { name: 'Build', conclusion: 'failure' },
+        ],
+      },
+    ]),
+    null,
+  );
+  assert.deepEqual(releaseCandidates([], Date.now()), []);
+});
