@@ -24,8 +24,13 @@ existing dashboard GitHub authentication and repository-pinned tools.
   are green, the base and head are unchanged, and GitHub accepts the merge.
 - Normal main checks and releases follow the merge. Missing main checks
   are dispatched after a short grace period.
-- Unknown compilation and test failures are reported for investigation;
-  the controller does not modify tests or guess at a production fix.
+- Source-specific compilation and test diagnostics can use the existing
+  local Claude login for a small source-only correction. The model receives
+  up to three tracked source files and redacted diagnostic lines, with its
+  tools and MCP connections disabled. Its proposal cannot change tests,
+  security-sensitive paths, workflows, dependencies, or add suppressions.
+  The normal checks and a substantive test or build step must pass before
+  an AI correction merges. Unclear failures remain for investigation.
 
 ## Limits and operation
 
@@ -36,6 +41,10 @@ repair commits stops after two merges. Verification expires after 12 hours.
 A stale repair is closed without merging. An unsuccessful repair remains
 visible in its PR and the dashboard log. Do not delete the ledger to
 retry a failed repair: doing so loses its duplicate protection.
+
+CI_HEAL_AI=off disables AI repairs while leaving deterministic recovery
+active. AI repair is excluded for CI, LocalCI, Workspace and agent-skills
+repositories. The local Claude login must support restricted print mode.
 
 CI_SELF_HEAL=off disables the controller. The production dashboard must
 be running; its development server does not perform mutations.
