@@ -1,6 +1,9 @@
 /** Resolve formatter inputs from the checked-out repository, never from failing job commands. */
 export function safeRelativePath(path: string): boolean {
-  return /^[\w./-]+$/.test(path) && path.split('/').every((part) => part !== '' && part !== '.' && part !== '..' && !part.startsWith('-'));
+  return (
+    /^[\w./-]+$/.test(path) &&
+    path.split('/').every((part) => part !== '' && part !== '.' && part !== '..' && !part.startsWith('-'))
+  );
 }
 
 /** Only shell sources, including the release scripts and hooks that CI actually checks. */
@@ -52,11 +55,17 @@ export function shellFormats(config: string, tracked: string[]): ShellFormat[] {
 /** Root workspace first; otherwise use outermost tracked Cargo manifests. */
 export function rustManifests(tracked: string[]): string[] {
   const manifests = tracked
-    .filter((path) => safeRelativePath(path) && /(?:^|\/)Cargo\.toml$/.test(path) && !path.split('/').some((part) => part.startsWith('.')))
+    .filter(
+      (path) =>
+        safeRelativePath(path) &&
+        /(?:^|\/)Cargo\.toml$/.test(path) &&
+        !path.split('/').some((part) => part.startsWith('.')),
+    )
     .sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
   const roots: string[] = [];
   for (const manifest of manifests) {
-    if (!roots.some((root) => root === 'Cargo.toml' || manifest.startsWith(root.slice(0, -'Cargo.toml'.length)))) roots.push(manifest);
+    if (!roots.some((root) => root === 'Cargo.toml' || manifest.startsWith(root.slice(0, -'Cargo.toml'.length))))
+      roots.push(manifest);
   }
   return roots;
 }
@@ -64,7 +73,12 @@ export function rustManifests(tracked: string[]): string[] {
 export function packageRoots(tracked: string[]): { dir: string; installDir: string }[] {
   const files = new Set(tracked);
   return tracked
-    .filter((path) => safeRelativePath(path) && /(?:^|\/)package\.json$/.test(path) && !path.split('/').some((part) => part.startsWith('.')))
+    .filter(
+      (path) =>
+        safeRelativePath(path) &&
+        /(?:^|\/)package\.json$/.test(path) &&
+        !path.split('/').some((part) => part.startsWith('.')),
+    )
     .flatMap((path) => {
       const dir = path.slice(0, -'package.json'.length).replace(/\/$/, '');
       let installDir = dir;

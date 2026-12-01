@@ -209,7 +209,10 @@ export async function formatRevision(
     const edits: FileEdit[] = [];
     for (const entry of status) {
       const path = entry.slice(3);
-      if (!entry.startsWith(' M ') || !(kind === 'ai' ? aiPath(path) : kind === 'shfmt' ? shellRepairPath(path) : repairablePath(path)))
+      if (
+        !entry.startsWith(' M ') ||
+        !(kind === 'ai' ? aiPath(path) : kind === 'shfmt' ? shellRepairPath(path) : repairablePath(path))
+      )
         throw new Error('Repair touched an unsupported path or change type');
       const local = join(dir, path);
       const info = await lstat(local);

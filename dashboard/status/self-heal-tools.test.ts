@@ -26,7 +26,14 @@ test('shell format recovery mirrors repository-specific indentation and tracked 
 });
 
 test('shell formatting cannot target workflow, non-shell configuration or external paths', () => {
-  for (const path of ['.github/workflows/checks.yml', 'package.json', '../evil.sh', '/tmp/evil.sh', '.env.sh', 'a/../../evil.sh'])
+  for (const path of [
+    '.github/workflows/checks.yml',
+    'package.json',
+    '../evil.sh',
+    '/tmp/evil.sh',
+    '.env.sh',
+    'a/../../evil.sh',
+  ])
     assert.equal(shellRepairPath(path), false);
   assert.equal(shellRepairPath('.github/scripts/release.sh'), true);
   assert.equal(shellRepairPath('.githooks/pre-push'), true);
@@ -36,7 +43,8 @@ test('shell formatting cannot target workflow, non-shell configuration or extern
     'run = "shfmt -d $(other)"',
     'run = "shfmt -d -w scripts"',
     'run = "shfmt -d --help scripts"',
-  ]) assert.deepEqual(shellFormats(config, ['scripts/a.sh']), []);
+  ])
+    assert.deepEqual(shellFormats(config, ['scripts/a.sh']), []);
 });
 
 test('Rust and pnpm targets discover actual tracked workspaces', () => {
@@ -46,7 +54,15 @@ test('Rust and pnpm targets discover actual tracked workspaces', () => {
     'worker/Cargo.toml',
   ]);
   assert.deepEqual(
-    packageRoots(['package.json', 'pnpm-lock.yaml', 'packages/audio-restore/package.json', 'web/package.json', 'web/pnpm-lock.yaml', 'apps/mobile/native/package.json', '.hidden/package.json']),
+    packageRoots([
+      'package.json',
+      'pnpm-lock.yaml',
+      'packages/audio-restore/package.json',
+      'web/package.json',
+      'web/pnpm-lock.yaml',
+      'apps/mobile/native/package.json',
+      '.hidden/package.json',
+    ]),
     [
       { dir: '', installDir: '' },
       { dir: 'apps/mobile/native', installDir: '' },
@@ -58,5 +74,12 @@ test('Rust and pnpm targets discover actual tracked workspaces', () => {
 });
 
 test('follow-up logs retain formatter recognition with GitHub timestamp prefixes', () => {
-  assert.equal(classifyFailure('2026-12-01T22:00:01.123Z shfmt -i 2 -ci -d .github/scripts\n2026-12-01T22:00:02.123Z diff -u a.sh b.sh', 'lint', 'failure'), 'shfmt');
+  assert.equal(
+    classifyFailure(
+      '2026-12-01T22:00:01.123Z shfmt -i 2 -ci -d .github/scripts\n2026-12-01T22:00:02.123Z diff -u a.sh b.sh',
+      'lint',
+      'failure',
+    ),
+    'shfmt',
+  );
 });
