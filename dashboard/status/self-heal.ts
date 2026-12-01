@@ -302,7 +302,11 @@ async function recoverVerification(state: State, repair: Repair, run: Run): Prom
   const diagnostic = await verificationDiagnostic(repair.repo, run);
   if (verificationRetryAllowed(run.conclusion, run.run_attempt ?? 1, diagnostic.kind)) {
     const key = repair.repo + ':verify-retry:' + run.id + ':' + head;
-    if (!(await reserve(state, key))) return;
+    if (!(await reserve(state, key))) {
+      if (Date.now() - state.attempted[key] > 15 * minute)
+        await block(state, repair, 'Verification retry did not start.');
+      return;
+    }
     await callGitHub(repoPath(repair.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
     forgetRunJobs(run.id);
     forgetOrgStatus();
@@ -342,6 +346,7 @@ async function verify(state: State, repair: Repair): Promise<void> {
   const base = repoPath(repair.repo);
   let head = repair.head;
   if (!head || !repair.pr) return block(state, repair, 'Missing recorded repair PR or revision.');
+  if (Date.now() - repair.created > 12 * 60 * minute) return block(state, repair, 'Verification exceeded 12 hours.');
   if ((await mainSha(repair.repo)) !== repair.base) {
     await block(state, repair, 'Main changed; do not merge a repair verified against an older base.');
     await callGitHub(base + '/pulls/' + repair.pr, 'PATCH', {}, { state: 'closed' });
@@ -384,10 +389,7 @@ async function verify(state: State, repair: Repair): Promise<void> {
       await dispatch(repair.repo, workflow.id, repair.branch);
     }
   }
-  if (!verifiedChecks(runs, head, repair.branch)) {
-    if (Date.now() - repair.created > 12 * 60 * minute) await block(state, repair, 'Verification exceeded 12 hours.');
-    return;
-  }
+  if (!verifiedChecks(runs, head, repair.branch)) return;
   if (repair.kind === 'ai') {
     const source = runs[repair.checks.findIndex((workflow) => workflow.id === repair.sourceWorkflow)];
     if (!source) return block(state, repair, 'Missing source validation run.');
