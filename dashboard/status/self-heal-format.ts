@@ -15,7 +15,11 @@ export type FileEdit = { path: string; content: string; mode: '100644' | '100755
 function cleanEnvironment(): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {};
   for (const [key, value] of Object.entries(process.env)) {
-    if (/^(PATH|HOME|USERPROFILE|USERNAME|HOMEDRIVE|HOMEPATH|APPDATA|LOCALAPPDATA|TEMP|TMP|TMPDIR|SYSTEMROOT|WINDIR|COMSPEC|PATHEXT|PROGRAMFILES(?:\(X86\))?|PROGRAMDATA|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|ANDROID_HOME|ANDROID_SDK_ROOT|MISE_DATA_DIR|CARGO_HOME|RUSTUP_HOME|SSL_CERT_FILE|SSL_CERT_DIR)$/i.test(key))
+    if (
+      /^(PATH|HOME|USERPROFILE|USERNAME|HOMEDRIVE|HOMEPATH|APPDATA|LOCALAPPDATA|TEMP|TMP|TMPDIR|SYSTEMROOT|WINDIR|COMSPEC|PATHEXT|PROGRAMFILES(?:\(X86\))?|PROGRAMDATA|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|ANDROID_HOME|ANDROID_SDK_ROOT|MISE_DATA_DIR|CARGO_HOME|RUSTUP_HOME|SSL_CERT_FILE|SSL_CERT_DIR)$/i.test(
+        key,
+      )
+    )
       env[key] = value;
   }
   return { ...env, GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_NOSYSTEM: '1', MISE_YES: '1', CI: 'true' };
@@ -105,15 +109,28 @@ export async function formatRevision(org: string, repo: string, sha: string, kin
     // The token is used only for the read-only clone, in an ephemeral Git config environment.
     const token = process.env.GITHUB_TOKEN || (await command('gh', ['auth', 'token'], options)).trim();
     if (!token) throw new Error('No GitHub authentication for repair clone');
-    await command('git', ['clone', '--depth=1', '--branch', 'main', '--no-tags', '--no-checkout', 'https://github.com/' + org + '/' + repo + '.git', dir], {
-      cwd: root,
-      env: {
-        ...env,
-        GIT_CONFIG_COUNT: '1',
-        GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
-        GIT_CONFIG_VALUE_0: 'Authorization: Basic ' + Buffer.from('x-access-token:' + token).toString('base64'),
+    await command(
+      'git',
+      [
+        'clone',
+        '--depth=1',
+        '--branch',
+        'main',
+        '--no-tags',
+        '--no-checkout',
+        'https://github.com/' + org + '/' + repo + '.git',
+        dir,
+      ],
+      {
+        cwd: root,
+        env: {
+          ...env,
+          GIT_CONFIG_COUNT: '1',
+          GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
+          GIT_CONFIG_VALUE_0: 'Authorization: Basic ' + Buffer.from('x-access-token:' + token).toString('base64'),
+        },
       },
-    });
+    );
     const work = { cwd: dir, env: { ...env, MISE_TRUSTED_CONFIG_PATHS: dir } };
     await command('git', ['config', 'core.autocrlf', 'false'], work);
     await command('git', ['config', 'core.hooksPath', join(root, 'no-hooks')], work);
@@ -121,12 +138,15 @@ export async function formatRevision(org: string, repo: string, sha: string, kin
     await command('git', ['checkout', '--detach', sha], work);
     await format(kind, work);
     await command('git', ['diff', '--check'], work);
-    const status = (await command('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], work)).split('\0').filter(Boolean);
+    const status = (await command('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], work))
+      .split('\0')
+      .filter(Boolean);
     if (status.length > 100) throw new Error('Repair exceeds 100 files');
     const edits: FileEdit[] = [];
     for (const entry of status) {
       const path = entry.slice(3);
-      if (!entry.startsWith(' M ') || !repairablePath(path)) throw new Error('Repair touched an unsupported path or change type');
+      if (!entry.startsWith(' M ') || !repairablePath(path))
+        throw new Error('Repair touched an unsupported path or change type');
       const local = join(dir, path);
       const info = await lstat(local);
       if (!info.isFile() || info.size > 2_000_000) throw new Error('Repair is not a small regular source file');
