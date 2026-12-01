@@ -1,14 +1,28 @@
 /** Pure, conservative recovery decisions. No log text is ever executed as a command. */
-export type RepairKind = 'oxfmt' | 'ruff-format' | 'ruff-lint' | 'oxlint' | 'markdownlint' | 'rustfmt' | 'ktlint' | 'shfmt';
+export type RepairKind =
+  | 'oxfmt'
+  | 'ruff-format'
+  | 'ruff-lint'
+  | 'oxlint'
+  | 'markdownlint'
+  | 'rustfmt'
+  | 'ktlint'
+  | 'shfmt';
 export type Recovery = RepairKind | 'retry' | 'missing-checks' | 'investigate';
 
 export function checkWorkflow(name: string): boolean {
-  return /^(checks|lint|(?:desktop|shuttrix|webos|android|ios) (?:checks|verification)|picture and video integration)$/i.test(name);
+  return /^(checks|lint|(?:desktop|shuttrix|webos|android|ios) (?:checks|verification)|picture and video integration)$/i.test(
+    name,
+  );
 }
 
 export function classifyFailure(log: string, step: string | null, conclusion: string | null): Recovery {
-  const clean = log.replace(/\x1b\[[0-9;]*m/g, '');
-  if (/Format issues found in above \d+ files?|Formatting issues found|oxfmt.*(?:not formatted|format:check).*failed/i.test(clean))
+  const clean = log.replace(new RegExp(String.fromCharCode(27) + '\\[[0-9;]*m', 'g'), '');
+  if (
+    /Format issues found in above \d+ files?|Formatting issues found|oxfmt.*(?:not formatted|format:check).*failed/i.test(
+      clean,
+    )
+  )
     return 'oxfmt';
   if (/Would reformat:|would be reformatted/i.test(clean)) return 'ruff-format';
   if (/ruff check/i.test(clean) && /Found \d+ errors?[\s\S]*fixable/i.test(clean)) return 'ruff-lint';
@@ -23,7 +37,9 @@ export function classifyFailure(log: string, step: string | null, conclusion: st
   // A timeout alone can be a deadlock, not a transient problem. Retry only a recognized transport or runner error.
   if (
     conclusion === 'startup_failure' ||
-    /ECONNRESET|ETIMEDOUT|EAI_AGAIN|Could not resolve host|connection (?:reset|timed out)|runner (?:lost|disconnected)|lost communication with the runner|HTTP (?:502|503|504)\b|remote end hung up unexpectedly/i.test(clean)
+    /ECONNRESET|ETIMEDOUT|EAI_AGAIN|Could not resolve host|connection (?:reset|timed out)|runner (?:lost|disconnected)|lost communication with the runner|HTTP (?:502|503|504)\b|remote end hung up unexpectedly/i.test(
+      clean,
+    )
   )
     return 'retry';
   if (!step && conclusion === 'timed_out') return 'retry';
@@ -40,13 +56,24 @@ export function repairablePath(path: string, ai = false): boolean {
     path.includes('\\') ||
     path.split('/').some((part) => !part || part === '..' || part.startsWith('.')) ||
     /(?:^|\/)(?:AGENTS|CLAUDE|GEMINI|CODEOWNERS|SECURITY|LICENSE)(?:\.|$)/i.test(path) ||
-    /(?:^|\/)(?:package|tsconfig[^/]*|app\.config|vite\.config|next\.config|eslint[^/]*|oxlint[^/]*|oxfmt[^/]*|pyproject|Cargo|mise|build\.gradle|settings\.gradle|gradle\.properties)(?:\.|$)/i.test(path) ||
+    /(?:^|\/)(?:package|tsconfig[^/]*|app\.config|vite\.config|next\.config|eslint[^/]*|oxlint[^/]*|oxfmt[^/]*|pyproject|Cargo|mise|build\.gradle|settings\.gradle|gradle\.properties)(?:\.|$)/i.test(
+      path,
+    ) ||
     /(?:lock(?:file)?|\.lock)(?:\.|$)/i.test(path)
   )
     return false;
-  if (ai && /(?:^|\/)(?:tests?|__tests__|specs?|fixtures?|docs?|scripts?|config)(?:\/|$)|(?:\.test|\.spec|_test|test_)\b/i.test(path))
+  if (
+    ai &&
+    /(?:^|\/)(?:tests?|__tests__|specs?|fixtures?|docs?|scripts?|config)(?:\/|$)|(?:\.test|\.spec|_test|test_)\b/i.test(
+      path,
+    )
+  )
     return false;
-  return (ai ? /\.(?:[cm]?[jt]sx?|py|kt|rs|java|swift)$/i : /\.(?:[cm]?[jt]sx?|py|kt|kts|rs|java|swift|css|scss|html|md|json|yaml|yml|sh)$/i).test(path);
+  return (
+    ai
+      ? /\.(?:[cm]?[jt]sx?|py|kt|rs|java|swift)$/i
+      : /\.(?:[cm]?[jt]sx?|py|kt|kts|rs|java|swift|css|scss|html|md|json|yaml|yml|sh)$/i
+  ).test(path);
 }
 
 export function repairBranch(sha: string): string {
