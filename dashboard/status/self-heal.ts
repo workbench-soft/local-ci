@@ -15,6 +15,8 @@ import {
   checkWorkflow,
   classifyFailure,
   isRepairKind,
+  followupAllowed,
+  verificationRetryAllowed,
   recoveryCandidates,
   releaseCandidates,
   safeReleaseFailure,
@@ -43,6 +45,8 @@ type Repair = {
   kind?: Parameters<typeof formatRevision>[3];
   sourceWorkflow?: number;
   sourceRun?: number;
+  passes?: number;
+  pendingHead?: string;
   reason?: string;
 };
 type State = {
@@ -157,9 +161,9 @@ async function diagnostic(run: WorkflowRun): Promise<{ kind: ReturnType<typeof c
   return { kind: result, text: collected.join('\n') };
 }
 
-async function makeCommit(repair: Repair, edits: FileEdit[]): Promise<string> {
+async function makeCommit(repair: Repair, edits: FileEdit[], parentSha = repair.base): Promise<string> {
   const base = repoPath(repair.repo);
-  const parent = await read<{ tree: { sha: string } }>(base + '/git/commits/' + repair.base);
+  const parent = await read<{ tree: { sha: string } }>(base + '/git/commits/' + parentSha);
   const tree: { path: string; mode: string; type: string; sha: string }[] = [];
   for (const edit of edits) {
     const blob = await post<{ sha: string }>(base + '/git/blobs', { content: edit.content, encoding: 'base64' });
@@ -169,10 +173,10 @@ async function makeCommit(repair: Repair, edits: FileEdit[]): Promise<string> {
   const commit = await post<{ sha: string }>(base + '/git/commits', {
     message: 'fix: automated CI repair [ci-heal]',
     tree: result.sha,
-    parents: [repair.base],
+    parents: [parentSha],
   });
   if ((await mainSha(repair.repo)) !== repair.base) throw new Error('Main changed while preparing repair');
-  await post(base + '/git/refs', { ref: 'refs/heads/' + repair.branch, sha: commit.sha });
+  if (parentSha === repair.base) await post(base + '/git/refs', { ref: 'refs/heads/' + repair.branch, sha: commit.sha });
   return commit.sha;
 }
 
@@ -208,6 +212,7 @@ async function prepare(
     created: Date.now(),
     phase: 'preparing',
     depth,
+    passes: 1,
     kind,
     sourceWorkflow: run.workflowId,
     sourceRun: run.id,
@@ -254,6 +259,7 @@ async function prepare(
 
 async function block(state: State, repair: Repair, reason: string): Promise<void> {
   repair.phase = 'blocked';
+  repair.pendingHead = undefined;
   repair.reason = reason;
   await save(state);
   if (repair.sourceRun)
@@ -265,9 +271,76 @@ async function block(state: State, repair: Repair, reason: string): Promise<void
     });
 }
 
+
+/** Diagnose only failed jobs of the exact verification attempt, not old main logs. */
+async function verificationDiagnostic(repo: string, run: Run) {
+  const { jobs } = await read<{
+    jobs: { id: number; conclusion: string | null; steps?: { name: string; conclusion: string | null }[] }[];
+  }>(repoPath(repo) + '/actions/runs/' + run.id + '/attempts/' + (run.run_attempt ?? 1) + '/jobs?per_page=100');
+  let result = classifyFailure('', null, run.conclusion);
+  let details = '';
+  for (const job of jobs.filter((item) => ['failure', 'timed_out', 'startup_failure'].includes(item.conclusion ?? ''))) {
+    const failedStep = job.steps?.find((step) => ['failure', 'timed_out'].includes(step.conclusion ?? ''))?.name ?? null;
+    let logText = '';
+    try {
+      logText = (await (await callGitHub(repoPath(repo) + '/actions/jobs/' + job.id + '/logs')).text()).slice(-150_000);
+    } catch {
+      // A runner that vanished may have no log.
+    }
+    const kind = classifyFailure(logText, failedStep, job.conclusion);
+    if (isRepairKind(kind)) return { kind, details: logText };
+    if (kind !== 'investigate') {
+      result = kind;
+      details = logText;
+    }
+  }
+  return { kind: result, details };
+}
+
+async function recoverVerification(state: State, repair: Repair, run: Run): Promise<void> {
+  const head = repair.head!;
+  const diagnostic = await verificationDiagnostic(repair.repo, run);
+  if (verificationRetryAllowed(run.conclusion, run.run_attempt ?? 1, diagnostic.kind)) {
+    const key = repair.repo + ':verify-retry:' + run.id + ':' + head;
+    if (!(await reserve(state, key))) return;
+    await callGitHub(repoPath(repair.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
+    forgetRunJobs(run.id);
+    forgetOrgStatus();
+    await record(state, { repo: repair.repo, id: run.id, headSha: head }, 'retry', 'Retried transient repair verification failure.');
+    return;
+  }
+  if (!followupAllowed(repair, await mainSha(repair.repo), run.head_sha, diagnostic.kind))
+    return block(state, repair, 'Verification did not pass: ' + run.html_url);
+  const key = repair.repo + ':verify-fix:' + head;
+  if (!(await reserve(state, key))) return block(state, repair, 'Previous follow-up preparation was interrupted.');
+  try {
+    const edits = await formatRevision(orgName, repair.repo, head, diagnostic.kind, diagnostic.details, repair.base);
+    if (!edits.length) return block(state, repair, 'Follow-up formatter produced no changes.');
+    const next = await makeCommit(repair, edits, head);
+    // Persist the intended child before the non-force ref update. Restart reconciliation uses the recorded SHA.
+    repair.pendingHead = next;
+    repair.passes = (repair.passes ?? 1) + 1;
+    await save(state);
+    await callGitHub(repoPath(repair.repo) + '/git/refs/heads/' + repair.branch, 'PATCH', {}, { sha: next, force: false });
+    await advanceRepair(state, repair, next);
+    log(repair.repo + ': applied follow-up ' + diagnostic.kind + ' fix to PR #' + repair.pr);
+  } catch (error) {
+    if (!repair.pendingHead) await block(state, repair, 'Follow-up repair could not be prepared.');
+    throw error;
+  }
+}
+
+async function advanceRepair(state: State, repair: Repair, next: string): Promise<void> {
+  repair.head = next;
+  repair.pendingHead = undefined;
+  repair.dispatched = [];
+  await save(state);
+  forgetOrgStatus();
+}
+
 async function verify(state: State, repair: Repair): Promise<void> {
   const base = repoPath(repair.repo);
-  const head = repair.head;
+  let head = repair.head;
   if (!head || !repair.pr) return block(state, repair, 'Missing recorded repair PR or revision.');
   if ((await mainSha(repair.repo)) !== repair.base) {
     await block(state, repair, 'Main changed; do not merge a repair verified against an older base.');
@@ -279,6 +352,12 @@ async function verify(state: State, repair: Repair): Promise<void> {
     head: { sha: string; ref: string; repo: { full_name: string } };
     base: { ref: string };
   }>(base + '/pulls/' + repair.pr);
+  if (repair.pendingHead) {
+    if (pr.head.sha !== repair.pendingHead || pr.state !== 'open' || pr.head.ref !== repair.branch || pr.base.ref !== 'main' || pr.head.repo.full_name !== orgName + '/' + repair.repo)
+      return block(state, repair, 'Interrupted follow-up did not reach its recorded branch head.');
+    await advanceRepair(state, repair, repair.pendingHead);
+    head = repair.head!;
+  }
   if (
     pr.state !== 'open' ||
     pr.head.sha !== head ||
@@ -292,7 +371,7 @@ async function verify(state: State, repair: Repair): Promise<void> {
     const run = await latest(repair.repo, workflow.id, head, repair.branch);
     runs.push(run);
     if (run?.status === 'completed' && run.conclusion !== 'success')
-      return block(state, repair, workflow.name + ' did not pass: ' + run.html_url);
+      return recoverVerification(state, repair, run);
     if (
       !run &&
       workflow.dispatch &&
