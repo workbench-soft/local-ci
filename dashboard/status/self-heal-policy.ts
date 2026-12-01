@@ -8,7 +8,7 @@ export function checkWorkflow(name: string): boolean {
 
 export function classifyFailure(log: string, step: string | null, conclusion: string | null): Recovery {
   const clean = log.replace(/\x1b\[[0-9;]*m/g, '');
-  if (/Format issues found in above \d+ files|Formatting issues found|oxfmt.*(?:not formatted|format:check).*failed/i.test(clean))
+  if (/Format issues found in above \d+ files?|Formatting issues found|oxfmt.*(?:not formatted|format:check).*failed/i.test(clean))
     return 'oxfmt';
   if (/Would reformat:|would be reformatted/i.test(clean)) return 'ruff-format';
   if (/ruff check/i.test(clean) && /Found \d+ errors?[\s\S]*fixable/i.test(clean)) return 'ruff-lint';
