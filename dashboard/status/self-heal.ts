@@ -1,8 +1,15 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname } from 'node:path';
 import { quotaLow } from './github-budget.ts';
 import { callGitHub, fetchOrgStatus, forgetOrgStatus, forgetRunJobs, type WorkflowRun } from './org-status.ts';
 import { orgName } from './settings.ts';
+import {
+  coverageOf,
+  healingStatePath,
+  rememberHealingEvent,
+  type Coverage,
+  type HealingEvent,
+} from './self-heal-view.ts';
 import { formatRevision, type FileEdit } from './self-heal-format.ts';
 import {
   checkWorkflow,
@@ -35,9 +42,16 @@ type Repair = {
   depth: number;
   kind?: Parameters<typeof formatRevision>[3];
   sourceWorkflow?: number;
+  sourceRun?: number;
+  reason?: string;
 };
-type State = { attempted: Record<string, number>; repairs: Repair[] };
-const statePath = () => process.env.CI_HEAL_STATE_FILE || join(process.cwd(), 'self-heal-state.json');
+type State = {
+  attempted: Record<string, number>;
+  repairs: Repair[];
+  heartbeat?: number;
+  events?: HealingEvent[];
+  coverage?: Coverage[];
+};
 const minute = 60_000;
 const log = (message: string) => console.log(new Date().toISOString() + ' Self-heal: ' + message);
 const read = async <T>(path: string) => (await (await callGitHub(path)).json()) as T;
@@ -46,7 +60,7 @@ const repoPath = (repo: string) => '/repos/' + orgName + '/' + repo;
 
 async function loadState(): Promise<State> {
   try {
-    const state = JSON.parse(await readFile(statePath(), 'utf8')) as State;
+    const state = JSON.parse(await readFile(healingStatePath(), 'utf8')) as State;
     if (!state.attempted || !Array.isArray(state.repairs)) throw new Error('Invalid self-heal state');
     return state;
   } catch (error) {
@@ -57,7 +71,7 @@ async function loadState(): Promise<State> {
 }
 
 async function save(state: State): Promise<void> {
-  const path = statePath();
+  const path = healingStatePath();
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path + '.tmp', JSON.stringify(state));
   await rename(path + '.tmp', path);
@@ -68,6 +82,27 @@ async function reserve(state: State, key: string): Promise<boolean> {
   state.attempted[key] = Date.now();
   await save(state);
   return true;
+}
+
+async function record(
+  state: State,
+  run: Pick<WorkflowRun, 'repo' | 'id' | 'headSha'>,
+  kind: HealingEvent['kind'],
+  detail: string,
+): Promise<void> {
+  const previous = (state.events ?? []).find(
+    (event) => event.repo === run.repo && event.runId === run.id && event.kind === kind,
+  );
+  if (previous?.detail === detail && previous.sha === (run.headSha ?? '')) return;
+  state.events = rememberHealingEvent(state.events ?? [], {
+    repo: run.repo,
+    sha: run.headSha ?? '',
+    runId: run.id,
+    at: Date.now(),
+    kind,
+    detail,
+  });
+  await save(state);
 }
 
 async function mainSha(repo: string): Promise<string> {
@@ -155,7 +190,10 @@ async function prepare(
   if (state.repairs.some((item) => item.repo === run.repo && item.base === sha)) return;
   const depth = 1 + (state.repairs.find((item) => item.repo === run.repo && item.mergedSha === sha)?.depth ?? 0);
   if (depth > 2) {
-    if (await reserve(state, run.repo + ':limit:' + sha)) log(run.repo + ': two successive automatic fixes exhausted');
+    if (await reserve(state, run.repo + ':limit:' + sha)) {
+      await record(state, run, 'attention', 'Two successive automatic repairs exhausted.');
+      log(run.repo + ': two successive automatic fixes exhausted');
+    }
     return;
   }
   const checks = await workflows(run.repo, sha);
@@ -172,6 +210,7 @@ async function prepare(
     depth,
     kind,
     sourceWorkflow: run.workflowId,
+    sourceRun: run.id,
   };
   state.repairs.push(repair);
   await save(state);
@@ -208,15 +247,17 @@ async function prepare(
     log(run.repo + ': opened corrective PR #' + pr.number + ' (' + edits.length + ' files)');
     forgetOrgStatus();
   } catch (error) {
-    repair.phase = 'blocked';
-    await save(state);
+    await block(state, repair, 'Could not prepare a supported repair. See the LocalCI log.');
     throw error;
   }
 }
 
 async function block(state: State, repair: Repair, reason: string): Promise<void> {
   repair.phase = 'blocked';
+  repair.reason = reason;
   await save(state);
+  if (repair.sourceRun)
+    await record(state, { repo: repair.repo, id: repair.sourceRun, headSha: repair.base }, 'attention', reason);
   log(repair.repo + ': repair blocked: ' + reason);
   if (repair.pr)
     await post(repoPath(repair.repo) + '/issues/' + repair.pr + '/comments', {
@@ -327,7 +368,10 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
     const check = (await workflows(run.repo, sha)).find((workflow) => workflow.id === run.workflowId);
     if (check?.dispatch && !(await latest(run.repo, check.id, sha, 'main'))) {
       const key = run.repo + ':missing:' + check.id + ':' + sha;
-      if (await reserve(state, key)) await dispatch(run.repo, check.id, 'main');
+      if (await reserve(state, key)) {
+        await dispatch(run.repo, check.id, 'main');
+        await record(state, run, 'dispatch', 'Started missing validation for the current main revision.');
+      }
     }
     return;
   }
@@ -341,6 +385,7 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
     await callGitHub(repoPath(run.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
     forgetRunJobs(run.id);
     forgetOrgStatus();
+    await record(state, run, 'retry', 'Retried failed jobs after a transient failure.');
     log(run.repo + ': retried a transient failure in run ' + run.id);
     return;
   }
@@ -352,6 +397,7 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
     await prepare(state, run, 'ai', text);
     return;
   }
+  await record(state, run, 'attention', 'No supported automatic repair remains.');
   log(run.repo + ': no supported automatic repair for ' + run.url + '; investigate rather than weaken CI');
 }
 
@@ -359,14 +405,23 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
   const sha = await mainSha(run.repo);
   if (sha !== run.headSha) return;
   const current = await latest(run.repo, run.workflowId, sha, 'main');
-  if (current?.id !== run.id || current.status !== 'completed' || (current.run_attempt ?? 1) >= 2) return;
+  if (current?.id !== run.id || current.status !== 'completed' || current.conclusion === 'success') return;
+  if ((current.run_attempt ?? 1) >= 2) {
+    if (await reserve(state, run.repo + ':release-exhausted:' + run.id))
+      await record(state, run, 'attention', 'Release retry exhausted.');
+    return;
+  }
   const key = run.repo + ':release-retry:' + run.id + ':' + sha;
   if (state.attempted[key]) return;
   const data = await read<{ jobs: Parameters<typeof safeReleaseFailure>[0] }>(
     repoPath(run.repo) + '/actions/runs/' + run.id + '/jobs?per_page=100',
   );
   const safe = safeReleaseFailure(data.jobs);
-  if (!safe) return;
+  if (!safe) {
+    if (await reserve(state, key))
+      await record(state, run, 'attention', 'Release cannot be safely retried automatically.');
+    return;
+  }
   if (safe === 'gate') {
     const all = await workflows(run.repo, sha);
     const name = run.workflow.toLowerCase();
@@ -386,24 +441,32 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
       results.push(result);
       if (!result && check.dispatch && (await reserve(state, run.repo + ':missing:' + check.id + ':' + sha))) {
         await dispatch(run.repo, check.id, 'main');
+        await record(state, run, 'dispatch', 'Started missing checks for the blocked release.');
         log(run.repo + ': started missing ' + check.name + ' for a blocked release');
       }
     }
     if (!verifiedChecks(results, sha, 'main')) return;
   } else {
     const { kind } = await diagnostic(run);
-    if (kind !== 'retry') return;
+    if (kind !== 'retry') {
+      if (await reserve(state, key))
+        await record(state, run, 'attention', 'Release failure is not a recognized transient error.');
+      return;
+    }
   }
   if (!(await reserve(state, key))) return;
   await callGitHub(repoPath(run.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
   forgetRunJobs(run.id);
   forgetOrgStatus();
+  await record(state, run, 'retry', 'Retried a release failure before publication.');
   log(run.repo + ': retried a release that failed before publication, run ' + run.id);
 }
 
 async function tick(): Promise<void> {
   if (quotaLow()) return;
   const state = await loadState();
+  state.heartbeat = Date.now();
+  await save(state);
   // Stop interrupted preparations rather than making an unknown duplicate branch or PR.
   for (const repair of state.repairs) {
     try {
@@ -417,6 +480,29 @@ async function tick(): Promise<void> {
   }
   const status = await fetchOrgStatus();
   if (!status.ok) return;
+  // Reuse the existing org scan. Limit additional API calls and rotate the oldest coverage records.
+  const repos = [...new Set(status.runs.map((run) => run.repo))].sort();
+  const audit = state.coverage ?? [];
+  for (const repo of repos
+    .filter((name) => !audit.some((item) => item.repo === name && Date.now() - item.at < 6 * 3600_000))
+    .slice(0, 2)) {
+    if (quotaLow()) break;
+    try {
+      const checks = await workflows(repo, await mainSha(repo));
+      state.coverage = [
+        ...(state.coverage ?? []).filter((item) => item.repo !== repo),
+        coverageOf(repo, Date.now(), checks),
+      ];
+      await save(state);
+    } catch (error) {
+      state.coverage = [
+        ...(state.coverage ?? []).filter((item) => item.repo !== repo),
+        { repo, at: Date.now(), checks: [], missingDispatch: [], unavailable: true },
+      ];
+      await save(state);
+      log(repo + ': coverage audit failed: ' + String(error));
+    }
+  }
   for (const run of releaseCandidates(status.runs, Date.now())) {
     if (quotaLow()) break;
     try {
@@ -431,8 +517,11 @@ async function tick(): Promise<void> {
       await recover(state, run);
     } catch (error) {
       log(run.repo + ': ' + String(error));
+      await record(state, run, 'attention', 'Automatic recovery failed. See the LocalCI log.');
     }
   }
+  state.heartbeat = Date.now();
+  await save(state);
 }
 
 type Loop = { started: boolean; busy: boolean };

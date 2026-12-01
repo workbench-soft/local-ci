@@ -5,6 +5,7 @@ import type { HistoryRun } from './run-history-file.ts';
 import { kindNames } from './runner-kind.ts';
 import { runnerTaskName, type ThisPcStatus } from './this-pc.ts';
 import { computeTrends, outcomeOf } from './trends.ts';
+import { recoveryOwnsRun, type HealingSnapshot } from './self-heal-view.ts';
 
 const minuteMs = 60_000;
 const dayMs = 86_400_000;
@@ -53,6 +54,7 @@ export function problemsOf(
   live: LiveJob[],
   stuck: { idle: string[]; waiting: LiveJob[] },
   now: number,
+  healing?: HealingSnapshot,
 ): Problem[] {
   const problems: Problem[] = [];
   if (pc.supported) {
@@ -97,6 +99,7 @@ export function problemsOf(
     });
   }
   for (const run of org.ok ? failedNewest(org.runs) : []) {
+    if (healing && recoveryOwnsRun(healing, run, now)) continue;
     const failure = failureOf(run);
     problems.push({
       key: `run-${run.id}`,

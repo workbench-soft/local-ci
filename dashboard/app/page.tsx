@@ -8,6 +8,7 @@ import { LiveJobsCard } from '@/cards/live-jobs-card';
 import { ColorKey, MachineFilter } from '@/cards/machine-filter';
 import { NeedsAHand } from '@/cards/needs-a-hand';
 import { RunnersCard } from '@/cards/runners-card';
+import { SelfHealingCard } from '@/cards/self-healing-card';
 import { StorageCleanupButton } from '@/cards/storage-cleanup-button';
 import { TabBody, TabLinks, TabSwitch } from '@/cards/tab-switch';
 import { TrendsView } from '@/cards/trends/trends-view';
@@ -25,6 +26,7 @@ import { computeTrends } from '@/status/trends';
 import { machineCookie, machineOf, touches } from '@/status/machine-filter';
 import { kindsOfRun } from '@/status/runner-kind';
 import { readRunnerCount, readThisPc } from '@/status/this-pc';
+import { readHealingSnapshot } from '@/status/self-heal-view';
 import { problemsOf, verdictNumbers, verdictOf } from '@/status/verdict';
 
 /** The tab, repo and period of the address, so a machine chip keeps them. */
@@ -41,13 +43,14 @@ export default async function StatusPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [pc, org, count, query, cancels, jar] = await Promise.all([
+  const [pc, org, count, query, cancels, jar, healing] = await Promise.all([
     readThisPc(),
     fetchOrgStatus({ viewer: true }),
     readRunnerCount(),
     searchParams,
     readCancels(),
     cookies(),
+    readHealingSnapshot(),
   ]);
   // One machine, or all of them. The verdict still counts every machine.
   const machine = machineOf(query.machine, jar.get(machineCookie)?.value);
@@ -71,7 +74,7 @@ export default async function StatusPage({
   const allLive = liveJobs(allRuns, local);
   const stuck = idleWhileQueued(org.ok ? org.runners : null, local, allLive, now);
   const headline = summarizeCi(pc, org, allLive, stuck);
-  const problems = problemsOf(pc, org, allLive, stuck, now);
+  const problems = problemsOf(pc, org, allLive, stuck, now, healing);
   const verdict = verdictOf(problems, allLive);
   const numbers = verdictNumbers(allLive, fullHistory.history.runs, now);
   const runs = allRuns.filter((run) => touches(kindsOfRun(run.jobs, local), machine));
@@ -140,6 +143,7 @@ export default async function StatusPage({
           ) : (
             <div className="stack">
               <NeedsAHand problems={problems} />
+              <SelfHealingCard snapshot={healing} now={now} />
               {org.ok && <LiveJobsCard jobs={live} slots={runnerSlots(pc, live)} now={now} />}
               {org.ok && <LatestRunsTable runs={rows} now={now} />}
               <div className="pair">

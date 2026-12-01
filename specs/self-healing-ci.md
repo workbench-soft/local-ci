@@ -61,3 +61,13 @@ The scratch checkout is placed in the OS temporary directory with the
 prefix local-ci-heal- and removed in a finally block. It is separate from
 the user's worktree and runner checkouts. An interrupted process may leave
 a scratch directory; it can be deleted after the server has stopped.
+
+## Recovery status
+
+The Self-healing CI card shows the controller heartbeat, repair PRs,
+retries, dispatches, and exhausted recovery events. A failed run being
+actively repaired is not listed in Needs a hand; if the controller stops
+or blocks the repair, the original failure becomes visible again.
+The controller gradually audits recognized checks in repositories with
+recent runs, two repositories per scan, refreshing each audit after six
+hours. Unavailable audits and missing manual triggers are visible.
