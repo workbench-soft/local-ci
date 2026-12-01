@@ -65,8 +65,7 @@ export async function readHealingSnapshot(file = healingStatePath()): Promise<He
 export function activeHealing(snapshot: HealingSnapshot, now: number): HealingRepair[] {
   if (!snapshot.enabled || snapshot.heartbeat === null || now - snapshot.heartbeat > 20 * 60_000) return [];
   return snapshot.repairs.filter(
-    (repair) =>
-      (repair.phase === 'preparing' || repair.phase === 'verifying') && now - repair.created < 12 * 3600_000,
+    (repair) => (repair.phase === 'preparing' || repair.phase === 'verifying') && now - repair.created < 12 * 3600_000,
   );
 }
 
@@ -83,7 +82,10 @@ export function coverageOf(repo: string, at: number, workflows: { name: string; 
     repo,
     at,
     checks: workflows.map((workflow) => workflow.name).sort(),
-    missingDispatch: workflows.filter((workflow) => !workflow.dispatch).map((workflow) => workflow.name).sort(),
+    missingDispatch: workflows
+      .filter((workflow) => !workflow.dispatch)
+      .map((workflow) => workflow.name)
+      .sort(),
   };
 }
 
@@ -93,7 +95,10 @@ export function recoveryOwnsRun(
   run: { id: number; repo: string; headSha?: string; branch: string },
   now: number,
 ): boolean {
-  return run.branch === 'main' && activeHealing(snapshot, now).some(
-    (repair) => repair.repo === run.repo && repair.base === run.headSha && repair.sourceRun === run.id,
+  return (
+    run.branch === 'main' &&
+    activeHealing(snapshot, now).some(
+      (repair) => repair.repo === run.repo && repair.base === run.headSha && repair.sourceRun === run.id,
+    )
   );
 }

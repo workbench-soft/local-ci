@@ -3,7 +3,13 @@ import { dirname } from 'node:path';
 import { quotaLow } from './github-budget.ts';
 import { callGitHub, fetchOrgStatus, forgetOrgStatus, forgetRunJobs, type WorkflowRun } from './org-status.ts';
 import { orgName } from './settings.ts';
-import { coverageOf, healingStatePath, rememberHealingEvent, type Coverage, type HealingEvent } from './self-heal-view.ts';
+import {
+  coverageOf,
+  healingStatePath,
+  rememberHealingEvent,
+  type Coverage,
+  type HealingEvent,
+} from './self-heal-view.ts';
 import { formatRevision, type FileEdit } from './self-heal-format.ts';
 import {
   checkWorkflow,
@@ -84,7 +90,9 @@ async function record(
   kind: HealingEvent['kind'],
   detail: string,
 ): Promise<void> {
-  const previous = (state.events ?? []).find((event) => event.repo === run.repo && event.runId === run.id && event.kind === kind);
+  const previous = (state.events ?? []).find(
+    (event) => event.repo === run.repo && event.runId === run.id && event.kind === kind,
+  );
   if (previous?.detail === detail && previous.sha === (run.headSha ?? '')) return;
   state.events = rememberHealingEvent(state.events ?? [], {
     repo: run.repo,
@@ -410,7 +418,8 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
   );
   const safe = safeReleaseFailure(data.jobs);
   if (!safe) {
-    if (await reserve(state, key)) await record(state, run, 'attention', 'Release cannot be safely retried automatically.');
+    if (await reserve(state, key))
+      await record(state, run, 'attention', 'Release cannot be safely retried automatically.');
     return;
   }
   if (safe === 'gate') {
@@ -440,7 +449,8 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
   } else {
     const { kind } = await diagnostic(run);
     if (kind !== 'retry') {
-      if (await reserve(state, key)) await record(state, run, 'attention', 'Release failure is not a recognized transient error.');
+      if (await reserve(state, key))
+        await record(state, run, 'attention', 'Release failure is not a recognized transient error.');
       return;
     }
   }
@@ -479,10 +489,16 @@ async function tick(): Promise<void> {
     if (quotaLow()) break;
     try {
       const checks = await workflows(repo, await mainSha(repo));
-      state.coverage = [...(state.coverage ?? []).filter((item) => item.repo !== repo), coverageOf(repo, Date.now(), checks)];
+      state.coverage = [
+        ...(state.coverage ?? []).filter((item) => item.repo !== repo),
+        coverageOf(repo, Date.now(), checks),
+      ];
       await save(state);
     } catch (error) {
-      state.coverage = [...(state.coverage ?? []).filter((item) => item.repo !== repo), { repo, at: Date.now(), checks: [], missingDispatch: [], unavailable: true }];
+      state.coverage = [
+        ...(state.coverage ?? []).filter((item) => item.repo !== repo),
+        { repo, at: Date.now(), checks: [], missingDispatch: [], unavailable: true },
+      ];
       await save(state);
       log(repo + ': coverage audit failed: ' + String(error));
     }

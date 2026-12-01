@@ -3,7 +3,14 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { activeHealing, coverageOf, readHealingSnapshot, recoveryOwnsRun, rememberHealingEvent, type HealingSnapshot } from './self-heal-view.ts';
+import {
+  activeHealing,
+  coverageOf,
+  readHealingSnapshot,
+  recoveryOwnsRun,
+  rememberHealingEvent,
+  type HealingSnapshot,
+} from './self-heal-view.ts';
 
 const now = Date.now();
 const sha = 'a'.repeat(40);
@@ -46,7 +53,16 @@ test('ledger read tolerates old schemas but reports invalid state without starti
 test('activity keeps one record per run and kind; coverage identifies missing dispatch', () => {
   const event = { repo: 'app', sha, runId: 1, at: now, kind: 'attention' as const, detail: 'failed' };
   assert.deepEqual(rememberHealingEvent([event], { ...event, at: now + 1 }), [{ ...event, at: now + 1 }]);
-  assert.deepEqual(coverageOf('app', now, [{ name: 'Checks', dispatch: true }, { name: 'Lint', dispatch: false }]), {
-    repo: 'app', at: now, checks: ['Checks', 'Lint'], missingDispatch: ['Lint'],
-  });
+  assert.deepEqual(
+    coverageOf('app', now, [
+      { name: 'Checks', dispatch: true },
+      { name: 'Lint', dispatch: false },
+    ]),
+    {
+      repo: 'app',
+      at: now,
+      checks: ['Checks', 'Lint'],
+      missingDispatch: ['Lint'],
+    },
+  );
 });
