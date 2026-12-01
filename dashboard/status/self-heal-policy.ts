@@ -132,7 +132,11 @@ export function releaseCandidates<T extends Candidate>(runs: T[], now: number): 
   const latest = new Map<string, T>();
   for (const run of runs) {
     if (run.branch !== 'main' || !/^[a-f0-9]{40}$/.test(run.headSha ?? '')) continue;
-    if (!/^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|site)(?: [a-f0-9]{40})?$/i.test(run.workflow))
+    if (
+      !/^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|site)(?: [a-f0-9]{40})?$/i.test(
+        run.workflow,
+      )
+    )
       continue;
     const key = run.repo + ':' + run.workflowId;
     const old = latest.get(key);

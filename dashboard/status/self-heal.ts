@@ -355,7 +355,6 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
   log(run.repo + ': no supported automatic repair for ' + run.url + '; investigate rather than weaken CI');
 }
 
-
 async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
   const sha = await mainSha(run.repo);
   if (sha !== run.headSha) return;

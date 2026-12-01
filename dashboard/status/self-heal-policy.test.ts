@@ -105,7 +105,13 @@ test('release retry requires failure before any irreversible publication', () =>
   assert.equal(safeReleaseFailure([fail('Send the bundle to Google Play')]), null);
   assert.equal(
     safeReleaseFailure([
-      { conclusion: 'failure', steps: [{ name: 'Publish release', conclusion: 'success' }, { name: 'Build', conclusion: 'failure' }] },
+      {
+        conclusion: 'failure',
+        steps: [
+          { name: 'Publish release', conclusion: 'success' },
+          { name: 'Build', conclusion: 'failure' },
+        ],
+      },
     ]),
     null,
   );
