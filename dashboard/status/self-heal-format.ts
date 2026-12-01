@@ -1,11 +1,11 @@
 import { execFile } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm, lstat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { aiContext, aiPath, askForPatch } from './self-heal-ai.ts';
 import { repairablePath, repairBranch, type RepairKind } from './self-heal-policy.ts';
+import { packageRoots, rustManifests, shellFormats, shellRepairPath } from './self-heal-tools.ts';
 
 const exec = promisify(execFile);
 const timeout = 15 * 60_000;
@@ -64,37 +64,76 @@ async function format(kind: RepairKind, options: Options): Promise<void> {
     await mise(['x', '--', 'oxfmt']);
     return;
   }
+  const tracked = (await command('git', ['ls-files', '-z'], options)).split('\0').filter(Boolean);
   if (kind === 'oxfmt' || kind === 'oxlint') {
-    // Install only pinned JS dependencies. Package lifecycle scripts are not needed by these formatters.
-    const roots = ['', 'dashboard', 'webos', 'desktop', 'web', 'site', 'apps/mobile', 'apps/shuttrix'];
+    // Discover tracked pnpm packages instead of assuming a fixed directory layout.
+    // Install once per lockfile and skip lifecycle scripts.
+    const installed = new Set<string>();
     let found = false;
-    for (const relative of roots) {
+    for (const { dir: relative, installDir: relativeInstall } of packageRoots(tracked)) {
       const dir = join(cwd, relative);
-      if (!(await exists(join(dir, 'package.json')))) continue;
       const pkg = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8')) as {
         dependencies?: Record<string, string>;
         devDependencies?: Record<string, string>;
       };
       if (!pkg.dependencies?.[kind] && !pkg.devDependencies?.[kind]) continue;
-      const installDir = existsSync(join(dir, 'pnpm-lock.yaml')) ? dir : cwd;
-      if (!(await exists(join(installDir, 'pnpm-lock.yaml')))) continue;
-      await mise(['install', 'node', 'pnpm'], installDir);
-      await mise(['x', '--', 'pnpm', 'install', '--frozen-lockfile', '--ignore-scripts'], installDir);
+      const installDir = join(cwd, relativeInstall);
+      if (!installed.has(installDir)) {
+        await mise(['install', 'node', 'pnpm'], installDir);
+        await mise(['x', '--', 'pnpm', 'install', '--frozen-lockfile', '--ignore-scripts'], installDir);
+        installed.add(installDir);
+      }
       await mise(['x', '--', 'pnpm', 'exec', kind, ...(kind === 'oxlint' ? ['--fix'] : [])], dir);
       found = true;
     }
     if (!found) throw new Error('No pinned ' + kind + ' package found');
     return;
   }
-  // Native formatters use the repository's own format task: it knows the correct Gradle and Cargo roots.
-  if (kind === 'ktlint' && /^\[tasks\."format:kotlin"\]/m.test(config)) {
-    await mise(['install']);
-    await mise(['run', 'format:kotlin']);
+  if (kind === 'shfmt') {
+    const commands = shellFormats(config, tracked);
+    if (!commands.length || !/^shfmt\s*=/m.test(config)) throw new Error('No pinned shell formatter check');
+    await mise(['install', 'shfmt']);
+    for (const { flags, files } of commands) {
+      // Bound command length on Windows without changing the formatter options.
+      for (let i = 0; i < files.length; i += 20) {
+        const batch = files.slice(i, i + 20);
+        await mise(['x', '--', 'shfmt', ...flags, '-w', ...batch]);
+        await mise(['x', '--', 'shfmt', ...flags, '-d', ...batch]);
+      }
+    }
     return;
   }
-  if (!/^\[tasks\.format\]/m.test(config)) throw new Error('No pinned native format task');
-  await mise(['install']);
-  await mise(['run', 'format']);
+  if (kind === 'rustfmt') {
+    const manifests = rustManifests(tracked);
+    if (!manifests.length || !/^rust\s*=/m.test(config)) throw new Error('No pinned Rust formatter');
+    await mise(['install', 'rust']);
+    for (const manifest of manifests) {
+      await mise(['x', '--', 'cargo', 'fmt', '--all', '--manifest-path', manifest]);
+      await mise(['x', '--', 'cargo', 'fmt', '--all', '--manifest-path', manifest, '--check']);
+    }
+    return;
+  }
+  // Use the repository's dedicated Kotlin task, not all unrelated format tasks.
+  if (kind === 'ktlint') {
+    if (!/^java\s*=/m.test(config)) throw new Error('No pinned JDK for Kotlin formatter');
+    const tools = ['java', ...(/^ktlint\s*=/m.test(config) ? ['ktlint'] : [])];
+    await mise(['install', ...tools]);
+    if (/^\[tasks\."format:kotlin"\]/m.test(config)) {
+      await mise(['run', 'format:kotlin']);
+      return;
+    }
+    // Gradle wrapper projects may expose ktlintCheck without a format task.
+    const roots = ['', 'android'];
+    for (const relative of roots) {
+      const dir = join(cwd, relative);
+      if (!(await exists(join(dir, 'gradlew'))) || !(await exists(join(dir, 'gradlew.bat')))) continue;
+      if (process.platform === 'win32')
+        await mise(['x', '--', 'cmd.exe', '/d', '/c', 'gradlew.bat', 'ktlintFormat'], dir);
+      else await mise(['x', '--', 'sh', './gradlew', 'ktlintFormat'], dir);
+      return;
+    }
+    throw new Error('No pinned Kotlin formatter task or Gradle wrapper');
+  }
 }
 
 /** Check out only current main or the controller's recorded repair branch, never arbitrary PRs or the owner's worktree. */
@@ -170,7 +209,10 @@ export async function formatRevision(
     const edits: FileEdit[] = [];
     for (const entry of status) {
       const path = entry.slice(3);
-      if (!entry.startsWith(' M ') || !(kind === 'ai' ? aiPath(path) : repairablePath(path)))
+      if (
+        !entry.startsWith(' M ') ||
+        !(kind === 'ai' ? aiPath(path) : kind === 'shfmt' ? shellRepairPath(path) : repairablePath(path))
+      )
         throw new Error('Repair touched an unsupported path or change type');
       const local = join(dir, path);
       const info = await lstat(local);

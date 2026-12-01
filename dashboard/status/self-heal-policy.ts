@@ -17,7 +17,9 @@ export function checkWorkflow(name: string): boolean {
 }
 
 export function classifyFailure(log: string, step: string | null, conclusion: string | null): Recovery {
-  const clean = log.replace(new RegExp(String.fromCharCode(27) + '\\[[0-9;]*m', 'g'), '');
+  const clean = log
+    .replace(new RegExp(String.fromCharCode(27) + '\\[[0-9;]*m', 'g'), '')
+    .replace(/^\d{4}-\d{2}-\d{2}T\S+Z /gm, '');
   if (
     /Format issues found in above \d+ files?|Formatting issues found|oxfmt.*(?:not formatted|format:check).*failed/i.test(
       clean,

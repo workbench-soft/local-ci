@@ -18,6 +18,11 @@ existing dashboard GitHub authentication and repository-pinned tools.
   checkout of the exact current main revision. The controller uses pinned
   tools, not commands copied from logs. Package installs skip lifecycle
   scripts. The dashboard token is not passed to the formatter.
+  The formatter discovers tracked pnpm packages and their nearest lockfile,
+  Rust workspaces, and literal shfmt diff commands in the pinned mise
+  configuration. Shell formatting may change only tracked shell scripts
+  and recognized pre-push hooks; it cannot edit workflow YAML. Native
+  formatters install only their required tool pins.
 - Only tracked regular source and documentation files can change. Workflow,
   dependency, configuration and instruction files are excluded. A large
   or unsupported patch stops the repair rather than weakening a gate.
