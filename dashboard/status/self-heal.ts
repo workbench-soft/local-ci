@@ -30,6 +30,8 @@ type Repair = {
   mergedSha?: string;
   mergedAt?: number;
   depth: number;
+  kind?: Parameters<typeof formatRevision>[3];
+  sourceWorkflow?: number;
 };
 type State = { attempted: Record<string, number>; repairs: Repair[] };
 const statePath = () => process.env.CI_HEAL_STATE_FILE || join(process.cwd(), 'self-heal-state.json');
@@ -97,9 +99,10 @@ async function dispatch(repo: string, workflow: number, ref: string): Promise<vo
   forgetOrgStatus();
 }
 
-async function diagnostic(run: WorkflowRun): Promise<ReturnType<typeof classifyFailure>> {
+async function diagnostic(run: WorkflowRun): Promise<{ kind: ReturnType<typeof classifyFailure>; text: string }> {
   const failed = run.jobs.filter((job) => ['failure', 'timed_out', 'startup_failure'].includes(job.conclusion ?? ''));
   let result: ReturnType<typeof classifyFailure> = classifyFailure('', null, run.conclusion);
+  const collected: string[] = [];
   for (const job of failed) {
     let text = '';
     try {
@@ -109,10 +112,11 @@ async function diagnostic(run: WorkflowRun): Promise<ReturnType<typeof classifyF
       // The runner may have disappeared before it could upload a log.
     }
     const next = classifyFailure(text, job.failedStep, job.conclusion);
-    if (isRepairKind(next)) return next;
+    collected.push(text);
+    if (isRepairKind(next)) return { kind: next, text };
     if (next !== 'investigate') result = next;
   }
-  return result;
+  return { kind: result, text: collected.join('\n') };
 }
 
 async function makeCommit(repair: Repair, edits: FileEdit[]): Promise<string> {
@@ -134,7 +138,16 @@ async function makeCommit(repair: Repair, edits: FileEdit[]): Promise<string> {
   return commit.sha;
 }
 
-async function prepare(state: State, run: WorkflowRun, kind: Parameters<typeof formatRevision>[3]): Promise<void> {
+function aiEnabled(repo: string): boolean {
+  return process.env.CI_HEAL_AI !== 'off' && !/^(?:ci|local-ci|workspace|agent-skills(?:-private)?)$/.test(repo);
+}
+
+async function prepare(
+  state: State,
+  run: WorkflowRun,
+  kind: Parameters<typeof formatRevision>[3],
+  details: string,
+): Promise<void> {
   const sha = run.headSha!;
   if (state.repairs.some((item) => item.repo === run.repo && item.base === sha)) return;
   const depth = 1 + (state.repairs.find((item) => item.repo === run.repo && item.mergedSha === sha)?.depth ?? 0);
@@ -154,22 +167,34 @@ async function prepare(state: State, run: WorkflowRun, kind: Parameters<typeof f
     created: Date.now(),
     phase: 'preparing',
     depth,
+    kind,
+    sourceWorkflow: run.workflowId,
   };
   state.repairs.push(repair);
   await save(state);
   try {
-    const edits = await formatRevision(orgName, run.repo, sha, kind);
-    if (!edits.length) throw new Error('Pinned formatter produced no changes');
+    let edits: FileEdit[];
+    try {
+      edits = await formatRevision(orgName, run.repo, sha, kind, details);
+      if (!edits.length) throw new Error('Pinned formatter produced no changes');
+    } catch (error) {
+      if (!['oxlint', 'ruff-lint'].includes(kind) || !aiEnabled(run.repo)) throw error;
+      repair.kind = 'ai';
+      edits = await formatRevision(orgName, run.repo, sha, 'ai', details);
+      if (!edits.length) throw new Error('AI did not produce a source correction');
+    }
     repair.head = await makeCommit(repair, edits);
     await save(state);
     const pr = await post<{ number: number }>(repoPath(run.repo) + '/pulls', {
-      title: 'fix: automated ' + kind + ' repair',
+      title: 'fix: automated ' + repair.kind + ' repair',
       head: repair.branch,
       base: 'main',
       body:
         'LocalCI self-healing repair for ' +
         run.url +
-        '\n\nPinned formatter or safe lint fix only. No workflow, dependency, or test gate changes. ' +
+        '\n\n' +
+        (repair.kind === 'ai' ? 'Bounded AI source correction. No test files changed. ' : 'Pinned formatter or safe lint fix only. ') +
+        'No workflow, dependency, or test gate changes. ' +
         'LocalCI will merge only after the registered checks succeed on this exact revision.',
     });
     repair.pr = pr.number;
@@ -238,6 +263,15 @@ async function verify(state: State, repair: Repair): Promise<void> {
     if (Date.now() - repair.created > 12 * 60 * minute) await block(state, repair, 'Verification exceeded 12 hours.');
     return;
   }
+  if (repair.kind === 'ai') {
+    const source = runs[repair.checks.findIndex((workflow) => workflow.id === repair.sourceWorkflow)];
+    if (!source) return block(state, repair, 'Missing source validation run.');
+    const jobs = await read<{ jobs: { steps?: { name: string; conclusion: string | null }[] }[] }>(
+      base + '/actions/runs/' + source.id + '/jobs?per_page=100',
+    );
+    if (!jobs.jobs.some((job) => job.steps?.some((step) => step.conclusion === 'success' && /test|typecheck|build|compile|assemble|export/i.test(step.name))))
+      return block(state, repair, 'AI repair did not run a substantive test or build step.');
+  }
   // Check again immediately before the conditional merge. GitHub also enforces any branch rules.
   if ((await mainSha(repair.repo)) !== repair.base) return;
   const response = await callGitHub(
@@ -283,11 +317,11 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
     }
     return;
   }
-  const key = run.repo + ':diagnose:' + run.id + ':' + sha;
-  if (state.attempted[key]) return;
   const current = await latest(run.repo, run.workflowId, sha, 'main');
   if (current?.id !== run.id || current.status !== 'completed' || current.conclusion === 'success') return;
-  const kind = await diagnostic(run);
+  const key = run.repo + ':diagnose:' + run.id + ':' + sha + ':' + (current.run_attempt ?? 1);
+  if (state.attempted[key]) return;
+  const { kind, text } = await diagnostic(run);
   if (!(await reserve(state, key))) return;
   if (kind === 'retry' && (current.run_attempt ?? 1) < 2) {
     await callGitHub(repoPath(run.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
@@ -297,10 +331,14 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
     return;
   }
   if (isRepairKind(kind)) {
-    await prepare(state, run, kind);
+    await prepare(state, run, kind, text);
     return;
   }
-  log(run.repo + ': no deterministic repair for ' + run.url + '; investigate rather than weaken CI');
+  if (kind === 'investigate' && text && aiEnabled(run.repo)) {
+    await prepare(state, run, 'ai', text);
+    return;
+  }
+  log(run.repo + ': no supported automatic repair for ' + run.url + '; investigate rather than weaken CI');
 }
 
 async function tick(): Promise<void> {
