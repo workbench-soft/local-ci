@@ -31,8 +31,12 @@ test('AI accepts only unique complete-line replacements in supplied source', () 
 
 test('AI cannot add suppressions, external operations or test edits', () => {
   assert.throws(() => applyAiProposal(proposal('const value = 1;\n', '// @ts-ignore\nconst value = 2;\n'), [source]));
-  assert.throws(() => applyAiProposal(proposal('const value = 1;\n', 'const value = fetch("https://example.com");\n'), [source]));
-  assert.throws(() => applyAiProposal(proposal('const value = 1;\n', 'const value = 2;\n', 'tests/test_player.py'), [
-    { path: 'tests/test_player.py', text: source.text },
-  ]));
+  assert.throws(() =>
+    applyAiProposal(proposal('const value = 1;\n', 'const value = fetch("https://example.com");\n'), [source]),
+  );
+  assert.throws(() =>
+    applyAiProposal(proposal('const value = 1;\n', 'const value = 2;\n', 'tests/test_player.py'), [
+      { path: 'tests/test_player.py', text: source.text },
+    ]),
+  );
 });
