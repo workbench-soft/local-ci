@@ -1,9 +1,10 @@
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readFile, rm, lstat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, lstat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { aiContext, aiPath, askForPatch } from './self-heal-ai.ts';
 import { repairablePath, type RepairKind } from './self-heal-policy.ts';
 
 const exec = promisify(execFile);
@@ -97,7 +98,13 @@ async function format(kind: RepairKind, options: Options): Promise<void> {
 }
 
 /** Run only on a clean scratch checkout of the current trusted main, never on a PR or the owner's worktree. */
-export async function formatRevision(org: string, repo: string, sha: string, kind: RepairKind): Promise<FileEdit[]> {
+export async function formatRevision(
+  org: string,
+  repo: string,
+  sha: string,
+  kind: RepairKind | 'ai',
+  diagnostic = '',
+): Promise<FileEdit[]> {
   if (!/^[\w.-]+$/.test(org) || !/^[\w.-]+$/.test(repo) || !/^[a-f0-9]{40}$/.test(sha))
     throw new Error('Invalid repair target');
   const root = await mkdtemp(join(tmpdir(), 'local-ci-heal-'));
@@ -133,19 +140,33 @@ export async function formatRevision(org: string, repo: string, sha: string, kin
     );
     const work = { cwd: dir, env: { ...env, MISE_TRUSTED_CONFIG_PATHS: dir } };
     await command('git', ['config', 'core.autocrlf', 'false'], work);
+    await command('git', ['config', 'core.longpaths', 'true'], work);
     await command('git', ['config', 'core.hooksPath', join(root, 'no-hooks')], work);
     if ((await command('git', ['rev-parse', 'HEAD'], work)).trim() !== sha) throw new Error('Main moved before repair');
     await command('git', ['checkout', '--detach', sha], work);
-    await format(kind, work);
+    if (kind === 'ai') {
+      const tracked = (await command('git', ['ls-files', '-z'], work)).split('\0').filter(Boolean);
+      const context = aiContext(diagnostic, tracked);
+      const sources: { path: string; text: string }[] = [];
+      for (const path of context.paths) {
+        const local = join(dir, path);
+        const info = await lstat(local);
+        if (!info.isFile() || info.size > 32_000) continue;
+        sources.push({ path, text: await readFile(local, 'utf8') });
+      }
+      // The model runs outside the checkout; it cannot read files or use tools.
+      for (const edit of await askForPatch(sources, context.diagnostics, root, env))
+        await writeFile(join(dir, edit.path), edit.text);
+    } else await format(kind, work);
     await command('git', ['diff', '--check'], work);
     const status = (await command('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], work))
       .split('\0')
       .filter(Boolean);
-    if (status.length > 100) throw new Error('Repair exceeds 100 files');
+    if (status.length > (kind === 'ai' ? 3 : 100)) throw new Error('Repair exceeds its file limit');
     const edits: FileEdit[] = [];
     for (const entry of status) {
       const path = entry.slice(3);
-      if (!entry.startsWith(' M ') || !repairablePath(path))
+      if (!entry.startsWith(' M ') || !(kind === 'ai' ? aiPath(path) : repairablePath(path)))
         throw new Error('Repair touched an unsupported path or change type');
       const local = join(dir, path);
       const info = await lstat(local);
