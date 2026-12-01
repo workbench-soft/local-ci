@@ -175,3 +175,24 @@ export function safeReleaseFailure(jobs: ReleaseJob[]): 'gate' | 'infrastructure
   if (kinds.every((kind) => kind === 'infrastructure')) return 'infrastructure';
   return null;
 }
+
+
+/** A second deterministic repair is allowed only on our exact recorded branch, with bounded passes. */
+export function followupAllowed(
+  repair: { kind?: string; passes?: number; base: string; head?: string },
+  currentMain: string,
+  currentHead: string,
+  kind: Recovery,
+): kind is RepairKind {
+  return (
+    repair.kind !== 'ai' &&
+    (repair.passes ?? 1) < 3 &&
+    repair.base === currentMain &&
+    repair.head === currentHead &&
+    isRepairKind(kind)
+  );
+}
+
+export function verificationRetryAllowed(conclusion: string | null, attempt: number, kind: Recovery): boolean {
+  return ['failure', 'timed_out', 'startup_failure'].includes(conclusion ?? '') && attempt === 1 && kind === 'retry';
+}
