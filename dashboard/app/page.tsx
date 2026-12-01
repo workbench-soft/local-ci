@@ -74,7 +74,7 @@ export default async function StatusPage({
   const allLive = liveJobs(allRuns, local);
   const stuck = idleWhileQueued(org.ok ? org.runners : null, local, allLive, now);
   const headline = summarizeCi(pc, org, allLive, stuck);
-  const problems = problemsOf(pc, org, allLive, stuck, now);
+  const problems = problemsOf(pc, org, allLive, stuck, now, healing);
   const verdict = verdictOf(problems, allLive);
   const numbers = verdictNumbers(allLive, fullHistory.history.runs, now);
   const runs = allRuns.filter((run) => touches(kindsOfRun(run.jobs, local), machine));
