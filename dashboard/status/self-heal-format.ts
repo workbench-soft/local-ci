@@ -14,7 +14,7 @@ export type FileEdit = { path: string; content: string; mode: '100644' | '100755
 
 // Do not pass the dashboard's GitHub token, store secrets or unrelated service credentials to the formatter.
 function cleanEnvironment(): NodeJS.ProcessEnv {
-  const env: NodeJS.ProcessEnv = {};
+  const env: NodeJS.ProcessEnv = { NODE_ENV: 'development' };
   for (const [key, value] of Object.entries(process.env)) {
     if (
       /^(PATH|HOME|USERPROFILE|USERNAME|HOMEDRIVE|HOMEPATH|APPDATA|LOCALAPPDATA|TEMP|TMP|TMPDIR|SYSTEMROOT|WINDIR|COMSPEC|PATHEXT|PROGRAMFILES(?:\(X86\))?|PROGRAMDATA|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|ANDROID_HOME|ANDROID_SDK_ROOT|MISE_DATA_DIR|CARGO_HOME|RUSTUP_HOME|SSL_CERT_FILE|SSL_CERT_DIR)$/i.test(
