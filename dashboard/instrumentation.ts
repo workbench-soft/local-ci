@@ -12,4 +12,6 @@ export async function register() {
   startBudgetLog();
   const { startPlayTick } = await import('./status/play-tick.ts');
   startPlayTick();
+  const { startSelfHealing } = await import('./status/self-heal.ts');
+  startSelfHealing();
 }
