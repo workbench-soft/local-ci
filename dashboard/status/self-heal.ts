@@ -84,6 +84,8 @@ async function record(
   kind: HealingEvent['kind'],
   detail: string,
 ): Promise<void> {
+  const previous = (state.events ?? []).find((event) => event.repo === run.repo && event.runId === run.id && event.kind === kind);
+  if (previous?.detail === detail && previous.sha === (run.headSha ?? '')) return;
   state.events = rememberHealingEvent(state.events ?? [], {
     repo: run.repo,
     sha: run.headSha ?? '',
@@ -480,6 +482,8 @@ async function tick(): Promise<void> {
       state.coverage = [...(state.coverage ?? []).filter((item) => item.repo !== repo), coverageOf(repo, Date.now(), checks)];
       await save(state);
     } catch (error) {
+      state.coverage = [...(state.coverage ?? []).filter((item) => item.repo !== repo), { repo, at: Date.now(), checks: [], missingDispatch: [], unavailable: true }];
+      await save(state);
       log(repo + ': coverage audit failed: ' + String(error));
     }
   }
