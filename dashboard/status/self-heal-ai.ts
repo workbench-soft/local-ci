@@ -7,9 +7,12 @@ import { repairablePath } from './self-heal-policy.ts';
 type Source = { path: string; text: string };
 type Edit = { path: string; old: string; new: string };
 
-const suppression = /(?:@ts-ignore|@ts-nocheck|@ts-expect-error|eslint-disable|oxlint-disable|noinspection|nolint|#\s*noqa|#\s*type:\s*ignore|@Suppress|#\s*\[\s*allow|\.skip\s*\(|\.only\s*\()/gi;
-const sensitive = /(?:^|\/)(?:auth|security|credentials|secrets?|billing|payments?|store|deploy|release|ci|permissions?)(?:[./_-]|$)/i;
-const privileged = /(?:\b(?:eval|exec|execFile|spawn|subprocess|system|popen|fetch|WebSocket|XMLHttpRequest|curl|wget)\s*\(|child_process|https?:\/\/|process\.env|os\.environ)/gi;
+const suppression =
+  /(?:@ts-ignore|@ts-nocheck|@ts-expect-error|eslint-disable|oxlint-disable|noinspection|nolint|#\s*noqa|#\s*type:\s*ignore|@Suppress|#\s*\[\s*allow|\.skip\s*\(|\.only\s*\()/gi;
+const sensitive =
+  /(?:^|\/)(?:auth|security|credentials|secrets?|billing|payments?|store|deploy|release|ci|permissions?)(?:[./_-]|$)/i;
+const privileged =
+  /(?:\b(?:eval|exec|execFile|spawn|subprocess|system|popen|fetch|WebSocket|XMLHttpRequest|curl|wget)\s*\(|child_process|https?:\/\/|process\.env|os\.environ)/gi;
 
 export function aiPath(path: string): boolean {
   return repairablePath(path, true) && !sensitive.test(path);
@@ -35,7 +38,12 @@ export function aiContext(log: string, tracked: string[]): { paths: string[]; di
     if (diagnostics.length >= 16) break;
     const line = raw.replaceAll('\\', '/');
     const matching = candidates.filter(
-      (path) => line.includes('/' + path + ':') || line.includes(path + ':') || line.includes(path + '(') || line.includes('"' + path + '"') || line.includes('/' + path + '"'),
+      (path) =>
+        line.includes('/' + path + ':') ||
+        line.includes(path + ':') ||
+        line.includes(path + '(') ||
+        line.includes('"' + path + '"') ||
+        line.includes('/' + path + '"'),
     );
     if (!matching.length) continue;
     for (const path of matching) {
@@ -49,7 +57,9 @@ export function aiContext(log: string, tracked: string[]): { paths: string[]; di
 function additions(before: string, after: string, pattern: RegExp): boolean {
   const old = before.match(pattern) ?? [];
   const fresh = after.match(pattern) ?? [];
-  return fresh.some((word) => fresh.filter((item) => item === word).length > old.filter((item) => item === word).length);
+  return fresh.some(
+    (word) => fresh.filter((item) => item === word).length > old.filter((item) => item === word).length,
+  );
 }
 
 /** A model may propose only small, unique, complete-line replacements in supplied application source files. */
@@ -83,8 +93,7 @@ export function applyAiProposal(raw: string, sources: Source[]): Source[] {
     if (additions(edit.old, edit.new, suppression) || additions(edit.old, edit.new, privileged))
       throw new Error('AI tried to add a suppression, network call or privileged operation');
     lines += edit.old.split('\n').length + edit.new.split('\n').length;
-    if (lines > 120 || changed.size > 3 || edit.new.length > 12_000)
-      throw new Error('AI patch is too large');
+    if (lines > 120 || changed.size > 3 || edit.new.length > 12_000) throw new Error('AI patch is too large');
     files.set(edit.path, text.slice(0, start) + edit.new + text.slice(start + edit.old.length));
     changed.add(edit.path);
   }
@@ -113,8 +122,28 @@ export async function askForPatch(
   const raw = await new Promise<string>((resolve, reject) => {
     const child = spawn(
       command,
-      ['-p', '--model', 'sonnet', '--tools', '', '--strict-mcp-config', '--restricted', '--setting-sources', '', '--no-session-persistence', '--max-turns', '1', '--output-format', 'text'],
-      { cwd, env: { ...env, CLAUDE_CODE_SKIP_PROMPT_HISTORY: '1' }, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] },
+      [
+        '-p',
+        '--model',
+        'sonnet',
+        '--tools',
+        '',
+        '--strict-mcp-config',
+        '--restricted',
+        '--setting-sources',
+        '',
+        '--no-session-persistence',
+        '--max-turns',
+        '1',
+        '--output-format',
+        'text',
+      ],
+      {
+        cwd,
+        env: { ...env, CLAUDE_CODE_SKIP_PROMPT_HISTORY: '1' },
+        windowsHide: true,
+        stdio: ['pipe', 'pipe', 'pipe'],
+      },
     );
     let output = '';
     const timer = setTimeout(() => {
