@@ -10,6 +10,8 @@ export type HealingRepair = {
   phase: HealingPhase;
   kind?: string;
   reason?: string;
+  sourceRun?: number;
+  sourceWorkflow?: number;
   mergedAt?: number;
   mergedSha?: string;
 };
@@ -88,10 +90,10 @@ export function coverageOf(repo: string, at: number, workflows: { name: string; 
 /** A current active repair suppresses its original failure, not unrelated failures. */
 export function recoveryOwnsRun(
   snapshot: HealingSnapshot,
-  run: { repo: string; headSha?: string; branch: string },
+  run: { id: number; repo: string; headSha?: string; branch: string },
   now: number,
 ): boolean {
   return run.branch === 'main' && activeHealing(snapshot, now).some(
-    (repair) => repair.repo === run.repo && repair.base === run.headSha,
+    (repair) => repair.repo === run.repo && repair.base === run.headSha && repair.sourceRun === run.id,
   );
 }
