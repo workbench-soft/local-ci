@@ -10,7 +10,10 @@ existing dashboard GitHub authentication and repository-pinned tools.
   never retried; a missing check for the new head is dispatched once.
 - Recognized transport and runner failures receive one automatic retry.
   The existing cloud router handles runner fallback, and the superseded
-  sweep handles obsolete runs.
+  sweep handles obsolete runs. Release gates dispatch missing exact-SHA
+  checks, then retry failed jobs only after checks pass. Transient release
+  retries require evidence that the failure preceded publication; upload,
+  deployment and store review failures are not blindly retried.
 - Recognized formatter and safe lint failures are repaired in a temporary
   checkout of the exact current main revision. The controller uses pinned
   tools, not commands copied from logs. Package installs skip lifecycle

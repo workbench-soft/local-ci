@@ -4,6 +4,8 @@ import {
   checkWorkflow,
   classifyFailure,
   recoveryCandidates,
+  releaseCandidates,
+  safeReleaseFailure,
   repairablePath,
   repairBranch,
   verifiedChecks,
@@ -94,4 +96,18 @@ test('only the newest failing check on main is eligible', () => {
   );
   assert.equal(checkWorkflow('Release'), false);
   assert.equal(checkWorkflow('Shuttrix checks'), true);
+});
+
+test('release retry requires failure before any irreversible publication', () => {
+  const fail = (name: string) => ({ conclusion: 'failure', steps: [{ name, conclusion: 'failure' }] });
+  assert.equal(safeReleaseFailure([fail('Check that Checks passed on this commit')]), 'gate');
+  assert.equal(safeReleaseFailure([fail('Run actions/checkout')]), 'infrastructure');
+  assert.equal(safeReleaseFailure([fail('Send the bundle to Google Play')]), null);
+  assert.equal(
+    safeReleaseFailure([
+      { conclusion: 'failure', steps: [{ name: 'Publish release', conclusion: 'success' }, { name: 'Build', conclusion: 'failure' }] },
+    ]),
+    null,
+  );
+  assert.deepEqual(releaseCandidates([], Date.now()), []);
 });

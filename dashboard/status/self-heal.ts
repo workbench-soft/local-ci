@@ -9,6 +9,8 @@ import {
   classifyFailure,
   isRepairKind,
   recoveryCandidates,
+  releaseCandidates,
+  safeReleaseFailure,
   repairBranch,
   verifiedChecks,
   type CheckResult,
@@ -353,6 +355,53 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
   log(run.repo + ': no supported automatic repair for ' + run.url + '; investigate rather than weaken CI');
 }
 
+
+async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
+  const sha = await mainSha(run.repo);
+  if (sha !== run.headSha) return;
+  const current = await latest(run.repo, run.workflowId, sha, 'main');
+  if (current?.id !== run.id || current.status !== 'completed' || (current.run_attempt ?? 1) >= 2) return;
+  const key = run.repo + ':release-retry:' + run.id + ':' + sha;
+  if (state.attempted[key]) return;
+  const data = await read<{ jobs: Parameters<typeof safeReleaseFailure>[0] }>(
+    repoPath(run.repo) + '/actions/runs/' + run.id + '/jobs?per_page=100',
+  );
+  const safe = safeReleaseFailure(data.jobs);
+  if (!safe) return;
+  if (safe === 'gate') {
+    const all = await workflows(run.repo, sha);
+    const name = run.workflow.toLowerCase();
+    const product = name.includes('shuttrix')
+      ? 'shuttrix checks'
+      : name.includes('desktop')
+        ? 'desktop checks'
+        : name.includes('webos')
+          ? 'webos verification'
+          : '';
+    const specific = all.filter((workflow) => workflow.name.toLowerCase() === product);
+    const checks = specific.length ? specific : all.filter((workflow) => /^(checks|lint)$/i.test(workflow.name));
+    if (!checks.length) return;
+    const results = [];
+    for (const check of checks) {
+      const result = await latest(run.repo, check.id, sha, 'main');
+      results.push(result);
+      if (!result && check.dispatch && (await reserve(state, run.repo + ':missing:' + check.id + ':' + sha))) {
+        await dispatch(run.repo, check.id, 'main');
+        log(run.repo + ': started missing ' + check.name + ' for a blocked release');
+      }
+    }
+    if (!verifiedChecks(results, sha, 'main')) return;
+  } else {
+    const { kind } = await diagnostic(run);
+    if (kind !== 'retry') return;
+  }
+  if (!(await reserve(state, key))) return;
+  await callGitHub(repoPath(run.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
+  forgetRunJobs(run.id);
+  forgetOrgStatus();
+  log(run.repo + ': retried a release that failed before publication, run ' + run.id);
+}
+
 async function tick(): Promise<void> {
   if (quotaLow()) return;
   const state = await loadState();
@@ -369,6 +418,14 @@ async function tick(): Promise<void> {
   }
   const status = await fetchOrgStatus();
   if (!status.ok) return;
+  for (const run of releaseCandidates(status.runs, Date.now())) {
+    if (quotaLow()) break;
+    try {
+      await recoverRelease(state, run);
+    } catch (error) {
+      log(run.repo + ': ' + String(error));
+    }
+  }
   for (const run of recoveryCandidates(status.runs, Date.now())) {
     if (quotaLow()) break;
     try {
