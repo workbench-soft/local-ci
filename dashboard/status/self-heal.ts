@@ -176,7 +176,8 @@ async function makeCommit(repair: Repair, edits: FileEdit[], parentSha = repair.
     parents: [parentSha],
   });
   if ((await mainSha(repair.repo)) !== repair.base) throw new Error('Main changed while preparing repair');
-  if (parentSha === repair.base) await post(base + '/git/refs', { ref: 'refs/heads/' + repair.branch, sha: commit.sha });
+  if (parentSha === repair.base)
+    await post(base + '/git/refs', { ref: 'refs/heads/' + repair.branch, sha: commit.sha });
   return commit.sha;
 }
 
@@ -271,7 +272,6 @@ async function block(state: State, repair: Repair, reason: string): Promise<void
     });
 }
 
-
 /** Diagnose only failed jobs of the exact verification attempt, not old main logs. */
 async function verificationDiagnostic(repo: string, run: Run) {
   const { jobs } = await read<{
@@ -279,8 +279,11 @@ async function verificationDiagnostic(repo: string, run: Run) {
   }>(repoPath(repo) + '/actions/runs/' + run.id + '/attempts/' + (run.run_attempt ?? 1) + '/jobs?per_page=100');
   let result = classifyFailure('', null, run.conclusion);
   let details = '';
-  for (const job of jobs.filter((item) => ['failure', 'timed_out', 'startup_failure'].includes(item.conclusion ?? ''))) {
-    const failedStep = job.steps?.find((step) => ['failure', 'timed_out'].includes(step.conclusion ?? ''))?.name ?? null;
+  for (const job of jobs.filter((item) =>
+    ['failure', 'timed_out', 'startup_failure'].includes(item.conclusion ?? ''),
+  )) {
+    const failedStep =
+      job.steps?.find((step) => ['failure', 'timed_out'].includes(step.conclusion ?? ''))?.name ?? null;
     let logText = '';
     try {
       logText = (await (await callGitHub(repoPath(repo) + '/actions/jobs/' + job.id + '/logs')).text()).slice(-150_000);
@@ -310,7 +313,12 @@ async function recoverVerification(state: State, repair: Repair, run: Run): Prom
     await callGitHub(repoPath(repair.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
     forgetRunJobs(run.id);
     forgetOrgStatus();
-    await record(state, { repo: repair.repo, id: run.id, headSha: head }, 'retry', 'Retried transient repair verification failure.');
+    await record(
+      state,
+      { repo: repair.repo, id: run.id, headSha: head },
+      'retry',
+      'Retried transient repair verification failure.',
+    );
     return;
   }
   if (!followupAllowed(repair, await mainSha(repair.repo), run.head_sha, diagnostic.kind))
@@ -325,7 +333,12 @@ async function recoverVerification(state: State, repair: Repair, run: Run): Prom
     repair.pendingHead = next;
     repair.passes = (repair.passes ?? 1) + 1;
     await save(state);
-    await callGitHub(repoPath(repair.repo) + '/git/refs/heads/' + repair.branch, 'PATCH', {}, { sha: next, force: false });
+    await callGitHub(
+      repoPath(repair.repo) + '/git/refs/heads/' + repair.branch,
+      'PATCH',
+      {},
+      { sha: next, force: false },
+    );
     await advanceRepair(state, repair, next);
     log(repair.repo + ': applied follow-up ' + diagnostic.kind + ' fix to PR #' + repair.pr);
   } catch (error) {
@@ -358,7 +371,13 @@ async function verify(state: State, repair: Repair): Promise<void> {
     base: { ref: string };
   }>(base + '/pulls/' + repair.pr);
   if (repair.pendingHead) {
-    if (pr.head.sha !== repair.pendingHead || pr.state !== 'open' || pr.head.ref !== repair.branch || pr.base.ref !== 'main' || pr.head.repo.full_name !== orgName + '/' + repair.repo)
+    if (
+      pr.head.sha !== repair.pendingHead ||
+      pr.state !== 'open' ||
+      pr.head.ref !== repair.branch ||
+      pr.base.ref !== 'main' ||
+      pr.head.repo.full_name !== orgName + '/' + repair.repo
+    )
       return block(state, repair, 'Interrupted follow-up did not reach its recorded branch head.');
     await advanceRepair(state, repair, repair.pendingHead);
     head = repair.head!;
@@ -375,8 +394,7 @@ async function verify(state: State, repair: Repair): Promise<void> {
   for (const workflow of repair.checks) {
     const run = await latest(repair.repo, workflow.id, head, repair.branch);
     runs.push(run);
-    if (run?.status === 'completed' && run.conclusion !== 'success')
-      return recoverVerification(state, repair, run);
+    if (run?.status === 'completed' && run.conclusion !== 'success') return recoverVerification(state, repair, run);
     if (
       !run &&
       workflow.dispatch &&

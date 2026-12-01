@@ -120,7 +120,6 @@ test('release retry requires failure before any irreversible publication', () =>
   assert.deepEqual(releaseCandidates([], Date.now()), []);
 });
 
-
 test('verification follow-up is limited to the recorded base and head and at most three deterministic passes', () => {
   const base = 'a'.repeat(40);
   const head = 'b'.repeat(40);

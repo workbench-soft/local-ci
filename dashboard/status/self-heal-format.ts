@@ -145,7 +145,8 @@ export async function formatRevision(
     await command('git', ['config', 'core.autocrlf', 'false'], work);
     await command('git', ['config', 'core.longpaths', 'true'], work);
     await command('git', ['config', 'core.hooksPath', join(root, 'no-hooks')], work);
-    if ((await command('git', ['rev-parse', 'HEAD'], work)).trim() !== sha) throw new Error('Repair revision moved before checkout');
+    if ((await command('git', ['rev-parse', 'HEAD'], work)).trim() !== sha)
+      throw new Error('Repair revision moved before checkout');
     await command('git', ['checkout', '--detach', sha], work);
     if (kind === 'ai') {
       const tracked = (await command('git', ['ls-files', '-z'], work)).split('\0').filter(Boolean);

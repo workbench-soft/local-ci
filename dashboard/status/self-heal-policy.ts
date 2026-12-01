@@ -176,7 +176,6 @@ export function safeReleaseFailure(jobs: ReleaseJob[]): 'gate' | 'infrastructure
   return null;
 }
 
-
 /** A second deterministic repair is allowed only on our exact recorded branch, with bounded passes. */
 export function followupAllowed(
   repair: { kind?: string; passes?: number; base: string; head?: string },
