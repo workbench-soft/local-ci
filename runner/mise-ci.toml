@@ -6,6 +6,7 @@
 # Each repo pins the rest in its own mise.toml. Keep only the tools a job may call without a pin.
 [tools]
 actionlint = "latest"
+ccache = "4.14.3"
 "github:facebook/zstd" = "1.5"
 "github:mozilla/sccache" = "0.19"
 java = "temurin-21"

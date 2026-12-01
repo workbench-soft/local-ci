@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Android builds find ccache** the runners pin the C++ compiler cache in their own mise config. Native builds no longer resolve the cache launcher to another shim and stop.
+
 - **This PC starts the nightly Play bundles** the status page server starts the `bundles` job of the workspace `Store release` every 15 minutes, from 19:00 to 08:59 Sydney time, and logs each tick in `dashboard.log`. The GitHub cron fired once on the night of 2026-11-29, hours late, and 14 apps got no Play bundle. `PLAY_TICK=off` stops it.
 
 - **Low disk at 100 GB** the job start hook treats a drive under 100 GB free as low, up from 60 GB: it keeps only the current checkout and drops kept app folders unused for a day. `RUNNER_CLEAN_MIN_FREE_GB` still changes it.

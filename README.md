@@ -108,6 +108,8 @@ runner. The runner scripts also work alone:
   own mise tools stay out of the jobs, so a session that holds or swaps one
   can't fail a build. A tool every job needs without a repo pin goes in
   `mise-ci.toml`, then run the runner script again.
+  The config pins `ccache` for Android C++ builds, so a launcher kept by CMake
+  resolves to the CI tool rather than another shim on the PC's PATH.
 - **gh retries** bash steps run `runner\gh` first, copied to
   `%USERPROFILE%\actions-runner\bin`. It retries a `gh` call whose
   connection to GitHub failed, and returns any HTTP error at once.
