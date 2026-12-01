@@ -15,7 +15,7 @@ export function SelfHealingCard({ snapshot, now }: { snapshot: HealingSnapshot; 
   const healthy = snapshot.heartbeat !== null && now - snapshot.heartbeat <= 20 * 60_000;
   const repairs = [...snapshot.repairs].sort((a, b) => b.created - a.created);
   const attention = snapshot.events.filter((event) => event.kind === 'attention');
-  const gaps = snapshot.coverage.filter((item) => !item.checks.length || item.missingDispatch.length);
+  const gaps = snapshot.coverage.filter((item) => item.unavailable || !item.checks.length || item.missingDispatch.length);
   const base = 'https://github.com/' + orgName + '/';
   const age = (at: number) => formatAge(new Date(at).toISOString(), now);
   return (
@@ -81,7 +81,7 @@ export function SelfHealingCard({ snapshot, now }: { snapshot: HealingSnapshot; 
               <Icon name="alert" />
               <div className="problem-text">
                 <strong>{item.repo}</strong>
-                <span className="muted small">{item.checks.length ? 'No dispatch: ' + item.missingDispatch.join(', ') : 'No recognized validation workflow'} · {age(item.at)}</span>
+                <span className="muted small">{item.unavailable ? 'Audit unavailable' : item.checks.length ? 'No dispatch: ' + item.missingDispatch.join(', ') : 'No recognized validation workflow'} · {age(item.at)}</span>
               </div>
               <a className="action" href={base + item.repo + '/actions'} target="_blank" rel="noreferrer">Workflows <Icon name="external" /></a>
             </li>
