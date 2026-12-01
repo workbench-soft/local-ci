@@ -1,0 +1,343 @@
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { quotaLow } from './github-budget.ts';
+import { callGitHub, fetchOrgStatus, forgetOrgStatus, forgetRunJobs, type WorkflowRun } from './org-status.ts';
+import { orgName } from './settings.ts';
+import { formatRevision, type FileEdit } from './self-heal-format.ts';
+import {
+  checkWorkflow,
+  classifyFailure,
+  isRepairKind,
+  recoveryCandidates,
+  repairBranch,
+  verifiedChecks,
+  type CheckResult,
+} from './self-heal-policy.ts';
+
+type Workflow = { id: number; name: string; path: string; state: string; dispatch: boolean };
+type Run = CheckResult & { id: number; run_attempt?: number; html_url: string };
+type Repair = {
+  repo: string;
+  base: string;
+  branch: string;
+  head?: string;
+  pr?: number;
+  checks: Workflow[];
+  dispatched: number[];
+  mainDispatched: number[];
+  created: number;
+  phase: 'preparing' | 'verifying' | 'blocked' | 'merged';
+  mergedSha?: string;
+  mergedAt?: number;
+  depth: number;
+};
+type State = { attempted: Record<string, number>; repairs: Repair[] };
+const statePath = () => process.env.CI_HEAL_STATE_FILE || join(process.cwd(), 'self-heal-state.json');
+const minute = 60_000;
+const log = (message: string) => console.log(new Date().toISOString() + ' Self-heal: ' + message);
+const read = async <T>(path: string) => (await (await callGitHub(path)).json()) as T;
+const post = async <T>(path: string, body: unknown) => (await (await callGitHub(path, 'POST', {}, body)).json()) as T;
+const repoPath = (repo: string) => '/repos/' + orgName + '/' + repo;
+
+async function loadState(): Promise<State> {
+  try {
+    const state = JSON.parse(await readFile(statePath(), 'utf8')) as State;
+    if (!state.attempted || !Array.isArray(state.repairs)) throw new Error('Invalid self-heal state');
+    return state;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { attempted: {}, repairs: [] };
+    // A corrupt state must not forget which PRs or retries have already been attempted.
+    throw error;
+  }
+}
+
+async function save(state: State): Promise<void> {
+  const path = statePath();
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path + '.tmp', JSON.stringify(state));
+  await rename(path + '.tmp', path);
+}
+
+async function reserve(state: State, key: string): Promise<boolean> {
+  if (state.attempted[key]) return false;
+  state.attempted[key] = Date.now();
+  await save(state);
+  return true;
+}
+
+async function mainSha(repo: string): Promise<string> {
+  return (await read<{ object: { sha: string } }>(repoPath(repo) + '/git/ref/heads/main')).object.sha;
+}
+
+async function workflows(repo: string, sha: string): Promise<Workflow[]> {
+  const base = repoPath(repo);
+  const list = await read<{ workflows: Omit<Workflow, 'dispatch'>[] }>(base + '/actions/workflows?per_page=100');
+  const checks: Workflow[] = [];
+  for (const workflow of list.workflows) {
+    if (workflow.state !== 'active' || !checkWorkflow(workflow.name)) continue;
+    if (!/^\.github\/workflows\/[\w.-]+\.ya?ml$/.test(workflow.path)) continue;
+    const file = await read<{ content: string }>(base + '/contents/' + workflow.path + '?ref=' + sha);
+    const yaml = Buffer.from(file.content, 'base64').toString('utf8');
+    // Only the repo's current trusted-main workflow is ever dispatched, never a release or deploy workflow.
+    const dispatch = /^\s+workflow_dispatch\s*:/m.test(yaml);
+    checks.push({ ...workflow, dispatch });
+  }
+  return checks;
+}
+
+async function latest(repo: string, workflow: number, sha: string, branch: string): Promise<Run | undefined> {
+  const path = repoPath(repo) + '/actions/workflows/' + workflow + '/runs';
+  const query = '?head_sha=' + sha + '&branch=' + encodeURIComponent(branch) + '&per_page=10';
+  const runs = (await read<{ workflow_runs: Run[] }>(path + query)).workflow_runs;
+  return runs.find((run) => run.head_sha === sha && run.head_branch === branch);
+}
+
+async function dispatch(repo: string, workflow: number, ref: string): Promise<void> {
+  await callGitHub(repoPath(repo) + '/actions/workflows/' + workflow + '/dispatches', 'POST', {}, { ref });
+  forgetOrgStatus();
+}
+
+async function diagnostic(run: WorkflowRun): Promise<ReturnType<typeof classifyFailure>> {
+  const failed = run.jobs.filter((job) => ['failure', 'timed_out', 'startup_failure'].includes(job.conclusion ?? ''));
+  let result: ReturnType<typeof classifyFailure> = classifyFailure('', null, run.conclusion);
+  for (const job of failed) {
+    let text = '';
+    try {
+      const response = await callGitHub(repoPath(run.repo) + '/actions/jobs/' + job.id + '/logs');
+      text = (await response.text()).slice(-150_000).replace(/^\S+Z /gm, '');
+    } catch {
+      // The runner may have disappeared before it could upload a log.
+    }
+    const next = classifyFailure(text, job.failedStep, job.conclusion);
+    if (isRepairKind(next)) return next;
+    if (next !== 'investigate') result = next;
+  }
+  return result;
+}
+
+async function makeCommit(repair: Repair, edits: FileEdit[]): Promise<string> {
+  const base = repoPath(repair.repo);
+  const parent = await read<{ tree: { sha: string } }>(base + '/git/commits/' + repair.base);
+  const tree: { path: string; mode: string; type: string; sha: string }[] = [];
+  for (const edit of edits) {
+    const blob = await post<{ sha: string }>(base + '/git/blobs', { content: edit.content, encoding: 'base64' });
+    tree.push({ path: edit.path, mode: edit.mode, type: 'blob', sha: blob.sha });
+  }
+  const result = await post<{ sha: string }>(base + '/git/trees', { base_tree: parent.tree.sha, tree });
+  const commit = await post<{ sha: string }>(base + '/git/commits', {
+    message: 'fix: automated CI repair [ci-heal]',
+    tree: result.sha,
+    parents: [repair.base],
+  });
+  if ((await mainSha(repair.repo)) !== repair.base) throw new Error('Main changed while preparing repair');
+  await post(base + '/git/refs', { ref: 'refs/heads/' + repair.branch, sha: commit.sha });
+  return commit.sha;
+}
+
+async function prepare(state: State, run: WorkflowRun, kind: Parameters<typeof formatRevision>[3]): Promise<void> {
+  const sha = run.headSha!;
+  if (state.repairs.some((item) => item.repo === run.repo && item.base === sha)) return;
+  const depth = 1 + (state.repairs.find((item) => item.repo === run.repo && item.mergedSha === sha)?.depth ?? 0);
+  if (depth > 2) {
+    if (await reserve(state, run.repo + ':limit:' + sha)) log(run.repo + ': two successive automatic fixes exhausted');
+    return;
+  }
+  const checks = await workflows(run.repo, sha);
+  if (!checks.some((workflow) => workflow.id === run.workflowId)) throw new Error('Failing check is not registered');
+  const repair: Repair = {
+    repo: run.repo,
+    base: sha,
+    branch: repairBranch(sha),
+    checks,
+    dispatched: [],
+    mainDispatched: [],
+    created: Date.now(),
+    phase: 'preparing',
+    depth,
+  };
+  state.repairs.push(repair);
+  await save(state);
+  try {
+    const edits = await formatRevision(orgName, run.repo, sha, kind);
+    if (!edits.length) throw new Error('Pinned formatter produced no changes');
+    repair.head = await makeCommit(repair, edits);
+    await save(state);
+    const pr = await post<{ number: number }>(repoPath(run.repo) + '/pulls', {
+      title: 'fix: automated ' + kind + ' repair',
+      head: repair.branch,
+      base: 'main',
+      body:
+        'LocalCI self-healing repair for ' +
+        run.url +
+        '\n\nPinned formatter or safe lint fix only. No workflow, dependency, or test gate changes. ' +
+        'LocalCI will merge only after the registered checks succeed on this exact revision.',
+    });
+    repair.pr = pr.number;
+    repair.phase = 'verifying';
+    await save(state);
+    log(run.repo + ': opened corrective PR #' + pr.number + ' (' + edits.length + ' files)');
+    forgetOrgStatus();
+  } catch (error) {
+    repair.phase = 'blocked';
+    await save(state);
+    throw error;
+  }
+}
+
+async function block(state: State, repair: Repair, reason: string): Promise<void> {
+  repair.phase = 'blocked';
+  await save(state);
+  log(repair.repo + ': repair blocked: ' + reason);
+  if (repair.pr)
+    await post(repoPath(repair.repo) + '/issues/' + repair.pr + '/comments', { body: 'Self-healing stopped: ' + reason });
+}
+
+async function verify(state: State, repair: Repair): Promise<void> {
+  const base = repoPath(repair.repo);
+  const head = repair.head;
+  if (!head || !repair.pr) return block(state, repair, 'Missing recorded repair PR or revision.');
+  if ((await mainSha(repair.repo)) !== repair.base) {
+    await block(state, repair, 'Main changed; do not merge a repair verified against an older base.');
+    await callGitHub(base + '/pulls/' + repair.pr, 'PATCH', {}, { state: 'closed' });
+    return;
+  }
+  const pr = await read<{ state: string; head: { sha: string; ref: string; repo: { full_name: string } }; base: { ref: string } }>(
+    base + '/pulls/' + repair.pr,
+  );
+  if (
+    pr.state !== 'open' ||
+    pr.head.sha !== head ||
+    pr.head.ref !== repair.branch ||
+    pr.head.repo.full_name !== orgName + '/' + repair.repo ||
+    pr.base.ref !== 'main'
+  )
+    return block(state, repair, 'Repair PR was changed or closed outside LocalCI.');
+  const runs: (Run | undefined)[] = [];
+  for (const workflow of repair.checks) {
+    const run = await latest(repair.repo, workflow.id, head, repair.branch);
+    runs.push(run);
+    if (run?.status === 'completed' && run.conclusion !== 'success')
+      return block(state, repair, workflow.name + ' did not pass: ' + run.html_url);
+    if (!run && workflow.dispatch && !repair.dispatched.includes(workflow.id) && Date.now() - repair.created > 2 * minute) {
+      // Record before dispatch, so a restart or lost HTTP response does not duplicate the build.
+      repair.dispatched.push(workflow.id);
+      await save(state);
+      await dispatch(repair.repo, workflow.id, repair.branch);
+    }
+  }
+  if (!verifiedChecks(runs, head, repair.branch)) {
+    if (Date.now() - repair.created > 12 * 60 * minute) await block(state, repair, 'Verification exceeded 12 hours.');
+    return;
+  }
+  // Check again immediately before the conditional merge. GitHub also enforces any branch rules.
+  if ((await mainSha(repair.repo)) !== repair.base) return;
+  const response = await callGitHub(base + '/pulls/' + repair.pr + '/merge', 'PUT', {}, {
+    sha: head,
+    merge_method: 'squash',
+    commit_title: 'fix: automated CI repair [ci-heal]',
+  });
+  const merged = (await response.json()) as { merged: boolean; sha: string };
+  if (!merged.merged) return block(state, repair, 'GitHub did not accept the merge.');
+  repair.phase = 'merged';
+  repair.mergedSha = merged.sha;
+  repair.mergedAt = Date.now();
+  await save(state);
+  log(repair.repo + ': merged verified corrective PR #' + repair.pr);
+  forgetOrgStatus();
+}
+
+async function ensureMainChecks(state: State, repair: Repair): Promise<void> {
+  if (!repair.mergedSha || !repair.mergedAt || Date.now() - repair.mergedAt < 3 * minute) return;
+  if ((await mainSha(repair.repo)) !== repair.mergedSha) return;
+  for (const workflow of repair.checks) {
+    if (!workflow.dispatch || repair.mainDispatched.includes(workflow.id)) continue;
+    if (await latest(repair.repo, workflow.id, repair.mergedSha, 'main')) continue;
+    repair.mainDispatched.push(workflow.id);
+    await save(state);
+    await dispatch(repair.repo, workflow.id, 'main');
+  }
+}
+
+async function recover(state: State, run: WorkflowRun): Promise<void> {
+  const sha = await mainSha(run.repo);
+  if (sha !== run.headSha) {
+    // A newer commit may be docs-only or have missed a push trigger. Never rerun the old commit.
+    const check = (await workflows(run.repo, sha)).find((workflow) => workflow.id === run.workflowId);
+    if (check?.dispatch && !(await latest(run.repo, check.id, sha, 'main'))) {
+      const key = run.repo + ':missing:' + check.id + ':' + sha;
+      if (await reserve(state, key)) await dispatch(run.repo, check.id, 'main');
+    }
+    return;
+  }
+  const key = run.repo + ':diagnose:' + run.id + ':' + sha;
+  if (state.attempted[key]) return;
+  const current = await latest(run.repo, run.workflowId, sha, 'main');
+  if (current?.id !== run.id || current.status !== 'completed' || current.conclusion === 'success') return;
+  const kind = await diagnostic(run);
+  if (!(await reserve(state, key))) return;
+  if (kind === 'retry' && (current.run_attempt ?? 1) < 2) {
+    await callGitHub(repoPath(run.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
+    forgetRunJobs(run.id);
+    forgetOrgStatus();
+    log(run.repo + ': retried a transient failure in run ' + run.id);
+    return;
+  }
+  if (isRepairKind(kind)) {
+    await prepare(state, run, kind);
+    return;
+  }
+  log(run.repo + ': no deterministic repair for ' + run.url + '; investigate rather than weaken CI');
+}
+
+async function tick(): Promise<void> {
+  if (quotaLow()) return;
+  const state = await loadState();
+  // Stop interrupted preparations rather than making an unknown duplicate branch or PR.
+  for (const repair of state.repairs) {
+    try {
+      if (repair.phase === 'preparing') await block(state, repair, 'Previous repair preparation was interrupted.');
+      if (repair.phase === 'verifying') await verify(state, repair);
+      if (repair.phase === 'merged' && Date.now() - (repair.mergedAt ?? 0) < 60 * minute)
+        await ensureMainChecks(state, repair);
+    } catch (error) {
+      log(repair.repo + ': ' + String(error));
+    }
+  }
+  const status = await fetchOrgStatus();
+  if (!status.ok) return;
+  for (const run of recoveryCandidates(status.runs, Date.now())) {
+    if (quotaLow()) break;
+    try {
+      await recover(state, run);
+    } catch (error) {
+      log(run.repo + ': ' + String(error));
+    }
+  }
+}
+
+type Loop = { started: boolean; busy: boolean };
+const loop = ((globalThis as Record<symbol, Loop | undefined>)[Symbol.for('local-ci.self-heal')] ??= {
+  started: false,
+  busy: false,
+});
+
+/** One production controller for all current and future organisation repositories. */
+export function startSelfHealing(): void {
+  if (loop.started || process.env.CI_SELF_HEAL === 'off') return;
+  loop.started = true;
+  const run = async () => {
+    if (loop.busy) return;
+    loop.busy = true;
+    try {
+      await tick();
+    } catch (error) {
+      log(String(error));
+    } finally {
+      loop.busy = false;
+    }
+  };
+  setTimeout(() => {
+    void run();
+    setInterval(() => void run(), 5 * minute).unref();
+  }, minute).unref();
+}
