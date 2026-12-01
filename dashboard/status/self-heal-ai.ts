@@ -113,7 +113,7 @@ export async function askForPatch(
   const raw = await new Promise<string>((resolve, reject) => {
     const child = spawn(
       command,
-      ['-p', '--model', 'sonnet', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence', '--max-turns', '1', '--output-format', 'text'],
+      ['-p', '--model', 'sonnet', '--tools', '', '--strict-mcp-config', '--restricted', '--setting-sources', '', '--no-session-persistence', '--max-turns', '1', '--output-format', 'text'],
       { cwd, env: { ...env, CLAUDE_CODE_SKIP_PROMPT_HISTORY: '1' }, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] },
     );
     let output = '';
