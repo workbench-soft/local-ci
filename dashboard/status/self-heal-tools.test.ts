@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { classifyFailure } from './self-heal-policy.ts';
 import { packageRoots, rustManifests, shellFormats, shellRepairPath } from './self-heal-tools.ts';
 
-test('shell format recovery mirrors each repository's pinned indentation and tracked paths', () => {
+test('shell format recovery mirrors repository-specific indentation and tracked paths', () => {
   const tracked = [
     'install.sh',
     'runner/install.sh',
