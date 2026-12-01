@@ -4,6 +4,8 @@ import {
   checkWorkflow,
   classifyFailure,
   recoveryCandidates,
+  followupAllowed,
+  verificationRetryAllowed,
   releaseCandidates,
   safeReleaseFailure,
   repairablePath,
@@ -116,4 +118,20 @@ test('release retry requires failure before any irreversible publication', () =>
     null,
   );
   assert.deepEqual(releaseCandidates([], Date.now()), []);
+});
+
+test('verification follow-up is limited to the recorded base and head and at most three deterministic passes', () => {
+  const base = 'a'.repeat(40);
+  const head = 'b'.repeat(40);
+  const repair = { base, head, kind: 'oxfmt' };
+  assert.equal(followupAllowed(repair, base, head, 'ruff-format'), true);
+  assert.equal(followupAllowed({ ...repair, passes: 2 }, base, head, 'ktlint'), true);
+  assert.equal(followupAllowed({ ...repair, passes: 3 }, base, head, 'oxfmt'), false);
+  assert.equal(followupAllowed({ ...repair, kind: 'ai' }, base, head, 'oxfmt'), false);
+  assert.equal(followupAllowed(repair, head, head, 'oxfmt'), false);
+  assert.equal(followupAllowed(repair, base, base, 'oxfmt'), false);
+  assert.equal(followupAllowed(repair, base, head, 'investigate'), false);
+  assert.equal(verificationRetryAllowed('failure', 1, 'retry'), true);
+  assert.equal(verificationRetryAllowed('failure', 2, 'retry'), false);
+  assert.equal(verificationRetryAllowed('cancelled', 1, 'retry'), false);
 });

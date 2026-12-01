@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { aiContext, aiPath, askForPatch } from './self-heal-ai.ts';
-import { repairablePath, type RepairKind } from './self-heal-policy.ts';
+import { repairablePath, repairBranch, type RepairKind } from './self-heal-policy.ts';
 
 const exec = promisify(execFile);
 const timeout = 15 * 60_000;
@@ -97,16 +97,19 @@ async function format(kind: RepairKind, options: Options): Promise<void> {
   await mise(['run', 'format']);
 }
 
-/** Run only on a clean scratch checkout of the current trusted main, never on a PR or the owner's worktree. */
+/** Check out only current main or the controller's recorded repair branch, never arbitrary PRs or the owner's worktree. */
 export async function formatRevision(
   org: string,
   repo: string,
   sha: string,
   kind: RepairKind | 'ai',
   diagnostic = '',
+  base?: string,
 ): Promise<FileEdit[]> {
   if (!/^[\w.-]+$/.test(org) || !/^[\w.-]+$/.test(repo) || !/^[a-f0-9]{40}$/.test(sha))
     throw new Error('Invalid repair target');
+  if (base && kind === 'ai') throw new Error('AI cannot modify a verification branch');
+  const ref = base ? repairBranch(base) : 'main';
   const root = await mkdtemp(join(tmpdir(), 'local-ci-heal-'));
   const dir = join(root, 'repo');
   const env = cleanEnvironment();
@@ -122,7 +125,7 @@ export async function formatRevision(
         'clone',
         '--depth=1',
         '--branch',
-        'main',
+        ref,
         '--no-tags',
         '--no-checkout',
         'https://github.com/' + org + '/' + repo + '.git',
@@ -142,7 +145,8 @@ export async function formatRevision(
     await command('git', ['config', 'core.autocrlf', 'false'], work);
     await command('git', ['config', 'core.longpaths', 'true'], work);
     await command('git', ['config', 'core.hooksPath', join(root, 'no-hooks')], work);
-    if ((await command('git', ['rev-parse', 'HEAD'], work)).trim() !== sha) throw new Error('Main moved before repair');
+    if ((await command('git', ['rev-parse', 'HEAD'], work)).trim() !== sha)
+      throw new Error('Repair revision moved before checkout');
     await command('git', ['checkout', '--detach', sha], work);
     if (kind === 'ai') {
       const tracked = (await command('git', ['ls-files', '-z'], work)).split('\0').filter(Boolean);
