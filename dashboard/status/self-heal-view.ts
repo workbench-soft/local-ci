@@ -21,7 +21,7 @@ export type HealingEvent = {
   kind: 'retry' | 'dispatch' | 'attention';
   detail: string;
 };
-export type Coverage = { repo: string; at: number; checks: string[]; missingDispatch: string[] };
+export type Coverage = { repo: string; at: number; checks: string[]; missingDispatch: string[]; unavailable?: boolean };
 export type HealingSnapshot = {
   enabled: boolean;
   heartbeat: number | null;
@@ -83,4 +83,15 @@ export function coverageOf(repo: string, at: number, workflows: { name: string; 
     checks: workflows.map((workflow) => workflow.name).sort(),
     missingDispatch: workflows.filter((workflow) => !workflow.dispatch).map((workflow) => workflow.name).sort(),
   };
+}
+
+/** A current active repair suppresses its original failure, not unrelated failures. */
+export function recoveryOwnsRun(
+  snapshot: HealingSnapshot,
+  run: { repo: string; headSha?: string; branch: string },
+  now: number,
+): boolean {
+  return run.branch === 'main' && activeHealing(snapshot, now).some(
+    (repair) => repair.repo === run.repo && repair.base === run.headSha,
+  );
 }
