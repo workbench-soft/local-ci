@@ -29,6 +29,7 @@ type Repair = {
   phase: 'preparing' | 'verifying' | 'blocked' | 'merged';
   mergedSha?: string;
   mergedAt?: number;
+  mergeAttempted?: boolean;
   depth: number;
   kind?: Parameters<typeof formatRevision>[3];
   sourceWorkflow?: number;
@@ -282,6 +283,9 @@ async function verify(state: State, repair: Repair): Promise<void> {
   }
   // Check again immediately before the conditional merge. GitHub also enforces any branch rules.
   if ((await mainSha(repair.repo)) !== repair.base) return;
+  if (repair.mergeAttempted) return block(state, repair, 'A previous merge attempt was interrupted.');
+  repair.mergeAttempted = true;
+  await save(state);
   const response = await callGitHub(
     base + '/pulls/' + repair.pr + '/merge',
     'PUT',
@@ -307,10 +311,10 @@ async function ensureMainChecks(state: State, repair: Repair): Promise<void> {
   if ((await mainSha(repair.repo)) !== repair.mergedSha) return;
   for (const workflow of repair.checks) {
     if (!workflow.dispatch || repair.mainDispatched.includes(workflow.id)) continue;
-    if (await latest(repair.repo, workflow.id, repair.mergedSha, 'main')) continue;
+    const existing = await latest(repair.repo, workflow.id, repair.mergedSha, 'main');
     repair.mainDispatched.push(workflow.id);
     await save(state);
-    await dispatch(repair.repo, workflow.id, 'main');
+    if (!existing) await dispatch(repair.repo, workflow.id, 'main');
   }
 }
 
