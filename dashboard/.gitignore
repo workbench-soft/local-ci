@@ -10,3 +10,5 @@ cancel-reasons.jsonl
 cloud-usage.json
 run-history.json
 run-history.json.tmp
+self-heal-state.json
+self-heal-state.json.tmp
