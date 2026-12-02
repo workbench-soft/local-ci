@@ -637,13 +637,15 @@ async function notifyAttention(state: State, runs: WorkflowRun[]): Promise<void>
   const now = Date.now();
   const candidates = [...recoveryCandidates(runs, now), ...releaseCandidates(runs, now)];
   const pending = attentionFor(state.events ?? [], state.notices ?? [], state.repairs, candidates, now);
-  for (const event of pending.slice(0, 3)) {
-    if (quotaLow()) break;
+  let delivered = 0;
+  for (const event of pending) {
+    if (quotaLow() || delivered >= 3) break;
     const run = candidates.find((item) => item.repo === event.repo && item.id === event.runId);
     if (!run || (await mainSha(run.repo)) !== event.sha) continue;
     const actual = await latest(run.repo, run.workflowId, event.sha, 'main');
     if (actual?.id !== run.id || actual.status !== 'completed' || !['failure', 'timed_out', 'startup_failure'].includes(actual.conclusion ?? '')) continue;
     const repository = await read<{ private: boolean; has_issues: boolean }>(repoPath(run.repo));
+    delivered++;
     const notice: RecoveryNotice = { repo: run.repo, runId: run.id, sha: event.sha, at: now, status: 'reserved' };
     state.notices = [...(state.notices ?? []), notice];
     if (!repository.private || !repository.has_issues) {
