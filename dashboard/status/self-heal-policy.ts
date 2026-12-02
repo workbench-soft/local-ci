@@ -140,6 +140,8 @@ export function releaseCandidates<T extends Candidate>(runs: T[], now: number): 
       )
     )
       continue;
+    const target = run.workflow.match(/ ([a-f0-9]{40})$/i)?.[1];
+    if (target && target.toLowerCase() !== run.headSha) continue;
     const key = run.repo + ':' + run.workflowId;
     const old = latest.get(key);
     if (!old || run.createdAt > old.createdAt || (run.createdAt === old.createdAt && run.id > old.id))
