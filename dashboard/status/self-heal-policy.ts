@@ -135,7 +135,7 @@ export function releaseCandidates<T extends Candidate>(runs: T[], now: number): 
   for (const run of runs) {
     if (run.branch !== 'main' || !/^[a-f0-9]{40}$/.test(run.headSha ?? '')) continue;
     if (
-      !/^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|site)(?: [a-f0-9]{40})?$/i.test(
+      !/^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|deploy site|deploy|site)(?: [a-f0-9]{40})?$/i.test(
         run.workflow,
       )
     )
