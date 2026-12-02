@@ -321,6 +321,11 @@ async function verificationDiagnostic(repo: string, run: Run) {
 
 async function recoverVerification(state: State, repair: Repair, run: Run): Promise<void> {
   const head = repair.head!;
+  if (!repair.requirements?.length && repair.sourceRun && repair.sourceWorkflow) {
+    repair.requirements = failedRequirements(repair.sourceWorkflow, await validationJobs(repair.repo, repair.sourceRun));
+    await save(state);
+  }
+  if (!repair.requirements?.length) return block(state, repair, 'Original failed validation evidence is unavailable; review manually.');
   const diagnostic = await verificationDiagnostic(repair.repo, run);
   const additional = failedRequirements(run.workflow_id, await validationJobs(repair.repo, run.id, run.run_attempt));
   if (!additional.length) return block(state, repair, 'Failed verification job could not be identified.');
@@ -441,6 +446,8 @@ async function verify(state: State, repair: Repair): Promise<void> {
     return block(state, repair, 'Original failed validation evidence is unavailable; review manually.');
   const evidence = (repair.evidenceDispatch ??= {});
   let aiValidated = false;
+  if (repair.requirements.some((item) => !repair.checks.some((workflow) => workflow.id === item.workflow)))
+    return block(state, repair, 'An originally failing workflow is no longer registered.');
   for (const workflow of repair.checks) {
     const requirements = repair.requirements.filter((item) => item.workflow === workflow.id);
     if (!requirements.length && !(repair.kind === 'ai' && workflow.id === repair.sourceWorkflow)) continue;
