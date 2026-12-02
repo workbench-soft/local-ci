@@ -135,3 +135,12 @@ test('verification follow-up is limited to the recorded base and head and at mos
   assert.equal(verificationRetryAllowed('failure', 2, 'retry'), false);
   assert.equal(verificationRetryAllowed('cancelled', 1, 'retry'), false);
 });
+
+test('deployment recovery recognizes site pipelines but not a different target revision or store scheduler', () => {
+  const now = Date.now();
+  const run = { id: 1, repo: 'app', workflow: 'Deploy site ' + sha, workflowId: 1, branch: 'main', headSha: sha, event: 'workflow_run', status: 'completed', conclusion: 'failure', createdAt: new Date(now).toISOString() };
+  assert.deepEqual(releaseCandidates([run], now), [run]);
+  assert.deepEqual(releaseCandidates([{ ...run, workflow: 'Deploy' }], now).length, 1);
+  assert.deepEqual(releaseCandidates([{ ...run, workflow: 'Deploy site ' + other }], now), []);
+  assert.deepEqual(releaseCandidates([{ ...run, workflow: 'Store release' }], now), []);
+});
