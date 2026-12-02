@@ -1,0 +1,31 @@
+name: Temporary recovery evidence verification
+on:
+  push:
+    branches: [fix/self-heal-validation-evidence]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: dashboard
+    steps:
+      - run: git config --global core.autocrlf false
+        working-directory: ${{ runner.temp }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          cache: false
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Format changed files and print patch
+        run: |
+          mise x -- pnpm exec oxfmt status/self-heal*.ts
+          git diff --no-color -- status/self-heal*.ts
+      - run: mise x -- pnpm lint
+      - run: mise x -- pnpm typecheck
+      - run: mise x -- pnpm test
