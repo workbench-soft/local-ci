@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, lstat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { aiContext, aiPath, askForPatch } from './self-heal-ai.ts';
+import { aiContext, aiPath, askForPatch, syntheticAiProbe } from './self-heal-ai.ts';
 import { repairablePath, repairBranch, type RepairKind } from './self-heal-policy.ts';
 import { packageRoots, rustManifests, shellFormats, shellRepairPath } from './self-heal-tools.ts';
 
@@ -226,5 +226,15 @@ export async function formatRevision(
     return edits;
   } finally {
     await rm(root, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+  }
+}
+
+
+export async function probeAiRepair(): Promise<boolean> {
+  const dir = await mkdtemp(join(tmpdir(), 'local-ci-ai-probe-'));
+  try {
+    return await syntheticAiProbe(dir, cleanEnvironment());
+  } finally {
+    await rm(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
   }
 }
