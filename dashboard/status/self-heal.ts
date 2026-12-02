@@ -662,7 +662,14 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
     }
   }
   const latestRun = await latest(run.repo, run.workflowId, sha, 'main', true);
-  if ((await mainSha(run.repo)) !== sha || latestRun?.id !== run.id || latestRun.status !== 'completed' || latestRun.conclusion !== current.conclusion || latestRun.run_attempt !== current.run_attempt) return;
+  if (
+    (await mainSha(run.repo)) !== sha ||
+    latestRun?.id !== run.id ||
+    latestRun.status !== 'completed' ||
+    latestRun.conclusion !== current.conclusion ||
+    latestRun.run_attempt !== current.run_attempt
+  )
+    return;
   if (!(await reserve(state, key))) return;
   await callGitHub(
     repoPath(run.repo) + '/actions/runs/' + run.id + (fullRetry ? '/rerun' : '/rerun-failed-jobs'),
@@ -676,7 +683,9 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
     'retry',
     fullRetry
       ? 'Rebuilt a release with a missing cache; original inputs preserved.'
-      : playRetry ? 'Retried an interrupted Play bundle media upload before edit commit.' : 'Retried a release failure before publication.',
+      : playRetry
+        ? 'Retried an interrupted Play bundle media upload before edit commit.'
+        : 'Retried a release failure before publication.',
   );
   log(run.repo + ': retried a release that failed before publication, run ' + run.id);
 }

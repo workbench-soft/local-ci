@@ -239,7 +239,6 @@ export function rebuildMissingReleaseCache(event: string, jobs: ReleaseJob[], lo
   );
 }
 
-
 /** Retry only a proven interrupted media upload in an uncommitted Play edit, never a commit request. */
 export function retryPlayMediaUpload(event: string, jobs: ReleaseJob[], log: string): boolean {
   if (event !== 'workflow_dispatch') return false;
@@ -247,12 +246,22 @@ export function retryPlayMediaUpload(event: string, jobs: ReleaseJob[], log: str
   if (failed.length !== 1 || failed[0].name !== 'publish') return false;
   const step = failed[0].steps?.find((item) => item.conclusion === 'failure' || item.conclusion === 'timed_out');
   if (step?.name !== 'Send the bundle to Google Play' || step.conclusion !== 'failure') return false;
-  if (jobs.some((job) => job.steps?.some((item) =>
-    /publish|deploy|upload|submit|send|git tag|tag the commit|create release/i.test(item.name) &&
-    item.conclusion !== 'skipped' && item !== step,
-  ))) return false;
+  if (
+    jobs.some((job) =>
+      job.steps?.some(
+        (item) =>
+          /publish|deploy|upload|submit|send|git tag|tag the commit|create release/i.test(item.name) &&
+          item.conclusion !== 'skipped' &&
+          item !== step,
+      ),
+    )
+  )
+    return false;
   const uploads = log.match(/^Uploading [^\r\n]+\.aab\s*$/gm) ?? [];
   if (uploads.length !== 1 || !/Validating tracks:/i.test(log)) return false;
-  if (/\b(?:committing|committed|updating|updated) (?:the )?(?:edit|track|changes)|release successfully/i.test(log)) return false;
-  return /^##\[error\]request to https:\/\/androidpublisher\.googleapis\.com\/upload\/androidpublisher\/v3\/applications\/[\w.]+\/edits\/\d+\/bundles\?uploadType=media failed, reason: (?:socket hang up|read ECONNRESET|connect ETIMEDOUT)\s*$/m.test(log);
+  if (/\b(?:committing|committed|updating|updated) (?:the )?(?:edit|track|changes)|release successfully/i.test(log))
+    return false;
+  return /^##\[error\]request to https:\/\/androidpublisher\.googleapis\.com\/upload\/androidpublisher\/v3\/applications\/[\w.]+\/edits\/\d+\/bundles\?uploadType=media failed, reason: (?:socket hang up|read ECONNRESET|connect ETIMEDOUT)\s*$/m.test(
+    log,
+  );
 }
