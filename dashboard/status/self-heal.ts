@@ -27,7 +27,7 @@ import {
 } from './self-heal-policy.ts';
 
 type Workflow = { id: number; name: string; path: string; state: string; dispatch: boolean };
-type Run = CheckResult & { id: number; run_attempt?: number; html_url: string };
+type Run = CheckResult & { id: number; workflow_id: number; run_attempt?: number; html_url: string };
 type Repair = {
   repo: string;
   base: string;
@@ -322,6 +322,10 @@ async function verificationDiagnostic(repo: string, run: Run) {
 async function recoverVerification(state: State, repair: Repair, run: Run): Promise<void> {
   const head = repair.head!;
   const diagnostic = await verificationDiagnostic(repair.repo, run);
+  const additional = failedRequirements(run.workflow_id, await validationJobs(repair.repo, run.id, run.run_attempt));
+  if (!additional.length) return block(state, repair, 'Failed verification job could not be identified.');
+  repair.requirements = mergeRequirements(repair.requirements ?? [], additional);
+  await save(state);
   if (verificationRetryAllowed(run.conclusion, run.run_attempt ?? 1, diagnostic.kind)) {
     const key = repair.repo + ':verify-retry:' + run.id + ':' + head;
     if (!(await reserve(state, key))) {
@@ -370,6 +374,7 @@ async function advanceRepair(state: State, repair: Repair, next: string): Promis
   repair.head = next;
   repair.pendingHead = undefined;
   repair.dispatched = [];
+  repair.evidenceDispatch = {};
   await save(state);
   forgetOrgStatus();
 }
@@ -427,21 +432,38 @@ async function verify(state: State, repair: Repair): Promise<void> {
     }
   }
   if (!verifiedChecks(runs, head, repair.branch)) return;
-  if (repair.kind === 'ai') {
-    const source = runs[repair.checks.findIndex((workflow) => workflow.id === repair.sourceWorkflow)];
-    if (!source) return block(state, repair, 'Missing source validation run.');
-    const jobs = await read<{ jobs: { steps?: { name: string; conclusion: string | null }[] }[] }>(
-      base + '/actions/runs/' + source.id + '/jobs?per_page=100',
-    );
-    if (
-      !jobs.jobs.some((job) =>
-        job.steps?.some(
-          (step) => step.conclusion === 'success' && /test|typecheck|build|compile|assemble|export/i.test(step.name),
-        ),
-      )
-    )
-      return block(state, repair, 'AI repair did not run a substantive test or build step.');
+  // Migrate in-flight repairs from older releases using their original failing run.
+  if (!repair.requirements?.length && repair.sourceRun && repair.sourceWorkflow) {
+    repair.requirements = failedRequirements(repair.sourceWorkflow, await validationJobs(repair.repo, repair.sourceRun));
+    await save(state);
   }
+  if (!repair.requirements?.length)
+    return block(state, repair, 'Original failed validation evidence is unavailable; review manually.');
+  const evidence = (repair.evidenceDispatch ??= {});
+  let aiValidated = false;
+  for (const workflow of repair.checks) {
+    const requirements = repair.requirements.filter((item) => item.workflow === workflow.id);
+    if (!requirements.length && !(repair.kind === 'ai' && workflow.id === repair.sourceWorkflow)) continue;
+    const run = runs[repair.checks.indexOf(workflow)]!;
+    const jobs = await validationJobs(repair.repo, run.id);
+    const missing = missingValidation(requirements, jobs);
+    if (repair.kind === 'ai' && workflow.id === repair.sourceWorkflow) aiValidated = substantiveValidation(jobs);
+    if (repair.kind === 'ai' && workflow.id === repair.sourceWorkflow && !aiValidated)
+      missing.push('substantive test or build');
+    if (!missing.length) continue;
+    const requested = evidence[String(workflow.id)];
+    if (!requested && workflow.dispatch) {
+      evidence[String(workflow.id)] = { run: run.id, at: Date.now() };
+      await save(state);
+      await dispatch(repair.repo, workflow.id, repair.branch);
+      log(repair.repo + ': dispatched ' + workflow.name + ' because original validation jobs were skipped');
+      return;
+    }
+    if (requested && requested.run === run.id && Date.now() - requested.at < 15 * minute) return;
+    return block(state, repair, 'Validation did not execute the originally failing jobs or steps: ' + missing.join(', '));
+  }
+  if (repair.kind === 'ai' && !aiValidated)
+    return block(state, repair, 'AI repair did not run a substantive test or build step.');
   // Check again immediately before the conditional merge. GitHub also enforces any branch rules.
   if ((await mainSha(repair.repo)) !== repair.base) return;
   if (repair.mergeAttempted) return block(state, repair, 'A previous merge attempt was interrupted.');
