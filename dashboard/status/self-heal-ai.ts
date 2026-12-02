@@ -175,11 +175,19 @@ export async function askForPatch(
   return applyAiProposal(raw, sources);
 }
 
-
 /** Exercise the actual model/patch parser with public synthetic text only; no repository data. */
 export async function syntheticAiProbe(cwd: string, env: NodeJS.ProcessEnv): Promise<boolean> {
   const path = 'src/increment.ts';
   const source = { path, text: 'export function increment(value: number): number {\n  return String(value + 1);\n}\n' };
-  const patches = await askForPatch([source], [path + ':2:3 TS2322: Type string is not assignable to type number. Return the incremented numeric value.'], cwd, env);
-  return patches.length === 1 && patches[0].path === path && patches[0].text === 'export function increment(value: number): number {\n  return value + 1;\n}\n';
+  const patches = await askForPatch(
+    [source],
+    [path + ':2:3 TS2322: Type string is not assignable to type number. Return the incremented numeric value.'],
+    cwd,
+    env,
+  );
+  return (
+    patches.length === 1 &&
+    patches[0].path === path &&
+    patches[0].text === 'export function increment(value: number): number {\n  return value + 1;\n}\n'
+  );
 }

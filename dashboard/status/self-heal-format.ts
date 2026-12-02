@@ -229,7 +229,6 @@ export async function formatRevision(
   }
 }
 
-
 export async function probeAiRepair(): Promise<boolean> {
   const dir = await mkdtemp(join(tmpdir(), 'local-ci-ai-probe-'));
   try {

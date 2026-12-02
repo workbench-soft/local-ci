@@ -630,7 +630,6 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
   log(run.repo + ': retried a release that failed before publication, run ' + run.id);
 }
 
-
 /** Open a private-repo issue once per exhausted current run. Never publish private CI state to a public repository. */
 async function notifyAttention(state: State, runs: WorkflowRun[]): Promise<void> {
   if (process.env.CI_HEAL_NOTICES === 'off') return;
@@ -643,7 +642,12 @@ async function notifyAttention(state: State, runs: WorkflowRun[]): Promise<void>
     const run = candidates.find((item) => item.repo === event.repo && item.id === event.runId);
     if (!run || (await mainSha(run.repo)) !== event.sha) continue;
     const actual = await latest(run.repo, run.workflowId, event.sha, 'main');
-    if (actual?.id !== run.id || actual.status !== 'completed' || !['failure', 'timed_out', 'startup_failure'].includes(actual.conclusion ?? '')) continue;
+    if (
+      actual?.id !== run.id ||
+      actual.status !== 'completed' ||
+      !['failure', 'timed_out', 'startup_failure'].includes(actual.conclusion ?? '')
+    )
+      continue;
     const repository = await read<{ private: boolean; has_issues: boolean }>(repoPath(run.repo));
     delivered++;
     const notice: RecoveryNotice = { repo: run.repo, runId: run.id, sha: event.sha, at: now, status: 'reserved' };
@@ -656,7 +660,10 @@ async function notifyAttention(state: State, runs: WorkflowRun[]): Promise<void>
     // Persist before the POST. A lost response must not create duplicate issues on restart.
     await save(state);
     try {
-      const issue = await post<{ number: number }>(repoPath(run.repo) + '/issues', noticeIssue(orgName, event, process.env.CI_HEAL_NOTIFY_LOGIN));
+      const issue = await post<{ number: number }>(
+        repoPath(run.repo) + '/issues',
+        noticeIssue(orgName, event, process.env.CI_HEAL_NOTIFY_LOGIN),
+      );
       notice.issue = issue.number;
       notice.status = 'created';
       await save(state);
@@ -739,7 +746,11 @@ async function tick(): Promise<void> {
       await recover(state, run);
     } catch (error) {
       log(run.repo + ': ' + String(error));
-      if (!(state.events ?? []).some((event) => event.repo === run.repo && event.runId === run.id && event.kind === 'attention'))
+      if (
+        !(state.events ?? []).some(
+          (event) => event.repo === run.repo && event.runId === run.id && event.kind === 'attention',
+        )
+      )
         await record(state, run, 'attention', 'Automatic recovery failed. See the LocalCI log.');
     }
   }

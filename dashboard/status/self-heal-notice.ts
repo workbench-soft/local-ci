@@ -26,7 +26,10 @@ export function attentionFor(
       /^[a-f0-9]{40}$/.test(event.sha) &&
       runs.some((run) => run.repo === event.repo && run.id === event.runId && run.headSha === event.sha) &&
       !notices.some((notice) => notice.repo === event.repo && notice.runId === event.runId) &&
-      !repairs.some((repair) => repair.repo === event.repo && repair.base === event.sha && ['preparing', 'verifying'].includes(repair.phase)),
+      !repairs.some(
+        (repair) =>
+          repair.repo === event.repo && repair.base === event.sha && ['preparing', 'verifying'].includes(repair.phase),
+      ),
   );
 }
 
