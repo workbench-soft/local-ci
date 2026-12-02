@@ -28,6 +28,7 @@ import {
   verificationRetryAllowed,
   recoveryCandidates,
   releaseCandidates,
+  rebuildMissingReleaseCache,
   safeReleaseFailure,
   repairBranch,
   verifiedChecks,
@@ -35,7 +36,7 @@ import {
 } from './self-heal-policy.ts';
 
 type Workflow = { id: number; name: string; path: string; state: string; dispatch: boolean };
-type Run = CheckResult & { id: number; workflow_id: number; run_attempt?: number; html_url: string };
+type Run = CheckResult & { id: number; workflow_id: number; run_attempt?: number; html_url: string; event?: string };
 type Repair = {
   repo: string;
   base: string;
@@ -142,11 +143,11 @@ async function workflows(repo: string, sha: string): Promise<Workflow[]> {
   return checks;
 }
 
-async function latest(repo: string, workflow: number, sha: string, branch: string): Promise<Run | undefined> {
+async function latest(repo: string, workflow: number, sha: string, branch: string, release = false): Promise<Run | undefined> {
   const path = repoPath(repo) + '/actions/workflows/' + workflow + '/runs';
   const query = '?head_sha=' + sha + '&branch=' + encodeURIComponent(branch) + '&per_page=10';
   const runs = (await read<{ workflow_runs: Run[] }>(path + query)).workflow_runs;
-  return runs.find((run) => run.head_sha === sha && run.head_branch === branch);
+  return runs.find((run) => run.head_sha === sha && run.head_branch === branch && !(release && run.event === 'workflow_run' && run.conclusion === 'skipped'));
 }
 
 async function dispatch(repo: string, workflow: number, ref: string): Promise<void> {
@@ -403,16 +404,26 @@ async function verify(state: State, repair: Repair): Promise<void> {
   let head = repair.head;
   if (!head || !repair.pr) return block(state, repair, 'Missing recorded repair PR or revision.');
   if (Date.now() - repair.created > 12 * 60 * minute) return block(state, repair, 'Verification exceeded 12 hours.');
+  const pr = await read<{
+    state: string;
+    merged?: boolean;
+    merge_commit_sha?: string;
+    head: { sha: string; ref: string; repo: { full_name: string } };
+    base: { ref: string };
+  }>(base + '/pulls/' + repair.pr);
+  if (repair.mergeAttempted && pr.merged && pr.head.sha === head && pr.head.ref === repair.branch && pr.base.ref === 'main' && pr.head.repo.full_name === orgName + '/' + repair.repo && /^[a-f0-9]{40}$/.test(pr.merge_commit_sha ?? '')) {
+    repair.phase = 'merged';
+    repair.mergedSha = pr.merge_commit_sha;
+    repair.mergedAt = Date.now();
+    await save(state);
+    forgetOrgStatus();
+    return;
+  }
   if ((await mainSha(repair.repo)) !== repair.base) {
     await block(state, repair, 'Main changed; do not merge a repair verified against an older base.');
     await callGitHub(base + '/pulls/' + repair.pr, 'PATCH', {}, { state: 'closed' });
     return;
   }
-  const pr = await read<{
-    state: string;
-    head: { sha: string; ref: string; repo: { full_name: string } };
-    base: { ref: string };
-  }>(base + '/pulls/' + repair.pr);
   if (repair.pendingHead) {
     if (
       pr.head.sha !== repair.pendingHead ||
@@ -572,7 +583,7 @@ async function recover(state: State, run: WorkflowRun): Promise<void> {
 async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
   const sha = await mainSha(run.repo);
   if (sha !== run.headSha) return;
-  const current = await latest(run.repo, run.workflowId, sha, 'main');
+  const current = await latest(run.repo, run.workflowId, sha, 'main', true);
   if (current?.id !== run.id || current.status !== 'completed' || current.conclusion === 'success') return;
   if ((current.run_attempt ?? 1) >= 2) {
     if (await reserve(state, run.repo + ':release-exhausted:' + run.id))
@@ -585,6 +596,7 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
     repoPath(run.repo) + '/actions/runs/' + run.id + '/jobs?per_page=100',
   );
   const safe = safeReleaseFailure(data.jobs);
+  let fullRetry = false;
   if (!safe) {
     if (await reserve(state, key))
       await record(state, run, 'attention', 'Release cannot be safely retried automatically.');
@@ -615,18 +627,25 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
     }
     if (!verifiedChecks(results, sha, 'main')) return;
   } else {
-    const { kind } = await diagnostic(run);
-    if (kind !== 'retry') {
+    const { kind, text } = await diagnostic(run);
+    fullRetry = rebuildMissingReleaseCache(run.event, data.jobs, text);
+    if (fullRetry) {
+      const checks = (await workflows(run.repo, sha)).filter((workflow) => /^(checks|lint)$/i.test(workflow.name));
+      const results = await Promise.all(checks.map((check) => latest(run.repo, check.id, sha, 'main')));
+      if (!verifiedChecks(results, sha, 'main')) return;
+    }
+    if (!fullRetry && kind !== 'retry') {
       if (await reserve(state, key))
         await record(state, run, 'attention', 'Release failure is not a recognized transient error.');
       return;
     }
   }
+  if ((await mainSha(run.repo)) !== sha || (await latest(run.repo, run.workflowId, sha, 'main', true))?.id !== run.id) return;
   if (!(await reserve(state, key))) return;
-  await callGitHub(repoPath(run.repo) + '/actions/runs/' + run.id + '/rerun-failed-jobs', 'POST');
+  await callGitHub(repoPath(run.repo) + '/actions/runs/' + run.id + (fullRetry ? '/rerun' : '/rerun-failed-jobs'), 'POST');
   forgetRunJobs(run.id);
   forgetOrgStatus();
-  await record(state, run, 'retry', 'Retried a release failure before publication.');
+  await record(state, run, 'retry', fullRetry ? 'Rebuilt a release with a missing cache; original inputs preserved.' : 'Retried a release failure before publication.');
   log(run.repo + ': retried a release that failed before publication, run ' + run.id);
 }
 
