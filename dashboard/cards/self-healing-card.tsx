@@ -34,6 +34,9 @@ export function SelfHealingCard({ snapshot, now }: { snapshot: HealingSnapshot; 
       </div>
       {snapshot.error && <p className="banner danger small">{snapshot.error}</p>}
       <p className="muted small">
+        AI probe: {!snapshot.aiEnabled ? 'disabled' : snapshot.aiProbe?.status === 'passed' ? 'passed' : snapshot.aiProbe?.status === 'failed' ? 'failed — check local Claude authentication and version' : 'not confirmed'} · Exhaustion issues: {snapshot.noticesEnabled ? 'enabled for private repositories' : 'disabled'}
+      </p>
+      <p className="muted small">
         {active.length} repairing · {repairs.filter((repair) => repair.phase === 'merged').length} merged ·{' '}
         {attention.length} recorded attention events
       </p>
@@ -80,6 +83,11 @@ export function SelfHealingCard({ snapshot, now }: { snapshot: HealingSnapshot; 
                   <span className="muted small">
                     {event.detail} · {age(event.at)}
                   </span>
+                  {event.kind === 'attention' && (snapshot.notices ?? []).filter((notice) => notice.repo === event.repo && notice.runId === event.runId).map((notice) => (
+                    <span className="muted small" key={notice.runId}>
+                      {notice.issue ? <a href={base + notice.repo + '/issues/' + notice.issue} target="_blank" rel="noreferrer">Recovery issue #{notice.issue}</a> : 'Issue delivery not confirmed'}
+                    </span>
+                  ))}
                 </div>
                 <a
                   className="action"
