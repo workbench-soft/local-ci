@@ -11,6 +11,7 @@ import {
   type HealingEvent,
 } from './self-heal-view.ts';
 import { formatRevision, type FileEdit } from './self-heal-format.ts';
+import { failedRequirements, mergeRequirements, missingValidation, substantiveValidation, type ValidationJob, type ValidationRequirement } from './self-heal-validation.ts';
 import {
   checkWorkflow,
   classifyFailure,
@@ -45,6 +46,8 @@ type Repair = {
   kind?: Parameters<typeof formatRevision>[3];
   sourceWorkflow?: number;
   sourceRun?: number;
+  requirements?: ValidationRequirement[];
+  evidenceDispatch?: Record<string, { run: number; at: number }>;
   passes?: number;
   pendingHead?: string;
   reason?: string;
@@ -141,6 +144,20 @@ async function dispatch(repo: string, workflow: number, ref: string): Promise<vo
   forgetOrgStatus();
 }
 
+async function validationJobs(repo: string, run: number, attempt?: number): Promise<ValidationJob[]> {
+  const base = repoPath(repo) + '/actions/runs/' + run;
+  const result: ValidationJob[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const data = await read<{ jobs: ValidationJob[]; total_count: number }>(
+      base + (attempt ? '/attempts/' + attempt : '') + '/jobs?per_page=100&page=' + page,
+    );
+    result.push(...data.jobs);
+    if (result.length >= data.total_count) return result;
+    if (!data.jobs.length) break;
+  }
+  throw new Error('Incomplete validation job evidence');
+}
+
 async function diagnostic(run: WorkflowRun): Promise<{ kind: ReturnType<typeof classifyFailure>; text: string }> {
   const failed = run.jobs.filter((job) => ['failure', 'timed_out', 'startup_failure'].includes(job.conclusion ?? ''));
   let result: ReturnType<typeof classifyFailure> = classifyFailure('', null, run.conclusion);
@@ -217,7 +234,9 @@ async function prepare(
     kind,
     sourceWorkflow: run.workflowId,
     sourceRun: run.id,
+    requirements: await validationJobs(run.repo, run.id).then((jobs) => failedRequirements(run.workflowId, jobs)),
   };
+  if (!repair.requirements?.length) throw new Error('Original failed validation job could not be identified');
   state.repairs.push(repair);
   await save(state);
   try {
