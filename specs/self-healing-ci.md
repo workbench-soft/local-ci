@@ -85,3 +85,25 @@ or blocks the repair, the original failure becomes visible again.
 The controller gradually audits recognized checks in repositories with
 recent runs, two repositories per scan, refreshing each audit after six
 hours. Unavailable audits and missing manual triggers are visible.
+
+## Exhaustion issues and AI health
+
+Once recovery is exhausted on a still-current failed main run, LocalCI
+opens at most one GitHub issue in the affected private repository, where
+issues are enabled. It never posts internal CI details to a public repo.
+Only run and revision identifiers are included, not logs or source.
+Delivery is reserved in the ledger before creating the issue, so an
+interrupted request cannot duplicate it. Unconfirmed delivery is visible
+in the dashboard; the controller does not retry an ambiguous POST.
+CI_HEAL_NOTICES=off disables issue creation. CI_HEAL_NOTIFY_LOGIN optionally
+assigns the issue to an existing GitHub user. GitHub notification delivery
+depends on the user's notification settings and token issue permissions.
+
+A one-time synthetic TypeScript repair probe exercises the actual local
+Claude CLI and patch validator. It uses no application source, secrets,
+repository writes, or workflow dispatches. The result appears in the
+Self-healing CI card. A failed or interrupted probe is not automatically
+repeated and does not stop deterministic recovery. The probe requires the
+installed Claude CLI to support restricted print mode and the dashboard
+account to have an active Claude login. It proves only the model-to-patch
+path, not the complete AI repair and release cycle.

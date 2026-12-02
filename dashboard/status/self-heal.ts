@@ -3,6 +3,7 @@ import { dirname } from 'node:path';
 import { quotaLow } from './github-budget.ts';
 import { callGitHub, fetchOrgStatus, forgetOrgStatus, forgetRunJobs, type WorkflowRun } from './org-status.ts';
 import { orgName } from './settings.ts';
+import { attentionFor, noticeIssue, type AiProbe, type RecoveryNotice } from './self-heal-notice.ts';
 import {
   coverageOf,
   healingStatePath,
@@ -10,7 +11,7 @@ import {
   type Coverage,
   type HealingEvent,
 } from './self-heal-view.ts';
-import { formatRevision, type FileEdit } from './self-heal-format.ts';
+import { formatRevision, probeAiRepair, type FileEdit } from './self-heal-format.ts';
 import {
   failedRequirements,
   mergeRequirements,
@@ -65,6 +66,8 @@ type State = {
   heartbeat?: number;
   events?: HealingEvent[];
   coverage?: Coverage[];
+  notices?: RecoveryNotice[];
+  aiProbe?: AiProbe;
 };
 const minute = 60_000;
 const log = (message: string) => console.log(new Date().toISOString() + ' Self-heal: ' + message);
@@ -627,6 +630,67 @@ async function recoverRelease(state: State, run: WorkflowRun): Promise<void> {
   log(run.repo + ': retried a release that failed before publication, run ' + run.id);
 }
 
+/** Open a private-repo issue once per exhausted current run. Never publish private CI state to a public repository. */
+async function notifyAttention(state: State, runs: WorkflowRun[]): Promise<void> {
+  if (process.env.CI_HEAL_NOTICES === 'off') return;
+  const now = Date.now();
+  const candidates = [...recoveryCandidates(runs, now), ...releaseCandidates(runs, now)];
+  const pending = attentionFor(state.events ?? [], state.notices ?? [], state.repairs, candidates, now);
+  let delivered = 0;
+  for (const event of pending) {
+    if (quotaLow() || delivered >= 3) break;
+    const run = candidates.find((item) => item.repo === event.repo && item.id === event.runId);
+    if (!run || (await mainSha(run.repo)) !== event.sha) continue;
+    const actual = await latest(run.repo, run.workflowId, event.sha, 'main');
+    if (
+      actual?.id !== run.id ||
+      actual.status !== 'completed' ||
+      !['failure', 'timed_out', 'startup_failure'].includes(actual.conclusion ?? '')
+    )
+      continue;
+    const repository = await read<{ private: boolean; has_issues: boolean }>(repoPath(run.repo));
+    delivered++;
+    const notice: RecoveryNotice = { repo: run.repo, runId: run.id, sha: event.sha, at: now, status: 'reserved' };
+    state.notices = [...(state.notices ?? []), notice];
+    if (!repository.private || !repository.has_issues) {
+      notice.status = 'unavailable';
+      await save(state);
+      continue;
+    }
+    // Persist before the POST. A lost response must not create duplicate issues on restart.
+    await save(state);
+    try {
+      const issue = await post<{ number: number }>(
+        repoPath(run.repo) + '/issues',
+        noticeIssue(orgName, event, process.env.CI_HEAL_NOTIFY_LOGIN),
+      );
+      notice.issue = issue.number;
+      notice.status = 'created';
+      await save(state);
+      log(run.repo + ': exhausted recovery issue #' + issue.number);
+    } catch (error) {
+      notice.status = 'unavailable';
+      await save(state);
+      log(run.repo + ': could not confirm recovery issue creation: ' + String(error));
+    }
+  }
+}
+
+async function checkAiOnce(state: State): Promise<void> {
+  if (process.env.CI_HEAL_AI === 'off' || state.aiProbe) return;
+  // Persist before invoking the model; at most one synthetic request for this ledger.
+  state.aiProbe = { at: Date.now(), status: 'running' };
+  await save(state);
+  try {
+    state.aiProbe.status = (await probeAiRepair()) ? 'passed' : 'failed';
+  } catch {
+    state.aiProbe.status = 'failed';
+  }
+  state.aiProbe.at = Date.now();
+  await save(state);
+  log('Synthetic AI repair probe: ' + state.aiProbe.status);
+}
+
 async function tick(): Promise<void> {
   if (quotaLow()) return;
   const state = await loadState();
@@ -682,9 +746,24 @@ async function tick(): Promise<void> {
       await recover(state, run);
     } catch (error) {
       log(run.repo + ': ' + String(error));
-      await record(state, run, 'attention', 'Automatic recovery failed. See the LocalCI log.');
+      if (
+        !(state.events ?? []).some(
+          (event) => event.repo === run.repo && event.runId === run.id && event.kind === 'attention',
+        )
+      )
+        await record(state, run, 'attention', 'Automatic recovery failed. See the LocalCI log.');
     }
   }
+  try {
+    await notifyAttention(state, status.runs);
+  } catch (error) {
+    log('Recovery notification scan: ' + String(error));
+  }
+  if (state.aiProbe?.status === 'running') {
+    state.aiProbe.status = 'failed';
+    await save(state);
+  }
+  await checkAiOnce(state);
   state.heartbeat = Date.now();
   await save(state);
 }

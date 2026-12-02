@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { AiProbe, RecoveryNotice } from './self-heal-notice.ts';
 
 export type HealingPhase = 'preparing' | 'verifying' | 'blocked' | 'merged';
 export type HealingRepair = {
@@ -31,6 +32,10 @@ export type HealingSnapshot = {
   events: HealingEvent[];
   coverage: Coverage[];
   error: string | null;
+  notices?: RecoveryNotice[];
+  aiProbe?: AiProbe;
+  noticesEnabled?: boolean;
+  aiEnabled?: boolean;
 };
 
 export const healingStatePath = () => process.env.CI_HEAL_STATE_FILE || join(process.cwd(), 'self-heal-state.json');
@@ -44,6 +49,9 @@ export async function readHealingSnapshot(file = healingStatePath()): Promise<He
     events: [],
     coverage: [],
     error: null,
+    notices: [],
+    noticesEnabled: process.env.CI_HEAL_NOTICES !== 'off',
+    aiEnabled: process.env.CI_HEAL_AI !== 'off',
   };
   try {
     const data = JSON.parse(await readFile(file, 'utf8')) as Partial<HealingSnapshot>;
@@ -54,6 +62,8 @@ export async function readHealingSnapshot(file = healingStatePath()): Promise<He
       repairs: data.repairs,
       events: Array.isArray(data.events) ? data.events : [],
       coverage: Array.isArray(data.coverage) ? data.coverage : [],
+      notices: Array.isArray(data.notices) ? data.notices : [],
+      aiProbe: data.aiProbe,
     };
   } catch (error) {
     return (error as NodeJS.ErrnoException).code === 'ENOENT'
