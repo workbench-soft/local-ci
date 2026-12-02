@@ -6,6 +6,7 @@ import { countSteps, type StepCount, typicalDuration } from './progress.ts';
 import { type ApiRelease, type Release, releasesRepo, toRelease } from './releases.ts';
 import { noteAnswer, quotaLow } from './github-budget.ts';
 import { orgName } from './settings.ts';
+import { checkWorkflow, releaseWorkflow } from './self-heal-policy.ts';
 
 export type OrgRunner = {
   id: number;
@@ -270,7 +271,8 @@ async function listLatestRuns(): Promise<WorkflowRun[]> {
  * A busy repo queues newer runs on top of the one that builds, so the latest 5 alone hide it.
  */
 export function pickRuns<
-  T extends Pick<ApiRun, 'status'> & Partial<Pick<ApiRun, 'head_sha' | 'workflow_id' | 'head_branch' | 'event'>>,
+  T extends Pick<ApiRun, 'status'> &
+    Partial<Pick<ApiRun, 'head_sha' | 'workflow_id' | 'head_branch' | 'event' | 'name' | 'conclusion'>>,
 >(runs: T[]): T[] {
   const key = (run: T) =>
     run.workflow_id && run.head_branch && run.event
@@ -280,13 +282,24 @@ export function pickRuns<
   const activeShas = new Set(active.map((run) => run.head_sha).filter(Boolean));
   const activeKeys = new Set(active.map(key).filter(Boolean));
   const newest = new Map<string, T>();
+  const recovery = new Map<number, T>();
   for (const run of runs) {
+    if (
+      run.head_branch === 'main' &&
+      run.workflow_id &&
+      run.name &&
+      (checkWorkflow(run.name) || releaseWorkflow(run.name)) &&
+      !(run.event === 'workflow_run' && run.conclusion === 'skipped')
+    ) {
+      if (!recovery.has(run.workflow_id)) recovery.set(run.workflow_id, run);
+    }
     const group = key(run);
     if (group && activeKeys.has(group) && !newest.has(group)) newest.set(group, run);
   }
   return runs.filter(
     (run, index) =>
       index < runsPerRepo ||
+      (run.workflow_id && recovery.get(run.workflow_id) === run) ||
       activeStatuses.has(run.status) ||
       (run.head_sha && activeShas.has(run.head_sha)) ||
       (key(run) && newest.get(key(run)!) === run),

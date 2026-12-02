@@ -129,17 +129,20 @@ export function recoveryCandidates<T extends Candidate>(runs: T[], now: number):
   );
 }
 
+export function releaseWorkflow(name: string): boolean {
+  return /^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|deploy site|deploy|site)(?: [a-f0-9]{40})?$/i.test(
+    name,
+  );
+}
+
 /** Release recovery is limited to known application pipelines, never the store-wide scheduler. */
 export function releaseCandidates<T extends Candidate>(runs: T[], now: number): T[] {
   const latest = new Map<string, T>();
   for (const run of runs) {
     if (run.branch !== 'main' || !/^[a-f0-9]{40}$/.test(run.headSha ?? '')) continue;
-    if (
-      !/^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|deploy site|deploy|site)(?: [a-f0-9]{40})?$/i.test(
-        run.workflow,
-      )
-    )
-      continue;
+    if (!releaseWorkflow(run.workflow)) continue;
+    // A workflow_run that did nothing must not hide a failed artifact-producing run.
+    if (run.event === 'workflow_run' && run.conclusion === 'skipped') continue;
     const target = run.workflow.match(/ ([a-f0-9]{40})$/i)?.[1];
     if (target && target.toLowerCase() !== run.headSha) continue;
     const key = run.repo + ':' + run.workflowId;
@@ -155,7 +158,7 @@ export function releaseCandidates<T extends Candidate>(runs: T[], now: number): 
   );
 }
 
-type ReleaseJob = { conclusion: string | null; steps?: { name: string; conclusion: string | null }[] };
+type ReleaseJob = { name?: string; conclusion: string | null; steps?: { name: string; conclusion: string | null }[] };
 
 /** A retry must fail before any possibly irreversible step, with explicit pre-publication evidence. */
 export function safeReleaseFailure(jobs: ReleaseJob[]): 'gate' | 'infrastructure' | null {
@@ -180,7 +183,7 @@ export function safeReleaseFailure(jobs: ReleaseJob[]): 'gate' | 'infrastructure
   return null;
 }
 
-/** A second deterministic repair is allowed only on our exact recorded branch, with bounded passes. */
+/** A deterministic follow-up is allowed only on our exact recorded branch, with bounded passes. */
 export function followupAllowed(
   repair: { kind?: string; passes?: number; base: string; head?: string },
   currentMain: string,
@@ -188,7 +191,7 @@ export function followupAllowed(
   kind: Recovery,
 ): kind is RepairKind {
   return (
-    repair.kind !== 'ai' &&
+    (repair.kind !== 'ai' || ['oxfmt', 'ruff-format', 'markdownlint', 'rustfmt', 'ktlint', 'shfmt'].includes(kind)) &&
     (repair.passes ?? 1) < 3 &&
     repair.base === currentMain &&
     repair.head === currentHead &&
@@ -198,4 +201,40 @@ export function followupAllowed(
 
 export function verificationRetryAllowed(conclusion: string | null, attempt: number, kind: Recovery): boolean {
   return ['failure', 'timed_out', 'startup_failure'].includes(conclusion ?? '') && attempt === 1 && kind === 'retry';
+}
+
+/** A whole-run retry preserves its original inputs, and is safe only when no publication could have happened. */
+export function rebuildMissingReleaseCache(event: string, jobs: ReleaseJob[], log: string): boolean {
+  if (!['push', 'workflow_dispatch'].includes(event)) return false;
+  if (
+    !/Failed to restore cache entry\. Exiting as fail-on-cache-miss is set\. Input key: release-\d+(?:-(?:apk|aab))?/i.test(
+      log,
+    )
+  )
+    return false;
+  const failures = jobs.filter((job) => ['failure', 'timed_out', 'startup_failure'].includes(job.conclusion ?? ''));
+  if (failures.length !== 1 || failures[0].name !== 'publish') return false;
+  const first = failures[0].steps?.find((step) => step.conclusion === 'failure');
+  if (!first || !/^Run actions\/cache\/restore@/i.test(first.name)) return false;
+  if (jobs.some((job) => !/^(?:build(?: \((?:APK|Play bundle)\))?|publish|affected|due|cancel)$/i.test(job.name ?? '')))
+    return false;
+  if (
+    jobs.some((job) =>
+      job.steps?.some(
+        (step) =>
+          /publish|deploy|upload|submit|send|git tag|tag the commit|create release/i.test(step.name) &&
+          step.conclusion !== 'skipped',
+      ),
+    )
+  )
+    return false;
+  return jobs.some(
+    (job) =>
+      /^build(?: |$)/i.test(job.name ?? '') &&
+      job.conclusion === 'success' &&
+      job.steps?.some(
+        (step) => /^Build the signed (?:APK|Play bundle)$/i.test(step.name) && step.conclusion === 'success',
+      ) &&
+      job.steps.some((step) => /^Run actions\/cache\/save@/i.test(step.name) && step.conclusion === 'success'),
+  );
 }
