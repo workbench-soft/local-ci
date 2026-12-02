@@ -51,7 +51,7 @@ async function format(kind: RepairKind, options: Options): Promise<void> {
   if (!config) throw new Error('No pinned mise tool configuration');
   if (kind === 'ruff-format' || kind === 'ruff-lint') {
     await mise(['install', 'ruff']);
-    await mise(['x', '--', 'ruff', ...(kind === 'ruff-format' ? ['format'] : ['check', '--fix'])]);
+    await mise(['x', '--', 'ruff', ...(kind === 'ruff-format' ? ['format'] : ['check', '--fix', '--no-unsafe-fixes'])]);
     return;
   }
   if (kind === 'markdownlint') {
