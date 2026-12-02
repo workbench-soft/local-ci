@@ -13,7 +13,11 @@ existing dashboard GitHub authentication and repository-pinned tools.
   sweep handles obsolete runs. Release gates dispatch missing exact-SHA
   checks, then retry failed jobs only after checks pass. Transient release
   retries require evidence that the failure preceded publication; upload,
-  deployment and store review failures are not blindly retried.
+  deployment and store review failures are not blindly retried. If a
+  signed build saved its cache but publishing failed to restore it before
+  any publication, one whole-run retry preserves the original inputs and
+  revision. This requires green checks on that exact revision. Skipped
+  workflow-run events do not hide such failures.
 - Recognized formatter and safe lint failures are repaired in a temporary
   checkout of the exact current main revision. The controller uses pinned
   tools, not commands copied from logs. Package installs skip lifecycle
@@ -32,12 +36,13 @@ existing dashboard GitHub authentication and repository-pinned tools.
   are green, the base and head are unchanged, and GitHub accepts the merge.
   The previously failing jobs and steps must actually succeed on the final
   revision, not merely be skipped in an otherwise successful workflow.
-  Missing evidence triggers a single manual validation dispatch if supported;
+  Missing evidence triggers a single automatic validation dispatch if supported;
   incomplete or still-skipped evidence blocks the merge.
   A newly exposed deterministic failure can receive another fix on the same
   PR, up to three total passes; all checks must pass on the latest head.
-  Transient verification failures receive one retry. AI patches do not
-  receive further automatic edits. Interrupted ref updates are reconciled
+  Transient verification failures receive one retry. AI patches may be
+  followed by pinned formatting, but not another AI or lint-fix pass.
+  Interrupted ref updates and confirmed successful merges are reconciled
   against the recorded head; unrelated edits are never overwritten.
 - Normal main checks and releases follow the merge. Missing main checks
   are dispatched after a short grace period.
