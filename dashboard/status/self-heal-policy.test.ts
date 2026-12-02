@@ -8,6 +8,7 @@ import {
   verificationRetryAllowed,
   releaseCandidates,
   rebuildMissingReleaseCache,
+  retryPlayMediaUpload,
   safeReleaseFailure,
   repairablePath,
   repairBranch,
@@ -219,5 +220,45 @@ test('a skipped workflow-run does not conceal an earlier failed release', () => 
   assert.deepEqual(
     releaseCandidates([run, { ...run, id: 2, conclusion: 'success', createdAt: new Date(now).toISOString() }], now),
     [],
+  );
+});
+
+test('only a single interrupted Play media upload in an uncommitted edit can retry', () => {
+  const jobs = [
+    {
+      name: 'android (aab)',
+      conclusion: 'success',
+      steps: [{ name: 'Build the signed bundle', conclusion: 'success' }],
+    },
+    {
+      name: 'publish',
+      conclusion: 'failure',
+      steps: [
+        { name: 'Tag the commit and publish the release', conclusion: 'skipped' },
+        { name: 'Send the bundle to Google Play', conclusion: 'failure' },
+      ],
+    },
+  ];
+  const log =
+    "Validating tracks: 'production'\nUploading dist/app.aab\n##[error]request to https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/com.example.app/edits/123/bundles?uploadType=media failed, reason: socket hang up\n";
+  assert.equal(retryPlayMediaUpload('workflow_dispatch', jobs, log), true);
+  assert.equal(retryPlayMediaUpload('workflow_run', jobs, log), false);
+  assert.equal(
+    retryPlayMediaUpload('workflow_dispatch', jobs, log.replace('bundles?uploadType=media', ':commit')),
+    false,
+  );
+  assert.equal(
+    retryPlayMediaUpload('workflow_dispatch', jobs, log.replace('socket hang up', 'permission denied')),
+    false,
+  );
+  assert.equal(retryPlayMediaUpload('workflow_dispatch', jobs, log + 'Uploading another.aab\n'), false);
+  assert.equal(retryPlayMediaUpload('workflow_dispatch', jobs, log + 'Committing edit\n'), false);
+  assert.equal(
+    retryPlayMediaUpload(
+      'workflow_dispatch',
+      [...jobs, { name: 'other', conclusion: 'success', steps: [{ name: 'Upload to store', conclusion: 'success' }] }],
+      log,
+    ),
+    false,
   );
 });

@@ -13,7 +13,11 @@ existing dashboard GitHub authentication and repository-pinned tools.
   sweep handles obsolete runs. Release gates dispatch missing exact-SHA
   checks, then retry failed jobs only after checks pass. Transient release
   retries require evidence that the failure preceded publication; upload,
-  deployment and store review failures are not blindly retried. If a
+  deployment and store review failures are not blindly retried. A failed
+  single-bundle media upload to an uncommitted Play edit can retry once
+  when the log proves a transport disconnect at that endpoint, no other
+  publication ran, and the exact revision's checks are green. Commit,
+  permission, review and ambiguous upload failures remain excluded. If a
   signed build saved its cache but publishing failed to restore it before
   any publication, one whole-run retry preserves the original inputs and
   revision. This requires green checks on that exact revision. Skipped
