@@ -130,7 +130,9 @@ export function recoveryCandidates<T extends Candidate>(runs: T[], now: number):
 }
 
 export function releaseWorkflow(name: string): boolean {
-  return /^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|deploy site|deploy|site)(?: [a-f0-9]{40})?$/i.test(name);
+  return /^(?:release(?: apk| play bundle| publish)?|(?:shuttrix|desktop|webos) release|deploy web|deploy site|deploy|site)(?: [a-f0-9]{40})?$/i.test(
+    name,
+  );
 }
 
 /** Release recovery is limited to known application pipelines, never the store-wide scheduler. */
@@ -201,22 +203,38 @@ export function verificationRetryAllowed(conclusion: string | null, attempt: num
   return ['failure', 'timed_out', 'startup_failure'].includes(conclusion ?? '') && attempt === 1 && kind === 'retry';
 }
 
-
 /** A whole-run retry preserves its original inputs, and is safe only when no publication could have happened. */
 export function rebuildMissingReleaseCache(event: string, jobs: ReleaseJob[], log: string): boolean {
   if (!['push', 'workflow_dispatch'].includes(event)) return false;
-  if (!/Failed to restore cache entry\. Exiting as fail-on-cache-miss is set\. Input key: release-\d+(?:-(?:apk|aab))?/i.test(log)) return false;
+  if (
+    !/Failed to restore cache entry\. Exiting as fail-on-cache-miss is set\. Input key: release-\d+(?:-(?:apk|aab))?/i.test(
+      log,
+    )
+  )
+    return false;
   const failures = jobs.filter((job) => ['failure', 'timed_out', 'startup_failure'].includes(job.conclusion ?? ''));
   if (failures.length !== 1 || failures[0].name !== 'publish') return false;
   const first = failures[0].steps?.find((step) => step.conclusion === 'failure');
   if (!first || !/^Run actions\/cache\/restore@/i.test(first.name)) return false;
-  if (jobs.some((job) => !/^(?:build(?: \((?:APK|Play bundle)\))?|publish|affected|due|cancel)$/i.test(job.name ?? ''))) return false;
-  if (jobs.some((job) => job.steps?.some((step) =>
-    /publish|deploy|upload|submit|send|git tag|tag the commit|create release/i.test(step.name) && step.conclusion !== 'skipped'
-  ))) return false;
-  return jobs.some((job) =>
-    /^build(?: |$)/i.test(job.name ?? '') && job.conclusion === 'success' &&
-    job.steps?.some((step) => /^Build the signed (?:APK|Play bundle)$/i.test(step.name) && step.conclusion === 'success') &&
-    job.steps.some((step) => /^Run actions\/cache\/save@/i.test(step.name) && step.conclusion === 'success'),
+  if (jobs.some((job) => !/^(?:build(?: \((?:APK|Play bundle)\))?|publish|affected|due|cancel)$/i.test(job.name ?? '')))
+    return false;
+  if (
+    jobs.some((job) =>
+      job.steps?.some(
+        (step) =>
+          /publish|deploy|upload|submit|send|git tag|tag the commit|create release/i.test(step.name) &&
+          step.conclusion !== 'skipped',
+      ),
+    )
+  )
+    return false;
+  return jobs.some(
+    (job) =>
+      /^build(?: |$)/i.test(job.name ?? '') &&
+      job.conclusion === 'success' &&
+      job.steps?.some(
+        (step) => /^Build the signed (?:APK|Play bundle)$/i.test(step.name) && step.conclusion === 'success',
+      ) &&
+      job.steps.some((step) => /^Run actions\/cache\/save@/i.test(step.name) && step.conclusion === 'success'),
   );
 }

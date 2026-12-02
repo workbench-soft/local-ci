@@ -158,29 +158,66 @@ test('deployment recovery recognizes site pipelines but not a different target r
   assert.deepEqual(releaseCandidates([{ ...run, workflow: 'Store release' }], now), []);
 });
 
-
 test('missing release cache rebuilds only an original build with no publication attempted', () => {
   const jobs = [
-    { name: 'build (Play bundle)', conclusion: 'success', steps: [
-      { name: 'Build the signed Play bundle', conclusion: 'success' },
-      { name: 'Run actions/cache/save@abc', conclusion: 'success' },
-    ] },
-    { name: 'publish', conclusion: 'failure', steps: [
-      { name: 'Run actions/cache/restore@abc', conclusion: 'failure' },
-      { name: 'Send the bundle to Google Play', conclusion: 'skipped' },
-    ] },
+    {
+      name: 'build (Play bundle)',
+      conclusion: 'success',
+      steps: [
+        { name: 'Build the signed Play bundle', conclusion: 'success' },
+        { name: 'Run actions/cache/save@abc', conclusion: 'success' },
+      ],
+    },
+    {
+      name: 'publish',
+      conclusion: 'failure',
+      steps: [
+        { name: 'Run actions/cache/restore@abc', conclusion: 'failure' },
+        { name: 'Send the bundle to Google Play', conclusion: 'skipped' },
+      ],
+    },
   ];
   const log = 'Failed to restore cache entry. Exiting as fail-on-cache-miss is set. Input key: release-123-aab';
   assert.equal(rebuildMissingReleaseCache('workflow_dispatch', jobs, log), true);
   assert.equal(rebuildMissingReleaseCache('workflow_run', jobs, log), false);
   assert.equal(rebuildMissingReleaseCache('workflow_dispatch', jobs, 'cache unavailable'), false);
-  assert.equal(rebuildMissingReleaseCache('workflow_dispatch', [{ ...jobs[0], conclusion: 'skipped' }, jobs[1]], log), false);
-  assert.equal(rebuildMissingReleaseCache('workflow_dispatch', [jobs[0], { ...jobs[1], steps: [...jobs[1].steps, { name: 'Upload to store', conclusion: 'success' }] }], log), false);
+  assert.equal(
+    rebuildMissingReleaseCache('workflow_dispatch', [{ ...jobs[0], conclusion: 'skipped' }, jobs[1]], log),
+    false,
+  );
+  assert.equal(
+    rebuildMissingReleaseCache(
+      'workflow_dispatch',
+      [jobs[0], { ...jobs[1], steps: [...jobs[1].steps, { name: 'Upload to store', conclusion: 'success' }] }],
+      log,
+    ),
+    false,
+  );
 });
 
 test('a skipped workflow-run does not conceal an earlier failed release', () => {
   const now = Date.now();
-  const run = { id: 1, repo: 'app', workflow: 'Release', workflowId: 1, branch: 'main', headSha: sha, event: 'workflow_dispatch', status: 'completed', conclusion: 'failure', createdAt: new Date(now - 1000).toISOString() };
-  assert.deepEqual(releaseCandidates([run, { ...run, id: 2, event: 'workflow_run', conclusion: 'skipped', createdAt: new Date(now).toISOString() }], now), [run]);
-  assert.deepEqual(releaseCandidates([run, { ...run, id: 2, conclusion: 'success', createdAt: new Date(now).toISOString() }], now), []);
+  const run = {
+    id: 1,
+    repo: 'app',
+    workflow: 'Release',
+    workflowId: 1,
+    branch: 'main',
+    headSha: sha,
+    event: 'workflow_dispatch',
+    status: 'completed',
+    conclusion: 'failure',
+    createdAt: new Date(now - 1000).toISOString(),
+  };
+  assert.deepEqual(
+    releaseCandidates(
+      [run, { ...run, id: 2, event: 'workflow_run', conclusion: 'skipped', createdAt: new Date(now).toISOString() }],
+      now,
+    ),
+    [run],
+  );
+  assert.deepEqual(
+    releaseCandidates([run, { ...run, id: 2, conclusion: 'success', createdAt: new Date(now).toISOString() }], now),
+    [],
+  );
 });

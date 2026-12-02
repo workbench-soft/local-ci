@@ -349,10 +349,13 @@ test('all pages of public releases are read, not only the first hundred', async 
   assert.equal(result.ok && result.releasesError, null);
 });
 
-
 test('recovery keeps the most recent main validation and real release even behind unrelated PR runs', async () => {
   const { pickRuns } = await freshModule();
-  const unrelated = Array.from({ length: 6 }, (_, i) => ({ ...apiRun(40 - i), workflow_id: 99, head_branch: 'feature' }));
+  const unrelated = Array.from({ length: 6 }, (_, i) => ({
+    ...apiRun(40 - i),
+    workflow_id: 99,
+    head_branch: 'feature',
+  }));
   const skipped = { ...apiRun(30), name: 'Release', workflow_id: 2, event: 'workflow_run', conclusion: 'skipped' };
   const checks = { ...apiRun(29), name: 'Checks', workflow_id: 1, conclusion: 'failure' };
   const release = { ...apiRun(28), name: 'Release', workflow_id: 2, event: 'workflow_dispatch', conclusion: 'failure' };

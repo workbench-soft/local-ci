@@ -271,7 +271,8 @@ async function listLatestRuns(): Promise<WorkflowRun[]> {
  * A busy repo queues newer runs on top of the one that builds, so the latest 5 alone hide it.
  */
 export function pickRuns<
-  T extends Pick<ApiRun, 'status'> & Partial<Pick<ApiRun, 'head_sha' | 'workflow_id' | 'head_branch' | 'event' | 'name' | 'conclusion'>>,
+  T extends Pick<ApiRun, 'status'> &
+    Partial<Pick<ApiRun, 'head_sha' | 'workflow_id' | 'head_branch' | 'event' | 'name' | 'conclusion'>>,
 >(runs: T[]): T[] {
   const key = (run: T) =>
     run.workflow_id && run.head_branch && run.event
@@ -283,7 +284,13 @@ export function pickRuns<
   const newest = new Map<string, T>();
   const recovery = new Map<number, T>();
   for (const run of runs) {
-    if (run.head_branch === 'main' && run.workflow_id && run.name && (checkWorkflow(run.name) || releaseWorkflow(run.name)) && !(run.event === 'workflow_run' && run.conclusion === 'skipped')) {
+    if (
+      run.head_branch === 'main' &&
+      run.workflow_id &&
+      run.name &&
+      (checkWorkflow(run.name) || releaseWorkflow(run.name)) &&
+      !(run.event === 'workflow_run' && run.conclusion === 'skipped')
+    ) {
       if (!recovery.has(run.workflow_id)) recovery.set(run.workflow_id, run);
     }
     const group = key(run);
