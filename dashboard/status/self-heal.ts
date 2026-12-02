@@ -11,7 +11,14 @@ import {
   type HealingEvent,
 } from './self-heal-view.ts';
 import { formatRevision, type FileEdit } from './self-heal-format.ts';
-import { failedRequirements, mergeRequirements, missingValidation, substantiveValidation, type ValidationJob, type ValidationRequirement } from './self-heal-validation.ts';
+import {
+  failedRequirements,
+  mergeRequirements,
+  missingValidation,
+  substantiveValidation,
+  type ValidationJob,
+  type ValidationRequirement,
+} from './self-heal-validation.ts';
 import {
   checkWorkflow,
   classifyFailure,
@@ -322,10 +329,14 @@ async function verificationDiagnostic(repo: string, run: Run) {
 async function recoverVerification(state: State, repair: Repair, run: Run): Promise<void> {
   const head = repair.head!;
   if (!repair.requirements?.length && repair.sourceRun && repair.sourceWorkflow) {
-    repair.requirements = failedRequirements(repair.sourceWorkflow, await validationJobs(repair.repo, repair.sourceRun));
+    repair.requirements = failedRequirements(
+      repair.sourceWorkflow,
+      await validationJobs(repair.repo, repair.sourceRun),
+    );
     await save(state);
   }
-  if (!repair.requirements?.length) return block(state, repair, 'Original failed validation evidence is unavailable; review manually.');
+  if (!repair.requirements?.length)
+    return block(state, repair, 'Original failed validation evidence is unavailable; review manually.');
   const diagnostic = await verificationDiagnostic(repair.repo, run);
   const additional = failedRequirements(run.workflow_id, await validationJobs(repair.repo, run.id, run.run_attempt));
   if (!additional.length) return block(state, repair, 'Failed verification job could not be identified.');
@@ -439,7 +450,10 @@ async function verify(state: State, repair: Repair): Promise<void> {
   if (!verifiedChecks(runs, head, repair.branch)) return;
   // Migrate in-flight repairs from older releases using their original failing run.
   if (!repair.requirements?.length && repair.sourceRun && repair.sourceWorkflow) {
-    repair.requirements = failedRequirements(repair.sourceWorkflow, await validationJobs(repair.repo, repair.sourceRun));
+    repair.requirements = failedRequirements(
+      repair.sourceWorkflow,
+      await validationJobs(repair.repo, repair.sourceRun),
+    );
     await save(state);
   }
   if (!repair.requirements?.length)
@@ -467,7 +481,11 @@ async function verify(state: State, repair: Repair): Promise<void> {
       return;
     }
     if (requested && requested.run === run.id && Date.now() - requested.at < 15 * minute) return;
-    return block(state, repair, 'Validation did not execute the originally failing jobs or steps: ' + missing.join(', '));
+    return block(
+      state,
+      repair,
+      'Validation did not execute the originally failing jobs or steps: ' + missing.join(', '),
+    );
   }
   if (repair.kind === 'ai' && !aiValidated)
     return block(state, repair, 'AI repair did not run a substantive test or build step.');

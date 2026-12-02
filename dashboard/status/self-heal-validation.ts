@@ -9,11 +9,13 @@ export type ValidationRequirement = { workflow: number; job: string; steps: stri
 const failed = (conclusion: string | null) => ['failure', 'timed_out', 'startup_failure'].includes(conclusion ?? '');
 
 export function failedRequirements(workflow: number, jobs: ValidationJob[]): ValidationRequirement[] {
-  return jobs.filter((job) => failed(job.conclusion)).map((job) => ({
-    workflow,
-    job: job.name,
-    steps: [...new Set((job.steps ?? []).filter((step) => failed(step.conclusion)).map((step) => step.name))],
-  }));
+  return jobs
+    .filter((job) => failed(job.conclusion))
+    .map((job) => ({
+      workflow,
+      job: job.name,
+      steps: [...new Set((job.steps ?? []).filter((step) => failed(step.conclusion)).map((step) => step.name))],
+    }));
 }
 
 export function mergeRequirements(
@@ -34,18 +36,26 @@ export function missingValidation(requirements: ValidationRequirement[], jobs: V
     const matches = jobs.filter((job) => job.name === requirement.job);
     if (!matches.length || matches.some((job) => job.conclusion !== 'success')) return [requirement.job];
     return requirement.steps
-      .filter((step) => matches.some((job) => !job.steps?.some((candidate) => candidate.name === step && candidate.conclusion === 'success')))
+      .filter((step) =>
+        matches.some(
+          (job) => !job.steps?.some((candidate) => candidate.name === step && candidate.conclusion === 'success'),
+        ),
+      )
       .map((step) => requirement.job + ' / ' + step);
   });
 }
 
 export function substantiveValidation(jobs: ValidationJob[]): boolean {
   return jobs.some(
-    (job) => job.conclusion === 'success' && job.steps?.some(
-      (step) =>
-        step.conclusion === 'success' &&
-        /\b(?:tests?|typecheck|type-check|build|compile|assemble|export|vitest|pytest|tsc)\b/i.test(step.name) &&
-        !/\b(?:setup|set up|install|restore|download|upload|cache|checkout|post run|prepare|configure|show|collect)\b/i.test(step.name),
-    ),
+    (job) =>
+      job.conclusion === 'success' &&
+      job.steps?.some(
+        (step) =>
+          step.conclusion === 'success' &&
+          /\b(?:tests?|typecheck|type-check|build|compile|assemble|export|vitest|pytest|tsc)\b/i.test(step.name) &&
+          !/\b(?:setup|set up|install|restore|download|upload|cache|checkout|post run|prepare|configure|show|collect)\b/i.test(
+            step.name,
+          ),
+      ),
   );
 }
