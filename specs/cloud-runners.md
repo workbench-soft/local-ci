@@ -183,6 +183,9 @@ The VM launch of 2026-11-04 ran from a chat session and stopped with it. Sydney 
   `~/actions-runner/hooks/clean-work.sh` and sets
   `ACTIONS_RUNNER_HOOK_JOB_STARTED` in each runner's `.env`, on registered
   runners too. A runner restarts for it only once its job ends.
+- **Chromium** with the disk free, the same Checks stopped on "Host system is
+  missing dependencies to run browsers". `runner/oracle.sh` now installs the
+  libraries Playwright's Chromium needs, since jobs run without sudo.
 - **Test** `dashboard/status/clean-work-sh.test.ts` runs the hook on a temp
   runner folder on Linux.
 - **Docs** `README.md`, `docs/features.md`, `AGENTS.md`, `CHANGELOG.md`.
