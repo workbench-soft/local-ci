@@ -218,6 +218,8 @@ runs-on: ${{ fromJSON(vars.CI_HEAVY_RUNNER || '["self-hosted","heavy"]') }}
   through the `oci` CLI. It retries until Sydney has a free host, then runs
   `./runner/oracle.sh ubuntu@<vm address>` on it. Heavy
   and Windows jobs skip it, since Android and Windows don't build on ARM.
+  Its job start hook, `runner/clean-work.sh`, removes old checkouts and logs,
+  and empties the download caches under 25 GB free.
 - **GitHub** the org gets 2000 free minutes a month, Windows counted twice
   and macOS 10 times. The page reads every repo from the billing API, adds
   the jobs running on GitHub now, and stops 300 minutes short, at 1700.

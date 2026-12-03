@@ -25,10 +25,27 @@ if [ -z "$sha" ]; then
 	exit 1
 fi
 
-# The VM gets the arguments in order: org, token, version, sha, count.
-ssh "$host" bash -s -- "$org" "$token" "$version" "$sha" "$count" <<'REMOTE'
+# The job start hook that keeps the disk free, sent as base64 so it rides in one argument.
+hook=$(base64 -w0 <"$(dirname "$0")/clean-work.sh")
+
+# The VM gets the arguments in order: org, token, version, sha, count, hook.
+ssh "$host" bash -s -- "$org" "$token" "$version" "$sha" "$count" "$hook" <<'REMOTE'
 set -euo pipefail
-org="$1" token="$2" version="$3" sha="$4" count="$5"
+org="$1" token="$2" version="$3" sha="$4" count="$5" hook="$6"
+mkdir -p "$HOME/actions-runner/hooks"
+echo "$hook" | base64 -d >"$HOME/actions-runner/hooks/clean-work.sh"
+chmod +x "$HOME/actions-runner/hooks/clean-work.sh"
+# Each runner reads the hook from its .env at start, so a runner that lacks the line restarts.
+use_hook() {
+	local dir="$1" line="ACTIONS_RUNNER_HOOK_JOB_STARTED=$HOME/actions-runner/hooks/clean-work.sh"
+	grep -qxF "$line" "$dir/.env" 2>/dev/null && return 0
+	sed -i "/^ACTIONS_RUNNER_HOOK_JOB_STARTED=/d" "$dir/.env" 2>/dev/null || true
+	echo "$line" >>"$dir/.env"
+	[ -f "$dir/.service" ] || return 0
+	# A stop kills the running job, so the restart waits until the runner is idle.
+	while pgrep -f "$dir/bin/Runner.Worker" >/dev/null; do sleep 10; done
+	(cd "$dir" && sudo ./svc.sh stop >/dev/null && sudo ./svc.sh start >/dev/null)
+}
 archive="actions-runner-linux-arm64-$version.tar.gz"
 # A fresh VM runs its first updates through cloud-init and holds the apt lock.
 sudo cloud-init status --wait >/dev/null || true
@@ -43,12 +60,14 @@ for n in $(seq 1 "$count"); do
 	dir="$HOME/actions-runner/$org-$n"
 	if [ -f "$dir/.runner" ]; then
 		echo "oracle-$n is registered already"
+		use_hook "$dir"
 		continue
 	fi
 	mkdir -p "$dir"
 	tar -xzf "$HOME/$archive" -C "$dir"
 	(cd "$dir" && ./config.sh --unattended --replace --url "https://github.com/$org" --token "$token" \
 		--name "oracle-$n" --labels oracle,cloud --work _work)
+	use_hook "$dir"
 	(cd "$dir" && sudo ./svc.sh install "$USER" && sudo ./svc.sh start)
 done
 echo "Oracle runners ready: $count"
