@@ -186,6 +186,9 @@ The VM launch of 2026-11-04 ran from a chat session and stopped with it. Sydney 
 - **Chromium** with the disk free, the same Checks stopped on "Host system is
   missing dependencies to run browsers". `runner/oracle.sh` now installs the
   libraries Playwright's Chromium needs, since jobs run without sudo.
+- **No restart** `runner/oracle.sh` sets `NEEDRESTART_SUSPEND=1`: on
+  2026-12-04 needrestart restarted the runner services after its apt install
+  and killed a running Checks job.
 - **Test** `dashboard/status/clean-work-sh.test.ts` runs the hook on a temp
   runner folder on Linux.
 - **Docs** `README.md`, `docs/features.md`, `AGENTS.md`, `CHANGELOG.md`.

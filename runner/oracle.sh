@@ -47,13 +47,18 @@ use_hook() {
 	(cd "$dir" && sudo ./svc.sh stop >/dev/null && sudo ./svc.sh start >/dev/null)
 }
 archive="actions-runner-linux-arm64-$version.tar.gz"
+# needrestart restarts the services of upgraded libraries after an install, the runners too, which
+# killed a running job on 2026-12-04. Suspended, it only lists them.
+export NEEDRESTART_SUSPEND=1
 # A fresh VM runs its first updates through cloud-init and holds the apt lock.
 sudo cloud-init status --wait >/dev/null || true
 sudo apt-get -o DPkg::Lock::Timeout=600 update -qq
 sudo apt-get -o DPkg::Lock::Timeout=600 install -y -qq git gh curl jq unzip zip build-essential pkg-config libssl-dev >/dev/null
 # The libraries Playwright's Chromium needs: on 2026-12-04 the Checks of chatgpt-auto-continue stopped on
 # "Host system is missing dependencies to run browsers". Jobs run without sudo, so the VM gets them here.
-sudo apt-get -o DPkg::Lock::Timeout=600 install -y -qq libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 \n	libcairo2 libcups2t64 libdbus-1-3 libdrm2 libgbm1 libglib2.0-0t64 libnspr4 libnss3 libpango-1.0-0 libxcomposite1 \n	libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 fonts-liberation >/dev/null
+sudo apt-get -o DPkg::Lock::Timeout=600 install -y -qq libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 \
+	libcairo2 libcups2t64 libdbus-1-3 libdrm2 libgbm1 libglib2.0-0t64 libnspr4 libnss3 libpango-1.0-0 libxcomposite1 \
+	libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 fonts-liberation >/dev/null
 cd "$HOME"
 if [ ! -f "$archive" ]; then
 	curl -fsSL -o "$archive" "https://github.com/actions/runner/releases/download/v$version/$archive"
