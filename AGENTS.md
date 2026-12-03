@@ -13,4 +13,5 @@ On Windows, `git config --global core.symlinks true` MUST run before the clone. 
 
 - **Keep in step** a change to the work root, `RUNNER_WORK_ROOT`, the org, the runner folders, the task names or the folders a runner keeps in its work folder MUST update both clean scripts in the same PR.
 - **New leftovers** a new place where jobs leave big files, such as a cache or a build output outside the checkout, MUST get its clean rule in `runner/clean-work.ps1` or a reason in `specs/ci-runner.md` why it stays.
+- **Oracle** `runner/clean-work.sh` cleans the Oracle runners, and `runner/oracle.sh` installs it. A change to their folders or caches MUST update it, and `dashboard/status/clean-work-sh.test.ts` MUST pass on Linux.
 - **Test** `dashboard/status/clean-sync.test.ts` MUST pass. A new setting the clean scripts share with `runner/install.ps1` SHOULD get its check there.

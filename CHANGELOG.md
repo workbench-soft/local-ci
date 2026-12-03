@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The Oracle runners keep their disk free** each Oracle runner now runs `runner/clean-work.sh` before a job. It removes checkouts unused for 3 days and runner logs older than 2 days, and under 25 GB free keeps only the current checkout and empties the download caches. On 2026-12-04 old checkouts and logs filled the 96 GB disk, and Checks failed with "No space left on device". The VM setup also installs the libraries Playwright's Chromium needs.
+
 - **Android builds find ccache** the runners pin the C++ compiler cache in their own mise config. Native builds no longer resolve the cache launcher to another shim and stop.
 
 - **This PC starts the nightly Play bundles** the status page server starts the `bundles` job of the workspace `Store release` every 15 minutes, from 19:00 to 08:59 Sydney time, and logs each tick in `dashboard.log`. The GitHub cron fired once on the night of 2026-11-29, hours late, and 14 apps got no Play bundle. `PLAY_TICK=off` stops it.

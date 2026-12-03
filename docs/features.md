@@ -143,6 +143,9 @@ free minutes last, then on this PC. The PC stays free for work.
 - **Oracle setup** `./runner/oracle.sh ubuntu@<vm address>` installs 2
   runners with the `oracle` label on the VM over SSH. The PC asks GitHub for
   the registration token.
+- **Oracle disk** before each job `runner/clean-work.sh` removes the runner's
+  checkouts unused for 3 days and `_diag` logs older than 2 days. Under 25 GB
+  free it keeps only the current checkout and empties the download caches.
 - **Limits** the router runs only while the PC is on, and the variables keep
   their last value. A job that needs the phone, the emulator, files or a login
   on this PC keeps its fixed labels. The GitHub billing API lags by hours, so
