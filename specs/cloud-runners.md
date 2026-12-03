@@ -163,3 +163,26 @@ The VM launch of 2026-11-04 ran from a chat session and stopped with it. Sydney 
   self-hosted runner, and take the lane as it is in the cloud.
 - **Test** `cloud-route.test.ts` checks the new PC fallback.
 - **Docs** `README.md`, `docs/features.md`, `CHANGELOG.md`.
+
+## 2026-12-04 The Oracle runners keep their disk free
+
+- **Why** the 96 GB disk of the `ci-runner` VM filled on 2026-12-04: 59 GB
+  of old checkouts in the two `_work` folders and 4 GB of `_diag` logs. The
+  Checks of chatgpt-auto-continue failed in mise and Playwright with "No
+  space left on device". The Oracle runners had no clean hook, unlike the
+  Windows runners.
+- **Hook** `runner/clean-work.sh`, the Linux twin of `runner/clean-work.ps1`,
+  runs as the job started hook of each Oracle runner. It removes a repo
+  folder of its own `_work` unused for `RUNNER_CLEAN_DAYS` days, 3 by
+  default, and `_diag` logs older than 2 days.
+- **Low disk** under `RUNNER_CLEAN_MIN_FREE_GB` free, 25 by default, it keeps
+  only the current checkout, empties the mise and npm download caches,
+  prunes the pnpm store and the uv cache, and drops `setup-*` tools unused
+  for a day. The installs jobs run from stay.
+- **Install** `runner/oracle.sh` copies the hook to
+  `~/actions-runner/hooks/clean-work.sh` and sets
+  `ACTIONS_RUNNER_HOOK_JOB_STARTED` in each runner's `.env`, on registered
+  runners too. A runner restarts for it only once its job ends.
+- **Test** `dashboard/status/clean-work-sh.test.ts` runs the hook on a temp
+  runner folder on Linux.
+- **Docs** `README.md`, `docs/features.md`, `AGENTS.md`, `CHANGELOG.md`.
