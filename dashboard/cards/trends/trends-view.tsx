@@ -105,7 +105,11 @@ export function TrendsView({
             { mark: 'line-p90', label: 'Slowest tenth (p90)' },
           ]}
         />
-        <SpreadLines days={trends.days} pick={(day) => day.build} />
+        <SpreadLines
+          days={trends.days}
+          pick={(day) => day.build}
+          label="Median and slowest tenth of daily build times. Values are in the daily data table."
+        />
       </section>
       <section className="card wide">
         <h2>Wait for a runner</h2>
@@ -116,7 +120,11 @@ export function TrendsView({
             { mark: 'line-p90', label: 'Slowest tenth (p90)' },
           ]}
         />
-        <SpreadLines days={trends.days} pick={(day) => day.wait} />
+        <SpreadLines
+          days={trends.days}
+          pick={(day) => day.wait}
+          label="Median and slowest tenth of daily waits for a runner. Values are in the daily data table."
+        />
       </section>
       <StepTable rows={trends.steps} now={now} />
       <MachineTable rows={trends.machines} />
@@ -124,30 +132,36 @@ export function TrendsView({
       <section className="card wide">
         <details>
           <summary>Each day as a table</summary>
-          <table>
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>Passed</th>
-                <th>Failed</th>
-                <th>Cancelled</th>
-                <th>Median build</th>
-                <th>Median wait</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...trends.days].reverse().map((day) => (
-                <tr key={day.key}>
-                  <td className="nowrap">{dayLabel(day.key)}</td>
-                  <td>{day.success}</td>
-                  <td>{day.failure}</td>
-                  <td>{day.cancelled}</td>
-                  <td className="nowrap">{day.build.median == null ? '' : formatDuration(day.build.median)}</td>
-                  <td className="nowrap">{day.wait.median == null ? '' : formatDuration(day.wait.median)}</td>
+          <div className="table-overflow" role="region" aria-label="Daily run statistics" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Passed</th>
+                  <th>Failed</th>
+                  <th>Cancelled</th>
+                  <th>Median build</th>
+                  <th>Slowest tenth build (p90)</th>
+                  <th>Median wait</th>
+                  <th>Slowest tenth wait (p90)</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {[...trends.days].reverse().map((day) => (
+                  <tr key={day.key}>
+                    <td className="nowrap">{dayLabel(day.key)}</td>
+                    <td>{day.success}</td>
+                    <td>{day.failure}</td>
+                    <td>{day.cancelled}</td>
+                    <td className="nowrap">{day.build.median == null ? '' : formatDuration(day.build.median)}</td>
+                    <td className="nowrap">{day.build.p90 == null ? '' : formatDuration(day.build.p90)}</td>
+                    <td className="nowrap">{day.wait.median == null ? '' : formatDuration(day.wait.median)}</td>
+                    <td className="nowrap">{day.wait.p90 == null ? '' : formatDuration(day.wait.p90)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </details>
       </section>
     </div>

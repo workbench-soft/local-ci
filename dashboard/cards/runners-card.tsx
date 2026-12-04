@@ -69,7 +69,7 @@ export function RunnersCard({
         </p>
       )}
       {machines.length > 0 && (
-        <div className="machine-stats">
+        <div className="machine-stats table-overflow" role="region" aria-label="Machine statistics" tabIndex={0}>
           <h3>Each machine, last 14 days</h3>
           <table>
             <thead>

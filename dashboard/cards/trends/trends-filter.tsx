@@ -23,7 +23,12 @@ export function TrendsFilter({ repos, repo, days }: { repos: string[]; repo: str
       </label>
       <nav className="chips" aria-label="Period">
         {periods.map((period) => (
-          <Link key={period} className="chip" href={href(repo, period)} aria-pressed={period === days}>
+          <Link
+            key={period}
+            className="chip"
+            href={href(repo, period)}
+            aria-current={period === days ? 'page' : undefined}
+          >
             {period} days
           </Link>
         ))}

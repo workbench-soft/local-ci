@@ -10,3 +10,7 @@ docs/features.md merge=union
 docs/user-flows.md merge=union
 specs/*.md merge=union
 .githooks/* text eol=lf
+# Preserve the immutable release archive and its proof bytes on Windows.
+dashboard/vendor/*.tgz binary
+dashboard/vendor/*.tgz.manifest.json -text
+dashboard/vendor/*.tgz.sha256 -text

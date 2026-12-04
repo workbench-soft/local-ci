@@ -27,7 +27,7 @@ jobs:
   dashboard:
     # The installers and the page are for Windows, so the checks run on Windows.
     runs-on: windows-latest
-    # The job takes under 1 minute. A hung step would hold the runner and the release for 6 hours.
+    # Bound the build and browser matrix so a hung step cannot hold the release for hours.
     timeout-minutes: 10
     defaults:
       run:
@@ -43,9 +43,12 @@ jobs:
       - run: mise x -- pnpm format:check
       - run: mise x -- pnpm typecheck
       - run: mise x -- pnpm test
+      - run: mise x -- pnpm a11y:coverage
       - run: mise x -- pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+      - run: mise x -- pnpm exec playwright install chromium
+      - run: mise x -- pnpm a11y:browser
 
   scripts:
     runs-on: windows-latest

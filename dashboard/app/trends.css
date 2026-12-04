@@ -16,16 +16,42 @@
   }
 }
 
+.chart-scroll {
+  overflow-x: auto;
+  background: var(--panel);
+}
+
 .chart {
+  position: relative;
+  container-type: inline-size;
+  min-width: 720px;
+}
+
+.chart > svg {
   display: block;
   width: 100%;
   height: auto;
 }
 
 .chart .axis {
-  fill: var(--muted);
-  font-size: 11px;
+  position: absolute;
+  color: var(--muted);
+  background: var(--panel);
+  font-size: 1.527778cqw;
+  line-height: 1.6;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart .axis-value {
+  left: 0;
+  text-align: right;
+  transform: translateY(-50%);
+}
+
+.chart .axis-day {
+  bottom: 0;
+  transform: translateX(-50%);
 }
 
 .chart .grid-line {

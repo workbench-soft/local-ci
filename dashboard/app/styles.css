@@ -15,6 +15,11 @@ body {
     -apple-system,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  /* Only main scrolls; the outer shell must not become a second scroll box. */
+  overflow: clip;
 }
 
 h1,
@@ -104,11 +109,8 @@ a:hover {
 
 /* The bar at the top: the name, the tabs, the machine pick and the refresh time. */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px);
+  flex: none;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -192,11 +194,21 @@ a:hover {
 }
 
 main {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg);
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--s6) var(--s6) var(--s12);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--s4);
+}
+
+main > * {
+  flex-shrink: 0;
 }
 
 .stack {
@@ -252,12 +264,8 @@ main {
   overflow: hidden;
 }
 
-.verdict::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--tone);
+.verdict {
+  border-left: 4px solid var(--tone);
 }
 
 .verdict.busy {
@@ -758,14 +766,16 @@ a.action:hover {
   text-decoration: none;
 }
 
-.chip[aria-pressed='true'] {
+.chip[aria-pressed='true'],
+.chip[aria-current='page'] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
 }
 
-.chip[aria-pressed='true'] .count {
-  background: color-mix(in srgb, var(--accent-text) 22%, transparent);
+.chip[aria-pressed='true'] .count,
+.chip[aria-current='page'] .count {
+  background: var(--accent);
   color: inherit;
 }
 
@@ -799,7 +809,7 @@ a.action:hover {
   color: var(--machine);
 }
 
-.chip.machine-chip[aria-pressed='true'] {
+.chip.machine-chip[aria-current='page'] {
   background: var(--machine);
   border-color: var(--machine);
   color: var(--panel);
@@ -995,6 +1005,18 @@ a.action:hover {
   overflow: auto;
   margin: 0 calc(-1 * var(--s5));
   padding: 0 var(--s5);
+  background: var(--panel);
+}
+
+.run-cell a,
+.runner .small a,
+.history a {
+  text-decoration: underline;
+}
+
+.table-overflow {
+  overflow: auto;
+  background: var(--panel);
 }
 
 table {
@@ -1055,8 +1077,9 @@ tbody tr:hover {
   color: var(--text);
 }
 
-.arrow {
-  font-size: 9px;
+.icon.arrow {
+  width: 9px;
+  height: 9px;
 }
 
 .runs .result-cell {

@@ -1,0 +1,72 @@
+# Dashboard accessibility regression coverage
+
+## Goal
+
+Give the authored Local CI dashboard an independent, repeatable accessibility
+baseline. Each rendered test suite has an asynchronous `is accessible` test with
+an awaited, no-argument `toBeAccessible()` assertion. Existing Node tests of CI,
+runner, cancellation, release and housekeeping logic remain independent.
+
+## Rendered interface
+
+Browser checks run the production Next build with the dashboard's real CSS and
+server/client components. The existing demo GitHub data supplies controlled busy,
+idle, failed, offline and empty states. Test-only service fixtures must intercept
+external operations and keep cancellation, cloud routing, self-healing and store
+release scheduling disabled. A test cannot act on the real organization or PC.
+
+Cover the Status and Trends tabs, machine and repository filters, live and finished
+runs, error details, runner information, trend controls and housekeeping dialogs.
+Exercise keyboard focus, hover and expanded states in both supported color schemes,
+at desktop and narrow viewport sizes. Close each browser context independently.
+
+Housekeeping checks exercise the real preview action, dismiss its browser-owned
+confirmation and scan the resulting page, then scan an unavailable-inventory
+error. The service fixture rejects every GitHub write. The browser's own native
+confirmation is verified through its dialog API; it has no authored DOM to scan.
+
+Keep the header visible without painting it over the main scrolling area, and
+retain independent scrolling for long lists. Chart axes use readable HTML labels
+over the unchanged data graphics; a narrow screen can scroll the chart and read
+the same values in its data table.
+
+## Readiness and assertions
+
+Wait for a visible application state before scanning. The shared matcher then
+settles DOM changes, fonts, transitions, animations and visible frames. Configure
+reduced motion before navigation, fail timeouts and browser errors, and use no
+arbitrary sleeps or automatic scan retries.
+
+Keep all applicable WCAG A/AA rules and text contrast. Unresolved contrast fails.
+Fix product markup, layout or colors when a scan finds an issue. Do not suppress
+rules, hide audited controls or keep a baseline of accepted violations.
+
+The outer viewport shell uses `overflow: clip`; it is not a second scroll box.
+The main area and its long lists retain their normal scrolling. Browser audits
+use unmodified axe, retain all rules and reject unresolved measurements.
+
+The real-browser baseline checks both semantics and styles. Discovery also scans
+the frontend `app` and `cards` directories so any new DOM component suites must
+include their own independent audit. Pure status and runner logic stays outside
+the rendered-suite requirement.
+
+## Delivery
+
+Install the shared package as a development dependency from its immutable versioned
+archive in `dashboard/vendor`. A standalone checkout must install with the frozen
+lockfile. Connect coverage and the browser suite to the existing Windows Checks
+job after its production build. Retain lint, formatting, type checking, Node tests
+and script checks. Deliver through a reviewed PR, merge only after required checks
+pass, then verify main Checks and the release used by the updater.
+
+## Progress
+
+The implementation and peer review are complete. The unchanged Workspace 0.1.1
+release, digest and file manifest are pinned in the frozen lockfile. The production
+build, directory coverage, lint, types and script checks pass. All 80 browser states
+pass with unmodified axe and no retries in the local Chromium 158 fallback. The
+existing Node suite passes 202 tests with 7 existing platform skips.
+
+The PR must still pass Windows Checks using its pinned Playwright browser before
+merge. Main Checks and the updater's release must then pass before production
+acceptance is recorded.

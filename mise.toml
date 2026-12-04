@@ -8,7 +8,11 @@ shfmt = "3.14.1"
 [tasks.lint]
 description = "Lint and format check the dashboard and the install scripts"
 depends = ["lint-scripts"]
-run = ["pnpm --dir dashboard lint", "pnpm --dir dashboard format:check"]
+run = ["pnpm --dir dashboard lint", "pnpm --dir dashboard format:check", "pnpm --dir dashboard a11y:coverage"]
+
+[tasks.a11y]
+description = "Audit the built dashboard in both themes and at desktop and phone widths"
+run = "pnpm --dir dashboard a11y"
 
 # The scripts job of .github/workflows/checks.yml runs this task too, so the file lists live here only.
 # The release, skill, gh and hook scripts keep their own indent, so only shellcheck reads them.

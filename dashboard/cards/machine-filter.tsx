@@ -10,11 +10,16 @@ export function MachineFilter({ pick, query }: { pick: MachinePick | null; query
   return (
     <nav className="chips machine-filter" aria-label="Show one machine">
       <span className="muted small">Machine</span>
-      <Link className="chip" href={href('all')} aria-pressed={pick === null}>
+      <Link className="chip" href={href('all')} aria-current={pick === null ? 'page' : undefined}>
         All
       </Link>
       {machinePicks.map((kind) => (
-        <Link key={kind} className={`chip machine-chip ${kind}`} href={href(kind)} aria-pressed={pick === kind}>
+        <Link
+          key={kind}
+          className={`chip machine-chip ${kind}`}
+          href={href(kind)}
+          aria-current={pick === kind ? 'page' : undefined}
+        >
           {kindNames[kind]}
         </Link>
       ))}
