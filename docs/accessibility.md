@@ -37,7 +37,7 @@ automatic retries or rule exclusions.
 
 ## Package and delivery
 
-The development dependency is the unchanged Workspace accessibility-checks 0.1.1
+The development dependency is the unchanged Workspace accessibility-checks 0.1.6
 release. Its archive, digest and per-file source manifest are retained in
 `dashboard/vendor`, and its lockfile installs frozen. The provenance record is in
 [the vendor README](../dashboard/vendor/README.md).
@@ -46,3 +46,13 @@ Windows Checks runs the directory gate, production build and the same matrix wit
 the pinned Playwright browser before the PR can merge. Main Checks and the normal
 release remain the final delivery gates. The implementation contract and current
 acceptance status are in [the specification](../specs/accessibility.md).
+
+The 0.1.6 adoption was merged through
+[PR 179](https://github.com/workbench-soft/local-ci/pull/179). Both
+[main Checks](https://github.com/workbench-soft/local-ci/actions/runs/47333730465)
+and [Release](https://github.com/workbench-soft/local-ci/actions/runs/47334344997)
+passed for `1b54ff09c7fc09a27e7d768476950d05944142ed`.
+The immutable [v2026.12.04.4](https://github.com/workbench-soft/local-ci/releases/tag/v2026.12.04.4)
+tag identifies that source. Release publishes version notes; the existing Windows
+update task installs the dashboard. These CI records do not independently confirm
+which version a particular running machine has installed.

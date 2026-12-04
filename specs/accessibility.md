@@ -68,8 +68,8 @@ pass with unmodified axe and no retries in the local Chromium 158 fallback. The
 existing Node suite passes 202 tests with 7 existing platform skips.
 
 PR 177 and main Windows Checks passed with the pinned browser. The merged source
-is `19d37afb79d6e8c3cf9f49b2c836815a38f84d73`. This repository has no separate
-release workflow; the main build is the delivered dashboard baseline.
+is `19d37afb79d6e8c3cf9f49b2c836815a38f84d73`. The normal Release workflow publishes
+version notes after main Checks; the Windows update task installs the dashboard.
 
 ## Classifier correction — 4 December 2026
 
@@ -91,3 +91,14 @@ and executable modes. The complete `app`, `cards` and `a11y` discovery command
 passes with no missing checks. The lockfile changes only the shared archive's
 version, path and integrity; required CI still runs the production build and all
 existing browser and Node tests before merge.
+
+### Verified delivery
+
+[PR 179](https://github.com/workbench-soft/local-ci/pull/179) merged the 0.1.6
+adoption at `1b54ff09c7fc09a27e7d768476950d05944142ed`.
+[Main Checks](https://github.com/workbench-soft/local-ci/actions/runs/47333730465)
+and [Release](https://github.com/workbench-soft/local-ci/actions/runs/47334344997)
+passed for that commit, and the immutable
+[v2026.12.04.4](https://github.com/workbench-soft/local-ci/releases/tag/v2026.12.04.4)
+tag resolves to it. This verifies the normal CI and release gates. An installed
+machine's current dashboard version remains a separate operational observation.
