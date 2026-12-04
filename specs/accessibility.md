@@ -57,7 +57,7 @@ archive in `dashboard/vendor`. A standalone checkout must install with the froze
 lockfile. Connect coverage and the browser suite to the existing Windows Checks
 job after its production build. Retain lint, formatting, type checking, Node tests
 and script checks. Deliver through a reviewed PR, merge only after required checks
-pass, then verify main Checks and the release used by the updater.
+pass, then verify main Checks and the built dashboard.
 
 ## Progress
 
@@ -67,6 +67,27 @@ build, directory coverage, lint, types and script checks pass. All 80 browser st
 pass with unmodified axe and no retries in the local Chromium 158 fallback. The
 existing Node suite passes 202 tests with 7 existing platform skips.
 
-The PR must still pass Windows Checks using its pinned Playwright browser before
-merge. Main Checks and the updater's release must then pass before production
-acceptance is recorded.
+PR 177 and main Windows Checks passed with the pinned browser. The merged source
+is `19d37afb79d6e8c3cf9f49b2c836815a38f84d73`. This repository has no separate
+release workflow; the main build is the delivered dashboard baseline.
+
+## Classifier correction — 4 December 2026
+
+Adopt official accessibility-checks 0.1.6 and rerun complete DOM and browser
+directory discovery. The correction rejects reassigned exported helpers and
+their aliases when they can render, so earlier discovery evidence is not enough.
+Keep the existing runtime suites and unmodified pinned axe engine.
+
+The 347,262-byte archive has SHA-256
+`a0f8c4d82ec37bc96be985d9ddddf2b2a0a116f377359c100440ad6a5e4b458d`.
+All 61 packed source files and modes match the release source
+`4997aafd44c41e5bc80b8bb9ab97cfa11e5433e8`, package tree
+`4a0b4e6336b3dc9a43dcdbf02c932e0149a7cd97`, with only documented package metadata
+normalization. Frozen installation, complete discovery and required PR/main checks
+must pass on this follow-up before it is accepted.
+
+The local frozen 0.1.6 installation matches every one of the 61 archived files
+and executable modes. The complete `app`, `cards` and `a11y` discovery command
+passes with no missing checks. The lockfile changes only the shared archive's
+version, path and integrity; required CI still runs the production build and all
+existing browser and Node tests before merge.
