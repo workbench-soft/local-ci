@@ -95,6 +95,16 @@ browser at each logon.
 
 ## Limits
 
+- **Release evidence** a successful `workflow_run` publisher which skipped
+  publication MUST NOT hide an earlier failed build in Needs a hand.
+  Retain the latest failed pipeline and each trigger's latest main run when
+  selecting dashboard data. A wrapper clears a failure only after an actual
+  publish or deploy step succeeds for that failed revision and branch.
+  A different revision's wrapper cannot conceal a newer failed commit.
+  A cancelled callback leaves the original failure visible. A callback's
+  target MUST come from its explicit SHA-bearing title, not GitHub's current
+  main head. Unknown callback targets MUST NOT establish recovery.
+
 - **Windows only** the this PC checks read Windows tools. On a Mac the
   Runners card shows the GitHub side only and says the checks are skipped.
 - **Token** GitHub data shows only while the token in `.env.local` works.

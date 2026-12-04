@@ -1,0 +1,63 @@
+import type { WorkflowRun } from './org-types.ts';
+import type { ApiRun } from './org-api-types.ts';
+import { getJson } from './github-api.ts';
+import { activeStatuses } from './placement.ts';
+import { activeRunJobs, finishedRunJobs } from './run-jobs.ts';
+import { addTypicalTimes } from './run-times.ts';
+import { pickRuns } from './run-selection.ts';
+import { runHeadSha } from './run-target.ts';
+import { orgName } from './settings.ts';
+
+const runsRead = 30;
+
+export async function listLatestRuns(): Promise<WorkflowRun[]> {
+  const repos: { full_name: string; archived: boolean }[] = [];
+  for (let page = 1; ; page++) {
+    const batch = await getJson<{ full_name: string; archived: boolean }[]>(
+      `/orgs/${orgName}/repos?per_page=100&sort=pushed&page=${page}`,
+    );
+    repos.push(...batch);
+    if (batch.length < 100) break;
+  }
+  const perRepo = await Promise.allSettled(
+    repos.filter((repo) => !repo.archived).map((repo) => listRepoRuns(repo.full_name)),
+  );
+  // One repo that GitHub refuses, say with Actions turned off, drops out alone.
+  return perRepo.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
+}
+
+async function listRepoRuns(fullName: string): Promise<WorkflowRun[]> {
+  const { workflow_runs } = await getJson<{ workflow_runs: ApiRun[] }>(
+    `/repos/${fullName}/actions/runs?per_page=${runsRead}`,
+  );
+  const repo = fullName.split('/')[1];
+  const runs = await Promise.all(
+    pickRuns(workflow_runs).map(async (run) => ({
+      id: run.id,
+      repo,
+      workflow: run.name,
+      workflowId: run.workflow_id,
+      title: run.display_title,
+      branch: run.head_branch,
+      headSha: runHeadSha(run),
+      event: run.event,
+      status: run.status,
+      conclusion: run.conclusion,
+      createdAt: run.created_at,
+      startedAt: run.run_started_at ?? null,
+      updatedAt: run.updated_at,
+      url: run.html_url,
+      branchUrl: `https://github.com/${fullName}/tree/${run.head_branch.split('/').map(encodeURIComponent).join('/')}`,
+      pullRequests: (run.pull_requests ?? []).map(({ number }) => ({
+        number,
+        url: `https://github.com/${fullName}/pull/${number}`,
+      })),
+      // Every run needs its jobs, since only they tell which machine built it. A finished run's jobs read once.
+      jobs: activeStatuses.has(run.status)
+        ? await activeRunJobs(fullName, run)
+        : await finishedRunJobs(fullName, run.id, run.run_attempt),
+    })),
+  );
+  await addTypicalTimes(fullName, runs);
+  return runs;
+}

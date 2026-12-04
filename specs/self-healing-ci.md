@@ -21,7 +21,13 @@ existing dashboard GitHub authentication and repository-pinned tools.
   signed build saved its cache but publishing failed to restore it before
   any publication, one whole-run retry preserves the original inputs and
   revision. This requires green checks on that exact revision. Skipped
-  workflow-run events do not hide such failures.
+  workflow-run events do not hide such failures. Successful wrappers which
+  skipped publication also leave the failure eligible; only a successful
+  publish or deploy step for the failed revision counts as recovery.
+  The explicit target SHA in a callback's run title identifies its build;
+  GitHub's raw callback head may belong to a newer main commit. An unknown
+  target cannot establish recovery. A cancelled callback still stops
+  automatic retries, although the original failure remains visible.
 - Recognized formatter and safe lint failures are repaired in a temporary
   checkout of the exact current main revision. The controller uses pinned
   tools, not commands copied from logs. Package installs skip lifecycle
