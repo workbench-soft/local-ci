@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Smaller dashboard builds** runtime history, recovery state and repair checkout paths no longer add unrelated source and test files to server traces. CI installs only the Chromium headless shell used by the accessibility suite. The touched recovery modules stay under 100 lines while preserving their checks and public exports.
+
 - **The Oracle runners keep their disk free** each Oracle runner now runs `runner/clean-work.sh` before a job. It removes checkouts unused for 3 days and runner logs older than 2 days, and under 25 GB free keeps only the current checkout and empties the download caches. On 2026-12-04 old checkouts and logs filled the 96 GB disk, and Checks failed with "No space left on device". The VM setup also installs the libraries Playwright's Chromium needs, and its apt installs no longer restart the runners mid-job.
 
 - **Android builds find ccache** the runners pin the C++ compiler cache in their own mise config. Native builds no longer resolve the cache launcher to another shim and stop.
