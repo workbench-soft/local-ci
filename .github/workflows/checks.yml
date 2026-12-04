@@ -47,7 +47,8 @@ jobs:
       - run: mise x -- pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
-      - run: mise x -- pnpm exec playwright install chromium
+      # The accessibility suite launches default headless Chromium, so it needs only the headless shell.
+      - run: mise x -- pnpm exec playwright install --only-shell chromium
       - run: mise x -- pnpm a11y:browser
 
   scripts:

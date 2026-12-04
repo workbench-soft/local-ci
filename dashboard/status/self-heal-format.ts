@@ -125,7 +125,8 @@ async function format(kind: RepairKind, options: Options): Promise<void> {
     // Gradle wrapper projects may expose ktlintCheck without a format task.
     const roots = ['', 'android'];
     for (const relative of roots) {
-      const dir = join(cwd, relative);
+      // This repair checkout is created at runtime, outside the dashboard bundle.
+      const dir = join(/* turbopackIgnore: true */ cwd, relative);
       if (!(await exists(join(dir, 'gradlew'))) || !(await exists(join(dir, 'gradlew.bat')))) continue;
       if (process.platform === 'win32')
         await mise(['x', '--', 'cmd.exe', '/d', '/c', 'gradlew.bat', 'ktlintFormat'], dir);

@@ -54,7 +54,8 @@ export async function readHealingSnapshot(file = healingStatePath()): Promise<He
     aiEnabled: process.env.CI_HEAL_AI !== 'off',
   };
   try {
-    const data = JSON.parse(await readFile(file, 'utf8')) as Partial<HealingSnapshot>;
+    // The recovery ledger is runtime state, not a build asset.
+    const data = JSON.parse(await readFile(/* turbopackIgnore: true */ file, 'utf8')) as Partial<HealingSnapshot>;
     if (!Array.isArray(data.repairs)) throw new Error('Invalid recovery ledger');
     return {
       ...empty,

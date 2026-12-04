@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Smaller dashboard builds** runtime history, recovery state and repair checkout paths no longer make Turbopack trace the whole source tree into server bundles. CI installs only the Chromium headless shell used by the accessibility suite.
+
 - **The Oracle runners keep their disk free** each Oracle runner now runs `runner/clean-work.sh` before a job. It removes checkouts unused for 3 days and runner logs older than 2 days, and under 25 GB free keeps only the current checkout and empties the download caches. On 2026-12-04 old checkouts and logs filled the 96 GB disk, and Checks failed with "No space left on device". The VM setup also installs the libraries Playwright's Chromium needs, and its apt installs no longer restart the runners mid-job.
 
 - **Android builds find ccache** the runners pin the C++ compiler cache in their own mise config. Native builds no longer resolve the cache launcher to another shim and stop.
@@ -50,7 +52,8 @@
 - **fix-stuck-ci** names where LocalCI Stop sits and says the agent may press it on a stale run, while a runner restart stays with the user.
 - **Private skills** `install.ps1` and `install.sh` clone agent-skills-private and run its `install.sh` when the GitHub account can read it.
 - **Metrics in each card** each app on the Releases tab and each site shows its runs, failed share and usual time over 30 days, each run in Latest runs its usual time with a mark when slower than 9 in 10, the Runners card each machine's failures and wait, and the Trends tab link the failed share of the last 7 days.
-- **Trends tab** the status page charts the org's CI for free: runs a day by result, the share that failed, the build time, the wait for a runner, the steps that fail most and each machine, for one repo or all and for 7, 30 or 90 days. The page keeps 90 days of runs in `dashboardun-history.json`.
+- **Trends tab** the status page charts the org's CI for free: runs a day by result, the share that failed, the build time, the wait for a runner, the steps that fail most and each machine, for one repo or all and for 7, 30 or 90 days. The page keeps 90 days of runs in `dashboard
+un-history.json`.
 - **Why a release stopped** each errored or cancelled row on the Releases tab says what happened: the error line and the log of the failed step, the run that replaced it, a stop by Local CI, a PC turned off, a full disk or a timeout.
 - **Oracle VM by script** `runner/oracle-vm.sh` creates the Oracle VM, retries while Sydney has no free host, and installs the runners once it is up. A fresh VM waits for its first apt updates before the runner install. The VM gets `gh` too.
 - **Cause of a GitHub cancel** a run GitHub cancelled for a newer commit now shows that commit as the cause in the cancellation history.
