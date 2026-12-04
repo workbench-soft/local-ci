@@ -53,6 +53,6 @@ The 0.1.6 adoption was merged through
 and [Release](https://github.com/workbench-soft/local-ci/actions/runs/47334344997)
 passed for `1b54ff09c7fc09a27e7d768476950d05944142ed`.
 The version tag [v2026.12.04.4](https://github.com/workbench-soft/local-ci/releases/tag/v2026.12.04.4)
-tag identifies that source. Release publishes version notes; the existing Windows
+identifies that source. Release publishes version notes; the existing Windows
 update task installs the dashboard. These CI records do not independently confirm
 which version a particular running machine has installed.
