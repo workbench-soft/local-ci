@@ -4,6 +4,9 @@ import {
   X,
   Ban,
   ChevronsRight,
+  ChevronRight,
+  ChevronDown,
+  ChevronUp,
   LoaderCircle,
   Clock,
   Monitor,
@@ -42,7 +45,10 @@ export type IconName =
   | 'down'
   | 'copy'
   | 'external'
-  | 'inbox';
+  | 'inbox'
+  | 'chevron-right'
+  | 'chevron-down'
+  | 'chevron-up';
 
 const icons = {
   success: Check,
@@ -65,6 +71,9 @@ const icons = {
   copy: Copy,
   external: ExternalLink,
   inbox: Inbox,
+  'chevron-right': ChevronRight,
+  'chevron-down': ChevronDown,
+  'chevron-up': ChevronUp,
 } as const;
 
 export function Icon({ name, label, className = '' }: { name: IconName; label?: string; className?: string }) {

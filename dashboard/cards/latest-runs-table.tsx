@@ -155,9 +155,9 @@ export function LatestRunsTable({ runs, now }: { runs: RunRow[]; now: number }) 
                           {index > 0 && <span aria-hidden> · </span>}
                           <button type="button" className="sort" onClick={() => sortBy(key)}>
                             {columns.find((column) => column.key === key)?.text}
-                            <span className="arrow" aria-hidden>
-                              {sort.key === key ? (sort.descending ? '▼' : '▲') : ''}
-                            </span>
+                            {sort.key === key && (
+                              <Icon name={sort.descending ? 'chevron-down' : 'chevron-up'} className="arrow" />
+                            )}
                           </button>
                         </Fragment>
                       ))}
@@ -274,9 +274,7 @@ function RunRowItem({ run, now, purging }: { run: RunRow; now: number; purging: 
             onClick={() => setOpen(!open)}
             title="Show the time of each job and step"
           >
-            <span className="arrow" aria-hidden>
-              {open ? '▼' : '▶'}
-            </span>
+            <Icon name={open ? 'chevron-down' : 'chevron-right'} className="arrow" />
             {run.tookMs === null ? 'in queue' : formatDuration(run.tookMs)}
           </button>
           {run.usual?.medianMs != null && (

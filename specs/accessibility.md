@@ -20,6 +20,16 @@ runs, error details, runner information, trend controls and housekeeping dialogs
 Exercise keyboard focus, hover and expanded states in both supported color schemes,
 at desktop and narrow viewport sizes. Close each browser context independently.
 
+Housekeeping checks exercise the real preview action, dismiss its browser-owned
+confirmation and scan the resulting page, then scan an unavailable-inventory
+error. The service fixture rejects every GitHub write. The browser's own native
+confirmation is verified through its dialog API; it has no authored DOM to scan.
+
+Keep the header visible without painting it over the main scrolling area, and
+retain independent scrolling for long lists. Chart axes use readable HTML labels
+over the unchanged data graphics; a narrow screen can scroll the chart and read
+the same values in its data table.
+
 ## Readiness and assertions
 
 Wait for a visible application state before scanning. The shared matcher then
@@ -30,6 +40,10 @@ arbitrary sleeps or automatic scan retries.
 Keep all applicable WCAG A/AA rules and text contrast. Unresolved contrast fails.
 Fix product markup, layout or colors when a scan finds an issue. Do not suppress
 rules, hide audited controls or keep a baseline of accepted violations.
+
+The outer viewport shell uses `overflow: clip`; it is not a second scroll box.
+The main area and its long lists retain their normal scrolling. Browser audits
+use unmodified axe, retain all rules and reject unresolved measurements.
 
 The real-browser baseline checks both semantics and styles. Discovery also scans
 the frontend `app` and `cards` directories so any new DOM component suites must
@@ -47,5 +61,12 @@ pass, then verify main Checks and the release used by the updater.
 
 ## Progress
 
-The dashboard source and existing demo fixture are inventoried. Implementation,
-browser verification, final package vendoring and delivery are pending.
+The implementation and peer review are complete. The unchanged Workspace 0.1.1
+release, digest and file manifest are pinned in the frozen lockfile. The production
+build, directory coverage, lint, types and script checks pass. All 80 browser states
+pass with unmodified axe and no retries in the local Chromium 158 fallback. The
+existing Node suite passes 202 tests with 7 existing platform skips.
+
+The PR must still pass Windows Checks using its pinned Playwright browser before
+merge. Main Checks and the updater's release must then pass before production
+acceptance is recorded.

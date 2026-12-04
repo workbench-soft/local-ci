@@ -28,37 +28,61 @@ function Frame({
   days,
   max,
   tick,
+  label,
   children,
 }: {
   days: TrendDay[];
   max: number;
   tick: (v: number) => string;
+  label: string;
   children: ReactNode;
 }) {
   const band = plotW / days.length;
   const every = Math.ceil(days.length / 8);
   return (
-    <svg className="chart" viewBox={`0 0 ${width} ${height}`} role="img">
-      {[0, max / 2, max].map((value) => {
-        const y = pad.top + plotH - (value / max) * plotH;
-        return (
-          <g key={value}>
-            <line className={value ? 'grid-line' : 'base-line'} x1={pad.left} x2={width - pad.right} y1={y} y2={y} />
-            <text className="axis" x={pad.left - 6} y={y + 4} textAnchor="end">
-              {tick(value)}
-            </text>
-          </g>
-        );
-      })}
-      {days.map((day, i) =>
-        (days.length - 1 - i) % every === 0 ? (
-          <text key={day.key} className="axis" x={pad.left + band * (i + 0.5)} y={height - 6} textAnchor="middle">
-            {dayLabel(day.key)}
-          </text>
-        ) : null,
-      )}
-      {children}
-    </svg>
+    <div className="chart-scroll" role="img" aria-label={label} tabIndex={0}>
+      <div className="chart">
+        <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+          {[0, max / 2, max].map((value) => {
+            const y = pad.top + plotH - (value / max) * plotH;
+            return (
+              <line
+                key={value}
+                className={value ? 'grid-line' : 'base-line'}
+                x1={pad.left}
+                x2={width - pad.right}
+                y1={y}
+                y2={y}
+              />
+            );
+          })}
+          {children}
+        </svg>
+        {[0, max / 2, max].map((value) => (
+          <span
+            key={value}
+            className="axis axis-value"
+            style={{
+              top: `${((pad.top + plotH - (value / max) * plotH) / height) * 100}%`,
+              width: `${((pad.left - 6) / width) * 100}%`,
+            }}
+          >
+            {tick(value)}
+          </span>
+        ))}
+        {days.map((day, i) =>
+          (days.length - 1 - i) % every === 0 ? (
+            <span
+              key={day.key}
+              className="axis axis-day"
+              style={{ left: `${((pad.left + band * (i + 0.5)) / width) * 100}%` }}
+            >
+              {dayLabel(day.key)}
+            </span>
+          ) : null,
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -75,7 +99,12 @@ export function OutcomeColumns({ days }: { days: TrendDay[] }) {
   const barW = Math.min(24, band * 0.7);
   const scale = plotH / max;
   return (
-    <Frame days={days} max={max} tick={(value) => String(value)}>
+    <Frame
+      days={days}
+      max={max}
+      tick={(value) => String(value)}
+      label="Runs per day, grouped by outcome. Values are in the daily data table."
+    >
       {days.map((day, i) => {
         const x = pad.left + band * i + (band - barW) / 2;
         let y = pad.top + plotH;
@@ -107,7 +136,15 @@ export function OutcomeColumns({ days }: { days: TrendDay[] }) {
 const minutes = (ms: number) => (ms ? `${Math.round(ms / 60_000)} min` : '0');
 
 /** The median and the p90 of a time each day, as two lines on one axis. A day with no run leaves a gap. */
-export function SpreadLines({ days, pick }: { days: TrendDay[]; pick: (day: TrendDay) => Spread }) {
+export function SpreadLines({
+  days,
+  pick,
+  label,
+}: {
+  days: TrendDay[];
+  pick: (day: TrendDay) => Spread;
+  label: string;
+}) {
   const values = days.flatMap((day) => [pick(day).median ?? 0, pick(day).p90 ?? 0]);
   const peak = Math.max(...values);
   // Minutes on the axis, or seconds while every value stays under 2 minutes.
@@ -138,7 +175,7 @@ export function SpreadLines({ days, pick }: { days: TrendDay[]; pick: (day: Tren
     );
   };
   return (
-    <Frame days={days} max={max} tick={tick}>
+    <Frame days={days} max={max} tick={tick} label={label}>
       {line('p90')}
       {line('median')}
       {days.map((day, i) => {

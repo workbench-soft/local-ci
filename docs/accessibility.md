@@ -1,0 +1,48 @@
+# Dashboard accessibility
+
+The dashboard keeps its header above the main scrolling area. Navigation links
+identify the current machine and period, selected counts keep readable contrast,
+and run/history links remain distinguishable from surrounding text in both themes.
+
+Charts retain their data graphics and use readable HTML axis labels. Open **Each
+day as a table** to read every plotted series, including outcomes, median build
+and wait times, and their slowest tenth (p90). On a narrow screen, focus a chart
+or table and scroll horizontally to reach every day or column.
+
+## Regression checks
+
+From the repository root, run `mise run a11y` to check coverage, build the actual
+dashboard and run the browser matrix. To run the existing build separately, use
+`mise x -- pnpm --dir dashboard build`, then
+`mise x -- pnpm --dir dashboard a11y:browser`.
+
+The 80-state matrix covers light and dark themes at desktop and phone widths. It
+includes Status and Trends, filters, keyboard focus, hovered actions, expanded
+details, busy/idle/error/offline/empty services, and housekeeping confirmation and
+error states. The native browser confirmation is verified and dismissed through
+Playwright's dialog API; its surrounding authored page receives the normal audit.
+
+The test starts the real production Next server with its normal components and
+CSS. Only external services use the existing demo fixture, inside a private
+temporary directory. The fixture rejects writes and unexpected external requests,
+and disables background actions. Browser, server and temporary-directory cleanup
+run even after failure.
+
+Every rendered test suite under `dashboard/app`, `dashboard/cards` or
+`dashboard/a11y` needs an independent asynchronous `is accessible` test that awaits
+the no-argument `toBeAccessible()` matcher. Pure status/runner logic keeps its
+existing Node tests. The shared matcher waits for observable state, DOM stability,
+fonts, animations and frames; violations and unresolved contrast fail without
+automatic retries or rule exclusions.
+
+## Package and delivery
+
+The development dependency is the unchanged Workspace accessibility-checks 0.1.1
+release. Its archive, digest and per-file source manifest are retained in
+`dashboard/vendor`, and its lockfile installs frozen. The provenance record is in
+[the vendor README](../dashboard/vendor/README.md).
+
+Windows Checks runs the directory gate, production build and the same matrix with
+the pinned Playwright browser before the PR can merge. Main Checks and the normal
+release remain the final delivery gates. The implementation contract and current
+acceptance status are in [the specification](../specs/accessibility.md).

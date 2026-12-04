@@ -10,7 +10,10 @@
     "test": "node --test \"status/*.test.ts\"",
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "a11y:coverage": "wbs-a11y check browser app cards a11y",
+    "a11y:browser": "vitest run --config vitest.a11y.config.ts",
+    "a11y": "pnpm a11y:coverage && pnpm build && pnpm a11y:browser"
   },
   "dependencies": {
     "lucide-react": "^1.78.0",
@@ -19,13 +22,16 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@types/node": "26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.1.tgz",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
     "playwright": "1.65.1",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vitest": "5.1.1"
   },
   "packageManager": "pnpm@12.16.1"
 }
