@@ -98,7 +98,7 @@ existing browser and Node tests before merge.
 adoption at `1b54ff09c7fc09a27e7d768476950d05944142ed`.
 [Main Checks](https://github.com/workbench-soft/local-ci/actions/runs/47333730465)
 and [Release](https://github.com/workbench-soft/local-ci/actions/runs/47334344997)
-passed for that commit, and the immutable
+passed for that commit, and the version tag
 [v2026.12.04.4](https://github.com/workbench-soft/local-ci/releases/tag/v2026.12.04.4)
 tag resolves to it. This verifies the normal CI and release gates. An installed
 machine's current dashboard version remains a separate operational observation.
