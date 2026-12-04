@@ -186,6 +186,10 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   Copy the restart command for a stopped or stuck runner, Rerun build, Retry
   failed jobs and Open the log line for a failed newest run, Open the run for
   a long wait. With no problem it says so and what will show up there.
+- **Release recovery** a green callback that skipped publishing leaves the
+  failed build in Needs a hand. Only a successful publication for that build
+  and branch, or a successful new build, resolves it. A cancelled callback
+  keeps the failure visible and automatic retries stopped.
 - **Running now** one list: jobs on this PC, in the cloud, then waiting. A
   row shows the repo, the workflow, where it builds or what it waits for, the
   step, a bar and the time left, with Stop and Purge. The runners of this PC
