@@ -24,3 +24,13 @@ test('Lite rejects corrupt verified Node downloads before extracting', (t) => {
   assert.notEqual(result.status, 0);
   assert.equal(existsSync(f.env.WBS_TEST_LOG), false);
 });
+test('Lite uses the official versioned Node distribution URL', (t) => {
+  const f = fixture(t);
+  const home = join(f.directory, 'user');
+  f.command('curl', 'url="$*"; while [ "$1" != -o ]; do shift; done; if [[ "$url" = *SHASUMS256.txt* ]]; then echo "abc  node-v22.21.1-darwin-arm64.tar.gz" > "$2"; elif [[ "$url" = *"/dist/v22.21.1/node-v22.21.1-darwin-arm64.tar.gz"* ]]; then echo archive > "$2"; else exit 71; fi');
+  f.command('shasum', 'exit 0');
+  f.command('tar', 'while [ "$1" != -C ]; do shift; done; d="$2/node-v22.21.1-darwin-arm64/bin"; mkdir -p "$d"; printf "#!/bin/sh\\necho v22.21.1\\n" > "$d/node"; chmod +x "$d/node"');
+  const result = f.run(`set -e; source "${lite}"; wbs_setup_lite_environment; "$WBS_RUNNER_NODE" --version`, { HOME: home });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /v22.21.1/);
+});
