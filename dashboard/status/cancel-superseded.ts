@@ -20,7 +20,7 @@ export function startCancellingSuperseded(): void {
   if (started || process.env.CANCEL_SUPERSEDED === 'off') return;
   started = true;
   let busy = false;
-  setInterval(async () => {
+  const tick = async () => {
     if (busy) return;
     busy = true;
     try {
@@ -30,11 +30,13 @@ export function startCancellingSuperseded(): void {
     } finally {
       busy = false;
     }
-  }, 10_000).unref();
+  };
+  setInterval(tick, 10_000).unref();
+  void tick();
 }
 
 async function cancelSuperseded(): Promise<void> {
-  const status = await fetchOrgStatus();
+  const status = await fetchOrgStatus({ urgent: true });
   if (!status.ok) return;
   await recordCompletedCancels(status.runs);
   const decisions = new Map<number, { repo: string; words: string; cause: CancelCause }>();
