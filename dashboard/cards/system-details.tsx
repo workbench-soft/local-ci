@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { CloudCard } from './cloud-card';
 import { NeedsAHand } from './needs-a-hand';
-import { RunnersCard } from './runner-card';
+import { RunnersCard } from './runners-card';
 import { SelfHealingCard } from './self-healing-card';
 import { routerState } from '@/status/cloud-router';
 
