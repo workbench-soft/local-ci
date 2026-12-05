@@ -3,7 +3,7 @@ import type { LiveJob } from './placement.ts';
 import { kindNames } from './runner-kind.ts';
 import type { ThisPcStatus } from './this-pc.ts';
 import { recoveryOwnsRun, type HealingSnapshot } from './self-heal-view.ts';
-import { ago, longWaitMs, restartCommand, type Problem } from './verdict-types.ts';
+import { ago, canStartRunner, longWaitMs, startRunnerCommand, type Problem } from './verdict-types.ts';
 import { failedNewest } from './failed-runs.ts';
 
 /** Each open problem, the worst first, with its fix. */
@@ -25,14 +25,18 @@ export function problemsOf(
         detail: 'Jobs for this PC wait on GitHub until a runner takes them.',
         fixes: [{ kind: 'copy', label: 'Copy the install command', text: 'runner\\install.ps1' }],
       });
-    for (const runner of pc.runners.filter((item) => !item.listener))
+    for (const runner of pc.runners.filter((item) => !item.listener)) {
+      const startable = canStartRunner(runner);
       problems.push({
         key: `down-${runner.folder}`,
         tone: 'bad',
-        title: `${runner.name ?? runner.folder} is stopped`,
-        detail: `Its boot task reads ${runner.task ?? 'missing'}. The runner takes no job until it starts again.`,
-        fixes: [{ kind: 'copy', label: 'Copy the restart command', text: restartCommand([runner.folder]) }],
+        title: `${runner.name ?? runner.folder} ${startable ? 'is stopped' : 'has no detected listener'}`,
+        detail: `Its boot task reads ${runner.task ?? 'missing'}. ${startable ? 'Start its stopped task.' : 'Check Runners → Details and inspect the runner logs before choosing recovery.'}`,
+        fixes: startable
+          ? [{ kind: 'copy', label: 'Copy the start command', text: startRunnerCommand([runner.folder]) }]
+          : [],
       });
+    }
   }
   if (!org.ok)
     problems.push({ key: 'github', tone: 'bad', title: 'GitHub is out of reach', detail: org.error, fixes: [] });
@@ -45,16 +49,14 @@ export function problemsOf(
       fixes: [],
     });
   if (stuck.idle.length) {
-    const folders = pc.supported
-      ? pc.runners.filter((runner) => stuck.idle.includes(runner.name ?? runner.folder)).map((runner) => runner.folder)
-      : [];
     const jobs = stuck.waiting.length;
     problems.push({
       key: 'stuck',
       tone: 'bad',
       title: `${stuck.idle.join(', ')} ${stuck.idle.length === 1 ? 'sits' : 'sit'} idle while ${jobs} ${jobs === 1 ? 'job waits' : 'jobs wait'}`,
-      detail: "GitHub doesn't hand the jobs over. A restart of the runner's boot task, or of the PC, clears it.",
-      fixes: folders.length ? [{ kind: 'copy', label: 'Copy the restart command', text: restartCommand(folders) }] : [],
+      detail:
+        'GitHub reports an idle runner with matching labels. Check Runners → Details and Running now, then inspect the runner logs if the job still waits.',
+      fixes: [],
     });
   }
   for (const run of org.ok ? failedNewest(org.runs) : []) {

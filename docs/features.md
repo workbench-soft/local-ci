@@ -182,10 +182,14 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   this PC, on other runners and waiting on GitHub. Beside it: Building now,
   Waiting, Failed in the last 24 h, and the failed share of 7 days with a 14
   day line and the change on the 7 days before.
-- **Needs a hand** the card under the band, one row per problem with its fix:
-  Copy the restart command for a stopped or stuck runner, Rerun build, Retry
-  failed jobs and Open the log line for a failed newest run, Open the run for
-  a long wait. With no problem it says so and what will show up there.
+- **Needs a hand** the card under the band gives Copy the start command for
+  a Ready runner task with no detected listener or worker. Other missing or
+  conflicting task states get diagnostic guidance. It gives Rerun build,
+  Retry failed jobs and Open the log line for
+  a failed newest run, and Open the run for a long wait. An idle runner with
+  a matching waiting job gets guidance to compare Runners → Details with
+  Running now and inspect its logs. Starting an already-running task cannot
+  restart it. With no problem the card says so and what will show up there.
 - **Release recovery** a green callback that skipped publishing leaves the
   failed build in Needs a hand. Only a successful publication for that build
   and branch, or a successful new build, resolves it. A cancelled callback
