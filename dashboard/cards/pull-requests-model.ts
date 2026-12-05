@@ -11,7 +11,11 @@ export type PullRequestGroup = { pr: MyPullRequest; runs: RunRow[] };
 export function groupPullRequests(prs: MyPullRequest[], runs: RunRow[]): PullRequestGroup[] {
   return prs.map((pr) => {
     const related = runs.filter((run) =>
-      run.repo === pr.repo && run.pullRequests.some((item) => item.number === pr.number),
+      run.repo === pr.repo && (
+        run.pullRequests.some((item) => item.number === pr.number) ||
+        (!!pr.headBranch && run.branch === pr.headBranch &&
+          (run.headRepo ?? run.repo) === (pr.headRepo ?? `workbench-soft/${pr.repo}`))
+      ),
     );
     const latest = new Map<string, RunRow>();
     for (const run of related.toSorted((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)))
