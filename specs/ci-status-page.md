@@ -959,11 +959,15 @@ browser at each logon.
 2. **Four numbers** beside the verdict, each with its meaning: Building now,
    Waiting, Failed in the last 24 h, and Failed share over 7 days with a
    14 day line and the change against the 7 days before.
-3. **Needs a hand** a card right under the band, one row per problem, each
-   with its fix as a button:
-   - **A stopped runner** Copy the restart command, which starts the boot task
-     of that runner as admin.
-   - **An idle runner while a job waits** the same command for that runner.
+3. **Needs a hand** a card right under the band, one row per problem, with
+   recovery guidance and applicable actions:
+   - **A stopped runner** Copy the start command, which starts the boot task
+     of that runner as admin, only when it is Ready with no detected listener
+     or worker. A Running, Queued, Disabled or missing task gets diagnostic
+     guidance without a start action.
+   - **An idle runner while a matching job waits** compare Runners → Details
+     with Running now, then inspect runner logs if the wait persists. No
+     start command is offered: it cannot restart an already-running task.
    - **A failed newest run** the repo, the workflow, "failed at <step>", Open
      the log line, and Retry failed jobs.
    - **A job waiting over 10 minutes** its repo, the machine it waits for and
