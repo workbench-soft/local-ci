@@ -4,6 +4,7 @@ import { kindNames } from '@/status/runner-kind';
 import { Icon, placeIcons } from './icons';
 import { JobProgress } from './job-progress';
 import { RunControls } from './run-controls';
+import { RunnerChips } from './runner-chips';
 
 /** The labels a person reads: self-hosted says nothing, so it goes. */
 const labelWords = (labels: string[]) => labels.filter((label) => label !== 'self-hosted').join(', ');
@@ -19,7 +20,6 @@ export function LiveJobsCard({ jobs, slots, now }: { jobs: LiveJob[]; slots: Run
     count('elsewhere') && `${count('elsewhere')} in the cloud`,
     count('waiting') && `${count('waiting')} waiting`,
   ].filter(Boolean);
-  const runners = slots.flatMap(({ runner, job }) => (runner ? [{ runner, building: Boolean(job) }] : []));
   return (
     <section className="card" aria-labelledby="running-title">
       <div className="card-head">
@@ -43,23 +43,7 @@ export function LiveJobsCard({ jobs, slots, now }: { jobs: LiveJob[]; slots: Run
           </p>
         </div>
       )}
-      {runners.length > 0 && (
-        <div className="runner-chips small">
-          <span className="muted">Runners of this PC</span>
-          {runners.map(({ runner, building }) => {
-            const state = !runner.listener ? 'stopped' : building || runner.worker ? 'building' : 'idle';
-            return (
-              <span
-                key={runner.folder}
-                className={`pill ${state === 'stopped' ? 'danger' : state === 'building' ? 'going' : 'ok'}`}
-                title={state === 'stopped' ? 'Needs a hand holds the restart command.' : undefined}
-              >
-                {runner.name ?? runner.folder} · {state}
-              </span>
-            );
-          })}
-        </div>
-      )}
+      <RunnerChips slots={slots} />
     </section>
   );
 }

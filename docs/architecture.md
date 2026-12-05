@@ -148,6 +148,15 @@ The server renders the page for each request.
   under a pile of newer queued runs stays on the page. For each unfinished
   run it also reads the jobs, with the runner that took each one. The jobs of
   a queued run stay in memory while its `updated_at` holds, for up to 60 s.
+- **Release evidence** `status/run-selection.ts` also keeps the latest failed
+  pipeline and each main trigger's latest run. `status/job-data.ts` records
+  successful publication steps. `status/release-evidence.ts` requires that
+  evidence and the failed revision before a callback resolves a failure.
+  `status/run-target.ts` reads its SHA-bearing title: GitHub's raw callback
+  head can already point at a newer main commit. Unknown targets stay
+  unproven. Cancelled callbacks still stop the automatic retry policy.
+  The API, caches, job timing and verdict policies have separate modules;
+  `status/org-status.ts` keeps their existing public interface.
 - **Rate limit** each GET sends back the ETag of its last answer. GitHub
   answers 304 when the data is the same, and a 304 costs no part of the 5000
   calls an hour.

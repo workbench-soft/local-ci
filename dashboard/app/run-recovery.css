@@ -1,0 +1,13 @@
+/* Recovery needs a readable row without squeezing the active job's status. */
+.job > .run-controls.has-feedback {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.job .run-controls.has-feedback > [role='alert'],
+.job .run-controls.has-feedback > [role='status'] {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}

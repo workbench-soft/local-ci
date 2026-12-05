@@ -40,7 +40,8 @@ export function historyFile(): string {
 /** A missing or broken file starts an empty history, so the next refresh reads 90 days again. */
 export async function readHistoryFile(file = historyFile()): Promise<RunHistory> {
   try {
-    const data = JSON.parse(await readFile(file, 'utf8')) as Partial<RunHistory>;
+    // The history is runtime state, not a build asset.
+    const data = JSON.parse(await readFile(/* turbopackIgnore: true */ file, 'utf8')) as Partial<RunHistory>;
     return { backfilledAt: data.backfilledAt ?? null, runs: Array.isArray(data.runs) ? data.runs : [] };
   } catch {
     return { backfilledAt: null, runs: [] };

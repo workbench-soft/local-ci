@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import './tokens.css';
 import './styles.css';
 import './trends.css';
+import './run-recovery.css';
 
 export const metadata: Metadata = {
   title: 'Local CI',

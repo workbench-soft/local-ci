@@ -1,42 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { AiProbe, RecoveryNotice } from './self-heal-notice.ts';
+import type { Coverage, HealingEvent, HealingRepair, HealingSnapshot } from './self-heal-view-types.ts';
 
-export type HealingPhase = 'preparing' | 'verifying' | 'blocked' | 'merged';
-export type HealingRepair = {
-  repo: string;
-  base: string;
-  pr?: number;
-  created: number;
-  phase: HealingPhase;
-  kind?: string;
-  reason?: string;
-  sourceRun?: number;
-  sourceWorkflow?: number;
-  mergedAt?: number;
-  mergedSha?: string;
-};
-export type HealingEvent = {
-  repo: string;
-  sha: string;
-  runId: number;
-  at: number;
-  kind: 'retry' | 'dispatch' | 'attention';
-  detail: string;
-};
-export type Coverage = { repo: string; at: number; checks: string[]; missingDispatch: string[]; unavailable?: boolean };
-export type HealingSnapshot = {
-  enabled: boolean;
-  heartbeat: number | null;
-  repairs: HealingRepair[];
-  events: HealingEvent[];
-  coverage: Coverage[];
-  error: string | null;
-  notices?: RecoveryNotice[];
-  aiProbe?: AiProbe;
-  noticesEnabled?: boolean;
-  aiEnabled?: boolean;
-};
+export type { Coverage, HealingEvent, HealingPhase, HealingRepair, HealingSnapshot } from './self-heal-view-types.ts';
 
 export const healingStatePath = () => process.env.CI_HEAL_STATE_FILE || join(process.cwd(), 'self-heal-state.json');
 
@@ -54,7 +20,8 @@ export async function readHealingSnapshot(file = healingStatePath()): Promise<He
     aiEnabled: process.env.CI_HEAL_AI !== 'off',
   };
   try {
-    const data = JSON.parse(await readFile(file, 'utf8')) as Partial<HealingSnapshot>;
+    // The recovery ledger is runtime state, not a build asset.
+    const data = JSON.parse(await readFile(/* turbopackIgnore: true */ file, 'utf8')) as Partial<HealingSnapshot>;
     if (!Array.isArray(data.repairs)) throw new Error('Invalid recovery ledger');
     return {
       ...empty,

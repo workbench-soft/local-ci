@@ -31,6 +31,14 @@ test('CLEAN-CI.cmd stops the runner tasks that runner/install.ps1 registers', ()
   assert.match(cleanCi, /TaskName -like "GitHub Actions runner \(\$org\*\)"/);
 });
 
+test('CLEAN-CI.cmd also restarts the member runner and preserves its work-directory access', () => {
+  const task = 'Workbench member runner (workbench-soft)';
+  assert.ok(read('runner/enroll/service-windows-task.ps1').includes(`$name = '${task}'`));
+  assert.ok(cleanCi.includes(`$_.TaskName -eq '${task}'`));
+  assert.match(cleanCi, /Reset-CiWorkDirectory \$folder/);
+  assert.ok(read('runner/clean-work.ps1').includes('C:\\ci\\member'));
+});
+
 test('runner/install.ps1 copies the clean hook and points each runner at it', () => {
   assert.match(install, /Join-Path \$PSScriptRoot 'clean-work\.ps1'/);
   assert.match(install, /ACTIONS_RUNNER_HOOK_JOB_STARTED = \$cleanHook/);

@@ -133,6 +133,9 @@ flowchart TD
    match. The count of purged runs and the first error show beside it.
 7. A failed run says "at <step>". Click it to open the log at that step.
    Click the time in Took to see how long each job and step took.
+   A later green release callback may have skipped publishing; the original
+   failure stays in Needs a hand until the build or its publication succeeds.
+   Cancelling a callback stops automatic retries without hiding that failure.
 8. To build, install or release an app, or deploy a site, open Archon: its
    Apps and Sites tabs. The line in Housekeeping here points there.
 9. To free GitHub Actions storage, press **Clean old APK releases &

@@ -1,5 +1,41 @@
 # local-ci
 
+## Add a CI runner with one command
+
+On a fresh Mac, paste into Terminal:
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.sh)"
+```
+
+On a fresh Windows 10/11 Intel or AMD 64-bit PC, paste into PowerShell:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.ps1)))
+```
+
+Setup installs the build tools and Android SDK, opens GitHub in your browser,
+checks active `workbench-soft` membership and registers one runner. Finish
+GitHub sign-in, any two-factor/SSO check and the computer approval. Accept
+the OS administrator prompt when it appears. There is no registration token
+to copy and no requirement to be an organization owner.
+
+Wait for **Ready**: setup confirms that GitHub reports the runner online.
+Windows starts the runner at boot; macOS runs it while your user is signed
+in. Keep the computer awake and connected during builds. Rerunning reuses
+the tools and preserves existing registrations.
+
+The [setup page](https://workbench-soft.com/runners/) includes copy buttons
+and live service availability. The organization owner must enable the
+[enrollment service once](https://github.com/workbench-soft/workbench-soft.github.io/tree/main/apps/runner-enrollment#owner-setup).
+Until that is done, the command stops before installing tools.
+
+See the [member runner guide](docs/member-runner.md) for supported computers,
+disk space, installed tools, startup, recovery and removal. These commands
+leave the older development setup and its runners in place.
+
+## Development workstation setup
+
 One script gives a Mac or a Windows PC the same dev tools. A second script can
 then make the machine a self-hosted GitHub Actions runner. CI of the
 `workbench-soft` repos then builds there for free. Software that IT manages
@@ -244,15 +280,25 @@ once, from the main checkout:
 - **Answers first** the top of the page says whether CI is fine: CI is fine,
   CI is building, CI needs a hand or CI is down, with four numbers beside it.
   Needs a hand lists each failed newest run, stopped runner and long wait,
-  each with its fix as a button.
+  with recovery guidance and applicable actions.
+- **Runner recovery** Copy the start command appears only for a Ready boot
+  task with no detected listener or worker. It does not restart a task that
+  already runs. Missing or conflicting task state gets diagnostic guidance.
+  For an idle runner with
+  a matching waiting job, compare Runners → Details with Running now and
+  inspect the runner logs if the wait persists. A long queue alone does not
+  prove the runner is offline or needs a restart.
 - **Shows** the jobs on this PC, in the cloud and waiting on GitHub, each with
   its step, a bar and the time left. Then the latest runs with the machine of
   each run, a filter and sorting, the org runners and the cloud routes.
 - **Stop and Purge** each run gets a Stop button to force cancel it, so its
   runner is free at once. The button reads Stopping, then Stopped. A Purge
   button force cancels a run and deletes it from GitHub with its logs.
-  Purge all, after a confirm, purges every run the filter and search match,
-  older runs included, until none match.
+  Purge loaded runs previews the count and repositories, then purges only
+  those exact loaded matches. Older and later runs stay untouched. Load the
+  next set and confirm again to remove more. Stop remaining ends the operation
+  after the current batch; completed deletions have no undo. Failed status
+  checks offer Check stop status; failed step details offer Retry timings.
 - **Rerun failed builds** the Status tab offers `Rerun build` to rerun the full
   workflow, or `Retry failed jobs` to rerun only the failed jobs. The Releases
   tab also has `Rerun build` for errored releases. The server's GitHub token

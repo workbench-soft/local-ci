@@ -7,6 +7,7 @@ param([switch]$OnlyWhenIdle)
 # job a bit at a time before each job, so a run here is the exception.
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'boot-task.ps1')
+. (Join-Path $PSScriptRoot 'clean-ci-folder.ps1')
 # Only an admin can stop the runner listeners, which run above normal priority.
 if (-not (Test-IsAdmin)) {
 	if ($OnlyWhenIdle) { exit (Start-AsAdmin $PSCommandPath @('-OnlyWhenIdle')) }
@@ -15,7 +16,9 @@ if (-not (Test-IsAdmin)) {
 
 $workRoot = if ($env:RUNNER_WORK_ROOT) { $env:RUNNER_WORK_ROOT } else { Join-Path $env:SystemDrive 'ci' }
 $org = if ($env:RUNNER_ORG) { $env:RUNNER_ORG } else { 'workbench-soft' }
-$tasks = @(Get-ScheduledTask | Where-Object TaskName -like "GitHub Actions runner ($org*)")
+$tasks = @(Get-ScheduledTask | Where-Object {
+	$_.TaskName -like "GitHub Actions runner ($org*)" -or $_.TaskName -eq 'Workbench member runner (workbench-soft)'
+})
 $free = { '{0:N0} GB free' -f ((Get-PSDrive $workRoot.Substring(0, 1)).Free / 1GB) }
 Write-Host "$workRoot, $(& $free)"
 
@@ -39,18 +42,18 @@ Start-Sleep -Seconds 3
 
 # A move on the same drive is instant, so the runners start again with empty folders in seconds.
 $trash = "$workRoot-trash-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
-New-Item -ItemType Directory -Force -Path $trash | Out-Null
 try {
+	New-Item -ItemType Directory -Force -Path $trash | Out-Null
 	# _mise holds the jobs' tools from runner/install.ps1. Without it 8 jobs would download them at once.
 	Get-ChildItem -LiteralPath $workRoot -Directory -Force | Where-Object Name -ne '_mise' | ForEach-Object {
 		$folder = $_.FullName
 		# Windows refuses to move a folder while a process holds a file in it, such as the trash delete
 		# of runner/clean-work.ps1. That folder stays, and the rest still move.
 		try {
-			Move-Item -LiteralPath $folder -Destination (Join-Path $trash $_.Name)
-			New-Item -ItemType Directory -Force -Path $folder | Out-Null
+			Reset-CiWorkDirectory $folder (Join-Path $trash $_.Name)
 		} catch {
-			Write-Host "Skipping $folder, a process holds it: $($_.Exception.Message)"
+			if ($_.Exception.Data['CiRestoreFailed']) { throw }
+			Write-Host "Skipping ${folder}: $($_.Exception.Message)"
 		}
 	}
 } finally {

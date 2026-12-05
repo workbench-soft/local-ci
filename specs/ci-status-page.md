@@ -95,6 +95,16 @@ browser at each logon.
 
 ## Limits
 
+- **Release evidence** a successful `workflow_run` publisher which skipped
+  publication MUST NOT hide an earlier failed build in Needs a hand.
+  Retain the latest failed pipeline and each trigger's latest main run when
+  selecting dashboard data. A wrapper clears a failure only after an actual
+  publish or deploy step succeeds for that failed revision and branch.
+  A different revision's wrapper cannot conceal a newer failed commit.
+  A cancelled callback leaves the original failure visible. A callback's
+  target MUST come from its explicit SHA-bearing title, not GitHub's current
+  main head. Unknown callback targets MUST NOT establish recovery.
+
 - **Windows only** the this PC checks read Windows tools. On a Mac the
   Runners card shows the GitHub side only and says the checks are skipped.
 - **Token** GitHub data shows only while the token in `.env.local` works.
@@ -949,11 +959,15 @@ browser at each logon.
 2. **Four numbers** beside the verdict, each with its meaning: Building now,
    Waiting, Failed in the last 24 h, and Failed share over 7 days with a
    14 day line and the change against the 7 days before.
-3. **Needs a hand** a card right under the band, one row per problem, each
-   with its fix as a button:
-   - **A stopped runner** Copy the restart command, which starts the boot task
-     of that runner as admin.
-   - **An idle runner while a job waits** the same command for that runner.
+3. **Needs a hand** a card right under the band, one row per problem, with
+   recovery guidance and applicable actions:
+   - **A stopped runner** Copy the start command, which starts the boot task
+     of that runner as admin, only when it is Ready with no detected listener
+     or worker. A Running, Queued, Disabled or missing task gets diagnostic
+     guidance without a start action.
+   - **An idle runner while a matching job waits** compare Runners → Details
+     with Running now, then inspect runner logs if the wait persists. No
+     start command is offered: it cannot restart an already-running task.
    - **A failed newest run** the repo, the workflow, "failed at <step>", Open
      the log line, and Retry failed jobs.
    - **A job waiting over 10 minutes** its repo, the machine it waits for and
@@ -1039,3 +1053,19 @@ follow that entry too.
   docs.
 - **Docs** `README.md`, `docs/features.md`, `docs/user-flows.md`,
   `docs/screenshots/`, `CHANGELOG.md`.
+
+### 2026-12-05 Confirmed scope and recoverable status
+
+- Purge loaded runs snapshots and deduplicates the currently loaded matching
+  run IDs before confirmation. The confirmation states count, repositories,
+  irreversible log/artifact removal, and exclusion of older and later runs.
+- Dispatch at most five runs per batch. Stop remaining prevents subsequent
+  batches; an in-flight batch can finish. A transport timeout is an unconfirmed
+  outcome, never an assumed deletion or an automatic destructive retry.
+- Cancellation status checks are sequential and bounded to one minute. A
+  failed or expired check shows Check stop status without resending a cancel.
+- Timing reads catch transport failures, expire after 15 seconds, preserve last
+  known data as stale, and offer Retry timings without collapsing the row.
+- Unit tests cover immutable plans, cancellation, partial/unknown outcomes,
+  sequential polling, deadlines and cancelled observation. Browser coverage
+  checks the new recovery and confirmation controls in both themes.

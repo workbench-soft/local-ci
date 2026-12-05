@@ -654,3 +654,60 @@ machine with several runners builds several jobs at once.
 - **Steps**
   1. This spec.
   2. `runner/clean-work.ps1`, README and features docs, changelog.
+
+## Member bootstrap storage
+
+The dedicated member installer also uses `~/actions-runner/member-runner`
+and `<system drive>\ci\member` on Windows. Its job-start hook is the same
+`runner/clean-work.ps1`, scoped by `RUNNER_WORKSPACE` to that runner's work
+directory. The legacy count installer never owns this registration.
+
+`CLEAN-CI.cmd` stops and restarts the exact member scheduled task alongside
+legacy runner tasks. When it empties a work directory, it preserves that
+directory's owner and ACL so the member task can still write with limited
+rights. If recreation or permission restoration fails, the original folder
+is restored; a failed rollback stops trash deletion. The per-job hook keeps
+using the member's own `C:\ci\member` workspace.
+
+`~/actions-runner/setup/<commit>` retains the exact installer source because
+service recovery may need it. Mac `~/actions-runner/toolchain` and Windows
+`<system drive>\ci\_mise` hold installed tools and caches, including Windows
+Python3 shims. Mac `~/Library/Android/sdk` and Windows
+`<system drive>\Android\Sdk` retain versioned Android SDK components. These
+are installation dependencies, so per-job cleanup does not delete them.
+The member runner's `_tool` and `_pnpm-store` are shared across its jobs;
+uninstall can remove them after the runner is stopped. Mac checkout caches
+remain local to this runner and are removed when it is decommissioned.
+
+## Job-start cleanup design
+
+The Windows [job-start hook](../runner/clean-work.ps1) stays self-contained:
+the legacy installer copies it into `~/actions-runner/hooks`, while the member
+installer copies it into `~/actions-runner/member-runner`. Neither copied hook
+depends on additional source modules. This section keeps the detailed rationale
+outside the 100-line executable file.
+
+The hook only cleans the current runner's work directory. It explicitly marks
+the active checkout's last-use time because Git checkout does not reliably
+refresh the parent directory timestamp. It renames old checkouts on the same
+drive before deleting them, so job startup does not wait for recursive deletion.
+Locked directories remain in place for another attempt.
+
+Project caches in `_tool` and the shared tool cache are aged using the newest
+directory or child timestamp: keep scripts move these directories between jobs.
+Completed setup-action installations, identified by their `.complete` marker,
+remain available. Cache retention shortens when the drive is low on space.
+
+One named mutex serializes detached trash deletion per runner. The log is a file
+beside the work directories, so directory cleanup does not move it. The deleter
+rescans for newly renamed trash, but exits when no directory could be removed;
+locked files are retried by a later job. WMI launches it outside the job's process
+tree so job completion cannot kill it halfway through. Priority is assigned after
+creation: below normal on a healthy disk, normal when space is low.
+
+Android launch checks leave temporary `.qcow2` overlays. The hook removes those
+older than a day and ignores files still held open. An interrupted mise npm
+installation can retain a directory without `node_modules`; after 15 minutes,
+the hook removes that incomplete directory so mise can install it again.
+Cleanup errors are reported without failing the build. Shared settings remain
+covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.

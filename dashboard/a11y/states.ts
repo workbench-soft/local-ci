@@ -1,9 +1,11 @@
 import type { dashboardPage } from './browser';
 import { expect } from 'vitest';
+import { runRecoveryStates } from './run-recovery';
 
 type Open = ReturnType<typeof dashboardPage>;
 
 export async function* dashboardStates(open: Open) {
+  yield* runRecoveryStates(open);
   let page = await open();
   await page
     .getByRole('navigation', { name: 'Show one machine' })

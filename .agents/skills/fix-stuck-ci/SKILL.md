@@ -25,7 +25,7 @@ The agent MUST act on each row that matches the output:
 | --- | --- |
 | A runner `offline` | Ask the user to double click `START.cmd`. It starts each runner task and the status page. |
 | Each runner `busy`, runs `queued` | The runs wait their turn. Cancel stale ones from step 3, or raise the count on the Runners card of <http://localhost:4280/?tab=status>. |
-| A runner `online` with no `busy`, runs `queued` | The run waits for a label the idle runners lack, such as `heavy` on the first 2 runners, or for a cloud runner. Open <http://localhost:4280/?tab=status>: "Queued on GitHub" names what each job waits for. When "Running now" says a runner sits idle while jobs wait, ask the user to restart that runner's boot task or reboot the PC. |
+| A runner `online` with no `busy`, runs `queued` | Open <http://localhost:4280/?tab=status>. Compare Runners → Details (boot task, local state, GitHub state and labels) with Running now (the waiting job's labels). A different label set can explain the wait. If an eligible runner remains idle, inspect its latest `_diag/Runner_*.log` before choosing recovery. Queue age alone proves neither an offline runner nor a need to restart. Copy the start command is offered only for a Ready task with no detected listener or worker. Other task states need diagnosis; a start command cannot restart a running task. |
 | A run `in_progress` for hours | Read its log, then press LocalCI Stop so the cancellation reason is saved. |
 | `(needs gh with the admin:org scope ...)` under `Runners:` | The token lacks `admin:org`. Ask the user to run `gh auth refresh -s admin:org`, since it waits for a browser login. |
 | No line at all under `Runners:` | No runner is registered in the org. Ask the user to run `runner\install.ps1`. |
