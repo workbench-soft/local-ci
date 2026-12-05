@@ -2,19 +2,23 @@ import type { OrgRunner, OrgStatus } from './org-types.ts';
 import type { ApiRunner } from './org-api-types.ts';
 import { orgStore } from './org-state.ts';
 import { getJson } from './github-api.ts';
-import { listLatestRuns } from './org-runs.ts';
+import { listLatestRuns, listMyPullRequests } from './org-runs.ts';
 import { orgName } from './settings.ts';
 import { type ApiRelease, type Release, releasesRepo, toRelease } from './releases.ts';
 
 export async function loadOrgStatus(): Promise<OrgStatus> {
   const store = orgStore();
   try {
-    const [runners, runs, releases] = await Promise.allSettled([listRunners(), listLatestRuns(), listReleases()]);
+    const [runners, runs, releases, pullRequests] = await Promise.allSettled([
+      listRunners(), listLatestRuns(), listReleases(), listMyPullRequests(),
+    ]);
     if (runs.status === 'rejected') throw runs.reason;
     // A release API failure must not silently replace a previously valid inventory with zero apps.
     const found = releases.status === 'fulfilled' ? releases.value : (store.lastReleases ?? []);
     if (releases.status === 'fulfilled') store.lastReleases = found;
     const releasesError = releases.status === 'rejected' ? String(releases.reason?.message ?? releases.reason) : null;
+    const mine = pullRequests.status === 'fulfilled' ? pullRequests.value : [];
+    const pullRequestsError = pullRequests.status === 'rejected' ? String(pullRequests.reason?.message ?? pullRequests.reason) : null;
     // Runners need admin:org. Without it the runs still show.
     if (runners.status === 'rejected') {
       return {
@@ -24,9 +28,14 @@ export async function loadOrgStatus(): Promise<OrgStatus> {
         runs: runs.value,
         releases: found,
         releasesError,
+        pullRequests: mine,
+        pullRequestsError,
       };
     }
-    return { ok: true, runners: runners.value, runnersError: null, runs: runs.value, releases: found, releasesError };
+    return {
+      ok: true, runners: runners.value, runnersError: null, runs: runs.value,
+      releases: found, releasesError, pullRequests: mine, pullRequestsError,
+    };
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : String(error) };
   }
