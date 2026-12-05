@@ -27,7 +27,10 @@ wbs_install_macos_lite() (
     echo 'Node.js checksum mismatch. The archive was not extracted.' >&2
     return 1
   fi
-  tar -xzf "$stage/node.tar.gz" -C "$stage"
+  if ! tar -xzf "$stage/node.tar.gz" -C "$stage"; then
+    echo 'Node.js archive extraction failed. No tools were installed.' >&2
+    return 1
+  fi
   extracted="$stage/${filename%.tar.gz}"
   [ -x "$extracted/bin/node" ] || { echo 'Node.js archive is incomplete.' >&2; return 1; }
   [ ! -e "$root" ] || mv "$root" "$stage/previous"
