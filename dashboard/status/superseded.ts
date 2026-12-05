@@ -17,7 +17,9 @@ type RunKey = Pick<
   | 'conclusion'
   | 'jobs'
 >;
-const replaceableEvents = new Set(['push', 'workflow_dispatch', 'pull_request', 'pull_request_target', 'schedule', 'workflow_run']);
+// Only branch-head events establish a newer revision: a late workflow_run callback
+// can belong to an older SHA despite its newer run ID.
+const branchAdvanceEvents = new Set(['push', 'workflow_dispatch', 'pull_request', 'pull_request_target']);
 const failedConclusions = new Set(['failure', 'timed_out', 'startup_failure']);
 const isFailed = (conclusion: string | null) => failedConclusions.has(conclusion ?? '');
 // Repos whose release workflow runs its checks as a job of its own.
@@ -69,7 +71,7 @@ export function cancelledByGitHub<T extends RunKey & Pick<WorkflowRun, 'createdA
 function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean, crossWorkflow = false): { run: T; replacement: T }[] {
   const newest = new Map<string, T>();
   for (const run of runs) {
-    if (!run.headSha || !replaceableEvents.has(run.event) || run.conclusion === 'skipped') continue;
+    if (!run.headSha || !branchAdvanceEvents.has(run.event) || run.conclusion === 'skipped') continue;
     const key = groupOf(run, crossWorkflow);
     if ((newest.get(key)?.id ?? 0) < run.id) newest.set(key, run);
   }
