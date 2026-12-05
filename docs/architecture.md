@@ -190,9 +190,10 @@ The server renders the page for each request.
   runs that show, round after round, until none match. Each action drops the
   cache.
 - **Old runs die** `instrumentation.ts` starts
-  `status/cancel-superseded.ts` with the production server only. Every 10
+  `status/cancel-superseded.ts` with the production server only. On startup and every 10
   seconds it reads runs through the shared cache. `status/superseded.ts`
-  compares current commit identities across workflows of one repo, source
+  refreshes branch heads within 20 seconds when quota permits and compares
+  current commit identities across workflows of one repo, source
   branch and head repository. A newer push cancels stale Checks, Release,
   scheduled and manually started jobs; a late workflow_run callback for an
   older SHA cannot cancel the newest build.
@@ -231,7 +232,8 @@ The server renders the page for each request.
   unchanged run costs no rate limit.
 - **PR and branch** `pull_requests` of a run gives its PR links. The branch
   links to `/tree/<branch>`. `status/org-pull-requests.ts` loads the signed-in
-  account's open PRs and caches the login for five minutes. Missing PR
+  account's open PRs only for viewer requests (never the cancellation sweep),
+  caches the PR list for 20 seconds and the login for five minutes. Missing PR
   permission is shown as an error, not as an empty success.
 - **Repo errors** a repo whose runs call fails drops out of the list, and the
   other repos still show.
