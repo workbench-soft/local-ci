@@ -31,7 +31,7 @@ wbs_install_macos_lite() (
   printf 'Lite Node.js: %s\n' "$("$root/bin/node" --version)"
 )
 wbs_setup_lite_environment() {
-  wbs_install_macos_lite
+  wbs_install_macos_lite || return 1
   export WBS_RUNNER_NODE="$HOME/actions-runner/lite-node/bin/node"
   export PATH="$HOME/actions-runner/lite-node/bin:$PATH"
 }
