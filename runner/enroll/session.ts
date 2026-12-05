@@ -51,6 +51,7 @@ export async function enroll(machine: Machine): Promise<Enrollment> {
       machineName: machine.machineName,
       platform: machine.platform,
       arch: machine.arch,
+      tier: machine.tier,
     },
   });
   const { id, authorizeUrl, expiresAt } = response.body;

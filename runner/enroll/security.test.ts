@@ -15,6 +15,15 @@ const credential: Enrollment = {
   runnerGroup: "Default",
   expiresAt: new Date(Date.now() + 600_000).toISOString(),
 };
+test("Lite never receives the Android, local or heavy runner labels", () => {
+  for (const [platform, arch] of [["darwin", "arm64"], ["win32", "x64"]] as const) {
+    const machine = machineFor(platform, arch, "/tmp/test", "lite");
+    const config = configuration(machine, credential);
+    assert.match(config.args.join(" "), /--labels lite/);
+    assert.ok(config.args.includes('--no-default-labels'));
+    assert.match(machineFor(platform, arch, "/tmp/test", "full").tier, /full/);
+  }
+});
 test("only passes the registration secret through the runner secret environment input", () => {
   const result = configuration(machineFor("darwin", "arm64", "/tmp/test user"), credential);
   assert.equal(result.options.env.ACTIONS_RUNNER_INPUT_TOKEN, credential.token);

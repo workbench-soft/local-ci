@@ -7,6 +7,7 @@ export function machineFor(
   platform = process.platform,
   architecture = process.arch,
   home = homedir(),
+  tier = process.env.WBS_RUNNER_PROFILE ?? 'full',
 ): Machine {
   if (platform !== "darwin" && platform !== "win32")
     throw new Error(
@@ -20,6 +21,7 @@ export function machineFor(
       "Supported computers: Intel or Apple Silicon Mac, and 64-bit Intel/AMD Windows.",
     );
   }
+  if (tier !== 'lite' && tier !== 'full') throw new Error('Invalid runner profile.');
   const windows = platform === "win32";
   const root = (windows ? win32.join : posix.join)(home, "actions-runner", "member-runner");
   return {
@@ -34,6 +36,7 @@ export function machineFor(
       ? win32.join(process.env.SystemDrive ?? "C:", "ci", "member")
       : posix.join(root, "_work"),
     source: dirname(dirname(dirname(fileURLToPath(import.meta.url)))),
+    tier,
   };
 }
 
@@ -44,7 +47,8 @@ export function installPlan(machine: Machine): string[] {
     `Runner folder: ${machine.root}`,
     `Work folder: ${machine.work}`,
     "Concurrency: one job",
-    `Labels: self-hosted, native OS/architecture, local, android${machine.platform === "win" ? ", heavy" : ""}`,
+    `Profile: ${machine.tier}; rerun after freeing space to upgrade Lite`,
+    `Labels: ${machine.tier === 'lite' ? 'lite only (no default OS labels)' : 'self-hosted, OS/arch, local, android' + (machine.platform === 'win' ? ', heavy' : '')}`,
     machine.platform === "win"
       ? "Startup: scheduled task at boot, as this user with limited rights"
       : "Startup: launchd agent while this user is signed in",

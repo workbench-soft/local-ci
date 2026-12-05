@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { command } from "./command.ts";
-import { startMacService, confirmMacService } from "./mac-service.ts";
+import { startMacService, confirmMacService, restartMacService } from "./mac-service.ts";
 import type { Machine } from "./types.ts";
 
 export async function windowsService(machine: Machine, mode: string, quiet = false): Promise<void> {
@@ -23,6 +23,11 @@ export async function windowsService(machine: Machine, mode: string, quiet = fal
     ],
     { quiet },
   );
+}
+
+export async function restartService(machine: Machine): Promise<void> {
+  if (machine.platform === 'win') return windowsService(machine, 'Restart');
+  await restartMacService(machine);
 }
 
 export async function startService(machine: Machine): Promise<void> {

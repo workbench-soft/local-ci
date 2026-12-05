@@ -59,13 +59,13 @@ export async function writeEnvironment(machine: Machine, input = process.env): P
     "ORG_GRADLE_PROJECT_android.builder.sdkDownload": "false",
   };
   for (const name of inherited) if (input[name]) variables[name] = input[name]!;
-  if (!variables.MISE_DATA_DIR || !variables.ANDROID_HOME || !input.PATH) {
-    throw new Error("The CI toolchain is missing. Start with setup-runner.sh or setup-runner.ps1.");
+  if (!input.PATH || (machine.tier === 'full' && (!variables.MISE_DATA_DIR || !variables.ANDROID_HOME))) {
+    throw new Error('The selected CI toolchain is missing. Start with setup-runner.sh or setup-runner.ps1.');
   }
   await mkdir(machine.work, { recursive: true });
   await mkdir(variables.RUNNER_TOOL_CACHE, { recursive: true });
   await mkdir(variables.pnpm_config_store_dir, { recursive: true });
-  if (machine.platform === "win") {
+  if (machine.platform === "win" && machine.tier === 'full') {
     const hook = join(machine.root, "clean-work.ps1");
     await copyFile(join(machine.source, "runner", "clean-work.ps1"), hook);
     variables.ACTIONS_RUNNER_HOOK_JOB_STARTED = hook;

@@ -10,8 +10,10 @@ and connect it to Workbench Soft's organization runner pool.
 | Mac      | Intel or Apple Silicon; macOS 13.5+ and a version supported by Homebrew and the installed tools | launchd, while the user is signed in     |
 | Windows  | Windows 10 build 19041+ or Windows 11; Intel/AMD x64; administrator account                     | Limited scheduled task at boot and logon |
 
-Allow at least 20 GiB free on a Mac and 35 GiB on Windows for installation.
-Build caches and repository dependencies need additional space. Use current
+Setup chooses **Lite** when free disk is 8-20 GiB (Mac) or 8-35 GiB
+(Windows), and **Full** at 20 or 35 GiB respectively. Build caches and
+dependencies need additional space. Rerun the **same command** after cleaning
+the disk to upgrade Lite to Full without registering a new runner. Use current
 macOS for full upstream tool support. Windows ARM64, Linux container jobs,
 full Xcode/iOS setup and repository signing credentials are not provisioned.
 
@@ -39,6 +41,19 @@ Windows Android launch checks require hardware virtualization enabled in
 BIOS/UEFI. Setup diagnoses that setting before downloading the toolchain.
 
 ## Defaults and trust
+
+Lite has **only** a custom `lite` label (no default operating-system or
+`self-hosted` labels). It cannot receive existing Windows or other jobs
+that target generic native labels. Full promotion restores the standard
+self-hosted, OS and architecture labels through the verified broker.
+This prevents Android and heavy jobs from routing to a machine without their
+tools. Lite installs Node.js and Git on Windows, or verified Node.js 22 on Mac.
+The service stores a per-machine upgrade proof without exposing its GitHub
+credentials. Upon upgrade, it drains current Lite jobs, restarts the service
+with Full tool paths, and only then enables `local`, `android` and (Windows)
+`heavy` labels. Upgrade is retryable after a network or service interruption.
+The enrollment broker checks active organization membership and exact runner
+identity; no owner login or new GitHub registration is necessary.
 
 One runner processes one job at a time. It has the native OS/architecture
 labels plus `local` and `android`; Windows also gets `heavy`. Heavy fallback

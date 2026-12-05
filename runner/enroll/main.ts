@@ -5,6 +5,7 @@ import { readRegistration, writeEnvironment, protectCredentials } from "./enviro
 import { installArchive, configure } from "./install.ts";
 import { startService, confirmLocalListener } from "./service.ts";
 import { enroll, confirmOnline } from "./session.ts";
+import { saveLiteProof, upgradeLite } from './promotion.ts';
 
 export async function main(args = process.argv.slice(2)): Promise<void> {
   if (args.includes("--help")) {
@@ -31,6 +32,7 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
       const now = Date.now();
       await startService(machine);
       await confirmLocalListener(machine, now);
+      await upgradeLite(machine, existing);
       console.log(`\nRunner service is running. Registration: ${existing.agentName}.`);
       return;
     }
@@ -51,6 +53,7 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
     await startService(machine);
     console.log("\nWaiting for GitHub to confirm the runner is online…");
     await confirmOnline(enrollment, registered);
+    await saveLiteProof(machine, enrollment, registered);
     enrollment.secret = "";
     console.log(
       `\nReady. ${registered.agentName} is online for workbench-soft.\nYou can close this terminal. ${machine.platform === "osx" ? "Stay signed in to macOS." : "The runner starts again at boot."}\nRunner and diagnostic logs: ${machine.root}\nKeep this computer awake and connected while jobs run.`,

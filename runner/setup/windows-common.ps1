@@ -37,9 +37,14 @@ function Get-SetupDownload([string]$Uri, [string]$Destination, [string]$Sha256) 
 	}
 }
 
-function Assert-SetupSpace([string]$Drive = $env:SystemDrive) {
+function Get-SetupProfile([string]$Drive = $env:SystemDrive) {
 	$disk = Get-PSDrive -Name $Drive.TrimEnd(':')
-	if ($disk.Free -lt 35GB) { throw "Free at least 35 GB on $Drive for the native build tools and Android emulator image, then run setup again." }
+	if ($disk.Free -lt 8GB) { throw "Free at least 8 GB on $Drive, even for Lite, then retry." }
+	if ($disk.Free -ge 35GB) { return 'full' }
+	return 'lite'
+}
+function Assert-SetupSpace([string]$Drive = $env:SystemDrive) {
+	if ((Get-SetupProfile $Drive) -ne 'full') { throw "Free at least 35 GB on $Drive for Full mode." }
 }
 
 function Initialize-SetupCacheDirectory([string]$Path) {

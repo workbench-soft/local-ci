@@ -42,6 +42,15 @@ test("keeps an existing organization registration and refuses foreign or partial
     await rm(root, { recursive: true, force: true });
   }
 });
+test("Lite can persist a runner environment without Android or mise", async () => {
+  const root = await mkdtemp(join(tmpdir(), "enrollment-lite-"));
+  try {
+    const machine = { ...machineFor("darwin", "arm64", root, "lite"), root, work: join(root, "_work") };
+    await writeEnvironment(machine, { PATH: "/bin", GH_TOKEN: "hidden" });
+    const env = await readFile(join(root, ".env"), "utf8");
+    assert.ok(!env.includes("hidden") && env.includes("PATH=/bin"));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
 test("persists only the toolchain allowlist and never an operator or enrollment token", async () => {
   const root = await mkdtemp(join(tmpdir(), "enrollment-test-"));
   try {

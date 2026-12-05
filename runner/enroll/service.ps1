@@ -1,11 +1,12 @@
 param(
   [Parameter(Mandatory = $true)][string]$RunnerDirectory,
   [string]$WorkDirectory = '',
-  [ValidateSet('Protect', 'Start', 'Status')][string]$Mode = 'Start'
+  [ValidateSet('Protect', 'Start', 'Status', 'Restart')][string]$Mode = 'Start'
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'service-windows-access.ps1')
 . (Join-Path $PSScriptRoot 'service-windows-task.ps1')
+. (Join-Path $PSScriptRoot 'service-windows-restart.ps1')
 $taskName = 'Workbench member runner (workbench-soft)'
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $profile = [Environment]::GetFolderPath('UserProfile')
@@ -22,6 +23,10 @@ $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
 Assert-RunnerServiceOwner $existing $RunnerDirectory $identity.User
 if ($Mode -eq 'Status') {
   Assert-RunnerServiceRunning $existing $RunnerDirectory
+  exit 0
+}
+if ($Mode -eq 'Restart') {
+  Restart-RunnerServiceTask $existing $RunnerDirectory
   exit 0
 }
 Start-RunnerServiceTask $existing $RunnerDirectory $WorkDirectory $identity
