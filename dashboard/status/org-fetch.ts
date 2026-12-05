@@ -2,7 +2,8 @@ import type { OrgRunner, OrgStatus } from './org-types.ts';
 import type { ApiRunner } from './org-api-types.ts';
 import { orgStore } from './org-state.ts';
 import { getJson } from './github-api.ts';
-import { listLatestRuns, listMyPullRequests } from './org-runs.ts';
+import { listLatestRuns } from './org-runs.ts';
+import { listMyPullRequests } from './org-pull-requests.ts';
 import { orgName } from './settings.ts';
 import { type ApiRelease, type Release, releasesRepo, toRelease } from './releases.ts';
 
