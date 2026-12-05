@@ -48,7 +48,7 @@ export function installPlan(machine: Machine): string[] {
     `Work folder: ${machine.work}`,
     "Concurrency: one job",
     `Profile: ${machine.tier}; rerun after freeing space to upgrade Lite`,
-    `Labels: self-hosted, OS/arch, ${machine.tier === 'lite' ? 'lite' : 'local, android' + (machine.platform === 'win' ? ', heavy' : '')}`,
+    `Labels: ${machine.tier === 'lite' ? 'lite only (no default OS labels)' : 'self-hosted, OS/arch, local, android' + (machine.platform === 'win' ? ', heavy' : '')}`,
     machine.platform === "win"
       ? "Startup: scheduled task at boot, as this user with limited rights"
       : "Startup: launchd agent while this user is signed in",

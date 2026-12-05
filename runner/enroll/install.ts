@@ -58,6 +58,7 @@ export function configuration(machine: Machine, enrollment: Enrollment) {
       machine.tier === 'lite' ? 'lite' : machine.platform === "win" ? "local,heavy,android" : "local,android",
       "--work",
       machine.work,
+      ...(machine.tier === 'lite' ? ['--no-default-labels'] : []),
     ],
     options: {
       cwd: machine.root,

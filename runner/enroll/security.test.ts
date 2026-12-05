@@ -18,7 +18,9 @@ const credential: Enrollment = {
 test("Lite never receives the Android, local or heavy runner labels", () => {
   for (const [platform, arch] of [["darwin", "arm64"], ["win32", "x64"]] as const) {
     const machine = machineFor(platform, arch, "/tmp/test", "lite");
-    assert.match(configuration(machine, credential).args.join(" "), /--labels lite/);
+    const config = configuration(machine, credential);
+    assert.match(config.args.join(" "), /--labels lite/);
+    assert.ok(config.args.includes('--no-default-labels'));
     assert.match(machineFor(platform, arch, "/tmp/test", "full").tier, /full/);
   }
 });

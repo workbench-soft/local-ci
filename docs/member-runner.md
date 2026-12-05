@@ -42,7 +42,10 @@ BIOS/UEFI. Setup diagnoses that setting before downloading the toolchain.
 
 ## Defaults and trust
 
-Lite has only a custom `lite` label, plus native OS and architecture labels.
+Lite has **only** a custom `lite` label (no default operating-system or
+`self-hosted` labels). It cannot receive existing Windows or other jobs
+that target generic native labels. Full promotion restores the standard
+self-hosted, OS and architecture labels through the verified broker.
 This prevents Android and heavy jobs from routing to a machine without their
 tools. Lite installs Node.js and Git on Windows, or verified Node.js 22 on Mac.
 The service stores a per-machine upgrade proof without exposing its GitHub
