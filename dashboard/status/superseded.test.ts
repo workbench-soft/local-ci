@@ -43,6 +43,24 @@ test('a newer push or same-repository PR update replaces the same workflow sourc
   assert.deepEqual(replacementRuns([old, newer, ...others]), [{ run: old, replacement: newer }]);
 });
 
+test('a newer push stops older Checks and Release from the same branch', () => {
+  const oldChecks = run(1, { workflowId: 1, headRepo: 'org/app' });
+  const oldRelease = run(2, { workflowId: 2, workflow: 'Release', headRepo: 'org/app' });
+  const newest = run(3, { workflowId: 1, headRepo: 'org/app' });
+  assert.deepEqual(replacementRuns([oldChecks, oldRelease, newest]), [
+    { run: oldChecks, replacement: newest },
+    { run: oldRelease, replacement: newest },
+  ]);
+});
+
+test('a late callback of an older SHA cannot supersede current main', () => {
+  const oldRelease = run(1, { event: 'workflow_run', workflowId: 2, headSha: 'old' });
+  const currentChecks = run(2, { workflowId: 1, headSha: 'new' });
+  const delayedRelease = run(3, { event: 'workflow_run', workflowId: 2, headSha: 'old' });
+  assert.deepEqual(replacementRuns([oldRelease, currentChecks, delayedRelease]), [
+    { run: oldRelease, replacement: currentChecks },
+  ]);
+});
 test('reruns of the same commit and missing commit identities stop no build', () => {
   assert.deepEqual(replacementRuns([run(1), run(2, { headSha: 'commit-1' })]), []);
   assert.deepEqual(replacementRuns([run(1, { headSha: undefined }), run(2)]), []);
