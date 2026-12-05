@@ -1,6 +1,7 @@
 import type { CancelCause } from './cancel-log.ts';
 import type { WorkflowRun } from './org-status.ts';
 import { activeStatuses } from './placement.ts';
+import { orgName } from './settings.ts';
 
 type RunKey = Pick<
   WorkflowRun,
@@ -45,7 +46,10 @@ const checksOfRepo: Record<string, string> = {
 function groupOf(run: RunKey, crossWorkflow = false): string {
   // All workflows of a source branch are superseded by its newest commit;
   // forks with identical branch names never cancel one another.
-  const source = run.headRepo ?? run.pullRequests.find((pr) => pr.headRepo)?.headRepo ?? run.repo;
+  const source = run.headRepo ?? run.pullRequests.find((pr) => pr.headRepo)?.headRepo ??
+    (run.event.startsWith('pull_request')
+      ? `unknown-pr:${run.id}`
+      : `${orgName}/${run.repo}`);
   return JSON.stringify([run.repo, source, run.branch, ...(crossWorkflow ? [] : [run.workflowId])]);
 }
 
