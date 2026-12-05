@@ -1,4 +1,4 @@
-import type { WorkflowRun } from './org-types.ts';
+import type { MyPullRequest, WorkflowRun } from './org-types.ts';
 import type { ApiRun } from './org-api-types.ts';
 import { getJson } from './github-api.ts';
 import { activeStatuses } from './placement.ts';
@@ -62,4 +62,30 @@ async function listRepoRuns(fullName: string): Promise<WorkflowRun[]> {
   );
   await addTypicalTimes(fullName, runs);
   return runs;
+}
+
+type ApiPullRequest = {
+  number: number;
+  title: string;
+  html_url: string;
+  updated_at: string;
+  repository_url: string;
+};
+
+/** Open PRs authored by the signed-in GitHub account. */
+export async function listMyPullRequests(): Promise<MyPullRequest[]> {
+  const viewer = await getJson<{ login: string }>('/user');
+  const query = new URLSearchParams({
+    q: `org:${orgName} is:pr is:open author:${viewer.login}`,
+    per_page: '100',
+    sort: 'updated',
+    order: 'desc',
+  });
+  const { items } = await getJson<{ items: ApiPullRequest[] }>(`/search/issues?${query}`);
+  return items.flatMap((item) => {
+    const repo = item.repository_url.split('/').at(-1);
+    return repo
+      ? [{ repo, number: item.number, title: item.title, url: item.html_url, updatedAt: item.updated_at }]
+      : [];
+  });
 }
