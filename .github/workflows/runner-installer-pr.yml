@@ -10,8 +10,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: runner-installer-${{ github.event.pull_request.number }}
+  group: runner-installer-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   native:
+    if: vars.CHECKS_ON_BRANCHES == 'true' && github.event.pull_request.head.repo.full_name == github.repository
     uses: ./.github/workflows/runner-bootstrap.yml
