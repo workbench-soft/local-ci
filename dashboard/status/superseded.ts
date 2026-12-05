@@ -77,7 +77,9 @@ function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean, cro
   }
   return runs.flatMap((run) => {
     const replacement = newest.get(groupOf(run, crossWorkflow));
-    return stopped(run) && run.headSha && replacement && replacement.id > run.id && replacement.headSha !== run.headSha
+    return stopped(run) && run.headSha && replacement &&
+      (replacement.id > run.id || (crossWorkflow && run.event === 'workflow_run')) &&
+      replacement.headSha !== run.headSha
       ? [{ run, replacement }]
       : [];
   });
