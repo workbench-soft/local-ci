@@ -37,6 +37,15 @@ $shell = (Get-Process -Id $PID).Path
 Assert-SetupThrows { Invoke-SetupNative $shell @('-NoProfile', '-Command', 'exit 7') } 'exit 7'
 $nativeOutput = Get-SetupNativeOutput $shell @('-NoProfile', '-Command', 'Write-Output ready')
 Assert-SetupTest ($nativeOutput -eq 'ready') 'Native stdout is captured without dropping exit status'
+& {
+  $script:freeSpace = 10GB
+  function Get-PSDrive { param($Name) [pscustomobject]@{ Free = $script:freeSpace } }
+  Assert-SetupTest ((Get-SetupProfile) -eq 'lite') '10 GB chooses Lite'
+  $script:freeSpace = 35GB
+  Assert-SetupTest ((Get-SetupProfile) -eq 'full') '35 GB chooses Full'
+  $script:freeSpace = 7GB
+  Assert-SetupThrows { Get-SetupProfile } '8 GB'
+}
 $savedReboot = $env:WBS_RUNNER_REBOOT_REQUIRED
 try {
 	Invoke-SetupNative 'Invoke-SetupFakeExit' @('3010') @(0, 3010)

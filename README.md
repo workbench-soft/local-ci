@@ -14,7 +14,10 @@ On a fresh Windows 10/11 Intel or AMD 64-bit PC, paste into PowerShell:
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.ps1)))
 ```
 
-Setup installs the build tools and Android SDK, opens GitHub in your browser,
+Setup automatically chooses Lite (8 GiB free) or Full (20 GiB on Mac,
+35 GiB on Windows). Rerun the **same command** to upgrade the same registered
+runner when more disk space is available. Lite skips Android and heavy tools.
+Setup opens GitHub in your browser,
 checks active `workbench-soft` membership and registers one runner. Finish
 GitHub sign-in, any two-factor/SSO check and the computer approval. Accept
 the OS administrator prompt when it appears. There is no registration token
