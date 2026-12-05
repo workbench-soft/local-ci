@@ -20,9 +20,9 @@ run = "pnpm --dir dashboard a11y"
 description = "Lint the Markdown and the shell scripts"
 run = [
   "markdownlint-cli2",
-  "shellcheck install.sh runner/install.sh runner/oracle.sh runner/oracle-vm.sh runner/clean-work.sh setup-runner.sh runner/setup/macos*.sh",
+  "shellcheck install.sh runner/install.sh runner/oracle.sh runner/oracle-vm.sh runner/clean-work.sh setup-runner.sh runner/setup/macos.sh runner/setup/macos-android.sh runner/setup/macos-tools.sh runner/setup/macos-clt.sh",
   "shellcheck .github/scripts/next-version.sh .github/scripts/release-notes.sh .agents/skills/fix-stuck-ci/ci-status.sh runner/gh .githooks/pre-push",
-  "shfmt -i 0 -d install.sh runner/install.sh runner/oracle.sh runner/oracle-vm.sh runner/clean-work.sh setup-runner.sh runner/setup/macos*.sh",
+  "shfmt -i 0 -d install.sh runner/install.sh runner/oracle.sh runner/oracle-vm.sh runner/clean-work.sh setup-runner.sh runner/setup/macos.sh runner/setup/macos-android.sh runner/setup/macos-tools.sh runner/setup/macos-clt.sh",
 ]
 
 [tasks.format]

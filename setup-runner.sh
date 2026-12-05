@@ -2,7 +2,6 @@
 # Paste into macOS Terminal: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.sh)"
 set -euo pipefail
 umask 077
-
 case "${1:-}" in
 --help | --plan)
 	cat <<'PLAN'
@@ -21,29 +20,42 @@ PLAN
 	exit 0
 	;;
 "") ;;
-*) printf 'Unknown option: %s. Use --help or --plan.\n' "$1" >&2; exit 2 ;;
+*)
+	printf 'Unknown option: %s. Use --help or --plan.\n' "$1" >&2
+	exit 2
+	;;
 esac
 
 json_value() {
 	osascript -l JavaScript -e 'function run(a) { var o = JSON.parse(a[0]); return a[1] === "ready" ? String(o.ready === true) : o.object.sha; }' "$1" "$2"
 }
-
-[ "$(uname -s)" = Darwin ] || { echo 'Run this installer in macOS Terminal.' >&2; exit 1; }
-[ "$(id -u)" -ne 0 ] || { echo 'Run as your normal macOS user, without sudo.' >&2; exit 1; }
+[ "$(uname -s)" = Darwin ] || {
+	echo 'Run this installer in macOS Terminal.' >&2
+	exit 1
+}
+[ "$(id -u)" -ne 0 ] || {
+	echo 'Run as your normal macOS user, without sudo.' >&2
+	exit 1
+}
 mac_version=$(sw_vers -productVersion)
 mac_major=${mac_version%%.*}
-mac_minor=${mac_version#*.}; mac_minor=${mac_minor%%.*}
+mac_minor=${mac_version#*.}
+mac_minor=${mac_minor%%.*}
 if [ "$mac_major" -lt 13 ] || { [ "$mac_major" -eq 13 ] && [ "$mac_minor" -lt 5 ]; }; then
 	echo 'macOS 13.5 or later is required by the runner service runtime.' >&2
 	exit 1
 fi
 arch=$(uname -m)
 if [ "$(sysctl -in sysctl.proc_translated 2>/dev/null || true)" = 1 ]; then arch=arm64; fi
-case "$arch" in arm64 | x86_64) ;; *) echo "Unsupported Mac architecture: $arch" >&2; exit 1 ;; esac
+case "$arch" in arm64 | x86_64) ;; *)
+	echo "Unsupported Mac architecture: $arch" >&2
+	exit 1
+	;;
+esac
 
 echo 'Checking Workbench Soft enrollment before downloading any tools...'
 if ! health=$(curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 30 \
-	https://runners.workbench-soft.com/health) || \
+	https://runners.workbench-soft.com/health) ||
 	[ "$(json_value "$health" ready 2>/dev/null || true)" != true ]; then
 	echo 'Runner enrollment is not ready. No tools were installed. Contact the Workbench Soft organization owner.' >&2
 	exit 1
@@ -58,7 +70,10 @@ echo 'Downloading the Workbench Soft installer...'
 ref=$(curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 60 \
 	https://api.github.com/repos/workbench-soft/local-ci/git/ref/heads/main)
 commit=$(json_value "$ref" sha)
-[[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo 'GitHub returned an invalid source revision.' >&2; exit 1; }
+[[ "$commit" =~ ^[0-9a-f]{40}$ ]] || {
+	echo 'GitHub returned an invalid source revision.' >&2
+	exit 1
+}
 source_root="$HOME/actions-runner/setup/$commit"
 download_dir=''
 trap '[ -z "$download_dir" ] || rm -rf "$download_dir"' EXIT
@@ -69,8 +84,11 @@ if [ ! -f "$source_root/runner/enroll/main.mjs" ]; then
 		"https://api.github.com/repos/workbench-soft/local-ci/tarball/$commit" -o "$download_dir/source.tar.gz"
 	mkdir "$download_dir/source"
 	tar -xzf "$download_dir/source.tar.gz" -C "$download_dir/source" --strip-components 1
-	[ -f "$download_dir/source/runner/enroll/main.mjs" ] && [ -f "$download_dir/source/runner/setup/macos.sh" ] || \
-		{ echo 'The downloaded installer is incomplete. Run the command again.' >&2; exit 1; }
+	[ -f "$download_dir/source/runner/enroll/main.mjs" ] && [ -f "$download_dir/source/runner/setup/macos.sh" ] ||
+		{
+			echo 'The downloaded installer is incomplete. Run the command again.' >&2
+			exit 1
+		}
 	mv "$download_dir/source" "$source_root"
 fi
 rm -rf "$download_dir"

@@ -85,6 +85,7 @@ test("Android license errors stop setup before package installation", (t) => {
   const result = f.run(android);
   assert.equal(result.status, 7, result.stderr);
   assert.doesNotMatch(readFileSync(f.env.WBS_TEST_LOG, "utf8"), /--install/);
+  assert.deepEqual(readdirSync(f.env.TMPDIR), []);
 });
 
 test("a successful SDK command that leaves a missing package is rejected", (t) => {

@@ -4,8 +4,14 @@ set -euo pipefail
 umask 077
 trap 'printf "\nSetup stopped. Fix the error above, then run the same command to resume.\n" >&2' ERR
 
-[ "$(uname -s)" = Darwin ] || { echo 'This setup stage requires macOS.' >&2; exit 1; }
-[ "$(id -u)" -ne 0 ] || { echo 'Run this setup as your normal user, without sudo.' >&2; exit 1; }
+[ "$(uname -s)" = Darwin ] || {
+	echo 'This setup stage requires macOS.' >&2
+	exit 1
+}
+[ "$(id -u)" -ne 0 ] || {
+	echo 'Run this setup as your normal user, without sudo.' >&2
+	exit 1
+}
 export WBS_RUNNER_SOURCE
 WBS_RUNNER_SOURCE=$(cd "$(dirname "$0")/../.." && pwd)
 export WBS_BOOTSTRAP_ARCH

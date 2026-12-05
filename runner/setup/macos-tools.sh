@@ -9,7 +9,10 @@ wbs_install_macos_tools() {
 	case "$WBS_BOOTSTRAP_ARCH" in
 	arm64) brew_path=/opt/homebrew/bin/brew ;;
 	x86_64) brew_path=/usr/local/bin/brew ;;
-	*) echo 'Unsupported Mac architecture.' >&2; return 1 ;;
+	*)
+		echo 'Unsupported Mac architecture.' >&2
+		return 1
+		;;
 	esac
 	if [ ! -x "$brew_path" ]; then
 		printf '\n==> Installing Homebrew (macOS may ask for your password)\n'
@@ -17,7 +20,10 @@ wbs_install_macos_tools() {
 		installer=$(mktemp)
 		curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 60 \
 			https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$installer"
-		if ! NONINTERACTIVE=1 /bin/bash "$installer"; then rm -f "$installer"; return 1; fi
+		if ! NONINTERACTIVE=1 /bin/bash "$installer"; then
+			rm -f "$installer"
+			return 1
+		fi
 		rm -f "$installer"
 	fi
 	eval "$("$brew_path" shellenv)"

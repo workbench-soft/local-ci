@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pins and SHA256 values published at https://developer.android.com/studio/.
 wbs_install_android() (
-	local sdk archive checksum stage tools_root package
+	local sdk archive checksum tools_root package
 	tools_root="$ANDROID_HOME/cmdline-tools/workbench-15859902"
 	sdk="$tools_root/bin/sdkmanager"
 	case "$WBS_BOOTSTRAP_ARCH" in
@@ -13,20 +13,27 @@ wbs_install_android() (
 		archive=commandlinetools-mac_x86_64-15859902_latest.zip
 		checksum=c5a6378ab5cf7e0d5701921405115befff13e9ff7417fb588389338f8bd050f3
 		;;
-	*) echo 'Unsupported Android tools architecture.' >&2; return 1 ;;
+	*)
+		echo 'Unsupported Android tools architecture.' >&2
+		return 1
+		;;
 	esac
-	stage=$(mktemp -d)
-	trap 'rm -rf "$stage"' EXIT
+	# Bash 3.2 unwinds function locals before EXIT after errexit; this subshell owns its temporary path.
+	wbs_android_stage=$(mktemp -d)
+	trap 'rm -rf "$wbs_android_stage"' EXIT
 	if [ ! -x "$sdk" ]; then
 		printf '\n==> Downloading and verifying Android command-line tools\n'
 		curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 600 \
-			"https://dl.google.com/android/repository/$archive" -o "$stage/tools.zip"
-		printf '%s  %s\n' "$checksum" "$stage/tools.zip" | shasum -a 256 -c -
-		unzip -q "$stage/tools.zip" -d "$stage/extracted"
-		[ -x "$stage/extracted/cmdline-tools/bin/sdkmanager" ] || \
-			{ echo 'The Android tools archive is incomplete.' >&2; return 1; }
+			"https://dl.google.com/android/repository/$archive" -o "$wbs_android_stage/tools.zip"
+		printf '%s  %s\n' "$checksum" "$wbs_android_stage/tools.zip" | shasum -a 256 -c -
+		unzip -q "$wbs_android_stage/tools.zip" -d "$wbs_android_stage/extracted"
+		[ -x "$wbs_android_stage/extracted/cmdline-tools/bin/sdkmanager" ] ||
+			{
+				echo 'The Android tools archive is incomplete.' >&2
+				return 1
+			}
 		mkdir -p "$ANDROID_HOME/cmdline-tools"
-		mv "$stage/extracted/cmdline-tools" "$tools_root"
+		mv "$wbs_android_stage/extracted/cmdline-tools" "$tools_root"
 	fi
 	# Repository launch checks use latest; preserve any SDK tools already installed there.
 	if [ ! -e "$ANDROID_HOME/cmdline-tools/latest" ] && [ ! -L "$ANDROID_HOME/cmdline-tools/latest" ]; then
@@ -34,13 +41,22 @@ wbs_install_android() (
 	fi
 	printf '\n==> Installing Android SDK packages and accepting their standard licenses\n'
 	# yes may exit 141 when Java closes stdin; only sdkmanager's status decides success.
-	(set +o pipefail; yes | "$sdk" "--sdk_root=$ANDROID_HOME" --licenses >/dev/null)
+	(
+		set +o pipefail
+		yes | "$sdk" "--sdk_root=$ANDROID_HOME" --licenses >/dev/null
+	)
 	local packages=('platform-tools' 'ndk;27.1.12297006' 'platforms;android-36' 'platforms;android-37.0'
 		'build-tools;35.0.0' 'build-tools;36.0.0' 'build-tools;37.0.0' 'cmake;3.22.1')
-	(set +o pipefail; yes | "$sdk" "--sdk_root=$ANDROID_HOME" --install "${packages[@]}")
+	(
+		set +o pipefail
+		yes | "$sdk" "--sdk_root=$ANDROID_HOME" --install "${packages[@]}"
+	)
 	for package in "${packages[@]}"; do
-		[ -f "$ANDROID_HOME/${package//;/\/}/package.xml" ] || \
-			{ echo "Android SDK package did not install: $package" >&2; return 1; }
+		[ -f "$ANDROID_HOME/${package//;/\/}/package.xml" ] ||
+			{
+				echo "Android SDK package did not install: $package" >&2
+				return 1
+			}
 	done
 )
 
