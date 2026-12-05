@@ -125,6 +125,18 @@ test('with no tab watching, the sweep reloads after a minute rather than 20 s', 
   assert.equal(repoCalls(), before + 1);
 });
 
+test('the urgent sweep observes a newer branch even with no viewer watching', async () => {
+  const { fetchOrgStatus } = await freshModule();
+  const old = fetchOrgStatus();
+  await old;
+  const store = (globalThis as Record<symbol, { cached: { at: number } }>)[Symbol.for('local-ci.org-status')];
+  store.cached.at -= 25_000;
+  const fresh = fetchOrgStatus({ urgent: true });
+  assert.notEqual(fresh, old);
+  await fresh;
+  assert.equal(calls.filter((path) => path.includes('/orgs/workbench-soft/repos')).length, 2);
+});
+
 test('a GitHub error carries its status, and a used up rate limit says until when', async () => {
   const realFetch = globalThis.fetch;
   const reset = Math.floor(Date.parse('2026-10-29T15:00:00Z') / 1000);

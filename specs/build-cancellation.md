@@ -53,7 +53,7 @@ with `cancel-in-progress: true`, from the `repo-ci` templates.
 
 ## The sweep stays up
 
-The sweep runs every 10 s inside the production status page. While the page
+The sweep starts immediately and runs every 10 s inside the production status page. While the page
 is down, only GitHub cancels a run.
 
 - **Update** `dashboard\install.ps1` builds the new page into its own folder,
@@ -126,3 +126,20 @@ their active commits even past the displayed recent-run limit.
 - **Problem** from 2026-11-29 the Store release job of the workspace starts each nightly Play bundle with `workflow_dispatch`. A push to `main` while the bundle waited for a `heavy` runner or built would have replaced it, as a newer commit of the same workflow and branch.
 - **Changes** `replaced` in `status/superseded.ts` matches a `workflow_dispatch` run only with a newer `workflow_dispatch` run. A push run still gets replaced by a newer push or run by hand.
 - **Test** `status/superseded.test.ts` keeps a run by hand beside a newer push, and replaces it with a newer run by hand.
+
+### 2026-12-06 fresh cross-workflow branch cancellation
+
+- **Policy** a newer branch revision supersedes every unfinished Checks,
+  Release, scheduled or manually started workflow for the previous SHA,
+  including work on the runner already in progress. Identical SHA jobs
+  coexist; forks are isolated by source repository.
+- **Speed** native GitHub source-branch concurrency stops an older run of
+  the same workflow when the new run starts. The fallback sweep runs at
+  server startup and every 10 seconds, refreshing branch heads within 20
+  seconds if the GitHub API quota allows it. A disconnected dashboard or
+  GitHub cancel refusal can delay final termination.
+- **Cost** authored PR searches no longer run inside the cancellation sweep;
+  only an open dashboard page fetches and caches that data.
+- **Verification** unit tests distinguish new branch commits from old
+  workflow_run callbacks and verify that urgent refresh does not serve stale
+  branches.

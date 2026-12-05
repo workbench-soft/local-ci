@@ -48,3 +48,17 @@ export async function listMyPullRequests(): Promise<MyPullRequest[]> {
     }] : [];
   });
 }
+
+let cached: { at: number; promise: Promise<MyPullRequest[]> } | null = null;
+
+/** Open PRs are visible only on a browser page, not during the 10-second stop sweep. */
+export function cachedMyPullRequests(): Promise<MyPullRequest[]> {
+  const now = Date.now();
+  if (cached && now - cached.at < 20_000) return cached.promise;
+  const promise = listMyPullRequests();
+  cached = { at: now, promise };
+  void promise.catch(() => {
+    if (cached?.promise === promise) cached = null;
+  });
+  return promise;
+}

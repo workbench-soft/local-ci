@@ -60,8 +60,9 @@ estimated time left. The page starts with Windows and opens at each logon.
   script writes from `gh auth token`. The task runs at boot without a
   password, so the gh login in the Windows credential store is out of its
   reach.
-- **Cache** the page keeps GitHub answers in memory for 20 seconds and the
-  authenticated PR author for five minutes. Several open tabs then share
+- **Cache** the page keeps GitHub answers in memory for 20 seconds, the
+  authenticated author's open PR list for 20 seconds and login for five
+  minutes. The background sweep never performs an authored PR search. Several open tabs then share
   requests rather than repeatedly spawning the GitHub CLI.
 - **`dashboard/install.ps1`** installs the packages and builds. Then it writes
   `.env.local` and registers the `local-ci dashboard` task at boot.

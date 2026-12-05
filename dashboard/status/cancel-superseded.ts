@@ -1,10 +1,10 @@
-import { loggedCancellation, readCancels, recordCancel, type CancelCause } from './cancel-log.ts';
+import { loggedCancellation, readCancels, type CancelCause } from './cancel-log.ts';
 import { callGitHub, fetchOrgStatus, forgetOrgStatus, githubStatus } from './org-status.ts';
 import { orgName } from './settings.ts';
+import { recordCompletedCancels } from './cancel-completed-log.ts';
 import {
   cancelCause,
   cancelIsDue,
-  cancelledByGitHub,
   failedCheckReleases,
   noteRefusedCancel,
   type RefusedCancels,
@@ -20,7 +20,7 @@ export function startCancellingSuperseded(): void {
   if (started || process.env.CANCEL_SUPERSEDED === 'off') return;
   started = true;
   let busy = false;
-  setInterval(async () => {
+  const tick = async () => {
     if (busy) return;
     busy = true;
     try {
@@ -30,41 +30,15 @@ export function startCancellingSuperseded(): void {
     } finally {
       busy = false;
     }
-  }, 10_000).unref();
+  };
+  setInterval(tick, 10_000).unref();
+  void tick();
 }
 
 async function cancelSuperseded(): Promise<void> {
-  const status = await fetchOrgStatus();
+  const status = await fetchOrgStatus({ urgent: true });
   if (!status.ok) return;
-  const blocked = failedCheckReleases(status.runs, true);
-  if (blocked.length) {
-    const recorded = await readCancels();
-    await Promise.all(
-      blocked
-        .filter(({ run }) => !recorded.has(run.id))
-        .map(({ run, replacement }) =>
-          recordCancel(run.repo, run.id, 'Matching checks failed; publication was blocked', {
-            cause: cancelCause('checks-failed', replacement),
-            outcome: 'blocked',
-          }),
-        ),
-    );
-  }
-  // GitHub cancels through concurrency without a word to the page, so the sweep writes the cause after the fact.
-  const byGitHub = cancelledByGitHub(status.runs);
-  if (byGitHub.length) {
-    const recorded = await readCancels();
-    await Promise.all(
-      byGitHub
-        .filter(({ run }) => !recorded.has(run.id))
-        .map(({ run, replacement }) =>
-          recordCancel(run.repo, run.id, 'A newer commit started the same build, and GitHub cancelled it', {
-            cause: cancelCause('superseded', replacement),
-            outcome: 'accepted',
-          }),
-        ),
-    );
-  }
+  await recordCompletedCancels(status.runs);
   const decisions = new Map<number, { repo: string; words: string; cause: CancelCause }>();
   for (const { run, replacement } of replacementRuns(status.runs)) {
     decisions.set(run.id, {
