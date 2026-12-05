@@ -1,9 +1,10 @@
 # The job started hook of each Windows runner: ACTIONS_RUNNER_HOOK_JOB_STARTED in .env
 # Keep in step with runner/install.ps1: AGENTS.md lists what to change here, and
 # dashboard/status/clean-sync.test.ts checks the shared settings.
-# points here, through the copy runner/install.ps1 keeps in ~/actions-runner/hooks.
+# points here, through the legacy copy in ~/actions-runner/hooks or the member
+# bootstrap's copy in ~/actions-runner/member-runner/clean-work.ps1.
 # It runs before the job's first step, so it cleans only this runner's own work folder,
-# such as C:\ci\3, and the jobs of the other runners stay untouched.
+# such as C:\ci\3 or C:\ci\member, and the jobs of other runners stay untouched.
 # A repo folder unused for RUNNER_CLEAN_DAYS days goes, and every repo folder but the
 # current one goes when the drive has less than RUNNER_CLEAN_MIN_FREE_GB free.
 param(

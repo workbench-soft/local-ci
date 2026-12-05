@@ -654,3 +654,27 @@ machine with several runners builds several jobs at once.
 - **Steps**
   1. This spec.
   2. `runner/clean-work.ps1`, README and features docs, changelog.
+
+## Member bootstrap storage
+
+The dedicated member installer also uses `~/actions-runner/member-runner`
+and `<system drive>\ci\member` on Windows. Its job-start hook is the same
+`runner/clean-work.ps1`, scoped by `RUNNER_WORKSPACE` to that runner's work
+directory. The legacy count installer never owns this registration.
+
+`CLEAN-CI.cmd` stops and restarts the exact member scheduled task alongside
+legacy runner tasks. When it empties a work directory, it preserves that
+directory's owner and ACL so the member task can still write with limited
+rights. If recreation or permission restoration fails, the original folder
+is restored; a failed rollback stops trash deletion. The per-job hook keeps
+using the member's own `C:\ci\member` workspace.
+
+`~/actions-runner/setup/<commit>` retains the exact installer source because
+service recovery may need it. Mac `~/actions-runner/toolchain` and Windows
+`<system drive>\ci\_mise` hold installed tools and caches, including Windows
+Python3 shims. Mac `~/Library/Android/sdk` and Windows
+`<system drive>\Android\Sdk` retain versioned Android SDK components. These
+are installation dependencies, so per-job cleanup does not delete them.
+The member runner's `_tool` and `_pnpm-store` are shared across its jobs;
+uninstall can remove them after the runner is stopped. Mac checkout caches
+remain local to this runner and are removed when it is decommissioned.

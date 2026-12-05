@@ -1,5 +1,41 @@
 # local-ci
 
+## Add a CI runner with one command
+
+On a fresh Mac, paste into Terminal:
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.sh)"
+```
+
+On a fresh Windows 10/11 Intel or AMD 64-bit PC, paste into PowerShell:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/workbench-soft/local-ci/main/setup-runner.ps1)))
+```
+
+Setup installs the build tools and Android SDK, opens GitHub in your browser,
+checks active `workbench-soft` membership and registers one runner. Finish
+GitHub sign-in, any two-factor/SSO check and the computer approval. Accept
+the OS administrator prompt when it appears. There is no registration token
+to copy and no requirement to be an organization owner.
+
+Wait for **Ready**: setup confirms that GitHub reports the runner online.
+Windows starts the runner at boot; macOS runs it while your user is signed
+in. Keep the computer awake and connected during builds. Rerunning reuses
+the tools and preserves existing registrations.
+
+The [setup page](https://workbench-soft.com/runners/) includes copy buttons
+and live service availability. The organization owner must enable the
+[enrollment service once](https://github.com/workbench-soft/workbench-soft.github.io/tree/main/apps/runner-enrollment#owner-setup).
+Until that is done, the command stops before installing tools.
+
+See the [member runner guide](docs/member-runner.md) for supported computers,
+disk space, installed tools, startup, recovery and removal. These commands
+leave the older development setup and its runners in place.
+
+## Development workstation setup
+
 One script gives a Mac or a Windows PC the same dev tools. A second script can
 then make the machine a self-hosted GitHub Actions runner. CI of the
 `workbench-soft` repos then builds there for free. Software that IT manages
