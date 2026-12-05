@@ -1,10 +1,6 @@
-import type { MyPullRequest, WorkflowRun } from './org-types.ts';
+import type { WorkflowRun } from './org-types.ts';
 import type { ApiRun } from './org-api-types.ts';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import { getJson } from './github-api.ts';
-
-const exec = promisify(execFile);
 import { activeStatuses } from './placement.ts';
 import { activeRunJobs, finishedRunJobs } from './run-jobs.ts';
 import { addTypicalTimes } from './run-times.ts';
@@ -66,64 +62,4 @@ async function listRepoRuns(fullName: string): Promise<WorkflowRun[]> {
   );
   await addTypicalTimes(fullName, runs);
   return runs;
-}
-
-type ApiPullRequest = {
-  number: number;
-  title: string;
-  html_url: string;
-  updated_at: string;
-  repository_url: string;
-};
-
-type GraphPullRequest = {
-  number: number;
-  title: string;
-  url: string;
-  updatedAt: string;
-  headRefName: string;
-  headRepository?: { nameWithOwner?: string } | null;
-  baseRepository?: { name?: string } | null;
-};
-
-/** Open PRs authored by the signed-in GitHub account, including fork branch identity. */
-export async function listMyPullRequests(): Promise<MyPullRequest[]> {
-  let login = '';
-  try {
-    const { stdout } = await exec('gh', ['api', 'user', '--jq', '.login'], {
-      encoding: 'utf8', timeout: 10_000, windowsHide: true,
-      env: { ...process.env, GH_PAGER: 'cat' },
-    });
-    login = stdout.trim();
-  } catch {
-    login = (await getJson<{ login: string }>('/user')).login;
-  }
-  if (!login) throw new Error('Could not identify the signed-in GitHub account');
-  const q = `org:${orgName} is:pr is:open author:${login}`;
-  const graph = 'query($q: String!) { search(query: $q, type: ISSUE, first: 100) { nodes { ... on PullRequest { number title url updatedAt headRefName headRepository { nameWithOwner } baseRepository { name } } } } }';
-  try {
-    const { stdout } = await exec('gh', [
-      'api', 'graphql', '-f', `query=${graph}`, '-F', `q=${q}`,
-    ], {
-      encoding: 'utf8', timeout: 20_000, windowsHide: true,
-      env: { ...process.env, GH_PAGER: 'cat' },
-    });
-    const result = JSON.parse(stdout) as { data?: { search?: { nodes?: GraphPullRequest[] } } };
-    return (result.data?.search?.nodes ?? []).flatMap((pr) => {
-      const repo = pr.baseRepository?.name;
-      return repo ? [{
-        repo, number: pr.number, title: pr.title, url: pr.url, updatedAt: pr.updatedAt,
-        headBranch: pr.headRefName, headRepo: pr.headRepository?.nameWithOwner ?? `${orgName}/${repo}`,
-      }] : [];
-    });
-  } catch {
-    const query = new URLSearchParams({ q, per_page: '100', sort: 'updated', order: 'desc' });
-    const { items } = await getJson<{ items: ApiPullRequest[] }>(`/search/issues?${query}`);
-    return items.flatMap((item) => {
-      const repo = item.repository_url.split('/').at(-1);
-      return repo ? [{
-        repo, number: item.number, title: item.title, url: item.html_url, updatedAt: item.updated_at,
-      }] : [];
-    });
-  }
 }
