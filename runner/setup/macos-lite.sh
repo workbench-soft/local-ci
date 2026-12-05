@@ -20,6 +20,7 @@ wbs_install_macos_lite() (
   sha=${line%% *}
   filename=${line##* }
   release=${filename%-darwin-*}
+  release=${release#node-}
   curl --fail --silent --show-error --location --retry 3 --max-time 300 \
     "https://nodejs.org/dist/$release/$filename" -o "$stage/node.tar.gz"
   if ! printf '%s  %s\n' "$sha" "$stage/node.tar.gz" | shasum -a 256 -c -; then
