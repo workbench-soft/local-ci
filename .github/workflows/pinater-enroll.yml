@@ -1,4 +1,4 @@
-name: Enroll Chrome for Pinater
+name: Install Pinater Chrome policy
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pinater-chrome-enrollment
+  group: pinater-chrome-policy
   cancel-in-progress: false
 
 jobs:
@@ -23,10 +23,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Enroll the system Chrome installation
+      - name: Apply machine-wide Chrome policy
         shell: pwsh
         env:
-          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
+          PINATER_EXTENSION_ID: ${{ vars.PINATER_EXTENSION_ID }}
+          PINATER_UPDATE_URL: ${{ vars.PINATER_UPDATE_URL }}
         run: ./runner/pinater/enroll-windows.ps1
 
   macos:
@@ -34,10 +35,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Enroll the runner user's Chrome installation
+      - name: Apply user Chrome managed preferences
         shell: bash
         env:
-          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
+          PINATER_EXTENSION_ID: ${{ vars.PINATER_EXTENSION_ID }}
+          PINATER_UPDATE_URL: ${{ vars.PINATER_UPDATE_URL }}
         run: bash runner/pinater/enroll-unix.sh
 
   oracle:
@@ -45,8 +47,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Enroll Google Chrome when supported
+      - name: Apply Chrome policy when Chrome is installed
         shell: bash
         env:
-          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
+          PINATER_EXTENSION_ID: ${{ vars.PINATER_EXTENSION_ID }}
+          PINATER_UPDATE_URL: ${{ vars.PINATER_UPDATE_URL }}
         run: bash runner/pinater/enroll-unix.sh
