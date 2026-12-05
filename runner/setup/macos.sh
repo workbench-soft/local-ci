@@ -29,5 +29,7 @@ else
 	wbs_install_macos_tools
 	wbs_install_android
 fi
+printf '\n==> Configuring Pinater Chrome when management is available\n'
+bash "$WBS_RUNNER_SOURCE/runner/pinater/enroll-unix.sh"
 printf '\n==> Opening GitHub sign-in and registering this Mac\n'
 "$WBS_RUNNER_NODE" "$WBS_RUNNER_SOURCE/runner/enroll/main.mjs"

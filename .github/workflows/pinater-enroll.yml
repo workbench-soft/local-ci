@@ -1,5 +1,4 @@
-name: Install Pinater Chrome policy
-
+name: Provision Pinater on runners
 on:
   workflow_dispatch:
   schedule:
@@ -9,47 +8,48 @@ on:
     paths:
       - "runner/pinater/**"
       - ".github/workflows/pinater-enroll.yml"
-
 permissions:
   contents: read
-
 concurrency:
   group: pinater-chrome-policy
-  cancel-in-progress: false
-
+  cancel-in-progress: true
 jobs:
   windows:
+    if: vars.PINATER_EXTENSION_ID != ''
     runs-on: [self-hosted, Windows, local]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Apply machine-wide Chrome policy
-        shell: pwsh
+      - name: Configure Windows Chrome and enrollment
+        shell: powershell
         env:
           PINATER_EXTENSION_ID: ${{ vars.PINATER_EXTENSION_ID }}
           PINATER_UPDATE_URL: ${{ vars.PINATER_UPDATE_URL }}
+          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
         run: ./runner/pinater/enroll-windows.ps1
 
   macos:
+    if: vars.PINATER_FLEET_MACOS == 'true'
     runs-on: [self-hosted, macOS, local]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Apply user Chrome managed preferences
+      - name: Enroll Mac Chrome Enterprise Core
         shell: bash
         env:
           PINATER_EXTENSION_ID: ${{ vars.PINATER_EXTENSION_ID }}
-          PINATER_UPDATE_URL: ${{ vars.PINATER_UPDATE_URL }}
+          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
         run: bash runner/pinater/enroll-unix.sh
 
   oracle:
+    if: vars.PINATER_FLEET_ORACLE == 'true'
     runs-on: [self-hosted, oracle, cloud]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Apply Chrome policy when Chrome is installed
+      - name: Configure Linux Chrome if installed
         shell: bash
         env:
           PINATER_EXTENSION_ID: ${{ vars.PINATER_EXTENSION_ID }}
-          PINATER_UPDATE_URL: ${{ vars.PINATER_UPDATE_URL }}
+          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
         run: bash runner/pinater/enroll-unix.sh
