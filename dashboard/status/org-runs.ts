@@ -1,6 +1,10 @@
 import type { MyPullRequest, WorkflowRun } from './org-types.ts';
 import type { ApiRun } from './org-api-types.ts';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { getJson } from './github-api.ts';
+
+const exec = promisify(execFile);
 import { activeStatuses } from './placement.ts';
 import { activeRunJobs, finishedRunJobs } from './run-jobs.ts';
 import { addTypicalTimes } from './run-times.ts';
@@ -74,9 +78,19 @@ type ApiPullRequest = {
 
 /** Open PRs authored by the signed-in GitHub account. */
 export async function listMyPullRequests(): Promise<MyPullRequest[]> {
-  const viewer = await getJson<{ login: string }>('/user');
+  let login = '';
+  try {
+    const { stdout } = await exec('gh', ['api', 'user', '--jq', '.login'], {
+      encoding: 'utf8', timeout: 10_000, windowsHide: true,
+      env: { ...process.env, GH_PAGER: 'cat' },
+    });
+    login = stdout.trim();
+  } catch {
+    login = (await getJson<{ login: string }>('/user')).login;
+  }
+  if (!login) throw new Error('Could not identify the signed-in GitHub account');
   const query = new URLSearchParams({
-    q: `org:${orgName} is:pr is:open author:${viewer.login}`,
+    q: `org:${orgName} is:pr is:open author:${login}`,
     per_page: '100',
     sort: 'updated',
     order: 'desc',
