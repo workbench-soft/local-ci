@@ -59,6 +59,7 @@ test('a late callback of an older SHA cannot supersede current main', () => {
   const delayedRelease = run(3, { event: 'workflow_run', workflowId: 2, headSha: 'old' });
   assert.deepEqual(replacementRuns([oldRelease, currentChecks, delayedRelease]), [
     { run: oldRelease, replacement: currentChecks },
+    { run: delayedRelease, replacement: currentChecks },
   ]);
 });
 test('reruns of the same commit and missing commit identities stop no build', () => {
