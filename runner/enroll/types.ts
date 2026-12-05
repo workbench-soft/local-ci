@@ -7,6 +7,7 @@ export interface Machine {
   root: string;
   work: string;
   source: string;
+  tier: 'lite' | 'full';
 }
 export interface Enrollment {
   id: string;

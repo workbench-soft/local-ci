@@ -13,7 +13,7 @@ export async function request(
   } = {},
   transport: typeof fetch = fetch,
 ): Promise<JsonResponse> {
-  if (!/^\/(health|v1\/enrollments(?:\/[a-zA-Z0-9_-]+(?:\/complete)?)?)$/.test(path)) {
+  if (!/^\/(health|v1\/enrollments(?:\/[a-zA-Z0-9_-]+(?:\/(?:complete|promote))?)?)$/.test(path)) {
     throw new Error("Invalid enrollment endpoint.");
   }
   let response: Response;
@@ -22,7 +22,7 @@ export async function request(
       method: options.method ?? "GET",
       redirect: "error",
       // Completion checks runner and group state through several GitHub reads.
-      signal: AbortSignal.timeout(path.endsWith("/complete") ? 60_000 : 20_000),
+      signal: AbortSignal.timeout(/\/(?:complete|promote)$/.test(path) ? 60_000 : 20_000),
       headers: {
         Accept: "application/json",
         ...(options.body ? { "Content-Type": "application/json" } : {}),
