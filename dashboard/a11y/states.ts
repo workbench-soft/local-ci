@@ -56,7 +56,9 @@ export async function* dashboardStates(open: Open) {
   page = await open();
   await page.getByText('System details', { exact: true }).click();
   await page.getByText('How it routes', { exact: true }).click();
-  await page.locator('details[open]').waitFor();
+  await page.locator('details.fold[open]').filter({
+    has: page.getByText('How it routes', { exact: true }),
+  }).waitFor();
   yield { label: 'Cloud routing explanation', page };
   page = await open();
   await page.getByText('Housekeeping', { exact: true }).click();

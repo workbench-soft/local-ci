@@ -1136,6 +1136,16 @@ tbody tr:hover {
   gap: var(--s1);
 }
 
+.pr-link {
+  display: inline-flex;
+  min-width: 28px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 4px;
+  vertical-align: middle;
+}
+
 .pr-link + .pr-link {
   margin-left: 6px;
 }

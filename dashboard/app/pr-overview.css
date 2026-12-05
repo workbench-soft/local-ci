@@ -47,6 +47,9 @@
 }
 
 .pr-pipelines > li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   overflow-wrap: anywhere;
 }
 
@@ -73,19 +76,26 @@
 
 @media (max-width: 760px) {
   .pr-pipelines > li {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    padding-block: var(--s2);
   }
 
   .pr-pipelines > li > a {
-    grid-column: 2;
+    flex: 1 1 40%;
+    min-width: 0;
   }
 
   .pr-pipelines > li > .muted {
-    grid-column: 2;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .pr-pipelines .run-controls {
-    grid-column: 3;
-    grid-row: 1 / span 3;
+    margin-left: auto;
+    flex: 0 0 auto;
   }
 }
