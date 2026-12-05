@@ -1,0 +1,17 @@
+name: Runner installer pull request checks
+on:
+  pull_request:
+    paths:
+      - 'runner/**'
+      - 'setup-runner.*'
+      - 'docs/member-runner.md'
+      - '.github/workflows/runner-bootstrap.yml'
+      - '.github/workflows/runner-installer-pr.yml'
+permissions:
+  contents: read
+concurrency:
+  group: runner-installer-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  native:
+    uses: ./.github/workflows/runner-bootstrap.yml
