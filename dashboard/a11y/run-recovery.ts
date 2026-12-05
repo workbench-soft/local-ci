@@ -13,6 +13,9 @@ export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>)
   yield { label: 'Loaded purge scope cancelled', page };
 
   page = await open();
+  const stopped = page.waitForResponse(
+    (response) => response.request().method() === 'POST' && Boolean(response.request().headers()['next-action']),
+  );
   const stopConfirm = page.waitForEvent('dialog');
   const stopClick = page
     .getByRole('button', { name: /^Stop / })
@@ -20,10 +23,22 @@ export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>)
     .click();
   await (await stopConfirm).accept();
   await stopClick;
-  await page
-    .getByRole('button', { name: /^Check stop status/ })
-    .first()
-    .waitFor();
+  const response = await stopped;
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain('Unexpected GitHub write in the accessibility fixture');
+  try {
+    await page
+      .getByRole('button', { name: /^Check stop status/ })
+      .first()
+      .waitFor();
+  } catch (error) {
+    throw new Error(
+      `Stop recovery was absent. Page after rejected action:\n${await page.locator('body').innerText()}`,
+      {
+        cause: error,
+      },
+    );
+  }
   yield { label: 'Cancellation outcome unconfirmed with recovery', page };
 
   page = await open('failed');
