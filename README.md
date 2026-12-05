@@ -280,7 +280,14 @@ once, from the main checkout:
 - **Answers first** the top of the page says whether CI is fine: CI is fine,
   CI is building, CI needs a hand or CI is down, with four numbers beside it.
   Needs a hand lists each failed newest run, stopped runner and long wait,
-  each with its fix as a button.
+  with recovery guidance and applicable actions.
+- **Runner recovery** Copy the start command appears only for a Ready boot
+  task with no detected listener or worker. It does not restart a task that
+  already runs. Missing or conflicting task state gets diagnostic guidance.
+  For an idle runner with
+  a matching waiting job, compare Runners → Details with Running now and
+  inspect the runner logs if the wait persists. A long queue alone does not
+  prove the runner is offline or needs a restart.
 - **Shows** the jobs on this PC, in the cloud and waiting on GitHub, each with
   its step, a bar and the time left. Then the latest runs with the machine of
   each run, a filter and sorting, the org runners and the cloud routes.

@@ -4,7 +4,7 @@ import { computeTrends, outcomeOf } from './trends.ts';
 import { dayMs, type Verdict, type Problem } from './verdict-types.ts';
 
 export type { Fix, Problem, Verdict, VerdictTone } from './verdict-types.ts';
-export { longWaitMs, restartCommand } from './verdict-types.ts';
+export { longWaitMs, startRunnerCommand } from './verdict-types.ts';
 export { failedNewest } from './failed-runs.ts';
 export { problemsOf } from './problems.ts';
 

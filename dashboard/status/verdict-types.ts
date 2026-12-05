@@ -1,5 +1,5 @@
 import type { Tone } from './headline.ts';
-import { runnerTaskName } from './this-pc.ts';
+import { runnerTaskName, type PcRunner } from './this-pc.ts';
 
 export const minuteMs = 60_000;
 export const dayMs = 86_400_000;
@@ -17,8 +17,11 @@ export type Fix =
 
 export type Problem = { key: string; tone: 'bad' | 'warn'; title: string; detail: string; fixes: Fix[] };
 
-/** Starts a runner's boot task. The task runs as SYSTEM, so the line raises itself to admin first. */
-export const restartCommand = (folders: string[]) =>
+/** A start action is useful only when the observed task is ready and no process is active. */
+export const canStartRunner = (runner: PcRunner) => runner.task === 'Ready' && !runner.listener && !runner.worker;
+
+/** Starts a stopped runner task with elevation; it does not restart an already-running task. */
+export const startRunnerCommand = (folders: string[]) =>
   `Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -Command ${folders
     .map((folder) => `Start-ScheduledTask -TaskName ''${runnerTaskName(folder)}''`)
     .join('; ')}'`;
