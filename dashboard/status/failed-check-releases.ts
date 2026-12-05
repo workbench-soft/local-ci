@@ -1,4 +1,5 @@
 import type { WorkflowRun } from './org-status.ts';
+import { activeStatuses } from './placement.ts';
 
 const failedConclusions = new Set(['failure', 'timed_out', 'startup_failure']);
 const isFailed = (conclusion: string | null) => failedConclusions.has(conclusion ?? '');

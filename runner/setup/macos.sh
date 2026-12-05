@@ -20,14 +20,14 @@ WBS_BOOTSTRAP_ARCH=$(uname -m)
 # shellcheck source=runner/setup/macos-tools.sh
 source "$WBS_RUNNER_SOURCE/runner/setup/macos-tools.sh"
 if [ "${WBS_RUNNER_PROFILE:-full}" = lite ]; then
-  # shellcheck source=runner/setup/macos-lite.sh
-  source "$WBS_RUNNER_SOURCE/runner/setup/macos-lite.sh"
-  wbs_setup_lite_environment
+\t# shellcheck source=runner/setup/macos-lite.sh
+\tsource "$WBS_RUNNER_SOURCE/runner/setup/macos-lite.sh"
+\twbs_setup_lite_environment
 else
-  # shellcheck source=runner/setup/macos-android.sh
-  source "$WBS_RUNNER_SOURCE/runner/setup/macos-android.sh"
-  wbs_install_macos_tools
-  wbs_install_android
+\t# shellcheck source=runner/setup/macos-android.sh
+\tsource "$WBS_RUNNER_SOURCE/runner/setup/macos-android.sh"
+\twbs_install_macos_tools
+\twbs_install_android
 fi
 printf '\n==> Opening GitHub sign-in and registering this Mac\n'
 "$WBS_RUNNER_NODE" "$WBS_RUNNER_SOURCE/runner/enroll/main.mjs"
