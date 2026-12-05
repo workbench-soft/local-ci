@@ -17,15 +17,16 @@ const staleMaxMs = 120_000;
  * A tab passes viewer: true, which keeps the 20 s pace for 2 minutes.
  * After that the kept status still answers at once while a new load runs in the background.
  */
-export function fetchOrgStatus({ viewer = false } = {}): Promise<OrgStatus> {
+export function fetchOrgStatus({ viewer = false, urgent = false } = {}): Promise<OrgStatus> {
   const store = orgStore();
   const now = Date.now();
   if (viewer) store.viewedAt = now;
-  const ttl = statusTtl(now, store.viewedAt);
+  const budgetTtl = statusTtl(now, store.viewedAt);
+  const ttl = urgent && budgetTtl < 120_000 ? 20_000 : budgetTtl;
   const kept = store.cached;
   const age = kept ? now - kept.at : Number.POSITIVE_INFINITY;
   if (kept && age < ttl) return kept.status;
-  if (kept && age < ttl + staleMaxMs) {
+  if (!urgent && kept && age < ttl + staleMaxMs) {
     refreshOrgStatus(store);
     return kept.status;
   }
