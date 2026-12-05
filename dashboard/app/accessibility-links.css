@@ -1,0 +1,19 @@
+/* Solid surfaces make nested pipeline text readable and measurable in both themes. */
+.pr-group,
+.pr-group .pr-pipelines,
+.pr-group .pr-pipelines > li,
+.pr-group .pr-pipelines > li > a,
+.pr-group .pr-pipelines > li > .muted {
+  background-color: var(--panel);
+}
+
+/* PR links keep a 32 px hit area in the narrow-screen table layout. */
+.runs td[data-label='Branch'] > a.pr-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px 7px;
+  background-color: var(--panel);
+}
