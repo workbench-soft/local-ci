@@ -66,7 +66,10 @@ export type RunJob = {
   publicationSucceeded?: boolean;
 };
 
-export type MyPullRequest = { repo: string; number: number; title: string; url: string; updatedAt: string };
+export type MyPullRequest = {
+  repo: string; number: number; title: string; url: string; updatedAt: string;
+  headBranch?: string; headRepo?: string;
+};
 
 export type OrgStatus =
   | {
