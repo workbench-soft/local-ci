@@ -66,6 +66,8 @@ export type RunJob = {
   publicationSucceeded?: boolean;
 };
 
+export type MyPullRequest = { repo: string; number: number; title: string; url: string; updatedAt: string };
+
 export type OrgStatus =
   | {
       ok: true;
@@ -74,5 +76,7 @@ export type OrgStatus =
       runs: WorkflowRun[];
       releases: Release[];
       releasesError?: string | null;
+      pullRequests?: MyPullRequest[];
+      pullRequestsError?: string | null;
     }
   | { ok: false; error: string };
