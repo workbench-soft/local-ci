@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { aiContext, aiPath, applyAiProposal } from './self-heal-ai.ts';
+import { aiContext, aiPath } from './self-heal-ai-context.ts';
+import { applyAiProposal } from './self-heal-ai-patch.ts';
 
 const path = 'src/player.ts';
 const source = { path, text: 'const value = 1;\nexport const next = value + 1;\n' };
@@ -18,6 +19,21 @@ test('model context is restricted to tracked application files mentioned in diag
   assert.equal(aiPath('tests/player.test.ts'), false);
   assert.equal(aiPath('test_player.py'), false);
   assert.equal(aiPath('src/security.ts'), false);
+});
+
+test('a failing test adds read-only context and its imported implementation source', () => {
+  const testPath = 'tests/player.test.ts';
+  const testSource = {
+    path: testPath,
+    text: 'import { play } from "../src/player.ts";\n// token=secretvalue\nexpect(play()).toBe(true);\n',
+  };
+  const context = aiContext(testPath + ':3: AssertionError: expected true', [path, testPath], [testSource]);
+  assert.deepEqual(context.paths, [path]);
+  assert.equal(context.tests.length, 1);
+  assert.equal(context.tests[0].path, testPath);
+  assert.equal(context.tests[0].text.includes('secretvalue'), false);
+  assert.equal(aiPath(testPath), false);
+  assert.throws(() => applyAiProposal(proposal('expect(play()).toBe(true);', 'expect(play()).toBe(false);', testPath), [testSource]));
 });
 
 test('AI accepts only unique complete-line replacements in supplied source', () => {
