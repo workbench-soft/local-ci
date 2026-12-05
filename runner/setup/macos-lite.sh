@@ -22,7 +22,10 @@ wbs_install_macos_lite() (
   release=${filename%-darwin-*}
   curl --fail --silent --show-error --location --retry 3 --max-time 300 \
     "https://nodejs.org/dist/$release/$filename" -o "$stage/node.tar.gz"
-  printf '%s  %s\n' "$sha" "$stage/node.tar.gz" | shasum -a 256 -c -
+  if ! printf '%s  %s\n' "$sha" "$stage/node.tar.gz" | shasum -a 256 -c -; then
+    echo 'Node.js checksum mismatch. The archive was not extracted.' >&2
+    return 1
+  fi
   tar -xzf "$stage/node.tar.gz" -C "$stage"
   extracted="$stage/${filename%.tar.gz}"
   [ -x "$extracted/bin/node" ] || { echo 'Node.js archive is incomplete.' >&2; return 1; }
