@@ -10,6 +10,7 @@ import { SystemDetails } from '@/cards/system-details';
 import { TabBody, TabLinks, TabSwitch } from '@/cards/tab-switch';
 import { TrendsView } from '@/cards/trends/trends-view';
 import { readCancels } from '@/status/cancel-log';
+import { routerState } from '@/status/cloud-router';
 import { runDuration } from '@/status/durations';
 import { failureOf, fetchOrgStatus } from '@/status/org-status';
 import { liveJobs, localRunnerNames, placeOfRun, idleWhileQueued } from '@/status/placement';
@@ -117,7 +118,7 @@ export default async function StatusPage({
               <SystemDetails
                 problems={problems} healing={healing} pc={pc} org={org} jobs={allLive}
                 count={count} now={now} machine={machine} machines={machineTrends}
-                cloud={await import('@/status/cloud-router').then(({ routerState }) => routerState())}
+                cloud={routerState()}
               />
             </div>
           )}
