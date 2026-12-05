@@ -10,7 +10,15 @@ import { RunnerChips } from './runner-chips';
 const labelWords = (labels: string[]) => labels.filter((label) => label !== 'self-hosted').join(', ');
 
 /** What builds right now, on this PC first, then in the cloud, then the GitHub queue. The runners of this PC follow. */
-export function LiveJobsCard({ jobs, slots, now }: { jobs: LiveJob[]; slots: RunnerSlot[]; now: number }) {
+export function LiveJobsCard({
+  jobs, slots, now, title = 'Running now', showSlots = true,
+}: {
+  jobs: LiveJob[];
+  slots: RunnerSlot[];
+  now: number;
+  title?: string;
+  showSlots?: boolean;
+}) {
   // Builds first, then the queue, so the queue reads as what comes next.
   const rank = (job: LiveJob) => (job.place === 'waiting' ? 9 : placeOrder[job.place]);
   const order = jobs.toSorted((a, b) => rank(a) - rank(b) || a.since.localeCompare(b.since));
@@ -20,10 +28,14 @@ export function LiveJobsCard({ jobs, slots, now }: { jobs: LiveJob[]; slots: Run
     count('elsewhere') && `${count('elsewhere')} in the cloud`,
     count('waiting') && `${count('waiting')} waiting`,
   ].filter(Boolean);
+  const titleId = title === 'Building on this PC' ? 'local-builds-title' : title === 'Other runners' ? 'other-builds-title' : 'running-title';
+  const empty = title === 'Building on this PC'
+    ? 'Nothing is building on this PC.'
+    : title === 'Other runners' ? 'No builds on other runners.' : 'Nothing builds right now.';
   return (
-    <section className="card" aria-labelledby="running-title">
+    <section className="card" aria-labelledby={titleId}>
       <div className="card-head">
-        <h2 id="running-title">Running now</h2>
+        <h2 id={titleId}>{title}</h2>
         <span className="muted small">{summary.length ? summary.join(' · ') : 'Nothing builds'}</span>
       </div>
       {order.length ? (
@@ -43,7 +55,7 @@ export function LiveJobsCard({ jobs, slots, now }: { jobs: LiveJob[]; slots: Run
           </p>
         </div>
       )}
-      <RunnerChips slots={slots} />
+      {showSlots && <RunnerChips slots={slots} />
     </section>
   );
 }
