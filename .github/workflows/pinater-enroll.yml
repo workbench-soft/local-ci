@@ -1,0 +1,52 @@
+name: Enroll Chrome for Pinater
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "runner/pinater/**"
+      - ".github/workflows/pinater-enroll.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinater-chrome-enrollment
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: [self-hosted, Windows, local]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Enroll the system Chrome installation
+        shell: pwsh
+        env:
+          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
+        run: ./runner/pinater/enroll-windows.ps1
+
+  macos:
+    runs-on: [self-hosted, macOS, local]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Enroll the runner user's Chrome installation
+        shell: bash
+        env:
+          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
+        run: bash runner/pinater/enroll-unix.sh
+
+  oracle:
+    runs-on: [self-hosted, oracle, cloud]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Enroll Google Chrome when supported
+        shell: bash
+        env:
+          PINATER_CHROME_ENROLLMENT_TOKEN: ${{ secrets.PINATER_CHROME_ENROLLMENT_TOKEN }}
+        run: bash runner/pinater/enroll-unix.sh
