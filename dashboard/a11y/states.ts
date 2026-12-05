@@ -1,6 +1,8 @@
 import type { dashboardPage } from './browser';
 import { expect } from 'vitest';
 import { runRecoveryStates } from './run-recovery';
+import { trendStates } from './trends-states';
+import { focusBrandByKeyboard } from './keyboard';
 
 type Open = ReturnType<typeof dashboardPage>;
 
@@ -39,8 +41,7 @@ export async function* dashboardStates(open: Open) {
   yield { label: 'Search with no results', page };
 
   page = await open();
-  await page.keyboard.press('Tab');
-  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Local CI');
+  await focusBrandByKeyboard(page);
   yield { label: 'Keyboard navigation focus', page };
   page = await open();
   await page.getByText('System details', { exact: true }).click();
@@ -56,9 +57,12 @@ export async function* dashboardStates(open: Open) {
   page = await open();
   await page.getByText('System details', { exact: true }).click();
   await page.getByText('How it routes', { exact: true }).click();
-  await page.locator('details.fold[open]').filter({
-    has: page.getByText('How it routes', { exact: true }),
-  }).waitFor();
+  await page
+    .locator('details.fold[open]')
+    .filter({
+      has: page.getByText('How it routes', { exact: true }),
+    })
+    .waitFor();
   yield { label: 'Cloud routing explanation', page };
   page = await open();
   await page.getByText('Housekeeping', { exact: true }).click();
@@ -84,22 +88,7 @@ export async function* dashboardStates(open: Open) {
   await page.locator('.storage-cleanup [role="alert"]').waitFor();
   yield { label: 'Housekeeping inventory unavailable', page };
 
-  page = await open('busy', '?tab=trends');
-  yield { label: 'Trends over thirty days', page };
-  page = await open('busy', '?tab=trends');
-  await page.getByRole('navigation', { name: 'Period' }).getByRole('link', { name: '7 days', exact: true }).click();
-  await page.waitForURL(/days=7/);
-  await page.getByText(/The last 7 days against the 7 before/).waitFor();
-  yield { label: 'Selected trend period', page };
-  page = await open('busy', '?tab=trends&days=7');
-  await page.getByRole('combobox', { name: 'Repo' }).selectOption('tickalot');
-  await page.waitForURL(/repo=tickalot/);
-  await page.getByRole('heading', { name: 'Runs a day', exact: true }).waitFor();
-  yield { label: 'Repository trends', page };
-  page = await open('busy', '?tab=trends&days=7&repo=tickalot');
-  await page.getByText('Each day as a table', { exact: true }).click();
-  await page.locator('details[open] table').waitFor();
-  yield { label: 'Expanded daily data table', page };
+  yield* trendStates(open);
 
   for (const state of ['idle', 'failed', 'down', 'empty'] as const) {
     page = await open(state);

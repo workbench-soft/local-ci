@@ -5,6 +5,7 @@ import './styles.css';
 import './trends.css';
 import './run-recovery.css';
 import './pr-overview.css';
+import './accessibility-links.css';
 
 export const metadata: Metadata = {
   title: 'Local CI',
