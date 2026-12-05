@@ -6,7 +6,15 @@ type Open = ReturnType<typeof dashboardPage>;
 
 export async function* dashboardStates(open: Open) {
   yield* runRecoveryStates(open);
-  let page = await open('busy', '?tab=trends');
+  let page = await open();
+  await page.getByRole('heading', { name: 'My pull requests' }).waitFor();
+  await page.getByRole('heading', { name: 'Other runners' }).waitFor();
+  await page.getByRole('link', { name: /spotthecam #27/ }).waitFor();
+  yield { label: 'My PR pipelines with live runner and ETA', page };
+  page = await open();
+  await page.getByText('System details', { exact: true }).click();
+  yield { label: 'Expanded advanced diagnostics', page };
+  page = await open('busy', '?tab=trends');
   await page
     .getByRole('navigation', { name: 'Show one machine' })
     .getByRole('link', { name: 'GitHub', exact: true })
