@@ -24,6 +24,7 @@ export async function serviceFixture(installed = true) {
     machineName: "mac",
     platform: "osx",
     arch: "arm64",
+    tier: "full",
   };
   await mkdir(join(root, "bin"), { recursive: true });
   await mkdir(join(home, "Library", "LaunchAgents"), { recursive: true });
