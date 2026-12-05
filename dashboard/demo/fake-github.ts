@@ -214,15 +214,17 @@ const apiRun = (r: Run) => ({
   workflow_id: r.name === 'Checks' ? 1 : 2,
   name: r.name,
   display_title: r.title,
-  head_branch: 'main',
-  event: r.event,
+  head_branch: [201, 601, 102].includes(r.id) ? 'feat/demo-change' : 'main',
+  event: [201, 601, 102].includes(r.id) ? 'pull_request' : r.event,
   status: r.status,
   conclusion: r.conclusion,
   created_at: ago(r.minutes),
   run_started_at: ago(r.minutes),
   updated_at: ago(r.status === 'completed' ? r.minutes - r.took : 0),
   html_url: `https://github.com/${org}/${r.repo}/actions/runs/${r.id}`,
-  pull_requests: [],
+  pull_requests: ({ 201: 19, 601: 27, 102: 8 } as Record<number, number>)[r.id]
+    ? [{ number: ({ 201: 19, 601: 27, 102: 8 } as Record<number, number>)[r.id] }]
+    : [],
 });
 const apiJobs = (r: Run) => [
   {
@@ -279,6 +281,14 @@ const logs: Record<number, string> = {
 function answer(path: string): unknown {
   const url = new URL(path, 'https://api.github.com');
   const parts = url.pathname.split('/').filter(Boolean);
+  if (url.pathname === '/search/issues')
+    return {
+      items: [
+        { number: 27, title: 'Warn about the next camera', html_url: 'https://github.com/acme-apps/spotthecam/pull/27', updated_at: ago(2), repository_url: 'https://api.github.com/repos/acme-apps/spotthecam' },
+        { number: 19, title: 'Fix note moves', html_url: 'https://github.com/acme-apps/keeppad/pull/19', updated_at: ago(12), repository_url: 'https://api.github.com/repos/acme-apps/keeppad' },
+        { number: 8, title: 'Sort the weekly shop', html_url: 'https://github.com/acme-apps/tickalot/pull/8', updated_at: ago(15), repository_url: 'https://api.github.com/repos/acme-apps/tickalot' },
+      ],
+    };
   if (url.pathname.endsWith('/actions/runners')) {
     return {
       runners: runners.map((name, i) => ({
