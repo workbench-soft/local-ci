@@ -19,6 +19,8 @@ export type WorkflowRun = {
   branch: string;
   headSha?: string;
   event: string;
+  /** The source repository; distinguishes fork PRs from same-name branches. */
+  headRepo?: string;
   status: string;
   conclusion: string | null;
   createdAt: string;
@@ -31,7 +33,7 @@ export type WorkflowRun = {
   /** The branch on GitHub. */
   branchUrl: string;
   /** The pull requests of the branch in the same repo. GitHub leaves out PRs from forks. */
-  pullRequests: { number: number; url: string }[];
+  pullRequests: { number: number; url: string; headRepo?: string }[];
   /** Read only for runs that haven't finished or that failed. */
   jobs: RunJob[];
 };
