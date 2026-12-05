@@ -26,6 +26,15 @@ export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>)
   const response = await stopped;
   expect(response.status()).toBe(200);
   expect(await response.text()).toContain('Unexpected GitHub write in the accessibility fixture');
+  expect(await page.context().cookies()).not.toEqual(
+    expect.arrayContaining([expect.objectContaining({ name: 'machine', value: 'github' })]),
+  );
+  expect(
+    await page
+      .getByRole('navigation', { name: 'Show one machine' })
+      .getByRole('link', { name: 'All', exact: true })
+      .getAttribute('aria-current'),
+  ).toBe('page');
   try {
     await page
       .getByRole('button', { name: /^Check stop status/ })

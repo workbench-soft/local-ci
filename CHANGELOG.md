@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Machine filters persist only after a page opens. Prefetching a filter link cannot change the selected machine or remove a run's recovery controls.
+
 - **One-command member runners** fresh Macs and Windows PCs install the CI toolchain and join the organization through guided GitHub sign-in. Active members do not copy runner tokens or need owner permissions. A separate enrollment app checks membership and the private runner group; an owner enables it once. Setup verifies runner downloads, preserves existing registrations and waits for the new runner to appear online.
 - Purge loaded runs confirms an exact snapshot of the loaded matching runs, with
   count, repository scope, progress and Stop remaining. A refresh or filter
