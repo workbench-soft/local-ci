@@ -1,9 +1,8 @@
 import type { MyPullRequest } from '@/status/org-types';
-import { toneOfRun } from '@/status/headline';
 import { activeStatuses } from '@/status/placement';
 import { Icon, resultOf } from './icons';
 import { RunControls } from './run-controls';
-import { groupPullRequests, pipelineEta, pipelineLocation, pipelinePill, pipelineSummary } from './pull-requests-model';
+import { groupPullRequests, pipelineEta, pipelineLocation, pipelineSummary } from './pull-requests-model';
 import type { RunRow } from './latest-runs-table';
 
 export function PullRequestsCard({
@@ -32,7 +31,7 @@ export function PullRequestsCard({
                     const active = activeStatuses.has(run.status);
                     return (
                       <li key={run.id}>
-                        <span className={`pill ${pipelinePill[toneOfRun(run)]}`} title={result.hint}>
+                        <span className="pill" title={result.hint}>
                           <Icon name={result.icon} /> {result.text}
                         </span>
                         <a href={run.url} target="_blank" rel="noreferrer">{run.workflow}</a>
