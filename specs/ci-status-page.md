@@ -2,9 +2,10 @@
 
 ## What it does for the person
 
-`http://localhost:4280` shows whether the local CI works, what builds on this
-PC and what waits on GitHub. The page starts with Windows and opens in the
-browser at each logon.
+`http://localhost:4280` shows three focused sections: what builds on this
+PC, what builds or waits on other runners, and the pipelines of the signed-in
+GitHub user's open PRs. Each active run has Stop and shows its location and
+estimated time left. The page starts with Windows and opens at each logon.
 
 ## User flows
 
@@ -13,15 +14,20 @@ browser at each logon.
    the app at boot.
 3. The browser opens `http://localhost:4280` after the build and at each
    logon. The page refreshes every 15 seconds on its own.
-4. The person filters, searches and sorts the runs table.
-5. The person presses Stop on an unfinished run to cancel it, or Purge to
-   force cancel it and delete it from GitHub with its logs and artifacts.
+4. The person sees local builds, other runners and their open PR pipelines
+   immediately. Each run shows status, runner location and remaining time
+   based on historical durations where available.
+5. Stop is directly accessible beside every active build or PR pipeline.
+   System details expands to show AutoHeal, runner diagnostics and the
+   advanced sortable runs table, including Purge controls.
 6. A run that published a release links to it in the Release column. Apps
    and sites live in Archon: a line under the tabs points to its Apps and
    Sites tabs.
 7. A failed run names its failed job and step under the result, with a link
    to that job's log.
-8. The branch of a run opens on GitHub, and so does its PR.
+8. The branch of a run opens on GitHub, and so does its PR. The PR overview
+   shows the latest run of each workflow, with pass/fail/running/queued states;
+   failures and missing permissions are displayed without pretending success.
 
 ## How it works: modules, files, data
 
@@ -35,10 +41,11 @@ browser at each logon.
   Windows hides its process path from the page. The path is the only link
   from a process to its folder.
 - **Org runners** `GET /orgs/workbench-soft/actions/runners` gives each runner
-  online or offline, busy or idle, with its labels.
-- **Runners card** one card joins both sources by runner name. A row says
-  where the runner lives, its state on this PC and on GitHub, and a hint when
-  the two disagree.
+  online or offline, busy or idle, with its labels. `GET /search/issues` lists
+  the authenticated author's open PRs; the login is cached for five minutes.
+- **Runners card** is under collapsed System details. A row joins both
+  sources by runner name and explains mismatches. The default view contains
+  only local builds, other runners/queue, and My pull requests.
 - **Runs** `GET /repos/{repo}/actions/runs?per_page=30` gives the latest
   runs of each org repo. The page keeps the latest 5 and every unfinished
   one. `GET /repos/{repo}/actions/runs/{id}/jobs` gives the jobs of each
@@ -53,8 +60,9 @@ browser at each logon.
   script writes from `gh auth token`. The task runs at boot without a
   password, so the gh login in the Windows credential store is out of its
   reach.
-- **Cache** the page keeps GitHub answers in memory for 20 seconds. Several
-  open tabs then cost one set of calls.
+- **Cache** the page keeps GitHub answers in memory for 20 seconds and the
+  authenticated PR author for five minutes. Several open tabs then share
+  requests rather than repeatedly spawning the GitHub CLI.
 - **`dashboard/install.ps1`** installs the packages and builds. Then it writes
   `.env.local` and registers the `local-ci dashboard` task at boot.
 - **Port** `4280`, on `127.0.0.1` only. `DASHBOARD_PORT` picks another one.
