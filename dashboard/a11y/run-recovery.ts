@@ -1,5 +1,6 @@
 import type { dashboardPage } from './browser';
 import { expect } from 'vitest';
+import { recoveryScreenshot } from './recovery-screenshot';
 
 export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>) {
   let page = await open();
@@ -48,6 +49,16 @@ export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>)
       },
     );
   }
+  const job = page
+    .locator('.job')
+    .filter({ has: page.getByRole('button', { name: /^Check stop status/ }) })
+    .first();
+  const details = await job.locator('.job-main').boundingBox();
+  const controls = await job.locator('.run-controls').boundingBox();
+  expect(details).not.toBeNull();
+  expect(controls).not.toBeNull();
+  expect(details!.y + details!.height).toBeLessThanOrEqual(controls!.y);
+  await recoveryScreenshot(page);
   yield { label: 'Cancellation outcome unconfirmed with recovery', page };
 
   page = await open('failed');

@@ -40,7 +40,7 @@ export function RunControls({
           : stopText;
   const purgeWords = busy === 'purge' ? 'Purging' : 'Purge';
   return (
-    <div className="run-controls">
+    <div className={`run-controls${error || stop === 'unconfirmed' || stop === 'waiting' ? ' has-feedback' : ''}`}>
       {canRetryRun(status, conclusion) && <RetryRunButtons repo={repo} runId={runId} label={label} includeFailedJobs />}
       {(active || stop !== 'idle') && (
         <button

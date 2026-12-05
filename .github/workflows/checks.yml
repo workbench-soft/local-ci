@@ -51,10 +51,17 @@ jobs:
       - run: mise x -- pnpm a11y:coverage
       - run: mise x -- pnpm build
         env:
-          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_TELEMETRY_DISABLED: "1"
       # The accessibility suite launches default headless Chromium, so it needs only the headless shell.
       - run: mise x -- pnpm exec playwright install --only-shell chromium
       - run: mise x -- pnpm a11y:browser
+      - name: Preserve recovery layout evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: recovery-layout
+          path: dashboard/test-results
+          if-no-files-found: warn
 
   scripts:
     runs-on: windows-latest

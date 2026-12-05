@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep cancellation recovery on its own row so status details and retry controls remain readable on desktop.
+
 - Machine filters persist only after a page opens. Prefetching a filter link cannot change the selected machine or remove a run's recovery controls.
 - **Fresh Windows images repair WinGet** runner setup updates missing, outdated or broken Windows Package Manager clients before installing the CI tools. Older clients can still point at Microsoft's retired download service; setup now verifies the supported version, refreshes the repaired package source and reports a blocked repair clearly.
 
@@ -65,7 +67,7 @@
 - **Private skills** `install.ps1` and `install.sh` clone agent-skills-private and run its `install.sh` when the GitHub account can read it.
 - **Metrics in each card** each app on the Releases tab and each site shows its runs, failed share and usual time over 30 days, each run in Latest runs its usual time with a mark when slower than 9 in 10, the Runners card each machine's failures and wait, and the Trends tab link the failed share of the last 7 days.
 - **Trends tab** the status page charts the org's CI for free: runs a day by result, the share that failed, the build time, the wait for a runner, the steps that fail most and each machine, for one repo or all and for 7, 30 or 90 days. The page keeps 90 days of runs in `dashboard
-un-history.json`.
+  un-history.json`.
 - **Why a release stopped** each errored or cancelled row on the Releases tab says what happened: the error line and the log of the failed step, the run that replaced it, a stop by Local CI, a PC turned off, a full disk or a timeout.
 - **Oracle VM by script** `runner/oracle-vm.sh` creates the Oracle VM, retries while Sydney has no free host, and installs the runners once it is up. A fresh VM waits for its first apt updates before the runner install. The VM gets `gh` too.
 - **Cause of a GitHub cancel** a run GitHub cancelled for a newer commit now shows that commit as the cause in the cancellation history.
