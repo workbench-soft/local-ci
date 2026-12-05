@@ -42,6 +42,14 @@ export async function startMacService(machine: Machine, tools = runtime()): Prom
   else if (state !== "running") await tools.run("/bin/launchctl", ["kickstart", service.target]);
 }
 
+export async function restartMacService(machine: Machine, tools = runtime()): Promise<void> {
+  const service = await descriptor(machine, tools);
+  if (await serviceState(service.target, tools) === 'missing')
+    throw new Error('The Mac runner service is missing; rerun setup.');
+  await tools.run('/bin/launchctl', ['kickstart', '-k', service.target]);
+  await confirmMacService(machine, tools);
+}
+
 export async function confirmMacService(machine: Machine, tools = runtime()): Promise<void> {
   const service = await descriptor(machine, tools);
   for (let attempt = 0; attempt < 30; attempt++) {
