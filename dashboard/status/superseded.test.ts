@@ -31,18 +31,37 @@ const run = (id: number, change: Partial<WorkflowRun> = {}): WorkflowRun => ({
   ...change,
 });
 
-test('a new commit replaces only the same product, workflow, branch and event', () => {
-  const old = run(1);
-  const newer = run(10);
+test('a newer push or same-repository PR update replaces the same workflow source branch', () => {
+  const old = run(1, { branch: 'feature', headRepo: 'workbench-soft/app' });
+  const newer = run(10, { branch: 'feature', event: 'pull_request', headRepo: 'workbench-soft/app' });
   const others = [
-    run(2, { repo: 'other' }),
-    run(3, { branch: 'feature' }),
-    run(4, { workflowId: 2 }),
-    run(5, { event: 'pull_request' }),
+    run(2, { repo: 'other', branch: 'feature' }),
+    run(3, { branch: 'other' }),
+    run(4, { workflowId: 2, branch: 'feature' }),
+    run(5, { branch: 'feature', event: 'pull_request', headRepo: 'fork/app' }),
   ];
   assert.deepEqual(replacementRuns([old, newer, ...others]), [{ run: old, replacement: newer }]);
 });
 
+test('a newer push stops older Checks and Release from the same branch', () => {
+  const oldChecks = run(1, { workflowId: 1, headRepo: 'org/app' });
+  const oldRelease = run(2, { workflowId: 2, workflow: 'Release', headRepo: 'org/app' });
+  const newest = run(3, { workflowId: 1, headRepo: 'org/app' });
+  assert.deepEqual(replacementRuns([oldChecks, oldRelease, newest]), [
+    { run: oldChecks, replacement: newest },
+    { run: oldRelease, replacement: newest },
+  ]);
+});
+
+test('a late callback of an older SHA cannot supersede current main', () => {
+  const oldRelease = run(1, { event: 'workflow_run', workflowId: 2, headSha: 'old' });
+  const currentChecks = run(2, { workflowId: 1, headSha: 'new' });
+  const delayedRelease = run(3, { event: 'workflow_run', workflowId: 2, headSha: 'old' });
+  assert.deepEqual(replacementRuns([oldRelease, currentChecks, delayedRelease]), [
+    { run: oldRelease, replacement: currentChecks },
+    { run: delayedRelease, replacement: currentChecks },
+  ]);
+});
 test('reruns of the same commit and missing commit identities stop no build', () => {
   assert.deepEqual(replacementRuns([run(1), run(2, { headSha: 'commit-1' })]), []);
   assert.deepEqual(replacementRuns([run(1, { headSha: undefined }), run(2)]), []);
@@ -58,9 +77,12 @@ test('a finished newer build still replaces an older active build on any branch'
   assert.deepEqual(replacementRuns([old, newer]), [{ run: old, replacement: newer }]);
 });
 
-test('schedule and workflow_run builds do not replace one another', () => {
-  for (const event of ['schedule', 'workflow_run'])
-    assert.deepEqual(replacementRuns([run(1, { event }), run(2, { event })]), []);
+test('a newer push hard-stops scheduled and workflow_run jobs on the same branch', () => {
+  for (const event of ['schedule', 'workflow_run']) {
+    const old = run(1, { event, branch: 'main' });
+    const push = run(2, { event: 'push', branch: 'main' });
+    assert.deepEqual(replacementRuns([old, push]), [{ run: old, replacement: push }]);
+  }
 });
 
 test('a different commit replaces a push build with a manual build', () => {
@@ -69,38 +91,27 @@ test('a different commit replaces a push build with a manual build', () => {
   assert.deepEqual(replacementRuns([old, replacement]), [{ run: old, replacement }]);
 });
 
-test('only a newer manual build replaces a manual build, since it may be the nightly Play bundle', () => {
+test('a newer push hard-stops a stale manual build on the same branch', () => {
   const bundle = run(1, { event: 'workflow_dispatch' });
-  assert.deepEqual(replacementRuns([bundle, run(2, { event: 'push' })]), []);
-  const replacement = run(3, { event: 'workflow_dispatch' });
   const push = run(2, { event: 'push' });
-  assert.deepEqual(replacementRuns([bundle, push, replacement]), [
-    { run: bundle, replacement },
-    { run: push, replacement },
-  ]);
+  assert.deepEqual(replacementRuns([bundle, push]), [{ run: bundle, replacement: push }]);
 });
 
-test('fork PRs with the same branch name keep their separate scope', () => {
-  const old = run(1, {
-    event: 'pull_request',
-    pullRequests: [{ number: 7, url: 'https://github.com/demo/app/pull/7' }],
-  });
-  const other = run(2, {
-    event: 'pull_request',
-    pullRequests: [{ number: 8, url: 'https://github.com/demo/app/pull/8' }],
-  });
+test('fork PRs with the same branch name keep their separate source repository scope', () => {
+  const old = run(1, { event: 'pull_request', branch: 'feature', headRepo: 'fork-one/app' });
+  const other = run(2, { event: 'pull_request', branch: 'feature', headRepo: 'fork-two/app' });
   assert.deepEqual(replacementRuns([old, other]), []);
 });
 
-test('a started Shuttrix build ends, a waiting one gives way to the newer commit', () => {
+test('a newer commit hard-stops started and queued release jobs on the same branch', () => {
   const job = (status: string) => ({ status }) as WorkflowRun['jobs'][number];
-  const camera = { repo: 'memories', workflow: 'Shuttrix release' };
+  const camera = { repo: 'memories', workflow: 'Shuttrix release', branch: 'main' };
   const running = run(1, { ...camera, status: 'queued', jobs: [job('in_progress'), job('queued')] });
   const waiting = run(2, { ...camera, workflowId: 2, status: 'queued', jobs: [job('queued')] });
   const newer = [run(10, camera), run(11, { ...camera, workflowId: 2 })];
   assert.deepEqual(
     replacementRuns([running, waiting, ...newer]).map(({ run }) => run.id),
-    [2],
+    [1, 2],
   );
   const other = run(3, { repo: 'memories', workflow: 'Release', jobs: [job('in_progress')] });
   assert.equal(replacementRuns([other, run(12, { repo: 'memories', workflow: 'Release' })]).length, 1);

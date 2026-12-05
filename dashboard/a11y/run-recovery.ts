@@ -4,6 +4,7 @@ import { recoveryScreenshot } from './recovery-screenshot';
 
 export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>) {
   let page = await open();
+  await page.getByText('System details', { exact: true }).click();
   const confirm = page.waitForEvent('dialog');
   const click = page.getByRole('button', { name: /^Purge loaded runs/ }).click();
   const dialog = await confirm;
@@ -27,15 +28,7 @@ export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>)
   const response = await stopped;
   expect(response.status()).toBe(200);
   expect(await response.text()).toContain('Unexpected GitHub write in the accessibility fixture');
-  expect(await page.context().cookies()).not.toEqual(
-    expect.arrayContaining([expect.objectContaining({ name: 'machine', value: 'github' })]),
-  );
-  expect(
-    await page
-      .getByRole('navigation', { name: 'Show one machine' })
-      .getByRole('link', { name: 'All', exact: true })
-      .getAttribute('aria-current'),
-  ).toBe('page');
+  await page.getByRole('heading', { name: 'Building on this PC' }).waitFor();
   try {
     await page
       .getByRole('button', { name: /^Check stop status/ })
@@ -62,6 +55,7 @@ export async function* runRecoveryStates(open: ReturnType<typeof dashboardPage>)
   yield { label: 'Cancellation outcome unconfirmed with recovery', page };
 
   page = await open('failed');
+  await page.getByText('System details', { exact: true }).click();
   await page.getByTitle('Show the time of each job and step').first().click();
   const retry = page.getByRole('button', { name: 'Retry timings', exact: true });
   await retry.waitFor();

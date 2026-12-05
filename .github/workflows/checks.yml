@@ -1,6 +1,6 @@
 name: Checks
 
-# Runs the status page checks and lints the installers on pushes to main and on PRs.
+# Main Checks own post-merge verification. PR checks run only when Archon enables CHECKS_ON_BRANCHES.
 on:
   push:
     branches: [main]
@@ -10,7 +10,7 @@ on:
 # A newer push to the same branch or PR cancels this run on GitHub's side.
 # The local-ci page cancels the runs GitHub leaves, such as those of a merged PR.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 # The repo is public, so jobs run on GitHub runners: a fork PR on the PC runner would run its code there.
@@ -25,9 +25,11 @@ defaults:
 
 jobs:
   bootstrap:
+    if: github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true'
     uses: ./.github/workflows/runner-bootstrap.yml
 
   dashboard:
+    if: github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true'
     # The installers and the page are for Windows, so the checks run on Windows.
     runs-on: windows-latest
     # Bound the build and browser matrix so a hung step cannot hold the release for hours.
@@ -43,7 +45,6 @@ jobs:
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm lint
-      - run: mise x -- pnpm format:check
       - run: mise x -- pnpm typecheck
       - name: Check strict runner client types
         run: mise x -- pnpm exec tsc -p ../runner/enroll/tsconfig.json
@@ -55,6 +56,9 @@ jobs:
       # The accessibility suite launches default headless Chromium, so it needs only the headless shell.
       - run: mise x -- pnpm exec playwright install --only-shell chromium
       - run: mise x -- pnpm a11y:browser
+      # AutoHeal fixes formatting after merge. Keep this last so tests and the
+      # real browser build provide evidence even when formatting needs repair.
+      - run: mise x -- pnpm format:check
       - name: Preserve recovery layout evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -64,6 +68,7 @@ jobs:
           if-no-files-found: warn
 
   scripts:
+    if: github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true'
     runs-on: windows-latest
     timeout-minutes: 10
     steps:

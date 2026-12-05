@@ -222,7 +222,7 @@ async function makeCommit(repair: Repair, edits: FileEdit[], parentSha = repair.
 }
 
 function aiEnabled(repo: string): boolean {
-  return process.env.CI_HEAL_AI !== 'off' && !/^(?:ci|local-ci|workspace|agent-skills(?:-private)?)$/.test(repo);
+  return process.env.CI_HEAL_AI !== 'off' && !/^(?:ci|agent-skills(?:-private)?)$/.test(repo);
 }
 
 async function prepare(

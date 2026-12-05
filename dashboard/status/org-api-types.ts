@@ -9,6 +9,7 @@ export type ApiRun = {
   display_title: string;
   head_branch: string;
   head_sha?: string;
+  head_repository?: { full_name?: string };
   event: string;
   status: string;
   conclusion: string | null;
@@ -18,7 +19,7 @@ export type ApiRun = {
   run_attempt?: number;
   updated_at: string;
   html_url: string;
-  pull_requests?: { number: number }[];
+  pull_requests?: { number: number; head?: { repo?: { full_name?: string } } }[];
 };
 
 export type ApiJob = {

@@ -124,7 +124,7 @@ export function dashboardPage(colorScheme: 'light' | 'dark', width: number) {
     });
     await page.goto(`${address}/${query}`);
     await page
-      .getByRole('heading', { name: query.includes('trends') ? 'Runs a day' : 'Latest runs', exact: true })
+      .getByRole('heading', { name: query.includes('trends') ? 'Runs a day' : 'Building on this PC', exact: true })
       .waitFor();
     return page;
   };

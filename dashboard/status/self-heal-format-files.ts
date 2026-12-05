@@ -1,7 +1,8 @@
 import { lstat, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { aiContext, aiPath, askForPatch, syntheticAiProbe } from './self-heal-ai.ts';
+import { askForPatch, syntheticAiProbe } from './self-heal-ai.ts';
+import { aiContext, aiPath, isTestPath, mentionsPath, type Source } from './self-heal-ai-context.ts';
 import { repairablePath, type RepairKind } from './self-heal-policy.ts';
 import { shellRepairPath } from './self-heal-tools.ts';
 import { cleanEnvironment, command, type Options } from './self-heal-format-command.ts';
@@ -11,8 +12,19 @@ export type FileEdit = { path: string; content: string; mode: '100644' | '100755
 export async function applyAi(diagnostic: string, root: string, work: Options, env: NodeJS.ProcessEnv) {
   const dir = work.cwd;
   const tracked = (await command('git', ['ls-files', '-z'], work)).split('\0').filter(Boolean);
-  const context = aiContext(diagnostic, tracked);
-  const sources: { path: string; text: string }[] = [];
+  const testFiles: Source[] = [];
+  for (const path of tracked.filter(isTestPath).filter((file) => mentionsPath(diagnostic, file)).slice(0, 2)) {
+    try {
+      const local = join(dir, path);
+      const info = await lstat(local);
+      if (info.isFile() && info.size <= 12_000)
+        testFiles.push({ path, text: await readFile(local, 'utf8') });
+    } catch {
+      // A removed or unreadable test is not a reason to widen the AI context.
+    }
+  }
+  const context = aiContext(diagnostic, tracked, testFiles);
+  const sources: Source[] = [];
   for (const path of context.paths) {
     const local = join(dir, path);
     const info = await lstat(local);
@@ -20,7 +32,7 @@ export async function applyAi(diagnostic: string, root: string, work: Options, e
     sources.push({ path, text: await readFile(local, 'utf8') });
   }
   // The model runs outside the checkout; it cannot read files or use tools.
-  for (const edit of await askForPatch(sources, context.diagnostics, root, env))
+  for (const edit of await askForPatch(sources, context.diagnostics, root, env, context.tests))
     await writeFile(join(dir, edit.path), edit.text);
 }
 
