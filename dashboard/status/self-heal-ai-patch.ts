@@ -39,7 +39,7 @@ export function applyAiProposal(raw: string, sources: Source[]): Source[] {
     if (additions(edit.old, edit.new, suppression) || additions(edit.old, edit.new, privileged))
       throw new Error('AI tried to add a suppression, network call or privileged operation');
     lines += edit.old.split('\n').length + edit.new.split('\n').length;
-    if (lines > 120 || changed.size > 3 || edit.new.length > 12_000)
+    if (lines > 120 || changed.size + Number(!changed.has(edit.path)) > 3 || edit.new.length > 12_000)
       throw new Error('AI patch is too large');
     files.set(edit.path, text.slice(0, start) + edit.new + text.slice(start + edit.old.length));
     changed.add(edit.path);

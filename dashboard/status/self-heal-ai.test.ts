@@ -56,3 +56,15 @@ test('AI cannot add suppressions, external operations or test edits', () => {
     ]),
   );
 });
+
+test('AI edits at most three distinct application source files', () => {
+  const sources = [1, 2, 3, 4].map((i) => ({
+    path: `src/component${i}.ts`,
+    text: `export const value = ${i};\n`,
+  }));
+  const edits = sources.map((file) => ({
+    path: file.path, old: file.text, new: file.text.replace('value', 'result'),
+  }));
+  assert.throws(() => applyAiProposal(JSON.stringify({ edits }), sources));
+  assert.equal(applyAiProposal(JSON.stringify({ edits: edits.slice(0, 3) }), sources).length, 3);
+});
