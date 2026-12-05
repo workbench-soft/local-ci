@@ -192,7 +192,10 @@ The server renders the page for each request.
 - **Old runs die** `instrumentation.ts` starts
   `status/cancel-superseded.ts` with the production server only. Every 10
   seconds it reads runs through the shared cache. `status/superseded.ts`
-  compares commit identities within one repo, workflow, branch and event.
+  compares current commit identities across workflows of one repo, source
+  branch and head repository. A newer push cancels stale Checks, Release,
+  scheduled and manually started jobs; a late workflow_run callback for an
+  older SHA cannot cancel the newest build.
   PR closure alone cancels no run. Failed Checks or a failed Checks job stop
   active release workflows of the same repo, branch and SHA. The JSONL log
   saves requests before cancellation and then saves the result. A cancel
@@ -205,8 +208,10 @@ The server renders the page for each request.
   `RELEASES_REPO` picks another repo. The call asks for
   `application/vnd.github.full+json`, so each release comes with its notes
   as cleaned HTML in `body_html`.
-- **Tabs** Status at `/`, Trends at `/?tab=trends`. Any other `tab`
-  value opens Status.
+- **Tabs** Builds at `/`, Trends at `/?tab=trends`. The default view shows
+  three cards (this PC, other runners, My pull requests); System details
+  contains advanced status, AutoHeal and run actions, while Housekeeping
+  contains cleanup and cancellation history. Any other tab opens Builds.
 - **Cancel reasons** `status/cancel-log.ts` appends each force cancel to
   `dashboard/cancel-reasons.jsonl`: repo, run id, the words and the time.
   The sweep writes `A newer commit started the same build` or
@@ -225,7 +230,9 @@ The server renders the page for each request.
   and end of each step. The call shares the ETag of the jobs call, so an
   unchanged run costs no rate limit.
 - **PR and branch** `pull_requests` of a run gives its PR links. The branch
-  links to `/tree/<branch>`.
+  links to `/tree/<branch>`. `status/org-pull-requests.ts` loads the signed-in
+  account's open PRs and caches the login for five minutes. Missing PR
+  permission is shown as an error, not as an empty success.
 - **Repo errors** a repo whose runs call fails drops out of the list, and the
   other repos still show.
 
