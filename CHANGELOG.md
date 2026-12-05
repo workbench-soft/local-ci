@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Machine filters persist only after a page opens. Prefetching a filter link cannot change the selected machine or remove a run's recovery controls.
+- **Fresh Windows images repair WinGet** runner setup updates missing, outdated or broken Windows Package Manager clients before installing the CI tools. Older clients can still point at Microsoft's retired download service; setup now verifies the supported version, refreshes the repaired package source and reports a blocked repair clearly.
 
 - **One-command member runners** fresh Macs and Windows PCs install the CI toolchain and join the organization through guided GitHub sign-in. Active members do not copy runner tokens or need owner permissions. A separate enrollment app checks membership and the private runner group; an owner enables it once. Setup verifies runner downloads, preserves existing registrations and waits for the new runner to appear online.
 - Purge loaded runs confirms an exact snapshot of the loaded matching runs, with
