@@ -120,11 +120,12 @@ flowchart TD
    `local-ci dashboard` task.
 3. The browser opens `http://localhost:4280` once the page answers. It opens
    again at each logon.
-4. Read the verdict at the top: CI is fine, building, needs a hand or down.
-   Needs a hand lists what to fix, each with its button. The Running now
-   card lists the jobs, each with its step and the time left.
-5. In Latest runs, pick a filter chip, type in the search box or click a
-   column head to sort.
+4. Read **Building on this PC**, **Other runners**, and **My pull requests**.
+   Each active build has Stop, runner location, current step and an ETA when
+   historical data supports one. Each of your open PRs shows the latest
+   status of each pipeline, where it runs and how long it may take.
+5. Expand **System details** for AutoHeal status, runner health, and the
+   advanced Latest runs table with search, sorting and filters.
 6. Press Stop on a run or a job to cancel its run. The button reads
    Stopping, then Stopped, and its runner takes the next job. Press Purge
    and confirm to stop the run and delete it from GitHub. An error shows beside the buttons.
@@ -138,12 +139,12 @@ flowchart TD
    Cancelling a callback stops automatic retries without hiding that failure.
 8. To build, install or release an app, or deploy a site, open Archon: its
    Apps and Sites tabs. The line in Housekeeping here points there.
-9. To free GitHub Actions storage, press **Clean old APK releases &
-   artifacts** on the Status tab. The page counts what goes and what stays, then asks to
+9. To free GitHub Actions storage, expand **Housekeeping** and press **Clean old APK releases &
+   artifacts**. The page counts what goes and what stays, then asks to
    confirm. Cleanup runs in small batches with progress. Runs, logs and the
    newest APK of each app stay.
-10. Click the branch or the PR link to open it on GitHub. Open Cancellation
-    history on either tab to read a saved stop reason. Follow its links to
+10. Click the branch or the PR link to open it on GitHub. Expand Housekeeping,
+    then Cancellation history to read a saved stop reason. Follow its links to
     the replacement build, failed Checks, commit or PR.
 11. To change the number of runners, type it in Runners on this PC, or press
     Use with the suggested count. Press Apply, and watch
