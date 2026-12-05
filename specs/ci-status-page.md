@@ -1053,3 +1053,19 @@ follow that entry too.
   docs.
 - **Docs** `README.md`, `docs/features.md`, `docs/user-flows.md`,
   `docs/screenshots/`, `CHANGELOG.md`.
+
+### 2026-12-05 Confirmed scope and recoverable status
+
+- Purge loaded runs snapshots and deduplicates the currently loaded matching
+  run IDs before confirmation. The confirmation states count, repositories,
+  irreversible log/artifact removal, and exclusion of older and later runs.
+- Dispatch at most five runs per batch. Stop remaining prevents subsequent
+  batches; an in-flight batch can finish. A transport timeout is an unconfirmed
+  outcome, never an assumed deletion or an automatic destructive retry.
+- Cancellation status checks are sequential and bounded to one minute. A
+  failed or expired check shows Check stop status without resending a cancel.
+- Timing reads catch transport failures, expire after 15 seconds, preserve last
+  known data as stale, and offer Retry timings without collapsing the row.
+- Unit tests cover immutable plans, cancellation, partial/unknown outcomes,
+  sequential polling, deadlines and cancelled observation. Browser coverage
+  checks the new recovery and confirmation controls in both themes.

@@ -294,8 +294,11 @@ once, from the main checkout:
 - **Stop and Purge** each run gets a Stop button to force cancel it, so its
   runner is free at once. The button reads Stopping, then Stopped. A Purge
   button force cancels a run and deletes it from GitHub with its logs.
-  Purge all, after a confirm, purges every run the filter and search match,
-  older runs included, until none match.
+  Purge loaded runs previews the count and repositories, then purges only
+  those exact loaded matches. Older and later runs stay untouched. Load the
+  next set and confirm again to remove more. Stop remaining ends the operation
+  after the current batch; completed deletions have no undo. Failed status
+  checks offer Check stop status; failed step details offer Retry timings.
 - **Rerun failed builds** the Status tab offers `Rerun build` to rerun the full
   workflow, or `Retry failed jobs` to rerun only the failed jobs. The Releases
   tab also has `Rerun build` for errored releases. The server's GitHub token
