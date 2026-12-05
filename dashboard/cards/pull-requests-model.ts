@@ -31,7 +31,9 @@ export function pipelineEta(run: RunRow, now: number): string {
 export function pipelineLocation(run: RunRow): string {
   if (run.place === 'local') return 'This PC';
   const machines = run.machines.map((kind) => kindNames[kind]).join(', ');
-  return run.place === 'waiting' ? `Waiting for ${machines || 'a runner'}` : machines || 'Other runner';
+  if (run.place === 'waiting') return `Waiting for ${machines || 'a runner'}`;
+  if (run.place === 'done') return machines ? `Completed · ${machines}` : 'Completed';
+  return machines || 'Other runner';
 }
 
 export function pipelineSummary(runs: RunRow[]): string {
