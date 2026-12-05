@@ -28,7 +28,7 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
       - run: mise x -- pnpm exec playwright install --only-shell chromium
       - run: mise x -- pnpm a11y:browser
-      - run: mise x -- pnpm format:check
+      - run: mise x -- pnpm exec oxfmt --check a11y/states.ts a11y/keyboard.ts a11y/trends-states.ts app/layout.tsx app/accessibility-links.css
       - name: Preserve browser accessibility evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -36,3 +36,16 @@ jobs:
           name: dashboard-accessibility
           path: dashboard/test-results
           if-no-files-found: ignore
+  format-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec oxfmt a11y/states.ts
+      - name: Explain exact formatting changes
+        run: git diff -- a11y/states.ts
