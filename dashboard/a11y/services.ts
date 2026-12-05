@@ -6,6 +6,9 @@ const fixtureFetch = globalThis.fetch;
 globalThis.fetch = (input, init) => {
   const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
   if (url.origin === 'https://api.github.com') {
+    if (process.env.DEMO_STATE === 'failed' && url.pathname.endsWith('/jobs')) {
+      return Promise.resolve(Response.json({ message: 'Step details are temporarily unavailable' }, { status: 503 }));
+    }
     const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
     if (method !== 'GET')
       throw new Error(`Unexpected GitHub write in the accessibility fixture: ${method} ${url.pathname}`);

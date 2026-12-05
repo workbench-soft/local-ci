@@ -3,6 +3,11 @@
 ## Unreleased
 
 - **One-command member runners** fresh Macs and Windows PCs install the CI toolchain and join the organization through guided GitHub sign-in. Active members do not copy runner tokens or need owner permissions. A separate enrollment app checks membership and the private runner group; an owner enables it once. Setup verifies runner downloads, preserves existing registrations and waits for the new runner to appear online.
+- Purge loaded runs confirms an exact snapshot of the loaded matching runs, with
+  count, repository scope, progress and Stop remaining. A refresh or filter
+  change cannot add deletions; older runs need a new confirmation.
+- Stop status checks have a deadline and a Check stop status recovery action.
+  Step details preserve their last data on failure and offer Retry timings.
 
 - **Failed builds stay visible** a green release callback that skipped publishing no longer clears a failed APK or deployment. The dashboard retains the real build and checks successful publication against its exact target revision and branch. Cancelled callbacks leave the failure visible while keeping automatic retries stopped. Release titles carry their target SHA so later main commits cannot be mistaken for recovery.
 
