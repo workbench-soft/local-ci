@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fresh Windows images repair WinGet** runner setup updates missing, outdated or broken Windows Package Manager clients before installing the CI tools. Older clients can still point at Microsoft's retired download service; setup now verifies the supported version, refreshes the repaired package source and reports a blocked repair clearly.
+
 - **One-command member runners** fresh Macs and Windows PCs install the CI toolchain and join the organization through guided GitHub sign-in. Active members do not copy runner tokens or need owner permissions. A separate enrollment app checks membership and the private runner group; an owner enables it once. Setup verifies runner downloads, preserves existing registrations and waits for the new runner to appear online.
 
 - **Failed builds stay visible** a green release callback that skipped publishing no longer clears a failed APK or deployment. The dashboard retains the real build and checks successful publication against its exact target revision and branch. Cancelled callbacks leave the failure visible while keeping automatic retries stopped. Release titles carry their target SHA so later main commits cannot be mistaken for recovery.

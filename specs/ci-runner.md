@@ -678,3 +678,36 @@ are installation dependencies, so per-job cleanup does not delete them.
 The member runner's `_tool` and `_pnpm-store` are shared across its jobs;
 uninstall can remove them after the runner is stopped. Mac checkout caches
 remain local to this runner and are removed when it is decommissioned.
+
+## Job-start cleanup design
+
+The Windows [job-start hook](../runner/clean-work.ps1) stays self-contained:
+the legacy installer copies it into `~/actions-runner/hooks`, while the member
+installer copies it into `~/actions-runner/member-runner`. Neither copied hook
+depends on additional source modules. This section keeps the detailed rationale
+outside the 100-line executable file.
+
+The hook only cleans the current runner's work directory. It explicitly marks
+the active checkout's last-use time because Git checkout does not reliably
+refresh the parent directory timestamp. It renames old checkouts on the same
+drive before deleting them, so job startup does not wait for recursive deletion.
+Locked directories remain in place for another attempt.
+
+Project caches in `_tool` and the shared tool cache are aged using the newest
+directory or child timestamp: keep scripts move these directories between jobs.
+Completed setup-action installations, identified by their `.complete` marker,
+remain available. Cache retention shortens when the drive is low on space.
+
+One named mutex serializes detached trash deletion per runner. The log is a file
+beside the work directories, so directory cleanup does not move it. The deleter
+rescans for newly renamed trash, but exits when no directory could be removed;
+locked files are retried by a later job. WMI launches it outside the job's process
+tree so job completion cannot kill it halfway through. Priority is assigned after
+creation: below normal on a healthy disk, normal when space is low.
+
+Android launch checks leave temporary `.qcow2` overlays. The hook removes those
+older than a day and ignores files still held open. An interrupted mise npm
+installation can retain a directory without `node_modules`; after 15 minutes,
+the hook removes that incomplete directory so mise can install it again.
+Cleanup errors are reported without failing the build. Shared settings remain
+covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
