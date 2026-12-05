@@ -1,5 +1,7 @@
 import { cookies } from 'next/headers';
 import { readCancels } from './cancel-log';
+import { cachedMyPullRequests } from './org-pull-requests';
+import type { MyPullRequest } from './org-types';
 import { fetchOrgStatus, failureOf } from './org-status';
 import { readThisPc, readRunnerCount } from './this-pc';
 import { readHealingSnapshot } from './self-heal-view';
@@ -18,9 +20,12 @@ export type Query = Record<string, string | string[] | undefined>;
 
 /** Fetch independent sources in parallel and calculate one consistent page snapshot. */
 export async function buildPageData(params: Promise<Query>) {
-  const [query, pc, org, count, cancels, jar, healing, history] = await Promise.all([
+  const [query, pc, org, count, cancels, jar, healing, history, prs] = await Promise.all([
     params, readThisPc(), fetchOrgStatus({ viewer: true }), readRunnerCount(),
     readCancels(), cookies(), readHealingSnapshot(), readRunHistory(),
+    cachedMyPullRequests()
+      .then((items) => ({ items, error: null }))
+      .catch((error: unknown) => ({ items: [] as MyPullRequest[], error: String(error) })),
   ]);
   const machine = machineOf(query.machine, jar.get(machineCookie)?.value);
   const now = Date.now();
@@ -47,8 +52,8 @@ export async function buildPageData(params: Promise<Query>) {
     allLive, problems, rows, history: trendHistory,
     failRate: recentFailRate(filtered, now),
     machines: computeTrends(filtered, { now, days: 14 }).machines,
-    pullRequests: org.ok ? org.pullRequests ?? [] : [],
-    pullRequestsError: org.ok ? org.pullRequestsError ?? null : org.error,
+    pullRequests: prs.items,
+    pullRequestsError: prs.error,
     trendDays: [7, 30, 90].includes(Number(query.days)) ? Number(query.days) : 30,
     trendRepo: typeof query.repo === 'string' && query.repo ? query.repo : null,
   };
