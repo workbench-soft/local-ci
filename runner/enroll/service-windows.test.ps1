@@ -20,4 +20,5 @@ foreach ($file in Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1') {
 }
 & { . (Join-Path $PSScriptRoot 'service-windows-task.test.ps1') }
 & { . (Join-Path $PSScriptRoot 'service-windows-access.test.ps1') }
+& { . (Join-Path $PSScriptRoot '..\..\windows\clean-ci.test.ps1') }
 Write-Host 'Windows service checks passed.'

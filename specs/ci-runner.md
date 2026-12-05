@@ -662,6 +662,13 @@ and `<system drive>\ci\member` on Windows. Its job-start hook is the same
 `runner/clean-work.ps1`, scoped by `RUNNER_WORKSPACE` to that runner's work
 directory. The legacy count installer never owns this registration.
 
+`CLEAN-CI.cmd` stops and restarts the exact member scheduled task alongside
+legacy runner tasks. When it empties a work directory, it preserves that
+directory's owner and ACL so the member task can still write with limited
+rights. If recreation or permission restoration fails, the original folder
+is restored; a failed rollback stops trash deletion. The per-job hook keeps
+using the member's own `C:\ci\member` workspace.
+
 `~/actions-runner/setup/<commit>` retains the exact installer source because
 service recovery may need it. Mac `~/actions-runner/toolchain` and Windows
 `<system drive>\ci\_mise` hold installed tools and caches, including Windows

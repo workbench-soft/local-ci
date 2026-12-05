@@ -33,6 +33,13 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File runner/setup/windows.test.ps1
+      - name: Reach the enrollment service from stock PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          $health = Invoke-RestMethod -Uri 'https://runners.workbench-soft.com/health' -TimeoutSec 20
+          if ($health.ready -isnot [bool]) { throw 'Unexpected enrollment health response.' }
       - name: Check Windows task ownership and directory permissions
         if: runner.os == 'Windows'
         shell: powershell

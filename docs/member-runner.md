@@ -66,6 +66,11 @@ standard GitHub launchd service. A repeat setup keeps a running job intact.
 It checks the existing local service; first enrollment additionally waits
 for the broker to confirm the runner online at GitHub.
 
+Windows cleanup remains compatible with `CLEAN-CI.cmd`: it stops and restarts
+the member task alongside legacy tasks and preserves the work directory's
+permissions. The per-job cleanup hook only cleans this member runner's own
+workspace and caches.
+
 ## Recovery and removal
 
 - **Enrollment pending:** an organization owner completes the
