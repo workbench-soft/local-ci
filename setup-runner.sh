@@ -14,7 +14,7 @@ macOS may ask for your administrator password. No GitHub token is pasted.
 One runner starts in your login session. Keep this Mac awake to receive jobs.
 Apple Silicon and Intel are detected automatically; macOS 13.5 or later is required.
 Current macOS is recommended; older versions and Intel depend on upstream support.
-Allow at least 20 GiB of free disk space for the initial tools and build caches.
+Lite needs 8 GiB free; Full 20 GiB. Rerun to upgrade Lite.
 Run the same command again to resume an interrupted setup.
 PLAN
 	exit 0
@@ -61,10 +61,10 @@ if ! health=$(curl --fail --silent --show-error --location --retry 2 --connect-t
 	exit 1
 fi
 available_kib=$(df -Pk "$HOME" | awk 'NR == 2 { print $4 }')
-if [ "$available_kib" -lt 20971520 ]; then
-	echo 'At least 20 GiB of free disk space is needed. Free space and run this command again.' >&2
-	exit 1
+if [ "$available_kib" -lt 8388608 ]; then
+	echo 'At least 8 GiB free is needed, even for Lite.' >&2; exit 1
 fi
+export WBS_RUNNER_PROFILE=lite; [ "$available_kib" -lt 20971520 ] || WBS_RUNNER_PROFILE=full
 
 echo 'Downloading the Workbench Soft installer...'
 ref=$(curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 60 \
