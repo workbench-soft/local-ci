@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 foreach ($module in 'common', 'winget', 'toolchain', 'android', 'hypervisor') { . (Join-Path $PSScriptRoot "windows-$module.ps1") }
 $source = $env:WBS_RUNNER_SOURCE
 if (-not $source) { throw 'Start setup using setup-runner.ps1.' }

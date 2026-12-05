@@ -8,6 +8,12 @@ if ($Help) {
 	Write-Host 'Windows may ask for administrator approval. Re-running resumes installed tools.'
 	return
 }
+function Invoke-WorkbenchSetupStage([string]$Source) {
+	$env:WBS_RUNNER_SOURCE = $Source
+	$shell = Join-Path ([Environment]::GetFolderPath('System')) 'WindowsPowerShell\v1.0\powershell.exe'
+	& $shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Source 'runner\setup\windows-main.ps1')
+	if ($LASTEXITCODE -ne 0) { throw "Runner setup did not finish (exit $LASTEXITCODE). Resolve the error above and run setup again." }
+}
 if ([Environment]::OSVersion.Platform -ne 'Win32NT') { throw 'Use setup-runner.sh on a Mac.' }
 $architecture = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
 if ($architecture -ne 'AMD64') { throw 'The Windows CI toolchain currently requires an x64 PC. Windows ARM64 is not supported.' }
@@ -66,10 +72,10 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 		throw 'Windows administrator approval was cancelled. Paste the command again when ready.'
 	}
 	if ($process.ExitCode -ne 0) { throw 'Runner setup did not finish. Correct the error in the setup window, then paste the same command again.' }
+	Write-Host "`nWorkbench runner setup completed. You can close this terminal."
 	return
 }
-$env:WBS_RUNNER_SOURCE = $source
-try { & (Join-Path $source 'runner\setup\windows-main.ps1') } catch {
+try { Invoke-WorkbenchSetupStage $source } catch {
 	if (-not $ExpectedUserSid) { throw }
 	Write-Host "`n$($_.Exception.Message)" -ForegroundColor Red
 	Read-Host 'Press Enter to close this setup window' | Out-Null

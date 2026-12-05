@@ -25,8 +25,12 @@ export function selectAsset(release: Release, platform: Platform, arch: Architec
   return { name, url, sha256: sha256.toLowerCase(), version };
 }
 
-export async function latestAsset(platform: Platform, arch: Architecture): Promise<RunnerAsset> {
-  const response = await fetch("https://api.github.com/repos/actions/runner/releases/latest", {
+export async function latestAsset(
+  platform: Platform,
+  arch: Architecture,
+  transport: typeof fetch = fetch,
+): Promise<RunnerAsset> {
+  const response = await transport("https://api.github.com/repos/actions/runner/releases/latest", {
     redirect: "error",
     signal: AbortSignal.timeout(30_000),
     headers: { Accept: "application/vnd.github+json", "User-Agent": "workbench-runner-setup" },

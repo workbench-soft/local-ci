@@ -61,6 +61,31 @@ try {
 	}
 	Assert-ServiceTest (Test-Path -LiteralPath (Join-Path $work 'concurrent.txt')) 'Rollback never deletes concurrent files'
 	Assert-ServiceTest (Test-Path -LiteralPath (Join-Path $failed 'restore.txt')) 'A failed rollback retains the original checkout'
+	$race = Join-Path $temporary 'rollback-race'
+	New-Item -ItemType Directory -Path $race | Out-Null
+	[IO.File]::WriteAllText((Join-Path $race 'original.txt'), 'original checkout')
+	$failed = Join-Path $trash 'failed-race'
+	& {
+		function Set-Acl {
+			param($LiteralPath, $AclObject, $ErrorAction)
+			[IO.Directory]::Delete($LiteralPath, $false)
+			throw 'Simulated ACL failure before a concurrent writer'
+		}
+		function Test-Path {
+			param($LiteralPath)
+			if ($LiteralPath -eq $race) {
+				[void][IO.Directory]::CreateDirectory($race)
+				[IO.File]::WriteAllText((Join-Path $race 'concurrent.txt'), 'new file')
+				return $false
+			}
+			return [IO.Directory]::Exists($LiteralPath)
+		}
+		try { Reset-CiWorkDirectory $race $failed; throw 'Expected destination race to fail' } catch {
+			Assert-ServiceTest ($_.Exception.Data['CiRestoreFailed'] -eq $true) 'A rollback destination race aborts cleanup'
+		}
+	}
+	Assert-ServiceTest (Test-Path -LiteralPath (Join-Path $race 'concurrent.txt')) 'A racing destination is left intact'
+	Assert-ServiceTest (Test-Path -LiteralPath (Join-Path $failed 'original.txt')) 'Rollback never nests the original inside a racing destination'
 } finally {
 	Remove-Item -LiteralPath $temporary -Recurse -Force -ErrorAction SilentlyContinue
 }

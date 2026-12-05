@@ -45,4 +45,6 @@ jobs:
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File runner/enroll/service-windows.test.ps1
       - name: Execute the verified native GitHub runner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: mise exec node@22 -- node runner/enroll/native-smoke.ts
