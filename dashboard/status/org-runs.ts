@@ -52,7 +52,7 @@ async function listRepoRuns(fullName: string): Promise<WorkflowRun[]> {
       pullRequests: (run.pull_requests ?? []).map(({ number, head }) => ({
         number,
         url: `https://github.com/${fullName}/pull/${number}`,
-        headRepo: head?.repo?.full_name,
+        ...(head?.repo?.full_name ? { headRepo: head.repo.full_name } : {}),
       })),
       // Every run needs its jobs, since only they tell which machine built it. A finished run's jobs read once.
       jobs: activeStatuses.has(run.status)
