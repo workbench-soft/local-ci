@@ -22,7 +22,13 @@ source "$WBS_RUNNER_SOURCE/runner/setup/macos-tools.sh"
 # shellcheck source=runner/setup/macos-android.sh
 source "$WBS_RUNNER_SOURCE/runner/setup/macos-android.sh"
 
-wbs_install_macos_tools
-wbs_install_android
+if [ "${WBS_RUNNER_PROFILE:-full}" = lite ]; then
+  # shellcheck source=runner/setup/macos-lite.sh
+  source "$WBS_RUNNER_SOURCE/runner/setup/macos-lite.sh"
+  wbs_setup_lite_environment
+else
+  wbs_install_macos_tools
+  wbs_install_android
+fi
 printf '\n==> Opening GitHub sign-in and registering this Mac\n'
 "$WBS_RUNNER_NODE" "$WBS_RUNNER_SOURCE/runner/enroll/main.mjs"
