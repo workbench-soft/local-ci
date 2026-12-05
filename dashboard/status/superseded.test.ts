@@ -37,7 +37,7 @@ test('a newer push or same-repository PR update replaces the same workflow sourc
   const others = [
     run(2, { repo: 'other', branch: 'feature' }),
     run(3, { branch: 'other' }),
-    run(4, { workflowId: 2, branch: 'feature' }),
+    run(4, { workflowId: 2, branch: 'feature', headRepo: 'other-repo/app' }),
     run(5, { branch: 'feature', event: 'pull_request', headRepo: 'fork/app' }),
   ];
   assert.deepEqual(replacementRuns([old, newer, ...others]), [{ run: old, replacement: newer }]);
@@ -108,7 +108,10 @@ test('a newer commit hard-stops started and queued release jobs on the same bran
   const camera = { repo: 'memories', workflow: 'Shuttrix release', branch: 'main' };
   const running = run(1, { ...camera, status: 'queued', jobs: [job('in_progress'), job('queued')] });
   const waiting = run(2, { ...camera, workflowId: 2, status: 'queued', jobs: [job('queued')] });
-  const newer = [run(10, camera), run(11, { ...camera, workflowId: 2 })];
+  const newer = [
+    run(10, { ...camera, headSha: 'new-head' }),
+    run(11, { ...camera, workflowId: 2, headSha: 'new-head' }),
+  ];
   assert.deepEqual(
     replacementRuns([running, waiting, ...newer]).map(({ run }) => run.id),
     [1, 2],
