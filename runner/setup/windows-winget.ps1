@@ -1,20 +1,33 @@
+function Test-SetupWingetReady {
+	if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) { return $false }
+	try {
+		$version = Get-SetupNativeOutput 'winget.exe' @('--version')
+		# Older clients use Microsoft's retired CDN and cannot install the toolchain reliably.
+		return $version -match '^v?(\d+(?:\.\d+){2,3})(?:[-+].*)?$' -and [version]$Matches[1] -ge [version]'1.6.3482'
+	} catch { return $false }
+}
+
 function Install-SetupWinget {
-	if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
-		Write-SetupStep 'Installing Windows Package Manager'
-		try { Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction Stop } catch { }
-		Update-SetupPath
+	$repairNeeded = -not (Test-SetupWingetReady)
+	if ($repairNeeded) {
+		Write-SetupStep 'Installing or repairing Windows Package Manager'
 		if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+			try { Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction Stop } catch { }
+			Update-SetupPath
+		}
+		if (-not (Test-SetupWingetReady)) {
 			# Microsoft documents this bootstrap for a fresh Windows Sandbox without the Store.
 			Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force | Out-Null
 			Install-Module -Name Microsoft.WinGet.Client -Scope AllUsers -Repository PSGallery -Force | Out-Null
 			Import-Module Microsoft.WinGet.Client
-			Repair-WinGetPackageManager -AllUsers | Out-Null
+			Repair-WinGetPackageManager -AllUsers -Latest | Out-Null
 			Update-SetupPath
 		}
 	}
-	if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
-		throw 'Windows blocked package-manager setup. Ask the device administrator to allow App Installer, then run this command again.'
+	if (-not (Test-SetupWingetReady)) {
+		throw 'Windows blocked package-manager setup or repair. WinGet 1.6.3482 or newer must run successfully. Ask the device administrator to allow App Installer, then run this command again.'
 	}
+	if ($repairNeeded) { Invoke-SetupNative 'winget.exe' @('source', 'update', '--name', 'winget', '--disable-interactivity') }
 	Invoke-SetupNative 'winget.exe' @('--version')
 }
 
