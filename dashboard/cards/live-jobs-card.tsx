@@ -55,7 +55,7 @@ export function LiveJobsCard({
           </p>
         </div>
       )}
-      {showSlots && <RunnerChips slots={slots} />
+      {showSlots && <RunnerChips slots={slots} />}
     </section>
   );
 }
