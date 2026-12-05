@@ -10,14 +10,14 @@ type RunKey = Pick<
   | 'workflow'
   | 'branch'
   | 'event'
+  | 'headRepo'
   | 'status'
   | 'headSha'
   | 'pullRequests'
   | 'conclusion'
   | 'jobs'
 >;
-const replaceableEvents = new Set(['push', 'workflow_dispatch', 'pull_request', 'pull_request_target']);
-const prEvents = new Set(['pull_request', 'pull_request_target']);
+const replaceableEvents = new Set(['push', 'workflow_dispatch', 'pull_request', 'pull_request_target', 'schedule', 'workflow_run']);
 const failedConclusions = new Set(['failure', 'timed_out', 'startup_failure']);
 const isFailed = (conclusion: string | null) => failedConclusions.has(conclusion ?? '');
 // Repos whose release workflow runs its checks as a job of its own.
@@ -32,12 +32,6 @@ const checksOfRelease: Record<string, string> = {
   'memories/Desktop release': 'Desktop checks',
   'memories/Shuttrix release': 'Shuttrix checks',
 };
-// Workflows that set cancel-in-progress: false. A newer commit replaces their run only before a job starts,
-// since a 40 minute Shuttrix build cancelled by each push to main never published a release.
-const finishOnceStarted = new Set(['memories/Shuttrix release', 'memories/Shuttrix checks']);
-const started = (run: Pick<WorkflowRun, 'repo' | 'workflow' | 'jobs'>) =>
-  finishOnceStarted.has(`${run.repo}/${run.workflow}`) &&
-  run.jobs.some((job) => job.status === 'in_progress' || job.status === 'completed');
 const checksOfRepo: Record<string, string> = {
   'agent-skills': 'check',
   'agent-skills-private': 'check',
@@ -47,16 +41,14 @@ const checksOfRepo: Record<string, string> = {
 };
 
 function groupOf(run: RunKey): string {
-  // A fork can call its branch main too; only an identified PR shares that build scope.
-  const scope = prEvents.has(run.event)
-    ? [run.event, run.pullRequests.length ? run.pullRequests.map((pr) => pr.number).toSorted((a, b) => a - b) : run.id]
-    : 'branch';
-  return JSON.stringify([run.repo, run.workflowId, run.branch, scope]);
+  // Pushes and same-repository PR updates share a branch. Forks stay isolated.
+  const source = run.headRepo ?? run.pullRequests.find((pr) => pr.headRepo)?.headRepo ?? run.repo;
+  return JSON.stringify([run.repo, run.workflowId, source, run.branch]);
 }
 
-/** Only a build of a different commit in the same workflow and branch replaces a run. */
+/** Every active run of an older commit is stopped when its source branch advances. */
 export function replacementRuns<T extends RunKey>(runs: T[]): { run: T; replacement: T }[] {
-  return replaced(runs, (run) => activeStatuses.has(run.status) && !started(run));
+  return replaced(runs, (run) => activeStatuses.has(run.status));
 }
 
 const githubCancelWindowMs = 5 * 60_000;
@@ -75,16 +67,13 @@ export function cancelledByGitHub<T extends RunKey & Pick<WorkflowRun, 'createdA
 
 function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean): { run: T; replacement: T }[] {
   const newest = new Map<string, T>();
-  // A run by hand may build the nightly Play bundle, so only a newer run by hand replaces it, never a push.
-  const newestByHand = new Map<string, T>();
   for (const run of runs) {
     if (!run.headSha || !replaceableEvents.has(run.event) || run.conclusion === 'skipped') continue;
     const key = groupOf(run);
     if ((newest.get(key)?.id ?? 0) < run.id) newest.set(key, run);
-    if (run.event === 'workflow_dispatch' && (newestByHand.get(key)?.id ?? 0) < run.id) newestByHand.set(key, run);
   }
   return runs.flatMap((run) => {
-    const replacement = (run.event === 'workflow_dispatch' ? newestByHand : newest).get(groupOf(run));
+    const replacement = newest.get(groupOf(run));
     return stopped(run) && run.headSha && replacement && replacement.id > run.id && replacement.headSha !== run.headSha
       ? [{ run, replacement }]
       : [];
