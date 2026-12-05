@@ -116,7 +116,7 @@ export default async function StatusPage({
               )}
               <PullRequestsCard pullRequests={pullRequests} runs={rows} now={now} error={pullRequestsError} />
               <SystemDetails
-                problems={problems} healing={healing} pc={pc} org={org} jobs={allLive}
+                problems={problems} healing={healing} runs={rows} pc={pc} org={org} jobs={allLive}
                 count={count} now={now} machine={machine} machines={machineTrends}
                 cloud={routerState()}
               />
