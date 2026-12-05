@@ -48,10 +48,8 @@ export function LiveJobsCard({
         <div className="empty">
           <Icon name="inbox" />
           <p>
-            <strong>Nothing builds right now.</strong>{' '}
-            <span className="muted">
-              A push to any repo shows up here within 15 s, with its step and the time left.
-            </span>
+            <strong>{empty}</strong>{' '}
+            <span className="muted">New jobs appear here with their runner, current step and estimated time left.</span>
           </p>
         </div>
       )}
