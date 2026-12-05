@@ -45,7 +45,7 @@ function cleanTestSource(text: string): string {
 function importedPaths(file: Source, tracked: string[]): string[] {
   const candidates = new Set(tracked.filter(aiPath));
   const found = new Set<string>();
-  const imports = /(?:from\s*|import\s*\(|require\s*\()\s*['"]([./]{1,2}\/[^'"]+)['"]/g;
+  const imports = /(?:from\s*|import\s*\(|require\s*\()\s*['"]((?:\.\.\/|\.\/)[^'"]+)['"]/g;
   for (const [, specifier] of file.text.matchAll(imports)) {
     const base = posix.normalize(posix.join(posix.dirname(file.path), specifier));
     const tsBase = base.replace(/\.(?:mjs|cjs|js)$/i, '');
