@@ -1,5 +1,5 @@
 import { formatDuration } from '@/status/durations';
-import { formatAge, toneOfRun, type Tone } from '@/status/headline';
+import { formatAge, toneOfRun } from '@/status/headline';
 import type { MyPullRequest } from '@/status/org-types';
 import { activeStatuses } from '@/status/placement';
 import { durationProgress } from '@/status/progress';
@@ -46,7 +46,3 @@ export function pipelineSummary(runs: RunRow[]): string {
     waiting && `${waiting} waiting`, passed && `${passed} passed`,
   ].filter(Boolean).join(' · ') || 'Checks not started';
 }
-
-export const pipelinePill: Record<Tone, string> = {
-  ok: 'ok', busy: 'going', warn: 'warn', bad: 'danger', muted: 'quiet',
-};
