@@ -1,0 +1,8 @@
+{
+  "name": "workbench-runner-enrollment",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

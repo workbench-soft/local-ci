@@ -24,6 +24,9 @@ defaults:
     shell: bash
 
 jobs:
+  bootstrap:
+    uses: ./.github/workflows/runner-bootstrap.yml
+
   dashboard:
     # The installers and the page are for Windows, so the checks run on Windows.
     runs-on: windows-latest
@@ -42,6 +45,8 @@ jobs:
       - run: mise x -- pnpm lint
       - run: mise x -- pnpm format:check
       - run: mise x -- pnpm typecheck
+      - name: Check strict runner client types
+        run: mise x -- pnpm exec tsc -p ../runner/enroll/tsconfig.json
       - run: mise x -- pnpm test
       - run: mise x -- pnpm a11y:coverage
       - run: mise x -- pnpm build

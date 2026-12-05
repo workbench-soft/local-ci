@@ -1,0 +1,41 @@
+name: Runner bootstrap
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: Bootstrap (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15-intel, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          install_args: node@22
+      - name: Test enrollment without organization credentials
+        run: mise exec node@22 -- node --test runner/enroll/*.test.ts
+      - name: Exercise Mac setup failure and recovery paths
+        if: runner.os == 'macOS'
+        run: mise exec node@22 -- node --test runner/setup/macos*.test.mjs
+      - name: Exercise stock Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File runner/setup/windows.test.ps1
+      - name: Check Windows task ownership and directory permissions
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File runner/enroll/service-windows.test.ps1
+      - name: Execute the verified native GitHub runner
+        run: mise exec node@22 -- node runner/enroll/native-smoke.ts
