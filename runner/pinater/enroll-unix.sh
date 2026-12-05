@@ -1,39 +1,67 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-token="${PINATER_CHROME_ENROLLMENT_TOKEN:-}"
-if [ -z "$token" ]; then
-  echo "PINATER_CHROME_ENROLLMENT_TOKEN is not configured; skipping."
+extension_id="${PINATER_EXTENSION_ID:-}"
+update_url="${PINATER_UPDATE_URL:-}"
+if [[ ! "$extension_id" =~ ^[a-p]{32}$ || "$update_url" != https://* ]]; then
+  echo "Pinater GitHub variables are not configured; skipping."
   exit 0
 fi
 
 case "$(uname -s)" in
   Darwin)
-    if [ ! -d "/Applications/Google Chrome.app" ]; then
-      echo "No Google Chrome installation on this Mac runner; skipping."
-      exit 0
-    fi
-    target="$HOME/Library/Google/Chrome/CloudManagementEnrollmentToken"
-    mkdir -p "$(dirname "$target")"
-    if [ -f "$target" ] && [ "$(cat "$target")" != "$token" ]; then
-      echo "A different Chrome enrollment token already exists; refusing to overwrite it." >&2
-      exit 1
-    fi
-    printf '%s' "$token" > "$target"
-    chmod 600 "$target"
+    target="$HOME/Library/Managed Preferences/com.google.Chrome.plist"
+    python3 - "$target" "$extension_id" "$update_url" <<'PY'
+import os, plistlib, sys
+path, extension_id, update_url = sys.argv[1:]
+os.makedirs(os.path.dirname(path), exist_ok=True)
+try:
+    with open(path, "rb") as stream:
+        policy = plistlib.load(stream)
+except FileNotFoundError:
+    policy = {}
+settings = policy.setdefault("ExtensionSettings", {})
+settings[extension_id] = {
+    "installation_mode": "force_installed",
+    "update_url": update_url,
+    "override_update_url": True,
+}
+with open(path, "wb") as stream:
+    plistlib.dump(policy, stream)
+PY
     ;;
   Linux)
     if ! command -v google-chrome >/dev/null 2>&1 && ! command -v google-chrome-stable >/dev/null 2>&1; then
-      echo "No Google Chrome installation on this Linux runner; skipping."
+      echo "Google Chrome is not installed on this Linux runner; skipping."
       exit 0
     fi
-    target="/etc/opt/chrome/policies/enrollment/CloudManagementEnrollmentToken"
-    if [ -f "$target" ] && [ "$(sudo -n cat "$target" 2>/dev/null || true)" != "$token" ]; then
-      echo "A different Chrome enrollment token already exists; refusing to overwrite it." >&2
-      exit 1
+    target="/etc/opt/chrome/policies/managed/pinater.json"
+    temp="$(mktemp)"
+    trap 'rm -f "$temp"' EXIT
+    python3 - "$target" "$extension_id" "$update_url" > "$temp" <<'PY'
+import json, sys
+path, extension_id, update_url = sys.argv[1:]
+try:
+    with open(path, encoding="utf-8") as stream:
+        policy = json.load(stream)
+except FileNotFoundError:
+    policy = {}
+settings = policy.setdefault("ExtensionSettings", {})
+settings[extension_id] = {
+    "installation_mode": "force_installed",
+    "update_url": update_url,
+    "override_update_url": True,
+}
+print(json.dumps(policy, indent=2))
+PY
+    if [ "$EUID" -eq 0 ]; then
+      install -D -m 0644 "$temp" "$target"
+    elif sudo -n true 2>/dev/null; then
+      sudo -n install -D -m 0644 "$temp" "$target"
+    else
+      echo "Chrome policy needs root on Linux; no passwordless sudo is available."
+      exit 0
     fi
-    sudo -n install -d -m 0755 "$(dirname "$target")"
-    printf '%s' "$token" | sudo -n tee "$target" >/dev/null
     ;;
   *)
     echo "Unsupported OS $(uname -s); skipping."
@@ -41,4 +69,4 @@ case "$(uname -s)" in
     ;;
 esac
 
-echo "Chrome enrollment token configured. Chrome will enroll on its next start."
+echo "Pinater force-install policy applied. Chrome refreshes it automatically."
