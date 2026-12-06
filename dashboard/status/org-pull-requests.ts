@@ -19,7 +19,9 @@ async function currentLogin(): Promise<string> {
   let login = '';
   try {
     const { stdout } = await exec('gh', ['api', 'user', '--jq', '.login'], {
-      encoding: 'utf8', timeout: 10_000, windowsHide: true,
+      encoding: 'utf8',
+      timeout: 10_000,
+      windowsHide: true,
       env: { ...process.env, GH_PAGER: 'cat' },
     });
     login = stdout.trim();
@@ -36,16 +38,25 @@ export async function listMyPullRequests(): Promise<MyPullRequest[]> {
   const login = await currentLogin();
   const query = new URLSearchParams({
     q: `org:${orgName} is:pr is:open author:${login}`,
-    per_page: '100', sort: 'updated', order: 'desc',
+    per_page: '100',
+    sort: 'updated',
+    order: 'desc',
   });
   const { items } = await getJson<{ items: ApiPull[] }>(`/search/issues?${query}`);
   if (!Array.isArray(items)) throw new Error('GitHub did not return PR results');
   return items.flatMap((item) => {
     const repo = item.repository_url?.split('/').at(-1);
-    return repo ? [{
-      repo, number: item.number, title: item.title,
-      url: item.html_url, updatedAt: item.updated_at,
-    }] : [];
+    return repo
+      ? [
+          {
+            repo,
+            number: item.number,
+            title: item.title,
+            url: item.html_url,
+            updatedAt: item.updated_at,
+          },
+        ]
+      : [];
   });
 }
 
