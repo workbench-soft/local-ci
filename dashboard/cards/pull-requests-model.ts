@@ -10,12 +10,13 @@ export type PullRequestGroup = { pr: MyPullRequest; runs: RunRow[] };
 
 export function groupPullRequests(prs: MyPullRequest[], runs: RunRow[]): PullRequestGroup[] {
   return prs.map((pr) => {
-    const related = runs.filter((run) =>
-      run.repo === pr.repo && (
-        run.pullRequests.some((item) => item.number === pr.number) ||
-        (!!pr.headBranch && run.branch === pr.headBranch &&
-          (run.headRepo ?? run.repo) === (pr.headRepo ?? `workbench-soft/${pr.repo}`))
-      ),
+    const related = runs.filter(
+      (run) =>
+        run.repo === pr.repo &&
+        (run.pullRequests.some((item) => item.number === pr.number) ||
+          (!!pr.headBranch &&
+            run.branch === pr.headBranch &&
+            (run.headRepo ?? run.repo) === (pr.headRepo ?? `workbench-soft/${pr.repo}`))),
     );
     const latest = new Map<string, RunRow>();
     for (const run of related.toSorted((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)))
@@ -45,8 +46,14 @@ export function pipelineSummary(runs: RunRow[]): string {
   const building = runs.filter((run) => run.status === 'in_progress').length;
   const waiting = runs.filter((run) => activeStatuses.has(run.status) && run.status !== 'in_progress').length;
   const passed = runs.filter((run) => run.conclusion === 'success').length;
-  return [
-    failed && `${failed} failed`, building && `${building} building`,
-    waiting && `${waiting} waiting`, passed && `${passed} passed`,
-  ].filter(Boolean).join(' · ') || 'Checks not started';
+  return (
+    [
+      failed && `${failed} failed`,
+      building && `${building} building`,
+      waiting && `${waiting} waiting`,
+      passed && `${passed} passed`,
+    ]
+      .filter(Boolean)
+      .join(' · ') || 'Checks not started'
+  );
 }
