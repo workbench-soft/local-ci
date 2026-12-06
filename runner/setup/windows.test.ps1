@@ -20,6 +20,8 @@ foreach ($file in $files) {
 	Assert-SetupTest ((Get-Content -LiteralPath $file.FullName).Count -le 100) "$($file.Name) is at most 100 lines"
 }
 $bootstrap = Join-Path $PSScriptRoot '..\..\setup-runner.ps1'
+$helpText = (& $bootstrap -Help | Out-String)
+Assert-SetupTest ($helpText -match 'Lite needs 8 GiB' -and $helpText -match 'Full needs 35 GiB') 'Help explains both profiles'
 $ast = [Management.Automation.Language.Parser]::ParseFile($bootstrap, [ref]$null, [ref]$null)
 $guard = $ast.Find({ param($node)
 	$node -is [Management.Automation.Language.IfStatementAst] -and $node.Clauses[0].Item1.Extent.Text -like '*health.ready*'

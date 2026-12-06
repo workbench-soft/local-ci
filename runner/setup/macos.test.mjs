@@ -13,7 +13,7 @@ test("the plan is read-only and available without macOS or downloaded tools", (t
   f.command("curl", 'echo unexpected > "$WBS_TEST_LOG"; exit 99');
   const result = f.run(`/bin/bash ${bootstrap} --plan`);
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /GitHub sign-in/);
+  assert.match(result.stdout, /GitHub sign-in[\s\S]*Lite needs 8 GiB/);
   assert.equal(existsSync(f.env.WBS_TEST_LOG), false);
 });
 

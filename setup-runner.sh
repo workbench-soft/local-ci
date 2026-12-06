@@ -7,8 +7,8 @@ case "${1:-}" in
 	cat <<'PLAN'
 Workbench Soft runner setup for Mac
 
-Installs Git, Homebrew, Xcode Command Line Tools, the CI language toolchain,
-and Android build tools, then opens GitHub sign-in for an organization member.
+Lite installs a minimal Node runtime; Full adds Git/Homebrew, native build tools,
+Android and CI languages. GitHub sign-in is needed only for first enrollment.
 The installer accepts the downloaded tool packages' standard license terms.
 macOS may ask for your administrator password. No GitHub token is pasted.
 One runner starts in your login session. Keep this Mac awake to receive jobs.
@@ -25,7 +25,6 @@ PLAN
 	exit 2
 	;;
 esac
-
 json_value() {
 	osascript -l JavaScript -e 'function run(a) { var o = JSON.parse(a[0]); return a[1] === "ready" ? String(o.ready === true) : o.object.sha; }' "$1" "$2"
 }
@@ -52,7 +51,6 @@ case "$arch" in arm64 | x86_64) ;; *)
 	exit 1
 	;;
 esac
-
 echo 'Checking Workbench Soft enrollment before downloading any tools...'
 if ! health=$(curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 30 \
 	https://runners.workbench-soft.com/health) ||
