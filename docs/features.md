@@ -367,6 +367,9 @@ Spec: [site-deploy](../specs/site-deploy.md).
 - **Limits** the machine, the failed step and the wait come from the jobs of
   the last 14 days only.
 
+- **Large histories** group runs by workflow, machine and failed step without
+  copying the accumulated group on each run.
+
 Spec: [ci-trends](../specs/ci-trends.md).
 
 ## Updates by themselves
