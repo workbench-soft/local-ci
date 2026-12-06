@@ -67,4 +67,3 @@ export function failedCheckReleases(
     return replacement ? [{ run, replacement }] : [];
   });
 }
-
