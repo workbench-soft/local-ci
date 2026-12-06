@@ -284,9 +284,27 @@ function answer(path: string): unknown {
   if (url.pathname === '/search/issues')
     return {
       items: [
-        { number: 27, title: 'Warn about the next camera', html_url: 'https://github.com/acme-apps/spotthecam/pull/27', updated_at: ago(2), repository_url: 'https://api.github.com/repos/acme-apps/spotthecam' },
-        { number: 19, title: 'Fix note moves', html_url: 'https://github.com/acme-apps/keeppad/pull/19', updated_at: ago(12), repository_url: 'https://api.github.com/repos/acme-apps/keeppad' },
-        { number: 8, title: 'Sort the weekly shop', html_url: 'https://github.com/acme-apps/tickalot/pull/8', updated_at: ago(15), repository_url: 'https://api.github.com/repos/acme-apps/tickalot' },
+        {
+          number: 27,
+          title: 'Warn about the next camera',
+          html_url: 'https://github.com/acme-apps/spotthecam/pull/27',
+          updated_at: ago(2),
+          repository_url: 'https://api.github.com/repos/acme-apps/spotthecam',
+        },
+        {
+          number: 19,
+          title: 'Fix note moves',
+          html_url: 'https://github.com/acme-apps/keeppad/pull/19',
+          updated_at: ago(12),
+          repository_url: 'https://api.github.com/repos/acme-apps/keeppad',
+        },
+        {
+          number: 8,
+          title: 'Sort the weekly shop',
+          html_url: 'https://github.com/acme-apps/tickalot/pull/8',
+          updated_at: ago(15),
+          repository_url: 'https://api.github.com/repos/acme-apps/tickalot',
+        },
       ],
     };
   if (url.pathname.endsWith('/actions/runners')) {
