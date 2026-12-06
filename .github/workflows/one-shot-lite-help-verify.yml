@@ -1,0 +1,22 @@
+name: One-time Lite help native verification
+on:
+  push:
+    branches: [fix/lite-help-accuracy]
+permissions:
+  contents: write
+jobs:
+  native:
+    uses: ./.github/workflows/runner-bootstrap.yml
+  cleanup:
+    needs: native
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Remove one-time workflow after all native checks pass
+        run: |
+          git rm .github/workflows/one-shot-lite-help-verify.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ci: finish native help verification"
+          git push origin HEAD:fix/lite-help-accuracy
