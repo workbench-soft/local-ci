@@ -32,10 +32,9 @@ test('day index matches repeated filtering with duplicate and overlapping keys',
   const { inPeriod, earlier, byDay } = indexTrendDays(runs, keys, beforeKeys);
   assert.deepEqual(inPeriod, runs.filter((item) => keys.includes(keyOf(item))));
   assert.deepEqual(earlier, runs.filter((item) => beforeKeys.includes(keyOf(item))));
-  assert.deepEqual(
-    keys.map((key) => byDay.get(key) ?? []),
-    keys.map((key) => runs.filter((item) => keyOf(item) === key)),
-  );
+  const actualDays = keys.map((key) => byDay.get(key) ?? []);
+  const expectedDays = keys.map((key) => runs.filter((item) => keyOf(item) === key));
+  assert.deepEqual(actualDays, expectedDays);
   assert.deepEqual(indexTrendDays(runs, [], []), { inPeriod: [], earlier: [], byDay: new Map() });
 });
 
@@ -54,18 +53,12 @@ test('Trends keeps empty days, repo filtering, skipped results and history cover
   assert.equal(result.now.runs, 3);
   assert.equal(result.now.failRate, 0.5);
   assert.equal(result.before, null);
-  assert.deepEqual(
-    result.days.slice(0, -1).map((day) => day.success + day.failure + day.cancelled),
-    [0, 0, 0, 0, 0, 0],
-  );
+  const emptyDayCounts = result.days.slice(0, -1).map((day) => day.success + day.failure + day.cancelled);
+  assert.deepEqual(emptyDayCounts, [0, 0, 0, 0, 0, 0]);
   const today = result.days.at(-1)!;
   assert.deepEqual([today.success, today.failure, today.cancelled], [1, 1, 1]);
   assert.deepEqual(result.repos, ['memories', 'tickalot']);
-  assert.deepEqual(computeTrends(runs, { ...options, coveredFrom: now - 20 * dayMs }).before, {
-    runs: 1,
-    failRate: 1,
-    build: null,
-    wait: null,
-  });
+  const covered = computeTrends(runs, { ...options, coveredFrom: now - 20 * dayMs });
+  assert.deepEqual(covered.before, { runs: 1, failRate: 1, build: null, wait: null });
   assert.equal(computeTrends(runs, { now, days: 0 }).now.runs, 0);
 });
