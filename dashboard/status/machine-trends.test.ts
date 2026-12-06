@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { HistoryRun } from './run-history-file.ts';
-import { computeMachineTrends, computeTrends } from './trends.ts';
 import { machineRows } from './trend-rows.ts';
+import { computeMachineTrends, computeTrends } from './trends.ts';
 
 const now = Date.parse('2026-11-01T12:00:00');
 const dayMs = 86_400_000;
@@ -70,4 +70,9 @@ test('machine rows preserve duplicate kinds, missing timings and stable ties', (
     { kind: 'github', runs: 3, failed: 2, build: 1000, wait: 100 },
   ]);
   assert.deepEqual(history, snapshot);
+});
+
+test('machine rows tolerate legacy history without machine kinds', () => {
+  const legacy = JSON.parse(JSON.stringify({ ...run(1, 0), jobs: { waitMs: 100 } })) as HistoryRun;
+  assert.deepEqual(machineRows([legacy]), []);
 });

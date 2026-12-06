@@ -24,7 +24,7 @@ export function machineRows(runs: HistoryRun[]): MachineRow[] {
   const groups = new Map<RunnerKind, MachineSamples>();
   for (const run of runs) {
     const jobs = run.jobs;
-    if (!jobs?.kinds.length) continue;
+    if (!jobs?.kinds?.length) continue;
     const failed = outcomeOf(run) === 'failure' ? 1 : 0;
     const build = buildMs(run);
     const wait = jobs.waitMs;
