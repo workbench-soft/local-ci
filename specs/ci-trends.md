@@ -108,6 +108,7 @@ the data stays on the PC.
     marks a run slower than its p90.
   - **Runners card** a line per machine: runs, failed share, build and wait
     over 14 days.
-  - **Trends tab link** shows the fail rate of the last 7 days.
+  - **Trends tab link** shows the fail rate of the last 7 days. Count
+    outcomes directly, without sorting durations; see [status page changes](ci-status-page.md).
   - **`app/page.tsx`** reads the history on each tab.
 - **Docs** `README.md`, `docs/features.md`, `CHANGELOG.md`.

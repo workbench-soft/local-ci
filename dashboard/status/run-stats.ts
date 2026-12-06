@@ -46,9 +46,15 @@ export function workflowStats(all: HistoryRun[], now: number, days = 30): Map<st
 
 /** The share of failed runs over the last `days` days, cancelled ones left out. */
 export function recentFailRate(all: HistoryRun[], now: number, days = 7): number | null {
-  return summarize(
-    '',
-    days,
-    all.filter((run) => outcomeOf(run) && Date.parse(run.createdAt) >= now - days * dayMs),
-  ).failRate;
+  const cutoff = now - days * dayMs;
+  let failed = 0;
+  let passed = 0;
+  for (const run of all) {
+    const outcome = outcomeOf(run);
+    if (outcome !== 'failure' && outcome !== 'success') continue;
+    if (!(Date.parse(run.createdAt) >= cutoff)) continue;
+    if (outcome === 'failure') failed++;
+    else passed++;
+  }
+  return failed + passed ? failed / (failed + passed) : null;
 }

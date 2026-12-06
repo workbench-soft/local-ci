@@ -46,3 +46,28 @@ test('recentFailRate looks at the last 7 days and skips cancelled runs', () => {
   assert.equal(recentFailRate(runs, now), 0.5);
   assert.equal(recentFailRate([], now), null);
 });
+
+test('recentFailRate counts the boundary and ignores malformed dates and non-results', () => {
+  const runs = [
+    run(1, 7, 'success'),
+    run(2, 7, 'timed_out'),
+    run(3, 7, 'startup_failure'),
+    run(4, 7, 'cancelled'),
+    run(5, 7, 'skipped'),
+    run(6, 8, 'failure'),
+    { ...run(7, 1, 'failure'), createdAt: 'invalid' },
+  ];
+  assert.equal(recentFailRate(runs, now), 2 / 3);
+  assert.equal(recentFailRate([runs[3], runs[4], runs[5], runs[6]], now), null);
+  assert.equal(recentFailRate(runs, now, 6), null);
+});
+
+test('recentFailRate does not read build times to count outcomes', () => {
+  const success = run(1, 1, 'success');
+  Object.defineProperty(success, 'startedAt', {
+    get() {
+      throw new Error('Failure-rate calculation must not read build times');
+    },
+  });
+  assert.equal(recentFailRate([success, run(2, 1, 'failure')], now), 0.5);
+});
