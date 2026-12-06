@@ -32,7 +32,8 @@ export function buildMs(run: HistoryRun): number | null {
   return Math.max(0, Date.parse(run.endedAt) - Date.parse(run.startedAt));
 }
 
-export const numbers = (values: (number | null | undefined)[]) => values.filter((value): value is number => value != null);
+export const numbers = (values: (number | null | undefined)[]) =>
+  values.filter((value): value is number => value != null);
 
 export function totals(runs: HistoryRun[]): PeriodTotals {
   const failed = runs.filter((run) => outcomeOf(run) === 'failure').length;
