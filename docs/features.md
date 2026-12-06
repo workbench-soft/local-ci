@@ -166,6 +166,8 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   sites get a blank frame.
 - **GitHub limit** agents share the page's gh token, so the page keeps its
   calls low. Each read sends its ETag, and an unchanged answer costs nothing.
+  JSON reads parse cached text directly without rebuilding an HTTP response;
+  callers still receive a fresh parsed value on each read.
   It reloads every 20 s while a tab is open and every 60 s with none. Below
   30% of the 5000 calls an hour, it reloads every 2 minutes and the run
   history and billing counts wait for the reset. `dashboard.log` gets a line

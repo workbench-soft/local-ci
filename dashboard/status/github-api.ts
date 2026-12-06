@@ -2,9 +2,13 @@ import { noteAnswer } from './github-budget.ts';
 import { orgStore } from './org-state.ts';
 import { githubHint, resolveToken } from './github-auth.ts';
 
-/** A GET through callGitHub, so it shares the ETag of every other read of the same path. */
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+type GitHubAnswer = { response: Response; text?: string };
+
+/** A GET sharing ETags with callGitHub, without re-encoding cached JSON. */
 export async function getJson<T>(path: string, accept?: string): Promise<T> {
-  return JSON.parse(await (await callGitHub(path, 'GET', accept ? { Accept: accept } : {})).text()) as T;
+  const { response, text } = await requestGitHub(path, 'GET', accept ? { Accept: accept } : {});
+  return JSON.parse(text ?? (await response.text())) as T;
 }
 
 const etaggedMax = 1500;
@@ -30,10 +34,21 @@ export function githubStatus(error: unknown): number | null {
 /** One GitHub API call with the page's token. A status outside 2xx and 304 throws with the path in the message. */
 export async function callGitHub(
   path: string,
-  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' = 'GET',
+  method: Method = 'GET',
   extra: Record<string, string> = {},
   body?: unknown,
 ): Promise<Response> {
+  const { response, text } = await requestGitHub(path, method, extra, body);
+  if (text === undefined) return response;
+  return new Response(text, { status: response.status === 304 ? 200 : response.status, headers: response.headers });
+}
+
+async function requestGitHub(
+  path: string,
+  method: Method,
+  extra: Record<string, string>,
+  body?: unknown,
+): Promise<GitHubAnswer> {
   // Every GET sends the ETag of its last answer, so an unchanged answer costs no quota.
   const etagged = orgStore().etagged;
   const key = method === 'GET' ? `${extra.Accept ?? ''} ${path}` : null;
@@ -54,13 +69,13 @@ export async function callGitHub(
   noteAnswer(path, response);
   if (key && kept && response.status === 304) {
     keepAnswer(etagged, key, kept.etag, kept.body);
-    return new Response(kept.body, { status: 200, headers: response.headers });
+    return { response, text: kept.body };
   }
   const etag = response.headers.get('etag');
   if (key && etag && response.ok) {
     const text = await response.text();
     keepAnswer(etagged, key, etag, text);
-    return new Response(text, { status: response.status, headers: response.headers });
+    return { response, text };
   }
   if (!response.ok && response.status !== 304) {
     // A plain property, so the check works across the bundle copies of this module.
@@ -68,5 +83,5 @@ export async function callGitHub(
       githubStatus: response.status,
     });
   }
-  return response;
+  return { response };
 }

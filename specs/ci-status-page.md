@@ -1080,3 +1080,15 @@ follow that entry too.
 - Unit tests cover immutable plans, cancellation, partial/unknown outcomes,
   sequential polling, deadlines and cancelled observation. Browser coverage
   checks the new recovery and confirmation controls in both themes.
+
+### 2026-12-06 Faster cached GitHub JSON reads
+
+- **Why** the status refresh rebuilds an HTTP response from cached text and
+  decodes that text again for each unchanged JSON answer.
+- **Changes** parse the cached text directly in `status/github-api.ts`.
+  Each read returns an independent parsed value. Keep the ETag keys, cache
+  limits, quota accounting, timeout, error handling and raw response contract.
+- **Acceptance** test fresh and unchanged JSON, replacement ETags, Accept
+  variants, caller mutations, raw responses and HTTP errors. Compare repeated
+  reads with the same mocked GitHub responses before and after the change.
+- **Docs** update `docs/features.md` and `CHANGELOG.md`.
