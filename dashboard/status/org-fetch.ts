@@ -9,9 +9,7 @@ import { type ApiRelease, type Release, releasesRepo, toRelease } from './releas
 export async function loadOrgStatus(): Promise<OrgStatus> {
   const store = orgStore();
   try {
-    const [runners, runs, releases] = await Promise.allSettled([
-      listRunners(), listLatestRuns(), listReleases(),
-    ]);
+    const [runners, runs, releases] = await Promise.allSettled([listRunners(), listLatestRuns(), listReleases()]);
     if (runs.status === 'rejected') throw runs.reason;
     // A release API failure must not silently replace a previously valid inventory with zero apps.
     const found = releases.status === 'fulfilled' ? releases.value : (store.lastReleases ?? []);
@@ -29,8 +27,12 @@ export async function loadOrgStatus(): Promise<OrgStatus> {
       };
     }
     return {
-      ok: true, runners: runners.value, runnersError: null, runs: runs.value,
-      releases: found, releasesError,
+      ok: true,
+      runners: runners.value,
+      runnersError: null,
+      runs: runs.value,
+      releases: found,
+      releasesError,
     };
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : String(error) };
