@@ -71,3 +71,24 @@ test('recentFailRate does not read build times to count outcomes', () => {
   });
   assert.equal(recentFailRate([success, run(2, 1, 'failure')], now), 0.5);
 });
+
+test('workflowStats preserves nearest ranks, mixed outcomes and empty timing groups', () => {
+  const runs = [
+    ...[40, 10, 30, 10, 20].map((minutes, i) => run(i + 1, 1, 'success', minutes)),
+    { ...run(6, 1, 'success'), startedAt: null },
+    run(7, 1, 'timed_out'),
+    run(8, 1, 'cancelled'),
+    { ...run(9, 1, 'startup_failure'), workflow: 'Checks' },
+  ];
+  const groups = workflowStats(runs, now);
+  const release = groups.get(statsKey('keeppad', 'Release'));
+  assert.equal(release?.runs, 8);
+  assert.equal(release?.failRate, 1 / 7);
+  assert.equal(release?.medianMs, 1_200_000);
+  assert.equal(release?.p90Ms, 2_400_000);
+  const checks = groups.get(statsKey('keeppad', 'Checks'));
+  assert.equal(checks?.failRate, 1);
+  assert.equal(checks?.medianMs, null);
+  assert.equal(checks?.p90Ms, null);
+  assert.deepEqual([...groups.keys()], [statsKey('keeppad', 'Release'), statsKey('keeppad', 'Checks')]);
+});
