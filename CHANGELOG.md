@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Restore formatter repair evidence on Windows by running the Bash cleanup trap in Bash, without weakening the release gate.
+
 - Index Trends history by day once instead of parsing the same run dates for every chart day.
 
 - Group Trends history in one pass without repeatedly copying growing arrays.
