@@ -5,7 +5,11 @@ import { RunnerChips } from './runner-chips';
 
 /** What builds right now, on this PC first, then in the cloud, then the GitHub queue. The runners of this PC follow. */
 export function LiveJobsCard({
-  jobs, slots, now, title = 'Running now', showSlots = true,
+  jobs,
+  slots,
+  now,
+  title = 'Running now',
+  showSlots = true,
 }: {
   jobs: LiveJob[];
   slots: RunnerSlot[];
@@ -22,10 +26,18 @@ export function LiveJobsCard({
     count('elsewhere') && `${count('elsewhere')} in the cloud`,
     count('waiting') && `${count('waiting')} waiting`,
   ].filter(Boolean);
-  const titleId = title === 'Building on this PC' ? 'local-builds-title' : title === 'Other runners' ? 'other-builds-title' : 'running-title';
-  const empty = title === 'Building on this PC'
-    ? 'Nothing is building on this PC.'
-    : title === 'Other runners' ? 'No builds on other runners.' : 'Nothing builds right now.';
+  const titleId =
+    title === 'Building on this PC'
+      ? 'local-builds-title'
+      : title === 'Other runners'
+        ? 'other-builds-title'
+        : 'running-title';
+  const empty =
+    title === 'Building on this PC'
+      ? 'Nothing is building on this PC.'
+      : title === 'Other runners'
+        ? 'No builds on other runners.'
+        : 'Nothing builds right now.';
   return (
     <section className="card" aria-labelledby={titleId}>
       <div className="card-head">
