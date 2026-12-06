@@ -14,7 +14,17 @@ type ApiPull = {
 const exec = promisify(execFile);
 let cachedUser: { login: string; expires: number } | null = null;
 
+export function explicitPrAuthor(value: string | undefined): string | null {
+  if (value === undefined || !value.trim()) return null;
+  const login = value.trim();
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(login) || login.startsWith('-') || login.endsWith('-'))
+    throw new Error('Invalid LOCALCI_PR_AUTHOR; enter a GitHub username');
+  return login;
+}
+
 async function currentLogin(): Promise<string> {
+  const configured = explicitPrAuthor(process.env.LOCALCI_PR_AUTHOR);
+  if (configured) return configured;
   if (cachedUser && cachedUser.expires > Date.now()) return cachedUser.login;
   let login = '';
   try {
