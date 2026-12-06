@@ -359,7 +359,8 @@ Spec: [site-deploy](../specs/site-deploy.md).
 - **Filter** one repo, and 7, 30 or 90 days.
 - **In each card** each run in Latest runs says the usual time and marks one slower than 9 in 10. The
   Runners card gives each machine's runs, failures, build and wait over 14
-  days. The Trends tab link shows the failed share of the last 7 days. Each
+  days. The Trends tab link counts the failed share of the last 7 days
+  without sorting build times. Each
   line opens the Trends tab of its repo.
 - **Free** the page reads the GitHub API with its own token and keeps 90 days
   in `dashboard\run-history.json`. No account or service.
