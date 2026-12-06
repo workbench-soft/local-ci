@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Parse run history creation dates once per refresh before sorting.
+
 - Calculate Trends chart and workflow median and p90 with one sort per sample set.
 
 - Restore formatter repair evidence on Windows by running the Bash cleanup trap in Bash, without weakening the release gate.

@@ -71,7 +71,10 @@ export function mergeRuns(kept: HistoryRun[], fresh: HistoryRun[], now: number):
     );
   }
   const cutoff = now - keepDays * dayMs;
-  return [...byId.values()]
-    .filter((run) => Date.parse(run.createdAt) >= cutoff)
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  const dated: { run: HistoryRun; createdAt: number }[] = [];
+  for (const run of byId.values()) {
+    const createdAt = Date.parse(run.createdAt);
+    if (createdAt >= cutoff) dated.push({ run, createdAt });
+  }
+  return dated.sort((a, b) => b.createdAt - a.createdAt).map(({ run }) => run);
 }
