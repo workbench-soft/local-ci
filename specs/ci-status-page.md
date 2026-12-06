@@ -1104,3 +1104,10 @@ follow that entry too.
   prove the headline calculation does not read timing fields. Compare the
   same synthetic history before and after the change.
 - **Docs** update the feature guide and changelog. No UI strings change.
+
+### 2026-12-06 Formatter repair evidence on Windows
+
+The dashboard Checks job runs its formatter diagnostic step explicitly in
+Bash so the EXIT trap restores the checkout after emitting the diff. A
+formatting failure still fails Checks and blocks release publication.
+The workflow contract test covers both the shell and the failure gate.
