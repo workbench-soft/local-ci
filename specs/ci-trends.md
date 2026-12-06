@@ -124,3 +124,15 @@ the data stays on the PC.
   and groups with no successful runs. Measure the same synthetic history
   before and after the change.
 - **Docs** update the feature guide and changelog. No UI strings change.
+
+### 2026-12-06 Group Trends history without copying growing arrays
+
+- **Why** grouping runs by workflow, runner and failed step copies the entire
+  group for each new run. Large groups incur quadratic copying.
+- **Changes** append to private group arrays in place, preserving insertion
+  order and the original runs. Split the existing Trends calculation into
+  metrics, rows and grouping modules without changing its public exports.
+- **Acceptance** compare grouping order, duplicates, empty input and Trends
+  results for mixed outcomes and runner kinds. Measure the same history
+  before and after grouping. No UI strings or data formats change.
+- **Docs** update the feature guide and changelog.
