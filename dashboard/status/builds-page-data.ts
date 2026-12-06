@@ -21,8 +21,14 @@ export type Query = Record<string, string | string[] | undefined>;
 /** Fetch independent sources in parallel and calculate one consistent page snapshot. */
 export async function buildPageData(params: Promise<Query>) {
   const [query, pc, org, count, cancels, jar, healing, history, prs] = await Promise.all([
-    params, readThisPc(), fetchOrgStatus({ viewer: true }), readRunnerCount(),
-    readCancels(), cookies(), readHealingSnapshot(), readRunHistory(),
+    params,
+    readThisPc(),
+    fetchOrgStatus({ viewer: true }),
+    readRunnerCount(),
+    readCancels(),
+    cookies(),
+    readHealingSnapshot(),
+    readRunHistory(),
     cachedMyPullRequests()
       .then((items) => ({ items, error: null }))
       .catch((error: unknown) => ({ items: [] as MyPullRequest[], error: String(error) })),
@@ -39,17 +45,31 @@ export async function buildPageData(params: Promise<Query>) {
   const rows: RunRow[] = allRuns.map((run) => {
     const { jobs, updatedAt, ...row } = run;
     return {
-      ...row, tookMs: runDuration(run, now), place: placeOfRun(run, local),
-      release: releaseOf.get(run.id) ?? null, failure: failureOf(run),
-      machines: kindsOfRun(jobs, local), cancellation: cancels.get(run.id) ?? null,
+      ...row,
+      tookMs: runDuration(run, now),
+      place: placeOfRun(run, local),
+      release: releaseOf.get(run.id) ?? null,
+      failure: failureOf(run),
+      machines: kindsOfRun(jobs, local),
+      cancellation: cancels.get(run.id) ?? null,
       usual: stats.get(statsKey(run.repo, run.workflow)) ?? null,
     };
   });
   const filtered = history.history.runs.filter((run) => touches(run.jobs?.kinds, machine));
   const trendHistory = { ...history, history: { ...history.history, runs: filtered } };
   return {
-    query, pc, org, count, cancels, healing, machine, now,
-    allLive, problems, rows, history: trendHistory,
+    query,
+    pc,
+    org,
+    count,
+    cancels,
+    healing,
+    machine,
+    now,
+    allLive,
+    problems,
+    rows,
+    history: trendHistory,
     failRate: recentFailRate(filtered, now),
     machines: computeTrends(filtered, { now, days: 14 }).machines,
     pullRequests: prs.items,
