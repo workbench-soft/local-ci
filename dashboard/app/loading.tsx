@@ -10,7 +10,9 @@ export default function LoadingBuilds() {
             <span className="muted small">Loading…</span>
           </div>
           <div className="skeleton" aria-hidden="true">
-            <span /><span /><span />
+            <span />
+            <span />
+            <span />
           </div>
         </section>
       ))}
