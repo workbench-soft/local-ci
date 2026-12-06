@@ -1111,3 +1111,13 @@ The dashboard Checks job runs its formatter diagnostic step explicitly in
 Bash so the EXIT trap restores the checkout after emitting the diff. A
 formatting failure still fails Checks and blocks release publication.
 The workflow contract test covers both the shell and the failure gate.
+
+### 2026-12-07 Parse history dates once per refresh
+
+- **Why** sorting kept runs parses their creation dates for every comparison.
+- **Changes** parse once per deduplicated run, discard expired or invalid dates,
+  and sort retained runs by the numeric date. Preserve newest-first order,
+  stable ties, retry replacement and cached job details.
+- **Acceptance** compare ordered and mixed histories, date boundaries, invalid
+  dates, equal timestamps and retry semantics against the previous behavior.
+- **Docs** update the feature guide and changelog. No UI strings change.
