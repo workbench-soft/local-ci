@@ -13,8 +13,10 @@ The macOS and Oracle jobs are opt-in through the corresponding
 queueing jobs on absent hosts. The normal Windows/Mac bootstrap also
 calls the relevant script when the machine is set up.
 
-Windows policy is stored as individual string values beneath
-`HKLM\SOFTWARE\Policies\Google\Chrome\ExtensionSettings\<id>`.
+Windows policy uses expanded registry values beneath
+`HKLM\SOFTWARE\Policies\Google\Chrome\ExtensionSettings\<id>` (DWORD for
+boolean flags), or updates an existing JSON policy without replacing unrelated
+settings. Re-running provisioning is safe.
 Windows and macOS must be Chrome Enterprise Core enrolled or domain/MDM
 managed for silent **off-store** force-install. Linux uses
 `/etc/opt/chrome/policies/managed/pinater.json`; hosts without Chrome
