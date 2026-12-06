@@ -136,3 +136,15 @@ the data stays on the PC.
   results for mixed outcomes and runner kinds. Measure the same history
   before and after grouping. No UI strings or data formats change.
 - **Docs** update the feature guide and changelog.
+
+### 2026-12-06 Index Trends runs by day in one pass
+
+- **Why** the 90-day view parses each run's creation date again for every
+  day, even though a run belongs to one day on the PC's clock.
+- **Changes** index the current period by day and collect previous-period
+  runs in the same pass. Keep the current day keys, run order, empty days,
+  coverage rule, repo filter and local time zone semantics.
+- **Acceptance** compare day and period membership, including empty periods,
+  skipped outcomes, repo filtering and days with multiple runs. Measure the
+  same 90-day synthetic histories before and after indexing.
+- **Docs** update the feature guide and changelog. No UI strings change.
