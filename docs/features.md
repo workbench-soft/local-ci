@@ -375,6 +375,7 @@ Spec: [site-deploy](../specs/site-deploy.md).
   for the charts and period comparisons.
 
 - **Chart percentiles** sort each set of samples once for its median and p90.
+- **History refresh** parse each run date once before sorting the retained runs.
 
 Spec: [ci-trends](../specs/ci-trends.md).
 
