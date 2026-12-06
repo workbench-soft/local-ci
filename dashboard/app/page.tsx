@@ -1,20 +1,14 @@
-import Link from 'next/link';
-import { AutoRefresh } from '@/cards/auto-refresh';
 import { CancellationHistory } from '@/cards/cancellation-history';
-import { ColorKey, MachineFilter } from '@/cards/machine-filter';
+import { ColorKey } from '@/cards/machine-filter';
 import { LiveJobsCard } from '@/cards/live-jobs-card';
 import { PullRequestsCard } from '@/cards/pull-requests-card';
 import { StorageCleanupButton } from '@/cards/storage-cleanup-button';
 import { SystemDetails } from '@/cards/system-details';
-import { TabBody, TabLinks, TabSwitch } from '@/cards/tab-switch';
+import { TabBody, TabSwitch } from '@/cards/tab-switch';
 import { TrendsView } from '@/cards/trends/trends-view';
 import { buildPageData, type Query } from '@/status/builds-page-data';
+import { StatusHeader } from '@/cards/status-header';
 import { routerState } from '@/status/cloud-router';
-
-const keptQuery = (query: Query) =>
-  Object.fromEntries(
-    ['tab', 'repo', 'days'].flatMap((key) => (typeof query[key] === 'string' ? [[key, query[key]]] : [])),
-  ) as Record<string, string>;
 
 export const dynamic = 'force-dynamic';
 
@@ -23,40 +17,7 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
   const tab = d.query.tab === 'trends' ? 'trends' : 'status';
   return (
     <TabSwitch tab={tab}>
-      <header className="topbar">
-        <div className="topbar-in">
-          <Link className="brand" href="/">
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path d="M4 12h4l2-5 4 10 2-5h4" />
-            </svg>
-            Local CI
-          </Link>
-          <TabLinks
-            links={[
-              { tab: 'status', href: '/', label: 'Builds' },
-              {
-                tab: 'trends',
-                href: '/?tab=trends',
-                label: (
-                  <>
-                    Trends
-                    {d.failRate !== null && (
-                      <span
-                        className={`count${d.failRate >= 0.25 ? ' warn' : ''}`}
-                        title="Failed runs of the last 7 days"
-                      >
-                        {Math.round(d.failRate * 100)}% failed
-                      </span>
-                    )}
-                  </>
-                ),
-              },
-            ]}
-          />
-          {tab === 'trends' && <MachineFilter pick={d.machine} query={keptQuery(d.query)} />}
-          <AutoRefresh renderedAt={new Date(d.now).toISOString()} />
-        </div>
-      </header>
+      <StatusHeader d={d} tab={tab} />
       <main>
         <TabBody tab={tab}>
           {tab === 'trends' ? (
