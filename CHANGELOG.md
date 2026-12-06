@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Calculate workflow card median and p90 build times with one sort.
+
 - Calculate the Trends tab failure rate without allocating or sorting build times.
 
 - **Faster cached GitHub reads** the status page parses cached JSON directly, without rebuilding a response. ETag, quota and response handling stay the same.

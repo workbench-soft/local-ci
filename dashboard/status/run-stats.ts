@@ -1,5 +1,5 @@
 import type { HistoryRun } from './run-history-file.ts';
-import { buildMs, outcomeOf, percentile } from './trends.ts';
+import { buildMs, outcomeOf } from './trends.ts';
 
 const dayMs = 86_400_000;
 
@@ -17,17 +17,27 @@ export type WorkflowStats = {
 export const statsKey = (repo: string, workflow: string) => `${repo}\n${workflow}`;
 
 function summarize(repo: string, days: number, runs: HistoryRun[]): WorkflowStats {
-  const failed = runs.filter((run) => outcomeOf(run) === 'failure').length;
-  const passed = runs.filter((run) => outcomeOf(run) === 'success').length;
-  const times = runs.map(buildMs).filter((ms): ms is number => ms !== null);
+  let failed = 0;
+  let passed = 0;
+  const times: number[] = [];
+  for (const run of runs) {
+    const outcome = outcomeOf(run);
+    if (outcome === 'failure') failed++;
+    if (outcome === 'success') {
+      passed++;
+      const ms = buildMs(run);
+      if (ms !== null) times.push(ms);
+    }
+  }
+  times.sort((a, b) => a - b);
   return {
     repo,
     days,
     runs: runs.length,
     failed,
     failRate: failed + passed ? failed / (failed + passed) : null,
-    medianMs: percentile(times, 0.5),
-    p90Ms: percentile(times, 0.9),
+    medianMs: times.length ? times[Math.ceil(times.length * 0.5) - 1] : null,
+    p90Ms: times.length ? times[Math.ceil(times.length * 0.9) - 1] : null,
   };
 }
 
