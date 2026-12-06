@@ -112,3 +112,15 @@ the data stays on the PC.
     outcomes directly, without sorting durations; see [status page changes](ci-status-page.md).
   - **`app/page.tsx`** reads the history on each tab.
 - **Docs** `README.md`, `docs/features.md`, `CHANGELOG.md`.
+
+### 2026-12-06 Sort workflow build times once
+
+- **Why** the workflow cards count each outcome twice and sort the same build
+  durations twice for the median and p90.
+- **Changes** collect outcome counts and successful build times in one pass,
+  sort the collected times once and keep the existing nearest-rank results.
+  Preserve cancellation counts, missing timings and group order.
+- **Acceptance** compare unsorted durations, mixed results, missing timings
+  and groups with no successful runs. Measure the same synthetic history
+  before and after the change.
+- **Docs** update the feature guide and changelog. No UI strings change.
