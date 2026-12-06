@@ -158,3 +158,13 @@ the data stays on the PC.
 - **Acceptance** compare empty, singleton, unsorted and repeated values,
   check the input is unchanged, and benchmark identical deterministic inputs.
 - **Docs** update the feature guide and changelog. No UI strings change.
+
+### 2026-12-07 Parse history dates once per refresh
+
+- **Why** sorting kept runs parses their creation dates for every comparison.
+- **Changes** parse once per deduplicated run, discard expired or invalid dates,
+  and sort retained runs by the numeric date. Preserve newest-first order,
+  stable ties, retry replacement and cached job details.
+- **Acceptance** compare ordered and mixed histories, date boundaries, invalid
+  dates, equal timestamps and retry semantics against the previous behavior.
+- **Docs** update the feature guide and changelog. No UI strings change.
