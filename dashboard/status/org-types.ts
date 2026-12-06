@@ -67,8 +67,13 @@ export type RunJob = {
 };
 
 export type MyPullRequest = {
-  repo: string; number: number; title: string; url: string; updatedAt: string;
-  headBranch?: string; headRepo?: string;
+  repo: string;
+  number: number;
+  title: string;
+  url: string;
+  updatedAt: string;
+  headBranch?: string;
+  headRepo?: string;
 };
 
 export type OrgStatus =
