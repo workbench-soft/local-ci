@@ -13,7 +13,10 @@ export function outcomeOf(run: Pick<HistoryRun, 'conclusion'>): Outcome | null {
 
 /** The nearest rank percentile, or null for an empty list. */
 export function percentile(values: number[], share: number): number | null {
-  return sortedPercentile([...values].sort((a, b) => a - b), share);
+  return sortedPercentile(
+    [...values].sort((a, b) => a - b),
+    share,
+  );
 }
 
 function sortedPercentile(sorted: number[], share: number): number | null {
