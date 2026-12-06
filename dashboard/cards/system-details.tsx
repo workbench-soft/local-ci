@@ -9,7 +9,11 @@ import { routerState } from '@/status/cloud-router';
 type RunnerProps = ComponentProps<typeof RunnersCard>;
 
 export function SystemDetails({
-  problems, healing, cloud, runs, ...runners
+  problems,
+  healing,
+  cloud,
+  runs,
+  ...runners
 }: Pick<RunnerProps, 'pc' | 'org' | 'jobs' | 'count' | 'now' | 'machine' | 'machines'> & {
   problems: ComponentProps<typeof NeedsAHand>['problems'];
   healing: ComponentProps<typeof SelfHealingCard>['snapshot'];
