@@ -46,6 +46,17 @@ Assert-SetupTest ($nativeOutput -eq 'ready') 'Native stdout is captured without 
   $script:freeSpace = 7GB
   Assert-SetupThrows { Get-SetupProfile } '8 GB'
 }
+& {
+  $state = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString('N'))
+  try {
+    New-Item -ItemType Directory -Path $state | Out-Null
+    Assert-SetupTest ((Get-SetupRestartHint $state) -match 'not started') 'Fresh reboot message'
+    $member = Join-Path $state 'member-runner'
+    New-Item -ItemType Directory -Path $member | Out-Null
+    New-Item -ItemType File -Path (Join-Path $member '.runner') | Out-Null
+    Assert-SetupTest ((Get-SetupRestartHint $state) -match 'preserved') 'Lite reboot message'
+  } finally { Remove-Item -Recurse -Force $state -ErrorAction SilentlyContinue }
+}
 $savedReboot = $env:WBS_RUNNER_REBOOT_REQUIRED
 try {
 	Invoke-SetupNative 'Invoke-SetupFakeExit' @('3010') @(0, 3010)

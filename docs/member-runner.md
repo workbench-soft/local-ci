@@ -36,7 +36,8 @@ No GitHub password, two-factor code or personal access token is entered in
 the terminal. GitHub may ask for app authorization or organization SSO.
 macOS may ask for its local password and Windows for UAC approval. Standard
 downloaded tool license terms are accepted by the installer. A Windows
-installer that requires reboot stops with a message; reboot and rerun.
+installer that requires reboot stops with a message; reboot and rerun. If a
+Lite runner was already registered, the reboot does not remove that runner.
 Windows Android launch checks require hardware virtualization enabled in
 BIOS/UEFI. Setup diagnoses that setting before downloading the toolchain.
 
@@ -55,7 +56,7 @@ with Full tool paths, and only then enables `local`, `android` and (Windows)
 The enrollment broker checks active organization membership and exact runner
 identity; no owner login or new GitHub registration is necessary.
 
-One runner processes one job at a time. It has the native OS/architecture
+One runner processes one job at a time. **Full** has the native OS/architecture
 labels plus `local` and `android`; Windows also gets `heavy`. Heavy fallback
 routes currently include Windows builds and x86 Android launch checks, so
 Macs do not advertise that capability. Existing CI variables and routing
