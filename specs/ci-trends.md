@@ -180,3 +180,14 @@ the data stays on the PC.
   across time zones, mixed outcomes, missing jobs and empty histories.
   Measure identical synthetic histories before and after the change.
 - **Docs** update the feature guide and changelog. No UI strings change.
+
+### 2026-12-07 Accumulate machine statistics directly
+
+- **Why** the machine table allocates a pair for each run and machine, then
+  scans the grouped runs repeatedly and parses build times for each machine.
+- **Changes** collect counts and timing samples directly by machine in one
+  pass. Preserve duplicate kind counts, missing timings and stable row order.
+- **Acceptance** compare mixed outcomes, multiple machine kinds, duplicate
+  kinds, missing jobs, tied counts and input immutability. Measure identical
+  histories before and after the change.
+- **Docs** update the feature guide and changelog. No UI strings change.
