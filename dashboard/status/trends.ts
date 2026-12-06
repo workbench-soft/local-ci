@@ -1,5 +1,6 @@
 import type { HistoryRun } from './run-history-file.ts';
 import type { RunnerKind } from './runner-kind.ts';
+import { indexTrendDays } from './trend-days.ts';
 import { buildMs, dayKey, numbers, outcomeOf, spread, totals } from './trend-metrics.ts';
 import { machineRows, stepRows, workflowRows } from './trend-rows.ts';
 
@@ -45,18 +46,15 @@ export function computeTrends(
 ): Trends {
   const counted = all.filter((run) => outcomeOf(run) && (!options.repo || run.repo === options.repo));
   const keys = Array.from({ length: options.days }, (_, i) => dayKey(options.now - (options.days - 1 - i) * dayMs));
-  const inPeriod = counted.filter((run) => keys.includes(dayKey(Date.parse(run.createdAt))));
   const beforeKeys = keys.map((_, i) => dayKey(options.now - (options.days * 2 - 1 - i) * dayMs));
   // The period before shows only when the history reaches back that far.
-  const earlier =
-    options.coveredFrom != null && options.coveredFrom <= Date.parse(`${beforeKeys[0]}T00:00:00`)
-      ? totals(counted.filter((run) => beforeKeys.includes(dayKey(Date.parse(run.createdAt)))))
-      : null;
+  const covered = options.coveredFrom != null && options.coveredFrom <= Date.parse(`${beforeKeys[0]}T00:00:00`);
+  const { inPeriod, earlier, byDay } = indexTrendDays(counted, keys, covered ? beforeKeys : []);
   // A period before the first run of the org has nothing to compare with.
-  const before = earlier?.runs ? earlier : null;
+  const before = earlier.length ? totals(earlier) : null;
   return {
     days: keys.map((key) => {
-      const runs = inPeriod.filter((run) => dayKey(Date.parse(run.createdAt)) === key);
+      const runs = byDay.get(key) ?? [];
       const count = (outcome: Outcome) => runs.filter((run) => outcomeOf(run) === outcome).length;
       return {
         key,
