@@ -6,8 +6,7 @@ import { orgStore } from './org-state.ts';
 
 const NativeResponse = Response;
 const path = '/repos/example/project/runs';
-const json = (value: unknown, etag = 'one') =>
-  new NativeResponse(JSON.stringify(value), { headers: { etag } });
+const json = (value: unknown, etag = 'one') => new NativeResponse(JSON.stringify(value), { headers: { etag } });
 const notModified = () => new NativeResponse(null, { status: 304, headers: { 'x-example': 'cached' } });
 let oldToken: string | undefined;
 
