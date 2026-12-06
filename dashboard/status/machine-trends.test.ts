@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { HistoryRun } from './run-history-file.ts';
+import { machineRows } from './trend-rows.ts';
 import { computeMachineTrends, computeTrends } from './trends.ts';
 
 const now = Date.parse('2026-11-01T12:00:00');
@@ -46,4 +47,32 @@ test('machine card matches full Trends for local days and mixed outcomes', () =>
 test('machine card has no rows without counted runs with machines', () => {
   assert.deepEqual(computeMachineTrends([], now, 14), []);
   assert.deepEqual(computeMachineTrends([run(1, 0, { jobs: undefined })], now, 14), []);
+});
+
+test('machine rows preserve duplicate kinds, missing timings and stable ties', () => {
+  const details = { failedJob: null, failedStep: null, failedUrl: null };
+  const history = [
+    run(1, 0),
+    run(2, 0, {
+      conclusion: 'failure',
+      jobs: { ...details, kinds: ['github', 'github'], waitMs: null },
+    }),
+    run(3, 0, {
+      startedAt: null,
+      jobs: { ...details, kinds: ['pc', 'pc'], waitMs: 300 },
+    }),
+    run(4, 0, { jobs: undefined }),
+    run(5, 0, { jobs: { ...details, kinds: [], waitMs: 500 } }),
+  ];
+  const snapshot = structuredClone(history);
+  assert.deepEqual(machineRows(history), [
+    { kind: 'pc', runs: 3, failed: 0, build: 1000, wait: 300 },
+    { kind: 'github', runs: 3, failed: 2, build: 1000, wait: 100 },
+  ]);
+  assert.deepEqual(history, snapshot);
+});
+
+test('machine rows tolerate legacy history without machine kinds', () => {
+  const legacy = JSON.parse(JSON.stringify({ ...run(1, 0), jobs: { waitMs: 100 } })) as HistoryRun;
+  assert.deepEqual(machineRows([legacy]), []);
 });
