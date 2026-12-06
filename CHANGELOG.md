@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Faster cached GitHub reads** the status page parses cached JSON directly, without rebuilding a response. ETag, quota and response handling stay the same.
+
 - Keep cancellation recovery on its own row so status details and retry controls remain readable on desktop.
 
 - Machine filters persist only after a page opens. Prefetching a filter link cannot change the selected machine or remove a run's recovery controls.
