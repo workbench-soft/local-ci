@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Index Trends history by day once instead of parsing the same run dates for every chart day.
+
 - Group Trends history in one pass without repeatedly copying growing arrays.
 
 - Calculate workflow card median and p90 build times with one sort.
