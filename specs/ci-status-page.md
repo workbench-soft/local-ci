@@ -1092,3 +1092,15 @@ follow that entry too.
   variants, caller mutations, raw responses and HTTP errors. Compare repeated
   reads with the same mocked GitHub responses before and after the change.
 - **Docs** update `docs/features.md` and `CHANGELOG.md`.
+
+### 2026-12-06 Failure-rate calculation without timing sorts
+
+- **Why** the headline failure rate needs only success and failure counts,
+  but currently allocates filtered runs and sorts build durations twice.
+- **Changes** count eligible outcomes in one pass without reading build
+  times; keep the inclusive date boundary and exclude cancelled or skipped
+  runs from the denominator. Preserve the null result when no run qualifies.
+- **Acceptance** compare mixed outcomes, date boundaries and empty histories;
+  prove the headline calculation does not read timing fields. Compare the
+  same synthetic history before and after the change.
+- **Docs** update the feature guide and changelog. No UI strings change.
