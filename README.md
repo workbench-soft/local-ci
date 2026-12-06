@@ -122,6 +122,11 @@ runner. The runner scripts also work alone:
   `~/actions-runner/install.log`.
 - **Git Bash** the task starts `start.cmd`, which puts Git Bash first on PATH.
   Without it `shell: bash` would get the WSL bash from WindowsApps.
+- **My PRs on a headless dashboard** optionally set `LOCALCI_PR_AUTHOR` to
+  your GitHub username in `dashboard/.env.local`. This avoids a browser-page
+  delay while the boot-time service tries to identify the interactive GitHub
+  login; the author is validated before searching. Without it the signed-in
+  `gh` account is used as before.
 - **GitHub access** jobs on Windows see mise and `~/.gitconfig`. The `gh`
   login in the Windows credential store stays out of reach, so use the job's
   `GITHUB_TOKEN`.
