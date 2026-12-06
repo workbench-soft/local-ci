@@ -24,10 +24,10 @@ const branchAdvanceEvents = new Set(['push', 'workflow_dispatch', 'pull_request'
 function groupOf(run: RunKey, crossWorkflow = false): string {
   // All workflows of a source branch are superseded by its newest commit;
   // forks with identical branch names never cancel one another.
-  const source = run.headRepo ?? run.pullRequests.find((pr) => pr.headRepo)?.headRepo ??
-    (run.event.startsWith('pull_request')
-      ? `unknown-pr:${run.id}`
-      : `${orgName}/${run.repo}`);
+  const source =
+    run.headRepo ??
+    run.pullRequests.find((pr) => pr.headRepo)?.headRepo ??
+    (run.event.startsWith('pull_request') ? `unknown-pr:${run.id}` : `${orgName}/${run.repo}`);
   return JSON.stringify([run.repo, source, run.branch, ...(crossWorkflow ? [] : [run.workflowId])]);
 }
 
@@ -50,7 +50,11 @@ export function cancelledByGitHub<T extends RunKey & Pick<WorkflowRun, 'createdA
   );
 }
 
-function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean, crossWorkflow = false): { run: T; replacement: T }[] {
+function replaced<T extends RunKey>(
+  runs: T[],
+  stopped: (run: T) => boolean,
+  crossWorkflow = false,
+): { run: T; replacement: T }[] {
   const newest = new Map<string, T>();
   for (const run of runs) {
     if (!run.headSha || !branchAdvanceEvents.has(run.event) || run.conclusion === 'skipped') continue;
@@ -59,7 +63,9 @@ function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean, cro
   }
   return runs.flatMap((run) => {
     const replacement = newest.get(groupOf(run, crossWorkflow));
-    return stopped(run) && run.headSha && replacement &&
+    return stopped(run) &&
+      run.headSha &&
+      replacement &&
       (replacement.id > run.id || (crossWorkflow && run.event === 'workflow_run')) &&
       replacement.headSha !== run.headSha
       ? [{ run, replacement }]
