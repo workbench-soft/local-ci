@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Collect machine statistics directly and parse each run's build duration once.
+
 - Calculate only the machine rows needed by the status page instead of the full Trends report.
 
 - Parse run history creation dates once per refresh before sorting.

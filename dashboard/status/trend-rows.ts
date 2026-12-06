@@ -1,4 +1,5 @@
 import type { HistoryRun } from './run-history-file.ts';
+import type { RunnerKind } from './runner-kind.ts';
 import { groupBy } from './trend-groups.ts';
 import { buildMs, numbers, outcomeOf, percentile, spread } from './trend-metrics.ts';
 import type { MachineRow, StepRow, WorkflowRow } from './trends.ts';
@@ -17,19 +18,36 @@ export function workflowRows(runs: HistoryRun[]): WorkflowRow[] {
     .slice(0, 20);
 }
 
+type MachineSamples = { runs: number; failed: number; build: number[]; wait: number[] };
+
 export function machineRows(runs: HistoryRun[]): MachineRow[] {
-  const pairs = runs.flatMap((run) => (run.jobs?.kinds ?? []).map((kind) => ({ kind, run })));
-  return [...groupBy(pairs, (pair) => pair.kind).values()]
-    .map((group) => {
-      const list = group.map((pair) => pair.run);
-      return {
-        kind: group[0].kind,
-        runs: list.length,
-        failed: list.filter((run) => outcomeOf(run) === 'failure').length,
-        build: percentile(numbers(list.map(buildMs)), 0.5),
-        wait: percentile(numbers(list.map((run) => run.jobs?.waitMs)), 0.5),
-      };
-    })
+  const groups = new Map<RunnerKind, MachineSamples>();
+  for (const run of runs) {
+    const jobs = run.jobs;
+    if (!jobs?.kinds.length) continue;
+    const failed = outcomeOf(run) === 'failure' ? 1 : 0;
+    const build = buildMs(run);
+    const wait = jobs.waitMs;
+    for (const kind of jobs.kinds) {
+      let group = groups.get(kind);
+      if (!group) {
+        group = { runs: 0, failed: 0, build: [], wait: [] };
+        groups.set(kind, group);
+      }
+      group.runs++;
+      group.failed += failed;
+      if (build !== null) group.build.push(build);
+      if (wait != null) group.wait.push(wait);
+    }
+  }
+  return [...groups]
+    .map(([kind, group]) => ({
+      kind,
+      runs: group.runs,
+      failed: group.failed,
+      build: percentile(group.build, 0.5),
+      wait: percentile(group.wait, 0.5),
+    }))
     .sort((a, b) => b.runs - a.runs);
 }
 
