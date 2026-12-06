@@ -156,6 +156,9 @@ Spec: [cloud-runners](../specs/cloud-runners.md).
 
 ## CI status page
 
+The Windows Checks workflow emits formatter repair evidence in Bash and still
+blocks publication when formatting fails.
+
 `http://localhost:4280` shows the local CI at a glance. `dashboard\install.ps1`
 sets it up. The page starts with Windows and opens in the browser after the
 install build and at each logon. The tab and the Startup shortcut show its

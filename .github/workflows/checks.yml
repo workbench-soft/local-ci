@@ -52,6 +52,7 @@ jobs:
         continue-on-error: true
         run: mise x -- pnpm format:check
       - name: Show oxfmt repair diff for AutoHeal
+        shell: bash
         if: steps.format_check.outcome == 'failure'
         run: |
           trap 'git restore -- .' EXIT
