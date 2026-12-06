@@ -42,7 +42,9 @@ estimated time left. The page starts with Windows and opens at each logon.
   from a process to its folder.
 - **Org runners** `GET /orgs/workbench-soft/actions/runners` gives each runner
   online or offline, busy or idle, with its labels. `GET /search/issues` lists
-  the authenticated author's open PRs; the login is cached for five minutes.
+  the authenticated author's open PRs. A `LOCALCI_PR_AUTHOR` setting in
+  `dashboard/.env.local` MAY pin the author for a headless Windows service;
+  without it the existing authenticated GitHub login is used.
 - **Runners card** is under collapsed System details. A row joins both
   sources by runner name and explains mismatches. The default view contains
   only local builds, other runners/queue, and My pull requests.
@@ -61,7 +63,7 @@ estimated time left. The page starts with Windows and opens at each logon.
   password, so the gh login in the Windows credential store is out of its
   reach.
 - **Cache** the page keeps GitHub answers in memory for 20 seconds, the
-  authenticated author's open PR list for 20 seconds and login for five
+  selected author's open PR list for 20 seconds and detected login for five
   minutes. The background sweep never performs an authored PR search. Several open tabs then share
   requests rather than repeatedly spawning the GitHub CLI.
 - **`dashboard/install.ps1`** installs the packages and builds. Then it writes
