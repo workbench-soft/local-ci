@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Calculate only the machine rows needed by the status page instead of the full Trends report.
+
 - Parse run history creation dates once per refresh before sorting.
 
 - Calculate Trends chart and workflow median and p90 with one sort per sample set.

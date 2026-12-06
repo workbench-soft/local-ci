@@ -13,7 +13,7 @@ import { releasesByRun } from './releases';
 import { statsKey, workflowStats, recentFailRate } from './run-stats';
 import { runDuration } from './durations';
 import { problemsOf } from './verdict';
-import { computeTrends } from './trends';
+import { computeMachineTrends } from './trends';
 import type { RunRow } from '@/cards/latest-runs-table';
 
 export type Query = Record<string, string | string[] | undefined>;
@@ -71,7 +71,7 @@ export async function buildPageData(params: Promise<Query>) {
     rows,
     history: trendHistory,
     failRate: recentFailRate(filtered, now),
-    machines: computeTrends(filtered, { now, days: 14 }).machines,
+    machines: computeMachineTrends(filtered, now, 14),
     pullRequests: prs.items,
     pullRequestsError: prs.error,
     trendDays: [7, 30, 90].includes(Number(query.days)) ? Number(query.days) : 30,

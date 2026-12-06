@@ -39,13 +39,25 @@ export type Trends = {
   repos: string[];
 };
 
+function trendDayKeys(now: number, days: number): string[] {
+  return Array.from({ length: days }, (_, i) => dayKey(now - (days - 1 - i) * dayMs));
+}
+
+/** The machine card needs only its rows, not the charts or other Trends tables. */
+export function computeMachineTrends(all: HistoryRun[], now: number, days: number): MachineRow[] {
+  const keys = new Set(trendDayKeys(now, days));
+  return machineRows(
+    all.filter((run) => run.jobs?.kinds?.length && outcomeOf(run) && keys.has(dayKey(Date.parse(run.createdAt)))),
+  );
+}
+
 /** The numbers of the Trends tab for the last `days` days, optionally for one repo. */
 export function computeTrends(
   all: HistoryRun[],
   options: { now: number; days: number; repo?: string | null; coveredFrom?: number | null },
 ): Trends {
   const counted = all.filter((run) => outcomeOf(run) && (!options.repo || run.repo === options.repo));
-  const keys = Array.from({ length: options.days }, (_, i) => dayKey(options.now - (options.days - 1 - i) * dayMs));
+  const keys = trendDayKeys(options.now, options.days);
   const beforeKeys = keys.map((_, i) => dayKey(options.now - (options.days * 2 - 1 - i) * dayMs));
   // The period before shows only when the history reaches back that far.
   const covered = options.coveredFrom != null && options.coveredFrom <= Date.parse(`${beforeKeys[0]}T00:00:00`);
