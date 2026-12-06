@@ -50,10 +50,10 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
     const registered = await readRegistration(machine.root);
     if (!registered)
       throw new Error("GitHub did not save the runner registration. Run setup again.");
+    await saveLiteProof(machine, enrollment, registered);
     await startService(machine);
     console.log("\nWaiting for GitHub to confirm the runner is online…");
     await confirmOnline(enrollment, registered);
-    await saveLiteProof(machine, enrollment, registered);
     enrollment.secret = "";
     console.log(
       `\nReady. ${registered.agentName} is online for workbench-soft.\nYou can close this terminal. ${machine.platform === "osx" ? "Stay signed in to macOS." : "The runner starts again at boot."}\nRunner and diagnostic logs: ${machine.root}\nKeep this computer awake and connected while jobs run.`,

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { request, requireReady } from './http.ts';
 import { confirmLocalListener, restartService } from './service.ts';
 import { writeEnvironment } from './environment.ts';
+import { needsLiteProof } from './promotion-state.ts';
 import type { Enrollment, Machine, Registration } from './types.ts';
 interface Proof { id: string; secret: string; runnerId: number; runnerName: string }
 const filename = (machine: Machine) => join(machine.root, '.lite-promotion.json');
@@ -29,19 +30,37 @@ async function phase(proof: Proof, name: 'prepare' | 'complete') {
     body: { phase: name, runnerId: proof.runnerId, runnerName: proof.runnerName },
   });
   if (response.status === 200 && ['ready', 'full'].includes(String(response.body.status))) return true;
+  if (response.status === 404 && name === 'prepare') return 'unconfirmed';
   if (response.status === 202 && response.body.status === 'busy') return false;
   throw new Error('GitHub could not safely promote this runner. Its current registration is preserved.');
 }
+async function resumeOnline(proof: Proof) {
+  const response = await request(`/v1/enrollments/${proof.id}/complete`, {
+    method: 'POST', secret: proof.secret,
+    body: { runnerId: proof.runnerId, runnerName: proof.runnerName },
+  });
+  if (response.status === 200 && response.body.status === 'online') return;
+  if (response.status === 202 && response.body.status === 'pending') return;
+  throw new Error('Lite registration confirmation expired. Existing runner was not changed; an owner must recover it.');
+}
 async function waitForPhase(proof: Proof, name: 'prepare' | 'complete') {
   for (let attempt = 0; attempt < 60; attempt++) {
-    if (await phase(proof, name)) return;
+    const outcome = await phase(proof, name);
+    if (outcome === true) return;
+    if (outcome === 'unconfirmed') await resumeOnline(proof);
     await new Promise((resolve) => setTimeout(resolve, 3000));
   }
   throw new Error('The Lite runner is still busy or offline. Rerun the same setup command later.');
 }
 export async function upgradeLite(machine: Machine, r: Registration): Promise<boolean> {
+  if (machine.tier !== 'full') return false;
   const proof = await readProof(machine, r);
-  if (!proof || machine.tier !== 'full') return false;
+  if (!proof) {
+    if (await needsLiteProof(machine)) {
+      throw new Error('This runner is still Lite, but its upgrade proof is missing. No labels were changed.');
+    }
+    return false;
+  }
   await requireReady();
   console.log('\nFull tools installed. Draining Lite jobs before updating runner labels…');
   await waitForPhase(proof, 'prepare');
