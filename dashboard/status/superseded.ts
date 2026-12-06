@@ -1,6 +1,7 @@
 import type { CancelCause } from './cancel-log.ts';
 import type { WorkflowRun } from './org-status.ts';
 import { activeStatuses } from './placement.ts';
+import { protectMainCheck } from './main-check-protection.ts';
 import { orgName } from './settings.ts';
 
 type RunKey = Pick<
@@ -33,7 +34,7 @@ function groupOf(run: RunKey, crossWorkflow = false): string {
 
 /** Every active run of an older commit is stopped when its source branch advances. */
 export function replacementRuns<T extends RunKey>(runs: T[]): { run: T; replacement: T }[] {
-  return replaced(runs, (run) => activeStatuses.has(run.status), true);
+  return replaced(runs, (run) => activeStatuses.has(run.status) && !protectMainCheck(run), true);
 }
 
 const githubCancelWindowMs = 5 * 60_000;
