@@ -25,17 +25,24 @@ export function applyAiProposal(raw: string, sources: Source[]): Source[] {
   let lines = 0;
   for (const edit of parsed.edits) {
     if (
-      typeof edit.path !== 'string' || typeof edit.old !== 'string' || typeof edit.new !== 'string' ||
-      !edit.old || edit.old === edit.new || !aiPath(edit.path)
-    ) throw new Error('Invalid AI source edit');
+      typeof edit.path !== 'string' ||
+      typeof edit.old !== 'string' ||
+      typeof edit.new !== 'string' ||
+      !edit.old ||
+      edit.old === edit.new ||
+      !aiPath(edit.path)
+    )
+      throw new Error('Invalid AI source edit');
     const text = files.get(edit.path);
     if (text === undefined) throw new Error('AI tried to edit a file outside its diagnostic context');
     const start = text.indexOf(edit.old);
     if (
-      start < 0 || start !== text.lastIndexOf(edit.old) ||
+      start < 0 ||
+      start !== text.lastIndexOf(edit.old) ||
       (start > 0 && text[start - 1] !== '\n') ||
       (!edit.old.endsWith('\n') && start + edit.old.length !== text.length)
-    ) throw new Error('AI source replacement is ambiguous or not complete lines');
+    )
+      throw new Error('AI source replacement is ambiguous or not complete lines');
     if (additions(edit.old, edit.new, suppression) || additions(edit.old, edit.new, privileged))
       throw new Error('AI tried to add a suppression, network call or privileged operation');
     lines += edit.old.split('\n').length + edit.new.split('\n').length;
