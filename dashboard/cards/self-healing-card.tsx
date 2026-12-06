@@ -45,8 +45,8 @@ export function SelfHealingCard({ snapshot, now }: { snapshot: HealingSnapshot; 
         · Exhaustion issues: {snapshot.noticesEnabled ? 'enabled for private repositories' : 'disabled'}
       </p>
       <p className="muted small">
-        AI uses the logged-in Claude Code subscription, not an API key. Failing tests are read-only context;
-        automatic patches can change eligible application source only.
+        AI uses the logged-in Claude Code subscription, not an API key. Failing tests are read-only context; automatic
+        patches can change eligible application source only.
       </p>
       <p className="muted small">
         {active.length} repairing · {repairs.filter((repair) => repair.phase === 'merged').length} merged ·{' '}

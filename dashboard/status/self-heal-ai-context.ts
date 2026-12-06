@@ -3,7 +3,8 @@ import { repairablePath } from './self-heal-policy.ts';
 
 export type Source = { path: string; text: string };
 
-const sensitive = /(?:^|\/)(?:auth|security|credentials|secrets?|billing|payments?|store|deploy|release|ci|permissions?)(?:[./_-]|$)/i;
+const sensitive =
+  /(?:^|\/)(?:auth|security|credentials|secrets?|billing|payments?|store|deploy|release|ci|permissions?)(?:[./_-]|$)/i;
 const testPath = /(?:^|\/)(?:tests?|__tests__)(?:\/|$)|(?:\.|_)(?:test|spec)\.[cm]?[jt]sx?$/i;
 
 export function isTestPath(path: string): boolean {
@@ -16,9 +17,7 @@ export function aiPath(path: string): boolean {
 
 export function mentionsPath(log: string, path: string): boolean {
   const text = log.replaceAll('\\', '/');
-  return [`/${path}:`, `${path}:`, `${path}(`, `"${path}"`, `/${path}"`].some((part) =>
-    text.includes(part),
-  );
+  return [`/${path}:`, `${path}:`, `${path}(`, `"${path}"`, `/${path}"`].some((part) => text.includes(part));
 }
 
 function cleanDiagnostic(line: string): string {
@@ -50,8 +49,14 @@ function importedPaths(file: Source, tracked: string[]): string[] {
     const base = posix.normalize(posix.join(posix.dirname(file.path), specifier));
     const tsBase = base.replace(/\.(?:mjs|cjs|js)$/i, '');
     const choices = [
-      base, `${base}.ts`, `${base}.tsx`, `${base}.js`,
-      `${tsBase}.ts`, `${tsBase}.tsx`, `${base}/index.ts`, `${base}/index.tsx`,
+      base,
+      `${base}.ts`,
+      `${base}.tsx`,
+      `${base}.js`,
+      `${tsBase}.ts`,
+      `${tsBase}.tsx`,
+      `${base}/index.ts`,
+      `${base}/index.tsx`,
     ];
     const match = choices.find((path) => candidates.has(path));
     if (match) found.add(match);

@@ -33,7 +33,9 @@ test('a failing test adds read-only context and its imported implementation sour
   assert.equal(context.tests[0].path, testPath);
   assert.equal(context.tests[0].text.includes('secretvalue'), false);
   assert.equal(aiPath(testPath), false);
-  assert.throws(() => applyAiProposal(proposal('expect(play()).toBe(true);', 'expect(play()).toBe(false);', testPath), [testSource]));
+  assert.throws(() =>
+    applyAiProposal(proposal('expect(play()).toBe(true);', 'expect(play()).toBe(false);', testPath), [testSource]),
+  );
 });
 
 test('AI accepts only unique complete-line replacements in supplied source', () => {
@@ -63,7 +65,9 @@ test('AI edits at most three distinct application source files', () => {
     text: `export const value = ${i};\n`,
   }));
   const edits = sources.map((file) => ({
-    path: file.path, old: file.text, new: file.text.replace('value', 'result'),
+    path: file.path,
+    old: file.text,
+    new: file.text.replace('value', 'result'),
   }));
   assert.throws(() => applyAiProposal(JSON.stringify({ edits }), sources));
   assert.equal(applyAiProposal(JSON.stringify({ edits: edits.slice(0, 3) }), sources).length, 3);
