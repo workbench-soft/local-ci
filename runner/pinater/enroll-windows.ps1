@@ -18,12 +18,8 @@ if (-not $admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
   exit 0
 }
 $base = 'HKLM:\SOFTWARE\Policies\Google\Chrome'
-$path = Join-Path $base "ExtensionSettings\$id"
-New-Item -Path $path -Force | Out-Null
-@{installation_mode='force_installed';update_url=$url;override_update_url='true'}.GetEnumerator() |
-  ForEach-Object {
-    New-ItemProperty -Path $path -Name $_.Key -Value $_.Value -PropertyType String -Force | Out-Null
-  }
+. (Join-Path $PSScriptRoot 'registry-policy.ps1')
+Set-PinaterRegistryPolicy $base $id $url
 $token = $env:PINATER_CHROME_ENROLLMENT_TOKEN
 if ($token) {
   $existing = (Get-ItemProperty -Path $base -Name CloudManagementEnrollmentToken -ErrorAction SilentlyContinue).CloudManagementEnrollmentToken
