@@ -148,3 +148,13 @@ the data stays on the PC.
   skipped outcomes, repo filtering and days with multiple runs. Measure the
   same 90-day synthetic histories before and after indexing.
 - **Docs** update the feature guide and changelog. No UI strings change.
+
+### 2026-12-07 Sort Trends spread once
+
+- **Why** daily build and wait charts and workflow rows sort the same values
+  twice for their median and p90.
+- **Changes** compute both nearest ranks from one sorted copy. Preserve the
+  public single-percentile function, rank clamping, and input order.
+- **Acceptance** compare empty, singleton, unsorted and repeated values,
+  check the input is unchanged, and benchmark identical deterministic inputs.
+- **Docs** update the feature guide and changelog. No UI strings change.
