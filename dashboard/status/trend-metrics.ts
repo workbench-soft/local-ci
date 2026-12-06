@@ -13,12 +13,18 @@ export function outcomeOf(run: Pick<HistoryRun, 'conclusion'>): Outcome | null {
 
 /** The nearest rank percentile, or null for an empty list. */
 export function percentile(values: number[], share: number): number | null {
-  if (!values.length) return null;
-  const sorted = [...values].sort((a, b) => a - b);
+  return sortedPercentile([...values].sort((a, b) => a - b), share);
+}
+
+function sortedPercentile(sorted: number[], share: number): number | null {
+  if (!sorted.length) return null;
   return sorted[Math.min(sorted.length - 1, Math.max(0, Math.ceil(share * sorted.length) - 1))];
 }
 
-export const spread = (values: number[]): Spread => ({ median: percentile(values, 0.5), p90: percentile(values, 0.9) });
+export function spread(values: number[]): Spread {
+  const sorted = [...values].sort((a, b) => a - b);
+  return { median: sortedPercentile(sorted, 0.5), p90: sortedPercentile(sorted, 0.9) };
+}
 
 /** The day of a time on this PC's clock, as 2026-11-13. */
 export function dayKey(time: number): string {
