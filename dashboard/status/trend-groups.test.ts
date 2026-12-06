@@ -7,7 +7,14 @@ import { computeTrends } from './trends.ts';
 test('groupBy preserves key order, duplicates and input without sharing group arrays', () => {
   const input = ['b', 'a', 'b', 'c', 'a'];
   const grouped = groupBy(input, (value) => value);
-  assert.deepEqual([...grouped], [['b', ['b', 'b']], ['a', ['a', 'a']], ['c', ['c']]]);
+  assert.deepEqual(
+    [...grouped],
+    [
+      ['b', ['b', 'b']],
+      ['a', ['a', 'a']],
+      ['c', ['c']],
+    ],
+  );
   grouped.get('b')!.push('b');
   assert.deepEqual(input, ['b', 'a', 'b', 'c', 'a']);
   assert.deepEqual([...groupBy([], String)], []);
@@ -21,8 +28,14 @@ test('groupBy evaluates the key once per item, even in a large group', () => {
     return String(value % 2);
   });
   assert.equal(calls, input.length);
-  assert.deepEqual(groups.get('0'), input.filter((value) => value % 2 === 0));
-  assert.deepEqual(groups.get('1'), input.filter((value) => value % 2 === 1));
+  assert.deepEqual(
+    groups.get('0'),
+    input.filter((value) => value % 2 === 0),
+  );
+  assert.deepEqual(
+    groups.get('1'),
+    input.filter((value) => value % 2 === 1),
+  );
 });
 
 test('Trends keeps repeated workflow, machine and failed step counts and newest links', () => {
@@ -43,7 +56,19 @@ test('Trends keeps repeated workflow, machine and failed step counts and newest 
   }));
   const trends = computeTrends(runs, { now, days: 7 });
   assert.equal(trends.now.runs, 6);
-  assert.deepEqual(trends.workflows.map(({ runs, failed, lastFailUrl }) => [runs, failed, lastFailUrl]), [[6, 3, runs[0].url]]);
-  assert.deepEqual(trends.machines.map(({ kind, runs, failed }) => [kind, runs, failed]), [['pc', 6, 3], ['github', 6, 3]]);
-  assert.deepEqual(trends.steps.map(({ count, lastUrl }) => [count, lastUrl]), [[3, runs[0].url]]);
+  assert.deepEqual(
+    trends.workflows.map(({ runs, failed, lastFailUrl }) => [runs, failed, lastFailUrl]),
+    [[6, 3, runs[0].url]],
+  );
+  assert.deepEqual(
+    trends.machines.map(({ kind, runs, failed }) => [kind, runs, failed]),
+    [
+      ['pc', 6, 3],
+      ['github', 6, 3],
+    ],
+  );
+  assert.deepEqual(
+    trends.steps.map(({ count, lastUrl }) => [count, lastUrl]),
+    [[3, runs[0].url]],
+  );
 });
