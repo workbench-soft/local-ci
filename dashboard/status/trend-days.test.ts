@@ -30,8 +30,14 @@ test('day index matches repeated filtering with duplicate and overlapping keys',
   const beforeKeys = [dayKey(now - 3 * dayMs), dayKey(now - dayMs)];
   const keyOf = (item: HistoryRun) => dayKey(Date.parse(item.createdAt));
   const { inPeriod, earlier, byDay } = indexTrendDays(runs, keys, beforeKeys);
-  assert.deepEqual(inPeriod, runs.filter((item) => keys.includes(keyOf(item))));
-  assert.deepEqual(earlier, runs.filter((item) => beforeKeys.includes(keyOf(item))));
+  assert.deepEqual(
+    inPeriod,
+    runs.filter((item) => keys.includes(keyOf(item))),
+  );
+  assert.deepEqual(
+    earlier,
+    runs.filter((item) => beforeKeys.includes(keyOf(item))),
+  );
   const actualDays = keys.map((key) => byDay.get(key) ?? []);
   const expectedDays = keys.map((key) => runs.filter((item) => keyOf(item) === key));
   assert.deepEqual(actualDays, expectedDays);
