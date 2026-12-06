@@ -60,3 +60,9 @@ function Initialize-SetupCacheDirectory([string]$Path) {
 	}
 	Set-Acl -LiteralPath $Path -AclObject $acl
 }
+
+function Get-SetupRestartHint([string]$StateRoot) {
+  $saved = Join-Path $StateRoot 'member-runner\.runner'
+  if (Test-Path -LiteralPath $saved) { return 'Existing runner registration is preserved.' }
+  return 'Registration has not started yet.'
+}

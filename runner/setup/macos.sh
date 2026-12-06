@@ -31,5 +31,5 @@ else
 fi
 printf '\n==> Configuring Pinater Chrome when management is available\n'
 bash "$WBS_RUNNER_SOURCE/runner/pinater/enroll-unix.sh"
-printf '\n==> Opening GitHub sign-in and registering this Mac\n'
+printf '\n==> Checking runner registration; GitHub sign-in only if needed\n'
 "$WBS_RUNNER_NODE" "$WBS_RUNNER_SOURCE/runner/enroll/main.mjs"
