@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Group Trends history in one pass without repeatedly copying growing arrays.
+
 - Calculate workflow card median and p90 build times with one sort.
 
 - Calculate the Trends tab failure rate without allocating or sorting build times.
