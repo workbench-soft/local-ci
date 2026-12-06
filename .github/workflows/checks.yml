@@ -58,7 +58,14 @@ jobs:
       - run: mise x -- pnpm a11y:browser
       # AutoHeal fixes formatting after merge. Keep this last so tests and the
       # real browser build provide evidence even when formatting needs repair.
-      - run: mise x -- pnpm format:check
+      - id: format_check
+        run: mise x -- pnpm format:check
+      # Preserve the exact deterministic repair diff if formatting breaks main Checks.
+      - name: Show oxfmt repair diff for AutoHeal
+        if: failure() && steps.format_check.outcome == 'failure'
+        run: |
+          mise x -- pnpm format
+          git diff -- .
       - name: Preserve recovery layout evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
