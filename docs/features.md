@@ -218,6 +218,7 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   what to check. Details folds the boot task, the state on this PC and on
   GitHub, and the labels. Each machine, last 14 days, gives the runs, the
   failed share with a bar, the build time and the wait.
+  The card calculates only machine rows, without building the full Trends report.
 - **Runner count** on Windows the top of the Runners card has a field for
   the number of runners and the count this PC suits, such as
   `16 logical processors and 31 GB of memory suit 4 runners`. Use 4 fills the

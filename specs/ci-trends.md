@@ -168,3 +168,15 @@ the data stays on the PC.
 - **Acceptance** compare ordered and mixed histories, date boundaries, invalid
   dates, equal timestamps and retry semantics against the previous behavior.
 - **Docs** update the feature guide and changelog. No UI strings change.
+
+### 2026-12-07 Calculate only the machine rows for the status page
+
+- **Why** the status page calculates the full 14-day Trends report merely
+  to use its machine rows.
+- **Changes** share the local-day key calculation and compute only machine
+  rows when the card needs them. Preserve outcome filtering, period
+  membership, runner counts, ordering and timings.
+- **Acceptance** compare machine rows with the full Trends calculation
+  across time zones, mixed outcomes, missing jobs and empty histories.
+  Measure identical synthetic histories before and after the change.
+- **Docs** update the feature guide and changelog. No UI strings change.
