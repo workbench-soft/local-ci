@@ -13,12 +13,14 @@ export async function applyAi(diagnostic: string, root: string, work: Options, e
   const dir = work.cwd;
   const tracked = (await command('git', ['ls-files', '-z'], work)).split('\0').filter(Boolean);
   const testFiles: Source[] = [];
-  for (const path of tracked.filter(isTestPath).filter((file) => mentionsPath(diagnostic, file)).slice(0, 2)) {
+  for (const path of tracked
+    .filter(isTestPath)
+    .filter((file) => mentionsPath(diagnostic, file))
+    .slice(0, 2)) {
     try {
       const local = join(dir, path);
       const info = await lstat(local);
-      if (info.isFile() && info.size <= 12_000)
-        testFiles.push({ path, text: await readFile(local, 'utf8') });
+      if (info.isFile() && info.size <= 12_000) testFiles.push({ path, text: await readFile(local, 'utf8') });
     } catch {
       // A removed or unreadable test is not a reason to widen the AI context.
     }
