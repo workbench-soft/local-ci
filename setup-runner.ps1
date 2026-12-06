@@ -3,9 +3,9 @@ param([string]$ExpectedUserSid = '', [switch]$Help)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 if ($Help) {
-	Write-Host 'Workbench runner: Windows 10/11 x64; Lite needs 8 GiB, Full needs 35 GiB free.'
-	Write-Host 'Lite installs Git/Node; Full adds Android and native build tools.'
-	Write-Host 'Browser GitHub sign-in is only needed on first setup; rerun to upgrade Lite.'
+	Write-Output 'Workbench runner: Windows 10/11 x64; Lite needs 8 GiB, Full needs 35 GiB free.'
+	Write-Output 'Lite installs Git/Node; Full adds Android and native build tools.'
+	Write-Output 'Browser GitHub sign-in is only needed on first setup; rerun to upgrade Lite.'
 	return
 }
 function Invoke-WorkbenchSetupStage([string]$Source) {
