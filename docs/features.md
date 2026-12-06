@@ -374,6 +374,8 @@ Spec: [site-deploy](../specs/site-deploy.md).
   copying the accumulated group on each run. Index runs by local day once
   for the charts and period comparisons.
 
+- **Chart percentiles** sort each set of samples once for its median and p90.
+
 Spec: [ci-trends](../specs/ci-trends.md).
 
 ## Updates by themselves

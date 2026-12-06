@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Calculate Trends chart and workflow median and p90 with one sort per sample set.
+
 - Restore formatter repair evidence on Windows by running the Bash cleanup trap in Bash, without weakening the release gate.
 
 - Index Trends history by day once instead of parsing the same run dates for every chart day.
