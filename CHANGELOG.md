@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Run the independent desktop and narrow dashboard accessibility suites in two workers without reducing coverage.
+
 - **Release freshness** recheck the latest Checks before publishing, including delayed callbacks and manual runs. Publish the tag with the release instead of pushing it separately.
 
 - Reuse the source-line guard's mise setup in Windows scripts CI instead of setting up mise twice.
