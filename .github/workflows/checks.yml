@@ -17,6 +17,7 @@ concurrency:
 # Each action is pinned to a commit, and Dependabot moves the pin and its version comment.
 permissions:
   contents: read
+  actions: read
 
 defaults:
   run:
@@ -85,9 +86,12 @@ jobs:
       - run: git config --global core.autocrlf false
         working-directory: ${{ runner.temp }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           cache: false
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed 100-line guard
       - run: mise run lint-scripts
       # A syntax error in a .ps1 file shows only when a person runs it.
       - shell: powershell
