@@ -20,7 +20,8 @@ test("Lite never receives the Android, local or heavy runner labels", () => {
     const machine = machineFor(platform, arch, "/tmp/test", "lite");
     const config = configuration(machine, credential);
     assert.match(config.args.join(" "), /--labels lite/);
-    assert.ok(config.args.includes('--no-default-labels'));
+    assert.ok(!config.args.includes('--no-default-labels'));
+    assert.ok(!config.args.join(' ').includes('android'));
     assert.match(machineFor(platform, arch, "/tmp/test", "full").tier, /full/);
   }
 });
