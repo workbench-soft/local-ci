@@ -743,7 +743,9 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
 - **Acceptance** both callback and manual releases query the latest Checks
   run for the target main revision at entry and immediately before tag or
   release writes. Pending, failed, missing or unreadable results stop writes.
-  Preserve release serialization, existing event guards and all checks.
+  Load the shared controller from the workflow revision, not an older source
+  checkout. Create the release with its tag and exact source SHA, with no
+  separate tag push. Preserve serialization, event guards and all checks.
 - **Tests** exercise the gate with isolated success, pending, failed, missing
   and API-error responses on Linux, and assert both workflow call sites.
 - **Docs** README and changelog. No installer or dashboard behavior changes.

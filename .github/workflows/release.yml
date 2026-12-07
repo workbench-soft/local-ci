@@ -16,8 +16,13 @@ permissions:
   actions: read
 
 env:
-  GH_TOKEN: ${{ github.token }}
   SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+  CONTROLLER_SHA: ${{ github.workflow_sha }}
+  CHECKS_WORKFLOW: checks.yml
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   release:
@@ -44,37 +49,41 @@ jobs:
           # The release notes and the next version need every earlier tag and commit.
           fetch-depth: 0
 
+      # The workflow may receive a callback for a source older than its controller.
+      - name: Load the controller and check current Checks
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          controller=$(cd "$RUNNER_TEMP" && mktemp -d "$PWD/release-controller.XXXXXX")
+          git archive "$CONTROLLER_SHA" .github/scripts/release-gate.sh .github/scripts/release-queries.sh | (cd "$controller" && tar -xf -)
+          echo "controller=$controller/.github/scripts" >> "$GITHUB_OUTPUT"
+          sh "$controller/.github/scripts/release-gate.sh" checks
+
+      - name: Require successful Checks for a manual release
+        if: github.event_name == 'workflow_dispatch' && steps.gate.outputs.checks != 'success'
+        run: exit 1
+
       # A push with no change outside Markdown and docs since the last tag cuts no release. A run by hand ships anyway.
       - name: Look for changes since the last release
         id: affected
+        if: steps.gate.outputs.checks == 'success'
         uses: workbench-soft/ci/actions/affected@main
         with:
           since: release
-
-      # A run by hand looks up Checks of the commit once and stops unless they passed. It doesn't wait.
-      - name: Check that Checks passed on this commit
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          CHECKS_WORKFLOW: checks.yml
-        run: |
-          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$CHECKS_WORKFLOW/runs?head_sha=$SHA&branch=main&per_page=1" --jq '.workflow_runs[0].conclusion // "missing"')
-          if [ "$result" != success ]; then
-            echo "::error::Checks of $SHA: $result. Run Checks on main, and this follows once they pass."
-            exit 1
-          fi
 
       - name: Pick the next version
         if: steps.affected.outputs.run == 'true'
         id: version
         run: echo "tag=v$(.github/scripts/next-version.sh)" >> "$GITHUB_OUTPUT"
 
-      # A tag pushed with the workflow token doesn't start other workflows.
-      - name: Tag the commit and publish the release
+      - name: Recheck Checks and publish the release
         if: steps.affected.outputs.run == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_GATE: ${{ steps.gate.outputs.controller }}/release-gate.sh
         run: |
-          .github/scripts/release-notes.sh "$TAG" > "$RUNNER_TEMP/notes.md"
-          git tag "$TAG" "$SHA"
-          git push origin "$TAG"
-          gh release create "$TAG" --verify-tag --notes-file "$RUNNER_TEMP/notes.md" --title "$TAG"
+          .github/scripts/release-notes.sh "$TAG" "$SHA" > "$RUNNER_TEMP/notes.md"
+          sh "$RELEASE_GATE" ready
+          gh release create "$TAG" --target "$SHA" --notes-file "$RUNNER_TEMP/notes.md" --title "$TAG"
