@@ -21,7 +21,6 @@ trap {
 
 if (-not (Test-IsAdmin)) { exit (Start-AsAdmin $PSCommandPath @('-PauseOnError')) }
 
-& (Join-Path $PSScriptRoot 'pinater\enroll-windows.ps1')
 $logFile = Join-Path $HOME 'actions-runner\install.log'
 New-Item -ItemType Directory -Force -Path (Split-Path $logFile) | Out-Null
 # A run that is still going holds the log open, often while it waits for a runner's job.
