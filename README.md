@@ -369,8 +369,10 @@ Each push to `main` that passes Checks gets a release on the
   a push to `main`, so no job holds a runner while it waits.
 - **One at a time** a later release waits in the `release` group, so two
   releases don't pick the same tag.
-- **By hand** a run of Release started by hand checks Checks of the commit
-  once, and stops unless they passed.
+- **Current Checks** automatic and manual releases read the newest trusted
+  Checks run for the target commit at entry and before publishing. Pending,
+  failed or unavailable results block publication; no tag is pushed separately.
+- **By hand** a run of Release started by hand stops unless Checks passed.
 
 The org's apps and sites ship from Archon, the launcher in `workspace`. The
 Status tab keeps one storage button:

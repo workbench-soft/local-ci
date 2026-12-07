@@ -116,3 +116,5 @@ jobs:
           install_args: node@24
       - name: Exercise Oracle cleanup in temporary directories
         run: mise x -- node --test dashboard/status/clean-work-sh.test.ts
+      - name: Test current release Checks and historical source revisions
+        run: mise x jq@1.8.1 -- node --test .github/scripts/release-tests/*.node.mjs

@@ -734,3 +734,18 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
   regression test asserts the setup and check order; measure the next
   equivalent hosted Windows scripts job before claiming a speedup.
 - **Docs** changelog. No runner installer or application behavior changes.
+
+### 2026-12-07 Recheck the latest Checks attempt before release writes
+
+- **Why** a successful Checks callback can arrive after a newer retry starts
+  or fails. The callback previously skipped the live check, and manual
+  releases checked only once before selecting the tag.
+- **Acceptance** both callback and manual releases query the latest Checks
+  run for the target main revision at entry and immediately before tag or
+  release writes. Pending, failed, missing or unreadable results stop writes.
+  Load the shared controller from the workflow revision, not an older source
+  checkout. Create the release with its tag and exact source SHA, with no
+  separate tag push. Preserve serialization, event guards and all checks.
+- **Tests** exercise the gate with isolated success, pending, failed, missing
+  and API-error responses on Linux, and assert both workflow call sites.
+- **Docs** README and changelog. No installer or dashboard behavior changes.
