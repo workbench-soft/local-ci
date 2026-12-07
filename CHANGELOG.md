@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Run Oracle runner cleanup regression tests on Linux in Checks, including runner isolation.
+
 - Collect machine statistics directly and parse each run's build duration once.
 
 - Calculate only the machine rows needed by the status page instead of the full Trends report.

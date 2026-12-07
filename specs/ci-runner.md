@@ -711,3 +711,14 @@ installation can retain a directory without `node_modules`; after 15 minutes,
 the hook removes that incomplete directory so mise can install it again.
 Cleanup errors are reported without failing the build. Shared settings remain
 covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
+
+### 2026-12-07 Exercise the Oracle cleanup hook on Linux CI
+
+- **Why** Windows dashboard tests skip the Linux cleanup hook, and the
+  native bootstrap matrix runs only on Windows and macOS. A Linux hook
+  regression can therefore pass Checks and fill a runner's disk.
+- **Acceptance** run the existing cleanup tests on an isolated Ubuntu runner
+  in Checks with the pinned Node version. Preserve the existing Windows and
+  macOS checks, main trigger and optional PR policy. Test the hook against
+  temporary directories only; no enrolled runner or secrets are required.
+- **Docs** record the coverage in the changelog.
