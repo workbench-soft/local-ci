@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reuse the source-line guard's mise setup in Windows scripts CI instead of setting up mise twice.
+
 - Run Oracle runner cleanup regression tests on Linux in Checks, including runner isolation.
 
 - Collect machine statistics directly and parse each run's build duration once.
