@@ -722,3 +722,15 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
   macOS checks, main trigger and optional PR policy. Test the hook against
   temporary directories only; no enrolled runner or secrets are required.
 - **Docs** record the coverage in the changelog.
+
+### 2026-12-07 Reuse the source guard's mise setup in Windows scripts CI
+
+- **Why** Checks run 47756064349 set up mise twice in the scripts job:
+  the standalone action took about 15 seconds before the source guard
+  set up mise and Node again. The guard already installs mise on Windows.
+- **Acceptance** the scripts job calls the pinned source guard first, then
+  installs the remaining tools with the trusted mise configuration. Keep
+  the source-line, Markdown, shell and PowerShell checks mandatory. A
+  regression test asserts the setup and check order; measure the next
+  equivalent hosted Windows scripts job before claiming a speedup.
+- **Docs** changelog. No runner installer or application behavior changes.
