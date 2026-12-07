@@ -23,8 +23,6 @@ try {
 		$hint = Get-SetupRestartHint $stateRoot
 		throw "Windows needs a restart to finish build tools or Android virtualization. Restart, then paste the same command again; installed tools are kept. $hint"
 	}
-	Write-SetupStep 'Configuring Chrome for Pinater when its release is available'
-	& (Join-Path $source 'runner\pinater\enroll-windows.ps1')
 	Write-SetupStep 'Checking existing runner registration; GitHub sign-in only if needed'
 	Invoke-SetupNative $env:WBS_RUNNER_NODE @((Join-Path $source 'runner\enroll\main.mjs'))
 } finally { $lock.Dispose() }

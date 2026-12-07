@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move Pinater runner provisioning to the private `chatgpt-auto-continue` repo, since the org runner group serves private repos only. The runner bootstrap no longer runs the Pinater step.
+
 - Run the independent desktop and narrow dashboard accessibility suites in two workers without reducing coverage.
 
 - **Release freshness** recheck the latest Checks before publishing, including delayed callbacks and manual runs. Publish the tag with the release instead of pushing it separately.

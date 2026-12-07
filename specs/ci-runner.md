@@ -749,3 +749,17 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
 - **Tests** exercise the gate with isolated success, pending, failed, missing
   and API-error responses on Linux, and assert both workflow call sites.
 - **Docs** README and changelog. No installer or dashboard behavior changes.
+
+### 2026-12-07 Move Pinater provisioning to its private repo
+
+- **Why** `pinater-enroll.yml` targeted the self-hosted labels from this public
+  repo. The org runner group serves private repos only, so run 47793046647
+  stayed queued for 2.5 h. That control stays.
+- **Change** the workflow and `enroll-windows.ps1`, `enroll-unix.sh` move to
+  `workbench-soft/chatgpt-auto-continue`, which already holds the same
+  `registry-policy.ps1`. `runner/pinater/` and its policy smoke go from here.
+- **Bootstrap** `runner/install.ps1`, `runner/setup/windows-main.ps1` and
+  `runner/setup/macos.sh` drop the Pinater step. It ran with no enrollment
+  token, and Chrome rejects that registry entry for an off-store CRX on a PC
+  outside a domain. `SETUP-PINATEL.cmd` and the private workflow cover each PC.
+- **Docs** README and changelog.
