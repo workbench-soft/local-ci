@@ -38,6 +38,7 @@ export async function installArchive(machine: Machine): Promise<void> {
   }
 }
 
+// Keep GitHub-owned platform labels so Full promotion only updates custom capabilities.
 export function configuration(machine: Machine, enrollment: Enrollment) {
   return {
     program: join(
@@ -58,7 +59,6 @@ export function configuration(machine: Machine, enrollment: Enrollment) {
       machine.tier === 'lite' ? 'lite' : machine.platform === "win" ? "local,heavy,android" : "local,android",
       "--work",
       machine.work,
-      ...(machine.tier === 'lite' ? ['--no-default-labels'] : []),
     ],
     options: {
       cwd: machine.root,
