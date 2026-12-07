@@ -25,9 +25,14 @@ function runnerFolder(t: TestContext) {
 }
 
 function runHook(work: string, minFreeGb: number, workspace = join(work, 'current')) {
+  const home = join(work, '..');
+  const bin = join(home, 'bin');
+  mkdirSync(bin, { recursive: true });
+  for (const tool of ['pnpm', 'uv']) writeFileSync(join(bin, tool), '#!/bin/sh\nexit 0\n'.replaceAll('\n', '\n'), { mode: 0o755 });
   const env = {
     ...process.env,
-    HOME: join(work, '..'),
+    PATH: `${bin}:${process.env.PATH ?? ''}`,
+    HOME: home,
     RUNNER_WORKSPACE: workspace,
     RUNNER_CLEAN_MIN_FREE_GB: String(minFreeGb),
   };
