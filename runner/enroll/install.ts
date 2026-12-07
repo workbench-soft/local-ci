@@ -38,6 +38,7 @@ export async function installArchive(machine: Machine): Promise<void> {
   }
 }
 
+// Keep GitHub-owned platform labels so Full promotion only updates custom capabilities.
 export function configuration(machine: Machine, enrollment: Enrollment) {
   return {
     program: join(
