@@ -48,10 +48,11 @@ git config --global core.symlinks true
 git config --global core.longpaths true
 
 # Windows PowerShell turns native stderr into an error, and Stop would throw it.
-$loggedIn = try { gh auth status *> $null; $LASTEXITCODE -eq 0 } catch { $false }
+$loggedIn = try { gh auth token *> $null; $LASTEXITCODE -eq 0 } catch { $false }
 if (-not $loggedIn) {
 	Write-Step 'GitHub login: the browser opens, paste the code shown here'
-	gh auth login --web --git-protocol https --hostname github.com
+	# The runner install takes admin:org, and the workflow files need workflow.
+	gh auth login --web --git-protocol https --hostname github.com --scopes admin:org,workflow
 	if ($LASTEXITCODE -ne 0) { throw 'The GitHub login did not finish. Paste the line again.' }
 }
 gh auth setup-git
