@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recognize LocalCI's successful guarded release publication in failure recovery without treating skipped or check-only steps as publication.
+
 - Preserve the cancellation history link when another push starts after a run was cancelled.
 
 - Move Pinater runner provisioning to the private `chatgpt-auto-continue` repo, since the org runner group serves private repos only. The runner bootstrap no longer runs the Pinater step.

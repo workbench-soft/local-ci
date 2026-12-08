@@ -6,7 +6,7 @@ import { now, publisher, releaseRun } from './release-evidence-fixtures.ts';
 import { toRunJob } from './job-data.ts';
 import type { ApiJob } from './org-api-types.ts';
 
-const published = toRunJob({
+const publishJob = (stepName: string) => toRunJob({
   id: 1,
   name: 'publish',
   status: 'completed',
@@ -16,8 +16,9 @@ const published = toRunJob({
   started_at: null,
   completed_at: null,
   html_url: 'https://github.com/job/1',
-  steps: [{ name: 'Tag the commit and publish the release', status: 'completed', conclusion: 'success' }],
+  steps: [{ name: stepName, status: 'completed', conclusion: 'success' }],
 } satisfies ApiJob);
+const published = publishJob('Tag the commit and publish the release');
 const ids = <T extends { id: number }>(runs: T[]) => runs.map((run) => run.id);
 
 test('failed push remains actionable through a green no-op wrapper', () => {
@@ -27,9 +28,14 @@ test('failed push remains actionable through a green no-op wrapper', () => {
 });
 
 test('actual publication for the same revision resolves the failure', () => {
-  const runs = [publisher(2, { jobs: [published] }), releaseRun(1)];
-  assert.deepEqual(failedNewest(runs), []);
-  assert.deepEqual(releaseCandidates(runs, now), []);
+  for (const job of [published, publishJob('Recheck Checks and publish the release')]) {
+    const runs = [publisher(2, { jobs: [job] }), releaseRun(1)];
+    assert.deepEqual(failedNewest(runs), []);
+    assert.deepEqual(releaseCandidates(runs, now), []);
+    const otherRevision = [publisher(2, { jobs: [job], headSha: 'b'.repeat(40) }), releaseRun(1)];
+    assert.deepEqual(ids(failedNewest(otherRevision)), [1]);
+    assert.deepEqual(ids(releaseCandidates(otherRevision, now)), [1]);
+  }
 });
 
 test('an older revision publisher cannot hide a newer failed commit', () => {
