@@ -180,7 +180,10 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   history and billing counts wait for the reset. The history reads jobs only
   while half the quota is left, 40 per 10 minutes. `dashboard.log` gets a line
   every 10 minutes with the calls paid by kind and the quota left; a call
-  GitHub refused at 0 left isn't counted.
+  GitHub refused at 0 left isn't counted. A hard cap holds the page to 300
+  calls at the start of a quota hour plus half the limit spread over it, and
+  to none below half the quota left. Past the cap a read shows its last
+  answer, and cancels and reruns still go.
 
 - **Look** the house look of the Workbench Soft tools, the tokens of Archon,
   in light and dark. A top bar holds the name, the Status and Trends tabs,

@@ -1,4 +1,4 @@
-import { noteAnswer } from './github-budget.ts';
+import { noteAnswer, pageOverBudget } from './github-budget.ts';
 import { orgStore } from './org-state.ts';
 import { githubHint, resolveToken } from './github-auth.ts';
 
@@ -53,6 +53,14 @@ async function requestGitHub(
   const etagged = orgStore().etagged;
   const key = method === 'GET' ? `${extra.Accept ?? ''} ${path}` : null;
   const kept = key ? etagged.get(key) : undefined;
+  // Past its share of the hour a read goes unsent, so the agents on the same token keep the rest.
+  // Writes, such as a cancel, still go.
+  if (key && pageOverBudget()) {
+    if (kept) return { response: new Response(null, { status: 304 }), text: kept.body };
+    throw Object.assign(new Error(`The page holds back ${method} ${path} to leave the GitHub quota to the agents.`), {
+      githubStatus: 429,
+    });
+  }
   const response = await fetch(`https://api.github.com${path}`, {
     method,
     ...(body !== undefined && { body: JSON.stringify(body) }),
