@@ -184,7 +184,9 @@ runner. The runner scripts also work alone:
 - **Long paths** the script sets `git config --global core.longpaths true`
   and, in an admin run, `LongPathsEnabled` in the registry. `node_modules`
   and the `.open-next` cache hold paths over 260 characters.
-- **Work folder clean** before each job, `runner\clean-work.ps1` deletes the
+- **Work folder clean** the Windows job-start wrapper launches cleanup with
+  RemoteSigned scoped to its own PowerShell process, without changing system
+  policy. Before each job, `runner\clean-work.ps1` deletes the
   runner's repo checkouts in `C:\ci\<n>` unused for 3 days, and all but the
   current one when the drive has under 100 GB free. `RUNNER_CLEAN_DAYS` and
   `RUNNER_CLEAN_MIN_FREE_GB` change the limits. One background delete per

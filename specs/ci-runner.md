@@ -47,7 +47,9 @@ machine with several runners builds several jobs at once.
 - **uv cache** `UV_CACHE_DIR` and `%APPDATA%\uv\uv.toml` name one cache
   outside AppData, `C:\uv-cache` on the org PC. `windows/update.ps1` prunes
   it once a week, at a moment when no program runs from it.
-- **Clean** before each job `runner/clean-work.ps1` deletes the runner's
+- **Clean** before each job `runner/clean-work-windows.sh` launches
+  `runner/clean-work.ps1` with a process-scoped RemoteSigned policy. The
+  script deletes the runner's
   repo checkouts unused for 3 days, and all but the current one under 100 GB
   free. `CLEAN-CI.cmd` runs `windows/clean-ci.ps1`, which empties every work
   folder at once.
@@ -763,3 +765,16 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
   token, and Chrome rejects that registry entry for an off-store CRX on a PC
   outside a domain. `SETUP-PINATEL.cmd` and the private workflow cover each PC.
 - **Docs** README and changelog.
+
+### 2026-12-08 Windows startup hook execution policy
+
+- **Why** GitHub starts PowerShell hooks without an execution-policy option.
+  A Windows runner with the default Restricted policy failed before checkout.
+- **Change** both Windows installers copy the cleanup script and a Bash
+  entry point together, and register that entry point as the job-start hook.
+  It invokes Windows PowerShell with RemoteSigned for that process only;
+  machine and user policies are not rewritten, and Group Policy still applies.
+- **Recovery** the existing updater installs the next release on the owner
+  PC and restarts idle runners. Members receive the fix on setup or refresh.
+- **Verification** the Windows regression exercises the wrapper with a local
+  temporary script, a path containing spaces, and a nonzero child exit code.

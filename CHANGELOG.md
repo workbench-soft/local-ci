@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Start Windows runner cleanup through a Bash wrapper with process-scoped
+  RemoteSigned so the default PowerShell execution policy does not abort jobs
+  before checkout. Group Policy and the cleanup exit status remain enforced.
+
 - The status page reads a queued run's jobs once while the run is unchanged, for up to 10 minutes, even when it has no jobs yet. Before, it read them each minute, and a run with no jobs on every load: 3990 jobs calls in 10 minutes after the 21:23 quota reset on 2026-12-08.
 - The status page backs off below half the hour's GitHub quota instead of 30%, so agents on the same login keep at least half.
 - The Trends history reads 40 jobs each 10 minutes instead of 120, and none while less than half the hour's GitHub quota is left. The budget line in `dashboard.log` no longer counts calls GitHub refused at 0 left, since they cost nothing.

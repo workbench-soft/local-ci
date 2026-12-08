@@ -352,9 +352,9 @@ try {
 } catch { Write-Host "The action cache stays as it is: $($_.Exception.Message)" }
 Remove-Job $cacheJob -Force
 # A copy outside this clone, so a move of the repo keeps the hook path in .env valid.
-$cleanHook = Join-Path $HOME 'actions-runner\hooks\clean-work.ps1'
+$cleanHook = Join-Path $HOME 'actions-runner\hooks\clean-work-windows.sh'
 New-Item -ItemType Directory -Force -Path (Split-Path $cleanHook) | Out-Null
-Copy-Item -Force -LiteralPath (Join-Path $PSScriptRoot 'clean-work.ps1') -Destination $cleanHook
+Copy-Item -Force -LiteralPath (Join-Path $PSScriptRoot 'clean-work.ps1'), (Join-Path $PSScriptRoot 'clean-work-windows.sh') -Destination (Split-Path $cleanHook)
 Write-Step 'Starting Runner.Listener and Runner.Worker at above normal priority'
 Set-RunnerPriority
 foreach ($runner in $runners) {

@@ -66,8 +66,9 @@ export async function writeEnvironment(machine: Machine, input = process.env): P
   await mkdir(variables.RUNNER_TOOL_CACHE, { recursive: true });
   await mkdir(variables.pnpm_config_store_dir, { recursive: true });
   if (machine.platform === "win" && machine.tier === 'full') {
-    const hook = join(machine.root, "clean-work.ps1");
-    await copyFile(join(machine.source, "runner", "clean-work.ps1"), hook);
+    const hook = join(machine.root, "clean-work-windows.sh");
+    await copyFile(join(machine.source, "runner", "clean-work.ps1"), join(machine.root, "clean-work.ps1"));
+    await copyFile(join(machine.source, "runner", "clean-work-windows.sh"), hook);
     variables.ACTIONS_RUNNER_HOOK_JOB_STARTED = hook;
   }
   if ([...Object.values(variables), input.PATH].some((value) => /[\r\n\0]/.test(value))) {
