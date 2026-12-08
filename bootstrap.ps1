@@ -40,6 +40,13 @@ foreach ($tool in @(@('git', 'Git.Git'), @('gh', 'GitHub.cli'))) {
 }
 $env:GH_PAGER = 'cat'
 
+# Before the first clone: Git for Windows checks out CRLF by default, which broke
+# the bash scripts, a link such as .claude/skills came out as a text file, and
+# node_modules paths pass 260 characters. install.ps1 sets the same later.
+git config --global core.autocrlf input
+git config --global core.symlinks true
+git config --global core.longpaths true
+
 # Windows PowerShell turns native stderr into an error, and Stop would throw it.
 $loggedIn = try { gh auth status *> $null; $LASTEXITCODE -eq 0 } catch { $false }
 if (-not $loggedIn) {
