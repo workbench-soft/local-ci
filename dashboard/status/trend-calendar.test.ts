@@ -42,8 +42,14 @@ test('local calendar periods keep every date across both Sydney clock changes', 
       const history = [...previous, ...current].map((day, i) => run(i + 1, day));
       const coveredFrom = Date.parse(`${previous[0]}T00:00:00`);
       const result = computeTrends(history, { now, days: 3, coveredFrom });
-      assert.deepEqual(result.days.map((day) => day.key), current);
-      assert.deepEqual(result.days.map((day) => day.success), [1, 1, 1]);
+      assert.deepEqual(
+        result.days.map((day) => day.key),
+        current,
+      );
+      assert.deepEqual(
+        result.days.map((day) => day.success),
+        [1, 1, 1],
+      );
       assert.equal(result.now.runs, 3);
       assert.equal(result.before?.runs, 3);
       assert.equal(result.machines[0].runs, 3);
