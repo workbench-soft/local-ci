@@ -125,15 +125,14 @@ test('with no tab watching, the sweep reloads after a minute rather than 20 s', 
   assert.equal(repoCalls(), before + 1);
 });
 
-test('the urgent sweep observes a newer branch even with no viewer watching', async () => {
+test('with no viewer, the urgent sweep keeps a status for a minute, then reloads rather than serve it stale', async () => {
   const { fetchOrgStatus } = await freshModule();
-  const old = fetchOrgStatus();
-  await old;
+  const old = await fetchOrgStatus();
   const store = (globalThis as Record<symbol, { cached: { at: number } }>)[Symbol.for('local-ci.org-status')];
   store.cached.at -= 25_000;
-  const fresh = fetchOrgStatus({ urgent: true });
-  assert.notEqual(fresh, old);
-  await fresh;
+  assert.equal(await fetchOrgStatus({ urgent: true }), old);
+  store.cached.at -= 40_000;
+  assert.notEqual(await fetchOrgStatus({ urgent: true }), old);
   assert.equal(calls.filter((path) => path.includes('/orgs/workbench-soft/repos')).length, 2);
 });
 

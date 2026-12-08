@@ -21,8 +21,8 @@ export function fetchOrgStatus({ viewer = false, urgent = false } = {}): Promise
   const store = orgStore();
   const now = Date.now();
   if (viewer) store.viewedAt = now;
-  const budgetTtl = statusTtl(now, store.viewedAt);
-  const ttl = urgent && budgetTtl < 120_000 ? 20_000 : budgetTtl;
+  // The sweep takes the page's pace, so with no tab open a reload comes once a minute.
+  const ttl = statusTtl(now, store.viewedAt);
   const kept = store.cached;
   const age = kept ? now - kept.at : Number.POSITIVE_INFINITY;
   if (kept && age < ttl) return kept.status;

@@ -54,7 +54,15 @@ with `cancel-in-progress: true`, from the `repo-ci` templates.
 ## The sweep stays up
 
 The sweep starts immediately and runs every 10 s inside the production status page. While the page
-is down, only GitHub cancels a run.
+is down, only GitHub cancels a run. It reads branch heads at the page's pace: every 20 s while a tab
+watches, every 60 s with none, every 2 minutes on a low quota.
+
+### 2026-12-08 Idle sweep at the page's pace
+
+- **Why** the 20 s reload with no tab open used a share of the hourly GitHub quota that the
+  2026-12-08 restore ran out of. Each reload pays for the jobs of every running build.
+- **Change** the sweep keeps skipping a stale status, but takes the page's pace. GitHub's own
+  concurrency still stops an older run of the same workflow at once.
 
 - **Update** `dashboard\install.ps1` builds the new page into its own folder,
   `.next-a` or `.next-b`, while the old page serves and sweeps. It stops the

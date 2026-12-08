@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The status page keeps the jobs of finished runs in `finished-jobs.json`, so a restart no longer reads about 400 jobs calls again. With no tab open, the cancellation sweep reloads every 60 s instead of 20 s. Both cut calls from the GitHub login's 5000 an hour, which a PC restore ran out of on 2026-12-08.
 - `dashboard/install.ps1 -Unattended` makes the Startup shortcut that opens the status page at logon, once per PC. The workspace restore runs it unattended, and the shortcut was missing after it.
 - Rebuild CI Trends history if the saved JSON contains malformed run or job records.
 
