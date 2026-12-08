@@ -112,7 +112,7 @@ if (-not (git config --global user.email)) { git config --global user.email (Rea
 $loggedIn = try { gh auth token *> $null; $LASTEXITCODE -eq 0 } catch { $false }
 if (-not $loggedIn) {
 	Write-Step 'Logging into GitHub'
-	gh auth login
+	gh auth login --web --git-protocol https --hostname github.com --scopes admin:org,workflow
 }
 
 # --- My repos ----------------------------------------------------------------

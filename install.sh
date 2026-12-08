@@ -103,9 +103,9 @@ ask_git_setting user.email
 
 # --- GitHub CLI --------------------------------------------------------------
 # gh clones the repos below, so the login goes first.
-if ! gh auth status >/dev/null 2>&1; then
+if ! gh auth token >/dev/null 2>&1; then
 	step "Logging into GitHub"
-	gh auth login
+	gh auth login --web --git-protocol https --hostname github.com --scopes admin:org,workflow
 fi
 
 # --- My repos ----------------------------------------------------------------
