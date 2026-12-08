@@ -1145,6 +1145,12 @@ The workflow contract test covers both the shell and the failure gate.
   - **Honest counter** the budget line no longer counts a 403 or 429 that
     GitHub sends once the quota is spent, since it costs nothing. The line
     then shows what the page spent, not what it tried.
+  - **Queued runs read once** after the 21:23 reset the page still paid
+    4226 calls in 10 minutes, 3990 of them jobs reads, yet only 332 finished
+    runs. The jobs of a queued run lasted 1 minute, and an empty list, a run
+    with no jobs yet, counted as a failed call and read again on each load.
+    A queued run's jobs now last 10 minutes while its `updated_at` stays,
+    an empty list included. Only a failed call reads again.
   - **Half stays for the agents** the page slows to 2 minute loads, and
     stops the history, billing and self-heal reads, below half the hour's
     quota instead of 30%. This replaces the 30% of the 2026-11-26 entry.
