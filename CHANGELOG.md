@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Carry the gh login into each admin window that `Start-AsAdmin` opens, encrypted for the Windows user and deleted on read, since an elevated window can't read the Windows credential store. The runner, status page and update task installs had no token there. A dismissed admin prompt asks twice more.
+- Wait for the GitHub API quota and retry the runner release lookup 3 times, where an empty quota stopped `runner\install.ps1` on a null `tag_name`.
+- `install.ps1 -WingetOnly` installs only the winget programs, for the one admin phase of the workspace restore, and `-Check` lists the missing ones. The npm globals no longer make mise install every tool first, and a failed npm install warns and goes on to the git config.
+- `bootstrap.ps1` stops in an admin window and asks for a normal one, since gh and the gcloud installer fail elevated.
+
 - Verify Trends comparison periods and history coverage at local midnight across both Sydney clock changes.
 
 - Keep consecutive local calendar dates in Trends and machine statistics across daylight saving changes.

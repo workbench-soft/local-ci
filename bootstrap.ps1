@@ -7,6 +7,14 @@ $ErrorActionPreference = 'Stop'
 $root = if ($env:WBS_ROOT) { $env:WBS_ROOT } else { 'C:\WBS' }
 
 function Write-Step([string]$text) { Write-Host "`n==> $text" }
+
+# The restore runs as the person and asks Windows for admin rights itself, in
+# two prompts. In an elevated window gh can't read its login from the Windows
+# credential store and the gcloud installer fails, so it stops here at once.
+$principal = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+	throw 'This window runs as administrator. Open PowerShell without "Run as administrator" and paste the line there. The restore asks for admin rights itself.'
+}
 # winget writes PATH to the registry, while this window holds the old copy.
 function Sync-Env {
 	$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
