@@ -25,8 +25,7 @@ const run = (id: number, change: Partial<WorkflowRun> = {}): WorkflowRun => ({
   ...change,
 });
 
-const cancelled = () =>
-  run(1, { status: 'completed', conclusion: 'cancelled', updatedAt: '2026-12-08T00:05:00Z' });
+const cancelled = () => run(1, { status: 'completed', conclusion: 'cancelled', updatedAt: '2026-12-08T00:05:00Z' });
 
 test('a push after cancellation does not erase an eligible earlier replacement', () => {
   const old = cancelled();
@@ -49,9 +48,7 @@ test('use the latest eligible run from the same workflow and source repository',
   const newest = run(3);
   const otherWorkflow = run(4, { workflowId: 2 });
   const fork = run(5, { headRepo: 'other/app' });
-  assert.deepEqual(cancelledByGitHub([old, newest, first, fork, otherWorkflow]), [
-    { run: old, replacement: newest },
-  ]);
+  assert.deepEqual(cancelledByGitHub([old, newest, first, fork, otherWorkflow]), [{ run: old, replacement: newest }]);
 });
 
 test('five-minute window includes its boundaries and excludes invalid or late times', () => {
