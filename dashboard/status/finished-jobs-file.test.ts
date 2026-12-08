@@ -49,6 +49,17 @@ test('jobs saved before a restart load at start, and the page reads no jobs call
   assert.equal(calls.length, 1);
 });
 
+test('the cap of 2000 drops the run no load asked for the longest, not one still in use', async () => {
+  for (let id = 1; id <= 2000; id++) await finishedRunJobs('workbench-soft/app', id, 1);
+  await finishedRunJobs('workbench-soft/app', 1, 1);
+  await finishedRunJobs('workbench-soft/app', 2001, 1);
+  calls = [];
+  await finishedRunJobs('workbench-soft/app', 1, 1);
+  assert.equal(calls.length, 0);
+  await finishedRunJobs('workbench-soft/app', 2, 1);
+  assert.equal(calls.length, 1);
+});
+
 test('a missing, broken or foreign file loads nothing', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'finished-jobs-'));
   assert.equal(await loadFinishedJobs(join(dir, 'missing.json')), 0);

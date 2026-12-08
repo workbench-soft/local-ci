@@ -7,6 +7,9 @@ import { toRunJob } from './job-data.ts';
 import { orgName } from './settings.ts';
 
 const queuedJobsTtlMs = 60_000;
+// One load reads the jobs of hundreds of finished runs. A cap of 400 dropped runs the next load still needed,
+// so each reload read them again: 3832 jobs calls in 10 minutes on 2026-12-08.
+const finishedJobsKept = 2000;
 
 /** A GitHub Actions rerun reuses its run ID but creates new job attempts. */
 export function forgetRunJobs(runId: number): void {
@@ -37,15 +40,15 @@ export async function activeRunJobs(fullName: string, run: ApiRun): Promise<RunJ
 export function finishedRunJobs(fullName: string, runId: number, attempt = 1): Promise<RunJob[]> {
   const finishedJobs = orgStore().finishedJobs;
   const kept = finishedJobs.get(runId);
-  if (kept?.attempt === attempt) return kept.jobs;
-  const jobs = listRunJobs(fullName, runId);
-  const entry = { attempt, jobs };
+  // A run in use moves to the end, so the cap drops the runs no load asked for the longest.
+  const entry = kept?.attempt === attempt ? kept : { attempt, jobs: listRunJobs(fullName, runId) };
   finishedJobs.delete(runId);
   finishedJobs.set(runId, entry);
+  if (entry === kept) return kept.jobs;
   // A failed call gives no jobs, so the next load tries again.
-  void jobs.then((list) => list.length || (finishedJobs.get(runId) === entry && finishedJobs.delete(runId)));
-  if (finishedJobs.size > 400) finishedJobs.delete(finishedJobs.keys().next().value as number);
-  return jobs;
+  void entry.jobs.then((list) => list.length || (finishedJobs.get(runId) === entry && finishedJobs.delete(runId)));
+  while (finishedJobs.size > finishedJobsKept) finishedJobs.delete(finishedJobs.keys().next().value as number);
+  return entry.jobs;
 }
 
 // Only the jobs tell which runner builds a run, and which step failed. A failed call leaves the run without them.
