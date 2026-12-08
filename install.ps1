@@ -1,5 +1,12 @@
 # Sets up Windows with everything README.md lists. Running it again is safe,
 # since each step looks for its piece first. install.sh is the Mac version.
+param(
+	# restore.ps1 of workspace runs only the winget part in its one admin window,
+	# then the rest as the person, where the gh login and mise work.
+	[switch]$WingetOnly,
+	# With -WingetOnly: prints each missing package and installs nothing.
+	[switch]$Check
+)
 $ErrorActionPreference = 'Stop'
 
 # WBS_ROOT names the workspace root. Without it, the root is the folder that holds this clone.
@@ -60,15 +67,18 @@ if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
 	throw 'winget is missing. Install App Installer from the Microsoft Store and run this again.'
 }
 
-Write-Step 'Installing tools with winget'
+if (-not $Check) { Write-Step 'Installing tools with winget' }
 foreach ($id in $wingetPackages) {
 	# winget list trims long ids to the console width, so each id gets its own query.
 	winget list --id $id --exact --accept-source-agreements | Out-Null
 	if ($LASTEXITCODE -eq 0) { continue }
+	if ($Check) { $id; continue }
 	Write-Host "  $id"
 	winget install --id $id --exact --source winget --silent --accept-source-agreements --accept-package-agreements
 }
+if ($Check) { return }
 Sync-SessionPath
+if ($WingetOnly) { return }
 
 # --- PATH and the PowerShell profile -----------------------------------------
 Write-Step 'Updating PATH and the PowerShell profile'
@@ -104,9 +114,15 @@ Set-Content -LiteralPath (Join-Path $localBin 'python3') -Encoding ascii -NoNewl
 Set-Content -LiteralPath (Join-Path $localBin 'python3.cmd') -Encoding ascii -Value '@python %*'
 
 Write-Step 'Installing the Copilot CLI and agent-browser'
+# mise exec first installed each missing tool of the global config, and one that
+# failed, such as gcloud, stopped the script before the git config. node is in
+# place from mise use above, so the auto install stays off for this call.
+$env:MISE_EXEC_AUTO_INSTALL = 'false'
 # Windows PowerShell drops a bare -- on its way to mise, so the quotes stay.
 mise exec '--' npm install -g @github/copilot agent-browser
-if ($LASTEXITCODE -ne 0) { throw 'npm install failed' }
+$npmFailed = $LASTEXITCODE -ne 0
+Remove-Item Env:MISE_EXEC_AUTO_INSTALL
+if ($npmFailed) { Write-Warning 'npm install of the Copilot CLI and agent-browser failed. The rest goes on; run this script again to retry it.' }
 
 # --- Git config --------------------------------------------------------------
 Write-Step 'Setting git config'

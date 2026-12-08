@@ -60,10 +60,11 @@ installer:
 $d = "$env:USERPROFILE\workbench-soft"; if (-not (Get-Command git -ErrorAction SilentlyContinue)) { winget install --id Git.Git --exact --source winget --silent --accept-source-agreements --accept-package-agreements; $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User') }; if (Test-Path "$d\local-ci") { git -C "$d\local-ci" pull --ff-only } else { git clone https://github.com/workbench-soft/local-ci.git "$d\local-ci" }; powershell -NoProfile -ExecutionPolicy Bypass -File "$d\local-ci\install.ps1"
 ```
 
-A member of the `workbench-soft` org pastes this line instead. It runs
+A member of the `workbench-soft` org pastes this line instead, in a normal
+PowerShell window, not an admin one. It runs
 [bootstrap.ps1](bootstrap.ps1): Git, the GitHub CLI, the GitHub login, the
 clone of the private `workspace` repo into `C:\WBS`, then its restore, which
-runs this installer and sets up the rest of the PC:
+runs this installer and sets up the rest of the PC behind two admin prompts:
 
 ```powershell
 irm https://raw.githubusercontent.com/workbench-soft/local-ci/main/bootstrap.ps1 | iex
@@ -105,7 +106,13 @@ runner. The runner scripts also work alone:
 
 - **Token** the script gets a registration token from `gh api`. A login
   without the `admin:org` scope gets the runner settings URL to copy a token
-  from.
+  from. An admin window can't read the gh login from the Windows credential
+  store, so `Start-AsAdmin` in `windows\boot-task.ps1` hands it over in a file
+  encrypted for the user, which the admin window reads into `GH_TOKEN` and
+  deletes.
+- **API quota** a login gets 5000 GitHub API calls an hour, shared with the
+  status page. The script waits for the reset when fewer than 50 are left and
+  tries the release lookup 3 times.
 - **Checksum** the script checks the download against the SHA256 in the
   runner release notes.
 - **After a reboot** the Windows runner starts at boot as you, before anyone
