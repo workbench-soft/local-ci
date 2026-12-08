@@ -1133,8 +1133,15 @@ The workflow contract test covers both the shell and the failure gate.
     skips a stale status. GitHub's own concurrency stops an older run of the
     same workflow at once, so the sweep only catches the rest, now within a
     minute when no tab is open.
+  - **Jobs cache fits a load** after the first two changes merged, the
+    budget line showed 4058 calls paid in 10 minutes, 3832 of them jobs
+    reads. The memory cache of finished runs' jobs held 400 runs in the
+    order they were first read, fewer than one load needs, so each reload
+    dropped runs the next load read again. It now holds 2000, and a run a
+    load asks for moves to the end, so the cap drops the runs unused longest.
 - **Acceptance** a test loads saved jobs and reads no jobs call for them, a
   broken file starts empty, and the urgent sweep reloads after 60 s idle,
-  not 25 s.
+  not 25 s. Past the cap, the run unused longest goes and a run in use
+  stays.
 - **Docs** `specs/build-cancellation.md`, `docs/features.md` and
   `CHANGELOG.md`.
