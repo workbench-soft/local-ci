@@ -138,8 +138,8 @@ if (-not (git config --global user.email)) { git config --global user.email (Rea
 
 # --- GitHub CLI --------------------------------------------------------------
 # gh clones the repos below, so the login goes first.
-# Windows PowerShell turns native stderr into an error, and Stop would throw it.
-$loggedIn = try { gh auth status *> $null; $LASTEXITCODE -eq 0 } catch { $false }
+# gh auth token reads the saved login without the API, so a spent quota asks for no new login.
+$loggedIn = try { gh auth token *> $null; $LASTEXITCODE -eq 0 } catch { $false }
 if (-not $loggedIn) {
 	Write-Step 'Logging into GitHub'
 	gh auth login
