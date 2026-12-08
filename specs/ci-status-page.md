@@ -1160,3 +1160,28 @@ The workflow contract test covers both the shell and the failure gate.
   stays. A refused call at 0 left adds nothing to the budget line.
 - **Docs** `specs/build-cancellation.md`, `docs/features.md` and
   `CHANGELOG.md`.
+
+### 2026-12-09 A hard cap on the page's share of the GitHub quota
+
+- **Why** after the 09:34 reset on 2026-12-09 the gh login spent about 290
+  calls in 30 s and then about 175 a minute, and the page server held up to
+  52 connections to the API in each burst. At that pace the 5000 ran out in
+  under 30 minutes. Each fix before this one cut one kind of read, and the
+  low quota rule only slowed status loads to 2 minutes. Each load still paid
+  for the jobs of every running build: 1167 calls in 10 minutes with 280
+  left on 2026-12-08.
+- **Changes**
+  - **One gate** `requestGitHub` checks `pageOverBudget()` before each read.
+    Past the gate, a read with a kept answer returns it without a call, and
+    one without throws a 429 error that the callers already handle. Writes,
+    such as a cancel or a rerun, still go.
+  - **Paced share** the page may pay 300 calls at the start of a quota hour,
+    then up to half the hour's limit spread over the hour, 2800 in all. It
+    stops at once below half the quota left, whoever spent it.
+  - **Hour count** `noteAnswer` counts the calls paid in the quota hour that
+    GitHub's reset time names, and starts again at the next reset.
+- **Acceptance** the test pays 300 calls at the start of the hour and the
+  gate closes, opens again a quarter in, closes after 625 more, and opens at
+  the reset. Below half the quota the gate stays closed, whatever the page
+  paid.
+- **Docs** `docs/features.md` and `CHANGELOG.md`.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The status page sends no GitHub read once it has paid 300 calls plus its half of the hour so far, or while less than half the quota is left. It shows its last answer instead, and cancels and reruns still go. On 2026-12-09 it spent about 175 calls a minute after the reset and ran the gh login out in under 30 minutes.
+
 - Start Windows runner cleanup through a Bash wrapper with process-scoped
   RemoteSigned so the default PowerShell execution policy does not abort jobs
   before checkout. Group Policy and the cleanup exit status remain enforced.
