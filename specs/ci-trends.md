@@ -198,3 +198,9 @@ the data stays on the PC.
 - **Acceptance** current and previous periods contain consecutive, distinct local dates.
   Chart totals and machine rows agree across both clock changes.
 - **Docs** features and changelog.
+
+### 2026-12-08 Verify comparison periods across clock changes
+
+- **Acceptance** the previous period spans each Sydney daylight saving change without losing or repeating a day. Comparison appears only when history covers the first local midnight of that period, including an exact-boundary timestamp.
+- **Tests** exercise distinct previous-day runs and a one-millisecond coverage gap through `computeTrends`. No runtime behaviour or UI changes.
+- **Docs** changelog.
