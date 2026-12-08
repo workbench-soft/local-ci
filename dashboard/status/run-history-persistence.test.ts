@@ -55,6 +55,15 @@ test('malformed saved history clears the backfill marker and permits recovery', 
     JSON.stringify({ ...history, runs: {} }),
     JSON.stringify({ ...history, runs: [null] }),
     JSON.stringify({ ...history, runs: [{ ...run, attempt: '1' }] }),
+    JSON.stringify({ ...history, runs: [{ ...run, createdAt: 'invalid' }] }),
+    JSON.stringify({ ...history, runs: [{ ...run, startedAt: 'invalid' }] }),
+    JSON.stringify({ ...history, runs: [{ ...run, endedAt: 'invalid' }] }),
+    JSON.stringify({ ...history, runs: [{ ...history.runs[1], jobs: null }] }),
+    JSON.stringify({
+      ...history,
+      runs: [{ ...history.runs[1], jobs: { ...history.runs[1]?.jobs, kinds: ['unknown'] } }],
+    }),
+    JSON.stringify({ ...history, runs: [{ ...history.runs[1], jobs: { ...history.runs[1]?.jobs, waitMs: -1 } }] }),
     JSON.stringify({ ...history, runs: [{ ...run, jobs: { kinds: null } }] }),
   ];
   for (const input of invalid) {
