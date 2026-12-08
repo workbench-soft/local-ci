@@ -101,21 +101,21 @@ Write-Step 'Starting the page at boot'
 # Normal priority, so the page starts on a PC the runners keep busy.
 Register-BootTask $taskName $startScript $appDir 4
 
+# The boot task runs without a desktop, so a Startup shortcut opens the page at each logon. The restore's unattended run makes it once, and an update leaves a deleted one gone.
+$openScript = Join-Path $appDir 'open.ps1'
+$link = Join-Path ([Environment]::GetFolderPath('Startup')) 'local-ci dashboard.lnk'
+if (-not $Unattended -or -not (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA 'local-ci\dashboard-link-made'))) {
+	Write-Step 'Opening the page at logon'
+	$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+	$shortcut.TargetPath = (Get-Command powershell -CommandType Application).Source
+	$shortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$openScript`" -Port $port"
+	$shortcut.WorkingDirectory = $appDir; $shortcut.WindowStyle = 7
+	$shortcut.IconLocation = (Join-Path $appDir 'icon.ico'); $shortcut.Save()
+	New-Item -ItemType File -Force -Path (Join-Path $env:LOCALAPPDATA 'local-ci\dashboard-link-made') | Out-Null
+}
 if ($Unattended) { exit 0 }
 
 Write-Step 'Installing each new release by itself'
 & (Join-Path $PSScriptRoot '..\windows\update.ps1') -Register
-
-# The boot task runs without a desktop, so a Startup shortcut opens the page at each logon.
-Write-Step 'Opening the page at logon'
-$openScript = Join-Path $appDir 'open.ps1'
-$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Startup')) 'local-ci dashboard.lnk'))
-$shortcut.TargetPath = (Get-Command powershell -CommandType Application).Source
-$shortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$openScript`" -Port $port"
-$shortcut.WorkingDirectory = $appDir
-$shortcut.WindowStyle = 7
-$shortcut.IconLocation = (Join-Path $appDir 'icon.ico')
-$shortcut.Save()
-
 Write-Step "Opening http://localhost:$port"
 & $openScript -Port $port

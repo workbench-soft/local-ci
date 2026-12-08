@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `dashboard/install.ps1 -Unattended` makes the Startup shortcut that opens the status page at logon, once per PC. The workspace restore runs it unattended, and the shortcut was missing after it.
 - Rebuild CI Trends history if the saved JSON contains malformed run or job records.
 
 - `bootstrap.ps1`, `install.ps1` and `install.sh` log in with the `admin:org` and `workflow` scopes that the runner install needs, and check the login with `gh auth token`. A plain `gh auth login` left the runner install asking for a token by hand.
