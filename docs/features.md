@@ -372,7 +372,8 @@ Spec: [site-deploy](../specs/site-deploy.md).
   without sorting build times. Workflow cards collect counts and sort build
   times once for both the median and p90. Each line opens the Trends tab of its repo.
 - **Free** the page reads the GitHub API with its own token and keeps 90 days
-  in `dashboard\run-history.json`. No account or service.
+  in `dashboard\run-history.json`. No account or service. Malformed saved
+  records start a fresh backfill.
 - **Limits** the machine, the failed step and the wait come from the jobs of
   the last 14 days only.
 

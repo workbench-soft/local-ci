@@ -265,6 +265,8 @@ sequenceDiagram
   server does it at start and every 10 minutes, from `instrumentation.ts`.
 - **File** `status/run-history-file.ts` keeps 90 days in
   `dashboard/run-history.json`. `RUN_HISTORY_FILE` picks another file.
+  `status/run-history-record.ts` validates saved records before use. A damaged
+  file clears the backfill marker so the next refresh rebuilds the history.
 - **Numbers** `status/trends.ts` turns the runs into days, tiles and tables.
 - **Charts** `cards/trends/` draws them as SVG on the server.
 

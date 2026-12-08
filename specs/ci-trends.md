@@ -204,3 +204,13 @@ the data stays on the PC.
 - **Acceptance** the previous period spans each Sydney daylight saving change without losing or repeating a day. Comparison appears only when history covers the first local midnight of that period, including an exact-boundary timestamp.
 - **Tests** exercise distinct previous-day runs and a one-millisecond coverage gap through `computeTrends`. No runtime behaviour or UI changes.
 - **Docs** changelog.
+
+### 2026-12-08 Recover from malformed saved history
+
+- **Why** valid JSON can still contain a malformed run or job summary. The
+  refresh then fails instead of rebuilding the local history.
+- **Acceptance** a missing file, invalid JSON or malformed history record
+  starts an empty history with no backfill marker. Valid saved runs and job
+  summaries round-trip unchanged, including absent job details.
+- **Tests** use a temporary history file; no live GitHub requests or data.
+- **Docs** README, features, architecture and changelog.
