@@ -6,18 +6,20 @@ import { now, publisher, releaseRun } from './release-evidence-fixtures.ts';
 import { toRunJob } from './job-data.ts';
 import type { ApiJob } from './org-api-types.ts';
 
-const publishJob = (stepName: string) => toRunJob({
-  id: 1,
-  name: 'publish',
-  status: 'completed',
-  conclusion: 'success',
-  runner_name: 'runner',
-  labels: [],
-  started_at: null,
-  completed_at: null,
-  html_url: 'https://github.com/job/1',
-  steps: [{ name: stepName, status: 'completed', conclusion: 'success' }],
-} satisfies ApiJob);
+function publishJob(stepName: string) {
+  return toRunJob({
+    id: 1,
+    name: 'publish',
+    status: 'completed',
+    conclusion: 'success',
+    runner_name: 'runner',
+    labels: [],
+    started_at: null,
+    completed_at: null,
+    html_url: 'https://github.com/job/1',
+    steps: [{ name: stepName, status: 'completed', conclusion: 'success' }],
+  } satisfies ApiJob);
+}
 const published = publishJob('Tag the commit and publish the release');
 const ids = <T extends { id: number }>(runs: T[]) => runs.map((run) => run.id);
 
