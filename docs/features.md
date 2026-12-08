@@ -186,6 +186,11 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   calls at the start of a quota hour plus half the limit spread over it, and
   to none below half the quota left. Past the cap a read shows its last
   answer, and cancels and reruns still go.
+- **One PC for the org** the cancellation sweep, the cloud router, self-heal
+  and the Play tick run on the PC that holds the `LOCALCI_LEADER` org
+  variable. It renews the lease every 4 minutes, and another PC takes it
+  once it lapses for 6. The self-healing card on the other PCs says "Runs on"
+  and the PC name. A token without `admin:org` runs them on every PC as before.
 
 - **Look** the house look of the Workbench Soft tools, the tokens of Archon,
   in light and dark. A top bar holds the name, the Status and Trends tabs,

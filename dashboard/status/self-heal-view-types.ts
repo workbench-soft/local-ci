@@ -34,4 +34,6 @@ export type HealingSnapshot = {
   aiProbe?: AiProbe;
   noticesEnabled?: boolean;
   aiEnabled?: boolean;
+  /** The other PC that holds the org loops lease and runs self-heal. */
+  runsOn?: string | null;
 };

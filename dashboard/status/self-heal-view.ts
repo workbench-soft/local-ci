@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Coverage, HealingEvent, HealingRepair, HealingSnapshot } from './self-heal-view-types.ts';
+import { otherLeader } from './org-leader.ts';
 
 export type { Coverage, HealingEvent, HealingPhase, HealingRepair, HealingSnapshot } from './self-heal-view-types.ts';
 
@@ -18,6 +19,7 @@ export async function readHealingSnapshot(file = healingStatePath()): Promise<He
     notices: [],
     noticesEnabled: process.env.CI_HEAL_NOTICES !== 'off',
     aiEnabled: process.env.CI_HEAL_AI !== 'off',
+    runsOn: otherLeader(),
   };
   try {
     // The recovery ledger is runtime state, not a build asset.
