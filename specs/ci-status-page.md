@@ -1139,9 +1139,15 @@ The workflow contract test covers both the shell and the failure gate.
     order they were first read, fewer than one load needs, so each reload
     dropped runs the next load read again. It now holds 2000, and a run a
     load asks for moves to the end, so the cap drops the runs unused longest.
+  - **Trends wait** the run history reads 40 jobs each 10 minutes, down
+    from 120, and none while less than half the hour's quota is left. A new
+    PC filled its Trends tab with up to 720 jobs reads an hour.
+  - **Honest counter** the budget line no longer counts a 403 or 429 that
+    GitHub sends once the quota is spent, since it costs nothing. The line
+    then shows what the page spent, not what it tried.
 - **Acceptance** a test loads saved jobs and reads no jobs call for them, a
   broken file starts empty, and the urgent sweep reloads after 60 s idle,
   not 25 s. Past the cap, the run unused longest goes and a run in use
-  stays.
+  stays. A refused call at 0 left adds nothing to the budget line.
 - **Docs** `specs/build-cancellation.md`, `docs/features.md` and
   `CHANGELOG.md`.

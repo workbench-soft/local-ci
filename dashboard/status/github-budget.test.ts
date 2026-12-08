@@ -25,8 +25,11 @@ test('a 304 costs nothing, and the line counts the paid calls most first', () =>
   noteAnswer('/repos/o/b/actions/runs?per_page=30', answer(200, 3999));
   noteAnswer('/repos/o/a/actions/runs/1/jobs', answer(200, 3998));
   noteAnswer('/repos/o/a/actions/runs/2/jobs', answer(304, 3998));
+  // A refusal once the quota is spent costs nothing either. A 403 with quota left is a paid call.
+  noteAnswer('/repos/o/a/actions/runs/3/jobs', answer(403, 0));
+  noteAnswer('/repos/o/a/actions/runs/4/jobs', answer(429, 0));
   const line = budgetLine();
-  assert.match(line, /: 3, 3998 of 5000 left\. 2 \/repos\/R\/actions\/runs, 1 \/repos\/R\/actions\/runs\/N\/jobs$/);
+  assert.match(line, /: 3, 0 of 5000 left\. 2 \/repos\/R\/actions\/runs, 1 \/repos\/R\/actions\/runs\/N\/jobs$/);
   assert.match(budgetLine(), /: 0, /);
 });
 
@@ -36,4 +39,6 @@ test('the quota is low below 30% until its reset', () => {
   noteAnswer('/x', answer(200, 1400, 1000));
   assert.equal(quotaLow(999_000), true);
   assert.equal(quotaLow(1_000_000), false);
+  noteAnswer('/x', answer(200, 2400, 1000));
+  assert.equal(quotaLow(999_000, 0.5), true);
 });

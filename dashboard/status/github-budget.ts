@@ -25,19 +25,24 @@ export function kindOf(path: string): string {
     .replace(/\/\d+(?=\/|$)/g, '/N');
 }
 
-/** Counts a call unless GitHub answered 304, which costs no quota, and keeps the quota GitHub reported. */
+/**
+ * Counts a call unless it cost no quota: a 304, or a refusal once the quota is spent.
+ * Keeps the quota GitHub reported.
+ */
 export function noteAnswer(path: string, response: Pick<Response, 'status' | 'headers'>): void {
-  if (response.status !== 304) store.paid.set(kindOf(path), (store.paid.get(kindOf(path)) ?? 0) + 1);
   const limit = Number(response.headers.get('x-ratelimit-limit'));
   const remaining = Number(response.headers.get('x-ratelimit-remaining'));
   const reset = Number(response.headers.get('x-ratelimit-reset'));
+  const refused =
+    (response.status === 403 || response.status === 429) && response.headers.get('x-ratelimit-remaining') === '0';
+  if (response.status !== 304 && !refused) store.paid.set(kindOf(path), (store.paid.get(kindOf(path)) ?? 0) + 1);
   if (limit > 0 && Number.isFinite(remaining) && reset > 0) store.quota = { limit, remaining, resetMs: reset * 1000 };
 }
 
-/** True while less than 30% of the hour's calls are left and the reset hasn't come. */
-export function quotaLow(now = Date.now()): boolean {
+/** True while less than the share of the hour's calls, 30% by default, is left and the reset hasn't come. */
+export function quotaLow(now = Date.now(), share = lowShare): boolean {
   const quota = store.quota;
-  return !!quota && now < quota.resetMs && quota.remaining < quota.limit * lowShare;
+  return !!quota && now < quota.resetMs && quota.remaining < quota.limit * share;
 }
 
 /** One line on the calls paid since the last line, most first, then starts a new count. */

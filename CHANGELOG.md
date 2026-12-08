@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Trends history reads 40 jobs each 10 minutes instead of 120, and none while less than half the hour's GitHub quota is left. The budget line in `dashboard.log` no longer counts calls GitHub refused at 0 left, since they cost nothing.
 - Verify runner wait and failed-job evidence for reruns, missing job timestamps and timed-out steps.
 
 - The status page keeps the jobs of up to 2000 finished runs in memory, and drops the one unused longest. The old cap of 400 was smaller than one load, so every reload read the dropped jobs again: 3832 calls in 10 minutes on 2026-12-08.

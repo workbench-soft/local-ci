@@ -19,7 +19,7 @@ const hourMs = 3_600_000;
 const refreshMs = 10 * 60_000;
 const recentDays = 3;
 const jobsDays = 14;
-const jobsPerRefresh = 120;
+const jobsPerRefresh = 40;
 const pagesPerRepo = 10;
 const failed = new Set(['failure', 'timed_out', 'startup_failure']);
 
@@ -161,7 +161,7 @@ type ApiJob = {
 async function addJobs(runs: HistoryRun[], now: number): Promise<void> {
   const cutoff = now - jobsDays * dayMs;
   const todo = runs.filter((run) => !run.jobs && Date.parse(run.createdAt) >= cutoff).slice(0, jobsPerRefresh);
-  if (!todo.length) return;
+  if (!todo.length || quotaLow(now, 0.5)) return; // The Trends tab waits below half the hour's quota.
   const local = localRunnerNames(await readThisPc());
   for (let i = 0; i < todo.length; i += 10)
     await Promise.all(
