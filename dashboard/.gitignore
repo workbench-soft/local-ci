@@ -10,6 +10,8 @@ start.cmd
 cancel-reasons.jsonl
 cloud-usage.json
 finished-jobs.json
+github-cache.json
+github-cache.json.tmp
 finished-jobs.json.tmp
 run-history.json
 run-history.json.tmp
