@@ -4,6 +4,8 @@
 
 - Rebuild CI Trends history if the saved JSON contains malformed run or job records.
 
+- `bootstrap.ps1`, `install.ps1` and `install.sh` log in with the `admin:org` and `workflow` scopes that the runner install needs, and check the login with `gh auth token`. A plain `gh auth login` left the runner install asking for a token by hand.
+
 - `install.ps1` keeps its helpers in `windows/install-helpers.ps1` and `runner/install.ps1` its release download in `runner/archive.ps1`, so both stay under their source line ratchet. main Checks failed after the restore fixes grew them.
 
 - `install.ps1` checks the gh login with `gh auth token`, which reads it without the API. `gh auth status` failed on a spent API quota and sent the person through a new device login.
