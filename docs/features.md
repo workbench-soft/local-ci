@@ -174,7 +174,7 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   It reloads every 20 s while a tab is open and every 60 s with none, the
   cancellation sweep included. The jobs of finished runs stay in
   `finished-jobs.json`, so a restart doesn't read them again. Below
-  30% of the 5000 calls an hour, it reloads every 2 minutes and the run
+  half of the 5000 calls an hour, it reloads every 2 minutes and the run
   history and billing counts wait for the reset. The history reads jobs only
   while half the quota is left, 40 per 10 minutes. `dashboard.log` gets a line
   every 10 minutes with the calls paid by kind and the quota left; a call

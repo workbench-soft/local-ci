@@ -14,7 +14,8 @@ const store: Store = ((globalThis as Record<symbol, Store | undefined>)[Symbol.f
 });
 
 // Below this share of the hour's calls, the page leaves the rest to the agents until the reset.
-const lowShare = 0.3;
+// At 30% the page alone ran the quota out on 2026-12-08, so half stays for the agents.
+const lowShare = 0.5;
 const logMs = 10 * 60_000;
 
 /** The path with its query and ids taken out, so the counter groups calls by what they read. */
@@ -39,7 +40,7 @@ export function noteAnswer(path: string, response: Pick<Response, 'status' | 'he
   if (limit > 0 && Number.isFinite(remaining) && reset > 0) store.quota = { limit, remaining, resetMs: reset * 1000 };
 }
 
-/** True while less than the share of the hour's calls, 30% by default, is left and the reset hasn't come. */
+/** True while less than the share of the hour's calls, half by default, is left and the reset hasn't come. */
 export function quotaLow(now = Date.now(), share = lowShare): boolean {
   const quota = store.quota;
   return !!quota && now < quota.resetMs && quota.remaining < quota.limit * share;
