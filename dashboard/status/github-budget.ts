@@ -4,8 +4,9 @@
  */
 type Quota = { limit: number; remaining: number; resetMs: number };
 // The calls the page paid in the quota hour that ends at resetMs.
-type Hour = { resetMs: number; paid: number };
-type Store = { quota: Quota | null; paid: Map<string, number>; since: number; logging: boolean; hour?: Hour };
+export type Hour = { resetMs: number; paid: number };
+type Extra = { hour?: Hour; share?: number };
+export type Store = { quota: Quota | null; paid: Map<string, number>; since: number; logging: boolean } & Extra;
 
 // Next bundles this module for the page and for instrumentation, so both share one store.
 const store: Store = ((globalThis as Record<symbol, Store | undefined>)[Symbol.for('local-ci.github-budget')] ??= {
@@ -18,11 +19,10 @@ const store: Store = ((globalThis as Record<symbol, Store | undefined>)[Symbol.f
 // Below this share of the hour's calls, the page leaves the rest to the agents until the reset.
 // At 30% the page alone ran the quota out on 2026-12-08, so half stays for the agents.
 const lowShare = 0.5;
-// The page's own spend stays under this share of the hour, spread over it. On 2026-12-09 the page
-// still paid about 175 calls a minute after the reset, so the agents had the quota for 28 minutes.
-const pageShare = 0.5;
-// The first status load after a reset reads every repo, about 300 calls.
-const burst = 300;
+// All pages together keep to 10% of the hour, spread over it: 8% on the PC with the org loops,
+// 2% on each other one. The first eighth of the share is there at once for the first load.
+export const leaderShare = 0.08;
+export const followerShare = 0.02;
 const hourMs = 60 * 60_000;
 const logMs = 10 * 60_000;
 
@@ -52,6 +52,10 @@ export function noteAnswer(path: string, response: Pick<Response, 'status' | 'he
   if (paid) store.hour.paid++;
 }
 
+/** The budget store, for the file that keeps the hour spend across a restart. */
+export const budgetStore = (): Store => store;
+export const setPageShare = (share: number): void => void (store.share = share);
+
 /** True while less than the share of the hour's calls, half by default, is left and the reset hasn't come. */
 export function quotaLow(now = Date.now(), share = lowShare): boolean {
   const quota = store.quota;
@@ -67,7 +71,7 @@ export function pageOverBudget(now = Date.now()): boolean {
   const hour = store.hour;
   if (!quota || !hour || now >= hour.resetMs) return false;
   const elapsed = Math.min(1, Math.max(0, 1 - (hour.resetMs - now) / hourMs));
-  return hour.paid >= burst + quota.limit * pageShare * elapsed || quotaLow(now);
+  return hour.paid >= quota.limit * (store.share ?? followerShare) * Math.max(elapsed, 1 / 8) || quotaLow(now);
 }
 
 /** One line on the calls paid since the last line, most first, then starts a new count. */

@@ -19,7 +19,7 @@ const hourMs = 3_600_000;
 const refreshMs = 10 * 60_000;
 const recentDays = 3;
 const jobsDays = 14;
-const jobsPerRefresh = 40;
+const jobsPerRefresh = 10;
 const pagesPerRepo = 10;
 const failed = new Set(['failure', 'timed_out', 'startup_failure']);
 

@@ -1230,3 +1230,26 @@ The workflow contract test covers both the shell and the failure gate.
   stays, a lapsed one gets taken, and this PC's own lease gets written only
   near its end.
 - **Docs** `docs/features.md` and `CHANGELOG.md`.
+
+### 2026-12-09 Ten percent of the quota
+
+- **Why** the owner wants the CI pages under 10% of the gh login's 5000
+  calls an hour in normal use. The cap above let one page take half, and a
+  restart of the page paid 804 calls in 10 minutes, since its ETag answers
+  lived in memory.
+- **Changes**
+  - **Cap** `pageOverBudget` holds a page to its share of the hour, spread
+    over it, with an eighth of the share at once. The PC that holds
+    `LOCALCI_LEADER` gets 8%, 400 calls; each other PC 2%, 100 calls.
+    A PC without a lease, on a 401 or 404, takes 8%.
+  - **Cache file** `status/github-cache-file.ts` saves the newest ETag
+    answers, up to 40 million characters, and the hour's spend to
+    `github-cache.json` every 2 minutes. The built server loads them at
+    start, so a restart answers 304 where nothing changed, and the cap
+    still counts what the hour already paid.
+  - **History** the run history reads the jobs of 10 runs per 10 minutes,
+    down from 40.
+- **Acceptance** a saved ETag goes out after a restart and its 304 costs
+  nothing; the hour's spend comes back until its reset; a follower stops at
+  13 calls at the start of the hour and the leader at 50.
+- **Docs** `docs/features.md` and `CHANGELOG.md`.

@@ -5,6 +5,9 @@ export async function register() {
   // The kept jobs load before the first sweep, so a restart doesn't read them again.
   const { startFinishedJobsFile } = await import('./status/finished-jobs-file.ts');
   await startFinishedJobsFile();
+  // The ETags and the hour spend load too, so a restart answers 304 where nothing changed.
+  const { startGitHubCacheFile } = await import('./status/github-cache-file.ts');
+  await startGitHubCacheFile();
   const { startRunHistory } = await import('./status/run-history.ts');
   startRunHistory();
   const { startBudgetLog } = await import('./status/github-budget.ts');

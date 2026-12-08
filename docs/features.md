@@ -180,12 +180,15 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   `finished-jobs.json`, so a restart doesn't read them again. Below
   half of the 5000 calls an hour, it reloads every 2 minutes and the run
   history and billing counts wait for the reset. The history reads jobs only
-  while half the quota is left, 40 per 10 minutes. `dashboard.log` gets a line
+  while half the quota is left, 10 per 10 minutes. `dashboard.log` gets a line
   every 10 minutes with the calls paid by kind and the quota left; a call
-  GitHub refused at 0 left isn't counted. A hard cap holds the page to 300
-  calls at the start of a quota hour plus half the limit spread over it, and
-  to none below half the quota left. Past the cap a read shows its last
-  answer, and cancels and reruns still go.
+  GitHub refused at 0 left isn't counted. A hard cap holds all the pages to
+  10% of the quota hour, spread over it: 8% on the PC that runs the org
+  loops, 2% on each other one, and an eighth of that at once for the first
+  load. Below half the quota left the page reads none. Past the cap a read
+  shows its last answer, and cancels and reruns still go. The ETag answers
+  and the hour's spend stay in `github-cache.json`, so a restart pays only
+  for what changed.
 - **One PC for the org** the cancellation sweep, the cloud router, self-heal
   and the Play tick run on the PC that holds the `LOCALCI_LEADER` org
   variable. It renews the lease every 4 minutes, and another PC takes it
