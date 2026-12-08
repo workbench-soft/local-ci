@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verify runner wait and failed-job evidence for reruns, missing job timestamps and timed-out steps.
+
 - The status page keeps the jobs of up to 2000 finished runs in memory, and drops the one unused longest. The old cap of 400 was smaller than one load, so every reload read the dropped jobs again: 3832 calls in 10 minutes on 2026-12-08.
 - The status page keeps the jobs of finished runs in `finished-jobs.json`, so a restart no longer reads about 400 jobs calls again. With no tab open, the cancellation sweep reloads every 60 s instead of 20 s. Both cut calls from the GitHub login's 5000 an hour, which a PC restore ran out of on 2026-12-08.
 - `dashboard/install.ps1 -Unattended` makes the Startup shortcut that opens the status page at logon, once per PC. The workspace restore runs it unattended, and the shortcut was missing after it.

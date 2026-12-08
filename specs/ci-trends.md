@@ -214,3 +214,12 @@ the data stays on the PC.
   summaries round-trip unchanged, including absent job details.
 - **Tests** use a temporary history file; no live GitHub requests or data.
 - **Docs** README, features, architecture and changelog.
+
+### 2026-12-08 Verify runner wait and failed-job evidence
+
+- **Acceptance** a rerun preserves its original creation time and measures
+  queue wait from the current attempt's start to the earliest valid job start,
+  independent of API job order. Missing timestamps leave wait unknown.
+- **Tests** exercise the first failure step and its job link, skipped jobs,
+  repeated runner kinds and nonnegative wait. No runtime or UI changes.
+- **Docs** changelog.
