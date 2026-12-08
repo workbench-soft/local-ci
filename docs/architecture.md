@@ -445,7 +445,9 @@ flowchart LR
   - **GitHub** each repo holds the block, from the `repo-ci` templates. GitHub
     writes no line to `cancel-reasons.jsonl`. The sweep adds it for a run
     that ended as cancelled within 5 minutes after a newer commit started
-    the same build. A run by hand on `main` also cancels the push run of the
+    the same build. `status/completed-cancel-matches.ts` selects the newest
+    eligible run inside that window, excluding later starts and same-SHA
+    retries. A run by hand on `main` also cancels the push run of the
     same commit. A workflow with its own group, and the runs of a merged PR,
     stay for the sweep.
   - **Sweep** a run dies up to 30 seconds late, and only while the page

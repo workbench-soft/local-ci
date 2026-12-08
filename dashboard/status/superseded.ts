@@ -1,4 +1,5 @@
 import type { CancelCause } from './cancel-log.ts';
+import { matchCompletedCancels } from './completed-cancel-matches.ts';
 import type { WorkflowRun } from './org-status.ts';
 import { activeStatuses } from './placement.ts';
 import { protectMainCheck } from './main-check-protection.ts';
@@ -37,18 +38,11 @@ export function replacementRuns<T extends RunKey>(runs: T[]): { run: T; replacem
   return replaced(runs, (run) => activeStatuses.has(run.status) && !protectMainCheck(run), true);
 }
 
-const githubCancelWindowMs = 5 * 60_000;
-
-/** Runs GitHub's concurrency stopped: they ended as cancelled soon after a newer commit started the same build. */
+/** Runs GitHub's concurrency stopped soon after a newer commit started the same build. */
 export function cancelledByGitHub<T extends RunKey & Pick<WorkflowRun, 'createdAt' | 'updatedAt'>>(
   runs: T[],
 ): { run: T; replacement: T }[] {
-  return replaced(runs, (run) => run.status === 'completed' && run.conclusion === 'cancelled').filter(
-    ({ run, replacement }) => {
-      const wait = Date.parse(run.updatedAt) - Date.parse(replacement.createdAt);
-      return wait >= 0 && wait <= githubCancelWindowMs;
-    },
-  );
+  return matchCompletedCancels(runs, groupOf, (run) => branchAdvanceEvents.has(run.event));
 }
 
 function replaced<T extends RunKey>(

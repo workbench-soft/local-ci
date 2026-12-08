@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Preserve the cancellation history link when another push starts after a run was cancelled.
+
 - Move Pinater runner provisioning to the private `chatgpt-auto-continue` repo, since the org runner group serves private repos only. The runner bootstrap no longer runs the Pinater step.
 
 - Run the independent desktop and narrow dashboard accessibility suites in two workers without reducing coverage.
