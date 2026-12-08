@@ -6,9 +6,10 @@ import { type JobTiming, toJobTimings } from './durations.ts';
 import { toRunJob } from './job-data.ts';
 import { orgName } from './settings.ts';
 
-// A queued run's jobs change only with the run, whose updated_at moves then. After the 21:23 reset on 2026-12-08,
+// An unfinished run's jobs change only with the run, whose updated_at moves then. After the 21:23 reset on 2026-12-08,
 // a 1 minute limit and a retry of each empty list read the queued runs on every load: 3990 jobs calls in 10 minutes.
 const queuedJobsTtlMs = 10 * 60_000;
+const buildingJobsTtlMs = 60_000;
 // One load reads the jobs of hundreds of finished runs. A cap of 400 dropped runs the next load still needed,
 // so each reload read them again: 3832 jobs calls in 10 minutes on 2026-12-08.
 const finishedJobsKept = 2000;
@@ -20,18 +21,16 @@ export function forgetRunJobs(runId: number): void {
   store.queuedJobs.delete(runId);
 }
 
+/** The jobs of an unfinished run, read again when the run changes, or after a minute while a job builds. */
 export async function activeRunJobs(fullName: string, run: ApiRun): Promise<RunJob[]> {
   const queuedJobs = orgStore().queuedJobs;
-  if (run.status !== 'queued') {
-    queuedJobs.delete(run.id);
-    return listRunJobs(fullName, run.id);
-  }
   const kept = queuedJobs.get(run.id);
-  // A queued run can hold a job that builds already, and its steps move on each load.
   if (kept && kept.updatedAt === run.updated_at && Date.now() - kept.at < queuedJobsTtlMs) {
     const jobs = await kept.jobs;
+    // A building job's steps move without a change to the run. Read each load, they took 2077 calls in 10 min.
+    const building = jobs.some((job) => job.status === 'in_progress');
     // A run with no jobs yet keeps its empty list; a failed call dropped its entry and reads again.
-    if (queuedJobs.get(run.id) === kept && !jobs.some((job) => job.status === 'in_progress')) return jobs;
+    if (queuedJobs.get(run.id) === kept && (!building || Date.now() - kept.at < buildingJobsTtlMs)) return jobs;
   }
   const entry = { at: Date.now(), updatedAt: run.updated_at, jobs: Promise.resolve<RunJob[]>([]) };
   entry.jobs = listRunJobs(fullName, run.id, () => queuedJobs.get(run.id) === entry && queuedJobs.delete(run.id));

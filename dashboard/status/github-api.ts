@@ -12,6 +12,8 @@ export async function getJson<T>(path: string, accept?: string): Promise<T> {
 }
 
 const etaggedMax = 1500;
+// Run jobs have their own caches in run-jobs.ts. Kept here they pushed out the runs lists: 591 paid in 10 min.
+const ownCache = /\/actions\/runs\/\d+\/(attempts\/\d+\/)?jobs\b/;
 // A bigger answer is read again in full rather than kept.
 const etaggedBodyMax = 2_000_000;
 
@@ -51,11 +53,11 @@ async function requestGitHub(
 ): Promise<GitHubAnswer> {
   // Every GET sends the ETag of its last answer, so an unchanged answer costs no quota.
   const etagged = orgStore().etagged;
-  const key = method === 'GET' ? `${extra.Accept ?? ''} ${path}` : null;
+  const key = method === 'GET' && !ownCache.test(path) ? `${extra.Accept ?? ''} ${path}` : null;
   const kept = key ? etagged.get(key) : undefined;
   // Past its share of the hour a read goes unsent, so the agents on the same token keep the rest.
   // Writes, such as a cancel, still go.
-  if (key && pageOverBudget()) {
+  if (method === 'GET' && pageOverBudget()) {
     if (kept) return { response: new Response(null, { status: 304 }), text: kept.body };
     throw Object.assign(new Error(`The page holds back ${method} ${path} to leave the GitHub quota to the agents.`), {
       githubStatus: 429,
