@@ -6,7 +6,9 @@ import { type JobTiming, toJobTimings } from './durations.ts';
 import { toRunJob } from './job-data.ts';
 import { orgName } from './settings.ts';
 
-const queuedJobsTtlMs = 60_000;
+// A queued run's jobs change only with the run, whose updated_at moves then. After the 21:23 reset on 2026-12-08,
+// a 1 minute limit and a retry of each empty list read the queued runs on every load: 3990 jobs calls in 10 minutes.
+const queuedJobsTtlMs = 10 * 60_000;
 // One load reads the jobs of hundreds of finished runs. A cap of 400 dropped runs the next load still needed,
 // so each reload read them again: 3832 jobs calls in 10 minutes on 2026-12-08.
 const finishedJobsKept = 2000;
@@ -28,13 +30,14 @@ export async function activeRunJobs(fullName: string, run: ApiRun): Promise<RunJ
   // A queued run can hold a job that builds already, and its steps move on each load.
   if (kept && kept.updatedAt === run.updated_at && Date.now() - kept.at < queuedJobsTtlMs) {
     const jobs = await kept.jobs;
-    // A failed call gave no jobs, so it gets another try.
-    if (jobs.length && !jobs.some((job) => job.status === 'in_progress')) return jobs;
+    // A run with no jobs yet keeps its empty list; a failed call dropped its entry and reads again.
+    if (queuedJobs.get(run.id) === kept && !jobs.some((job) => job.status === 'in_progress')) return jobs;
   }
-  const jobs = listRunJobs(fullName, run.id);
-  queuedJobs.set(run.id, { at: Date.now(), updatedAt: run.updated_at, jobs });
-  for (const [id, entry] of queuedJobs) if (Date.now() - entry.at >= queuedJobsTtlMs) queuedJobs.delete(id);
-  return jobs;
+  const entry = { at: Date.now(), updatedAt: run.updated_at, jobs: Promise.resolve<RunJob[]>([]) };
+  entry.jobs = listRunJobs(fullName, run.id, () => queuedJobs.get(run.id) === entry && queuedJobs.delete(run.id));
+  queuedJobs.set(run.id, entry);
+  for (const [id, old] of queuedJobs) if (Date.now() - old.at >= queuedJobsTtlMs) queuedJobs.delete(id);
+  return entry.jobs;
 }
 
 export function finishedRunJobs(fullName: string, runId: number, attempt = 1): Promise<RunJob[]> {
@@ -52,11 +55,12 @@ export function finishedRunJobs(fullName: string, runId: number, attempt = 1): P
 }
 
 // Only the jobs tell which runner builds a run, and which step failed. A failed call leaves the run without them.
-async function listRunJobs(fullName: string, runId: number): Promise<RunJob[]> {
+async function listRunJobs(fullName: string, runId: number, failed?: () => void): Promise<RunJob[]> {
   try {
     const { jobs } = await getJson<{ jobs: ApiJob[] }>(`/repos/${fullName}/actions/runs/${runId}/jobs?per_page=100`);
     return jobs.map(toRunJob);
   } catch {
+    failed?.();
     return [];
   }
 }
