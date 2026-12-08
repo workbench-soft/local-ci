@@ -1205,3 +1205,28 @@ The workflow contract test covers both the shell and the failure gate.
   again after it, and a run whose jobs all wait reads them only when the
   run changes.
 - **Docs** `docs/features.md` and `CHANGELOG.md`.
+
+### 2026-12-09 One PC runs the org loops
+
+- **Why** FENRIR and NIFELHEIM each run the page, and each ran the
+  cancellation sweep, the cloud router, self-heal and the Play tick. Those
+  read and write the whole org, so each read and each fix happened twice on
+  the shared gh quota.
+- **Changes**
+  - **Lease** `status/org-leader.ts` keeps `{ pc, until }` in the org
+    variable `LOCALCI_LEADER`. A PC reads it every 2 minutes. It takes a
+    missing or lapsed lease, and renews its own one when under 2.5 minutes
+    of its 6 are left, so most reads of the other PCs answer 304.
+  - **Low quota** a PC takes another PC's lease only while the quota is
+    above the low mark, since a held-back read may show an old lease.
+  - **Gate** `instrumentation.ts` starts the four org loops once the PC holds
+    the lease. Run history, the budget log and the finished jobs file stay on
+    every PC, since each page shows them.
+  - **Fallback** a 401, a 404 or a 403 that isn't a rate limit starts the
+    loops on that PC as before.
+  - **Card** the self-healing card on another PC says "Runs on" and the
+    holder's name instead of "Not confirmed running".
+- **Acceptance** a missing lease gets created, another PC's live lease
+  stays, a lapsed one gets taken, and this PC's own lease gets written only
+  near its end.
+- **Docs** `docs/features.md` and `CHANGELOG.md`.

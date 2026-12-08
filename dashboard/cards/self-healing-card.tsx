@@ -29,9 +29,11 @@ export function SelfHealingCard({ snapshot, now }: { snapshot: HealingSnapshot; 
         <span className="muted small">
           {!snapshot.enabled
             ? 'Disabled'
-            : healthy
-              ? 'Active · checked ' + age(snapshot.heartbeat!)
-              : 'Not confirmed running'}
+            : snapshot.runsOn
+              ? 'Runs on ' + snapshot.runsOn
+              : healthy
+                ? 'Active · checked ' + age(snapshot.heartbeat!)
+                : 'Not confirmed running'}
         </span>
       </div>
       {snapshot.error && <p className="banner danger small">{snapshot.error}</p>}
