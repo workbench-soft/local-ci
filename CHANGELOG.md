@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rebuild CI Trends history if the saved JSON contains malformed run or job records.
+
 - `install.ps1` checks the gh login with `gh auth token`, which reads it without the API. `gh auth status` failed on a spent API quota and sent the person through a new device login.
 
 - Carry the gh login into each admin window that `Start-AsAdmin` opens, encrypted for the Windows user and deleted on read, since an elevated window can't read the Windows credential store. The runner, status page and update task installs had no token there. A dismissed admin prompt asks twice more.

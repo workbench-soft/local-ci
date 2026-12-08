@@ -1,6 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import type { RunnerKind } from './runner-kind.ts';
+import { validRunHistory } from './run-history-record.ts';
 
 /** What the jobs of a finished run tell: the machines, the failure and the wait for the first runner. */
 export type RunJobsSummary = {
@@ -41,11 +42,12 @@ export function historyFile(): string {
 export async function readHistoryFile(file = historyFile()): Promise<RunHistory> {
   try {
     // The history is runtime state, not a build asset.
-    const data = JSON.parse(await readFile(/* turbopackIgnore: true */ file, 'utf8')) as Partial<RunHistory>;
-    return { backfilledAt: data.backfilledAt ?? null, runs: Array.isArray(data.runs) ? data.runs : [] };
+    const data: unknown = JSON.parse(await readFile(/* turbopackIgnore: true */ file, 'utf8'));
+    if (validRunHistory(data)) return data;
   } catch {
-    return { backfilledAt: null, runs: [] };
+    // Missing or unreadable history also starts a fresh backfill.
   }
+  return { backfilledAt: null, runs: [] };
 }
 
 // A crash mid write would leave half a file, so the history lands in a temp file first.

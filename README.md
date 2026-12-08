@@ -341,7 +341,8 @@ once, from the main checkout:
   fail most and each machine. It reads 90 days from the GitHub API once, then
   the new runs every 10 minutes, into `dashboard\run-history.json`. No
   account or service is needed. The same numbers sit in the cards: each run
-  shows its usual time, and the Runners card each machine.
+  shows its usual time, and the Runners card each machine. A damaged history
+  file starts a fresh backfill.
 - **Errors** a failed run names its failed job and step, linked to the log.
 - **Links** the branch and the PR of each run open on GitHub.
 - **Opens** after the install build, and at logon through a shortcut in the
