@@ -33,12 +33,11 @@ test('a 304 costs nothing, and the line counts the paid calls most first', () =>
   assert.match(budgetLine(), /: 0, /);
 });
 
-test('the quota is low below 30% until its reset', () => {
-  noteAnswer('/x', answer(200, 1600, 1000));
+test('the quota is low below half until its reset', () => {
+  noteAnswer('/x', answer(200, 2600, 1000));
   assert.equal(quotaLow(999_000), false);
-  noteAnswer('/x', answer(200, 1400, 1000));
+  noteAnswer('/x', answer(200, 2400, 1000));
   assert.equal(quotaLow(999_000), true);
   assert.equal(quotaLow(1_000_000), false);
-  noteAnswer('/x', answer(200, 2400, 1000));
-  assert.equal(quotaLow(999_000, 0.5), true);
+  assert.equal(quotaLow(999_000, 0.3), false);
 });

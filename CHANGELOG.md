@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The status page backs off below half the hour's GitHub quota instead of 30%, so agents on the same login keep at least half.
 - The Trends history reads 40 jobs each 10 minutes instead of 120, and none while less than half the hour's GitHub quota is left. The budget line in `dashboard.log` no longer counts calls GitHub refused at 0 left, since they cost nothing.
 - Verify runner wait and failed-job evidence for reruns, missing job timestamps and timed-out steps.
 

@@ -1145,6 +1145,9 @@ The workflow contract test covers both the shell and the failure gate.
   - **Honest counter** the budget line no longer counts a 403 or 429 that
     GitHub sends once the quota is spent, since it costs nothing. The line
     then shows what the page spent, not what it tried.
+  - **Half stays for the agents** the page slows to 2 minute loads, and
+    stops the history, billing and self-heal reads, below half the hour's
+    quota instead of 30%. This replaces the 30% of the 2026-11-26 entry.
 - **Acceptance** a test loads saved jobs and reads no jobs call for them, a
   broken file starts empty, and the urgent sweep reloads after 60 s idle,
   not 25 s. Past the cap, the run unused longest goes and a run in use
