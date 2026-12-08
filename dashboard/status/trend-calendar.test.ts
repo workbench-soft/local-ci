@@ -60,3 +60,30 @@ test('local calendar periods keep every date across both Sydney clock changes', 
     else process.env.TZ = previousZone;
   }
 });
+
+test('comparison periods include both clock changes only when history reaches local midnight', () => {
+  const previousZone = process.env.TZ;
+  process.env.TZ = 'Australia/Sydney';
+  try {
+    const cases = [
+      { time: '2026-04-08T23:30:00', previous: ['2026-04-03', '2026-04-04', '2026-04-05'] },
+      { time: '2026-10-07T00:30:00', previous: ['2026-10-02', '2026-10-03', '2026-10-04'] },
+    ];
+    for (const { time, previous } of cases) {
+      const now = Date.parse(time);
+      const history = previous.map((day, i) => run(i + 1, day));
+      history[1].conclusion = 'failure';
+      history[2].conclusion = 'cancelled';
+      const coveredFrom = Date.parse(`${previous[0]}T00:00:00`);
+      const options = { now, days: 3 };
+      const result = computeTrends(history, { ...options, coveredFrom });
+      assert.deepEqual(result.before, { runs: 3, failRate: 0.5, build: 0, wait: 0 });
+      assert.equal(result.now.runs, 0);
+      assert.deepEqual(result.machines, []);
+      assert.equal(computeTrends(history, { ...options, coveredFrom: coveredFrom + 1 }).before, null);
+    }
+  } finally {
+    if (previousZone === undefined) delete process.env.TZ;
+    else process.env.TZ = previousZone;
+  }
+});
