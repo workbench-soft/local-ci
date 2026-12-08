@@ -152,6 +152,8 @@ The server renders the page for each request.
   pipeline and each main trigger's latest run. `status/job-data.ts` records
   successful publication steps. `status/release-evidence.ts` requires that
   evidence and the failed revision before a callback resolves a failure.
+  The exact LocalCI step `Recheck Checks and publish the release` is an
+  accepted publication step; checks-only and skipped steps remain excluded.
   `status/run-target.ts` reads its SHA-bearing title: GitHub's raw callback
   head can already point at a newer main commit. Unknown targets stay
   unproven. Cancelled callbacks still stop the automatic retry policy.

@@ -115,6 +115,9 @@ estimated time left. The page starts with Windows and opens at each logon.
   A cancelled callback leaves the original failure visible. A callback's
   target MUST come from its explicit SHA-bearing title, not GitHub's current
   main head. Unknown callback targets MUST NOT establish recovery.
+  LocalCI's `Recheck Checks and publish the release` step counts as
+  publication only when both the job and the exact step succeed. A skipped
+  gate or a check-only step does not count.
 
 - **Windows only** the this PC checks read Windows tools. On a Mac the
   Runners card shows the GitHub side only and says the checks are skipped.

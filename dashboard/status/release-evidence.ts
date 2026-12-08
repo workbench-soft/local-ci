@@ -25,6 +25,7 @@ export function publicationSucceeded(job: Job): boolean {
     if (/\b(?:dry[- ]?run|preview|mock|simulate|cache|artifacts?|reports?|screenshots?)\b/i.test(name)) return false;
     if (/(?:^|\s)--?(?:help|version|h|v)(?:[=\s]|$)/i.test(name)) return false;
     return (
+      /^recheck checks and publish the release$/i.test(name) ||
       /^(?:tag the commit and )?publish (?:the |a )?(?:github )?release$/i.test(name) ||
       /^(?:deploy|publish) (?:the )?(?:web(?: app)?|site|pages|production)$/i.test(name) ||
       /^(?:send|upload|submit)(?: (?:the )?(?:signed )?(?:bundle|app|build|ipa))? to (?:google play|app store connect|testflight)$/i.test(
