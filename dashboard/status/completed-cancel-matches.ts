@@ -25,13 +25,15 @@ export function matchCompletedCancels<T extends CompletedRun>(
     if (run.status !== 'completed' || run.conclusion !== 'cancelled' || !run.headSha) return [];
     const cancelled = Date.parse(run.updatedAt);
     if (!Number.isFinite(cancelled)) return [];
-    const replacement = candidates.get(groupOf(run))?.find(
-      (candidate) =>
-        candidate.run.id > run.id &&
-        candidate.run.headSha !== run.headSha &&
-        candidate.created <= cancelled &&
-        candidate.created >= cancelled - githubCancelWindowMs,
-    )?.run;
+    const replacement = candidates
+      .get(groupOf(run))
+      ?.find(
+        (candidate) =>
+          candidate.run.id > run.id &&
+          candidate.run.headSha !== run.headSha &&
+          candidate.created <= cancelled &&
+          candidate.created >= cancelled - githubCancelWindowMs,
+      )?.run;
     return replacement ? [{ run, replacement }] : [];
   });
 }
