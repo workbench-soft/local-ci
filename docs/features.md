@@ -171,7 +171,9 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   calls low. Each read sends its ETag, and an unchanged answer costs nothing.
   JSON reads parse cached text directly without rebuilding an HTTP response;
   callers still receive a fresh parsed value on each read.
-  It reloads every 20 s while a tab is open and every 60 s with none. Below
+  It reloads every 20 s while a tab is open and every 60 s with none, the
+  cancellation sweep included. The jobs of finished runs stay in
+  `finished-jobs.json`, so a restart doesn't read them again. Below
   30% of the 5000 calls an hour, it reloads every 2 minutes and the run
   history and billing counts wait for the reset. `dashboard.log` gets a line
   every 10 minutes with the calls paid by kind and the quota left.

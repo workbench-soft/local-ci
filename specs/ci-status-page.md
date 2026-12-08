@@ -1114,3 +1114,27 @@ The dashboard Checks job runs its formatter diagnostic step explicitly in
 Bash so the EXIT trap restores the checkout after emitting the diff. A
 formatting failure still fails Checks and blocks release publication.
 The workflow contract test covers both the shell and the failure gate.
+
+### 2026-12-08 Fewer GitHub calls after a restart and with no tab open
+
+- **Why** the GitHub login ran out of its 5000 calls an hour on 2026-12-08,
+  during a PC restore that restarted the status page 3 times in 10 minutes.
+  Each start read the jobs of every finished run again, about 400 calls,
+  though a finished run's jobs don't change. With no tab open, the
+  cancellation sweep still reloaded every 20 s, and each reload pays for the
+  jobs of every running build, since their steps change.
+- **Changes**
+  - **Jobs kept on disk** `status/finished-jobs-file.ts` saves the jobs of
+    finished runs to `finished-jobs.json` every 5 minutes and loads them at
+    start, so a restart reads only what changed. `FINISHED_JOBS_FILE` in
+    `.env.local` picks another file.
+  - **Idle sweep at 60 s** the sweep takes the same pace as the page: 20 s
+    while a tab watches, 60 s with none, 2 minutes on a low quota. It still
+    skips a stale status. GitHub's own concurrency stops an older run of the
+    same workflow at once, so the sweep only catches the rest, now within a
+    minute when no tab is open.
+- **Acceptance** a test loads saved jobs and reads no jobs call for them, a
+  broken file starts empty, and the urgent sweep reloads after 60 s idle,
+  not 25 s.
+- **Docs** `specs/build-cancellation.md`, `docs/features.md` and
+  `CHANGELOG.md`.

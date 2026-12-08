@@ -9,6 +9,8 @@ start.cmd
 .built-commit
 cancel-reasons.jsonl
 cloud-usage.json
+finished-jobs.json
+finished-jobs.json.tmp
 run-history.json
 run-history.json.tmp
 self-heal-state.json
