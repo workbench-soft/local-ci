@@ -23,8 +23,7 @@ function validJobs(value: unknown): boolean {
     Array.isArray(value.kinds) &&
     value.kinds.every((kind: unknown) => typeof kind === 'string' && Object.hasOwn(kindNames, kind)) &&
     ['failedJob', 'failedStep', 'failedUrl'].every((key) => nullableString(value[key])) &&
-    (value.waitMs === null ||
-      (typeof value.waitMs === 'number' && Number.isFinite(value.waitMs) && value.waitMs >= 0))
+    (value.waitMs === null || (typeof value.waitMs === 'number' && Number.isFinite(value.waitMs) && value.waitMs >= 0))
   );
 }
 
