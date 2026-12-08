@@ -6,8 +6,6 @@ import { machineRows, stepRows, workflowRows } from './trend-rows.ts';
 
 export { buildMs, dayKey, outcomeOf, percentile } from './trend-metrics.ts';
 
-const dayMs = 86_400_000;
-
 export type Outcome = 'success' | 'failure' | 'cancelled';
 export type Spread = { median: number | null; p90: number | null };
 export type TrendDay = {
@@ -39,8 +37,12 @@ export type Trends = {
   repos: string[];
 };
 
-function trendDayKeys(now: number, days: number): string[] {
-  return Array.from({ length: days }, (_, i) => dayKey(now - (days - 1 - i) * dayMs));
+function trendDayKeys(now: number, days: number, offset = 0): string[] {
+  const date = new Date(now);
+  return Array.from({ length: days }, (_, i) => {
+    const day = new Date(date.getFullYear(), date.getMonth(), date.getDate() - (days - 1 - i + offset), 12);
+    return dayKey(day.getTime());
+  });
 }
 
 /** The machine card needs only its rows, not the charts or other Trends tables. */
@@ -58,7 +60,7 @@ export function computeTrends(
 ): Trends {
   const counted = all.filter((run) => outcomeOf(run) && (!options.repo || run.repo === options.repo));
   const keys = trendDayKeys(options.now, options.days);
-  const beforeKeys = keys.map((_, i) => dayKey(options.now - (options.days * 2 - 1 - i) * dayMs));
+  const beforeKeys = trendDayKeys(options.now, options.days, options.days);
   // The period before shows only when the history reaches back that far.
   const covered = options.coveredFrom != null && options.coveredFrom <= Date.parse(`${beforeKeys[0]}T00:00:00`);
   const { inPeriod, earlier, byDay } = indexTrendDays(counted, keys, covered ? beforeKeys : []);

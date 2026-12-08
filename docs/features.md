@@ -364,7 +364,8 @@ Spec: [site-deploy](../specs/site-deploy.md).
   runner a day, as the median and the slowest tenth. A hover shows the day.
 - **Tables** each workflow with its failures and build times, each machine,
   and the steps that fail most, with a link to the last failed job.
-- **Filter** one repo, and 7, 30 or 90 days.
+- **Filter** one repo, and 7, 30 or 90 local calendar days. Clock changes
+  leave each date represented once in the charts and period comparisons.
 - **In each card** each run in Latest runs says the usual time and marks one slower than 9 in 10. The
   Runners card gives each machine's runs, failures, build and wait over 14
   days. The Trends tab link counts the failed share of the last 7 days

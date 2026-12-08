@@ -53,7 +53,7 @@ the data stays on the PC.
   `instrumentation.ts`. A page load in dev refreshes when the data is older
   than 10 minutes. One refresh runs at a time.
 - **`status/trends.ts`** turns the runs into the numbers the tab shows. Days
-  follow the PC's time zone. The build time counts successful runs only,
+  follow the PC's local calendar, including 23- and 25-hour days. The build time counts successful runs only,
   since a failure stops early.
 - **Wait** the time from the push, or from the rerun, to its first job's start.
 - **`cards/trends/`** the tab's tiles, charts and tables, drawn as SVG on the
@@ -191,3 +191,10 @@ the data stays on the PC.
   kinds, missing jobs, tied counts and input immutability. Measure identical
   histories before and after the change.
 - **Docs** update the feature guide and changelog. No UI strings change.
+
+### 2026-12-08 Keep calendar days across clock changes
+
+- **Why** subtracting 24 hours can repeat or omit a date when daylight saving changes.
+- **Acceptance** current and previous periods contain consecutive, distinct local dates.
+  Chart totals and machine rows agree across both clock changes.
+- **Docs** features and changelog.

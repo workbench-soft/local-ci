@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep consecutive local calendar dates in Trends and machine statistics across daylight saving changes.
+
 - Recognize LocalCI's successful guarded release publication in failure recovery without treating skipped or check-only steps as publication.
 
 - Preserve the cancellation history link when another push starts after a run was cancelled.
