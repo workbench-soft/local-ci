@@ -1185,3 +1185,23 @@ The workflow contract test covers both the shell and the failure gate.
   the reset. Below half the quota the gate stays closed, whatever the page
   paid.
 - **Docs** `docs/features.md` and `CHANGELOG.md`.
+
+### 2026-12-09 Fewer reads under the cap
+
+- **Why** from 09:37 to 09:47 on 2026-12-09 the page paid 2770 of the 3130
+  calls the gh login spent: 2077 jobs reads and 591 runs lists. The cap
+  above keeps the page to its share, but a page that spends its share on
+  repeats shows stale runs.
+- **Changes**
+  - **Building runs once a minute** an unfinished run's jobs stay while
+    its `updated_at` stays, for up to 10 minutes. A run with a job that
+    builds reads them again after a minute, since its steps move without a
+    change to the run.
+  - **Jobs out of the ETag cache** the jobs of a run have their own caches
+    in `run-jobs.ts`. Their answers no longer go into the 1500 ETag
+    answers, where they pushed out the runs lists, so an unchanged repo
+    answers 304 again. The cap still applies to the jobs reads.
+- **Acceptance** a building run reads its jobs once within a minute and
+  again after it, and a run whose jobs all wait reads them only when the
+  run changes.
+- **Docs** `docs/features.md` and `CHANGELOG.md`.

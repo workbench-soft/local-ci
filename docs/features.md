@@ -171,6 +171,8 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   sites get a blank frame.
 - **GitHub limit** agents share the page's gh token, so the page keeps its
   calls low. Each read sends its ETag, and an unchanged answer costs nothing.
+  A run's jobs keep their own cache instead: a running build's for a minute,
+  a waiting build's until the run changes.
   JSON reads parse cached text directly without rebuilding an HTTP response;
   callers still receive a fresh parsed value on each read.
   It reloads every 20 s while a tab is open and every 60 s with none, the
