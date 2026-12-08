@@ -143,3 +143,10 @@ their active commits even past the displayed recent-run limit.
 - **Verification** unit tests distinguish new branch commits from old
   workflow_run callbacks and verify that urgent refresh does not serve stale
   branches.
+
+### 2026-12-08 Preserve cancellation evidence across rapid pushes
+
+- **Why** the newest run in a workflow may start after an earlier run was cancelled. Selecting it first loses the valid cause from an intervening push.
+- **Acceptance** choose the newest eligible different-commit run in the same source branch and workflow whose creation time falls within five minutes before the cancellation. Exclude later starts, skipped runs, same-SHA retries and other source scopes. Keep the existing attribution heuristic and active cancellation policy unchanged.
+- **Tests** cover rapid consecutive pushes, same-SHA retries, time boundaries and unrelated workflows or forks.
+- **Docs** features, architecture and changelog.
