@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `install.ps1` checks the gh login with `gh auth token`, which reads it without the API. `gh auth status` failed on a spent API quota and sent the person through a new device login.
+
 - Carry the gh login into each admin window that `Start-AsAdmin` opens, encrypted for the Windows user and deleted on read, since an elevated window can't read the Windows credential store. The runner, status page and update task installs had no token there. A dismissed admin prompt asks twice more.
 - Wait for the GitHub API quota and retry the runner release lookup 3 times, where an empty quota stopped `runner\install.ps1` on a null `tag_name`.
 - `install.ps1 -WingetOnly` installs only the winget programs, for the one admin phase of the workspace restore, and `-Check` lists the missing ones. The npm globals no longer make mise install every tool first, and a failed npm install warns and goes on to the git config.
