@@ -1253,3 +1253,33 @@ The workflow contract test covers both the shell and the failure gate.
   nothing; the hour's spend comes back until its reset; a follower stops at
   13 calls at the start of the hour and the leader at 50.
 - **Docs** `docs/features.md` and `CHANGELOG.md`.
+
+### 2026-12-09 Bound actual GitHub HTTP dispatch
+
+- **Why** The existing hourly paid-call cap does not limit conditional HTTP
+  requests, bursts of concurrently issued reads, or requests after explicit
+  secondary throttling.
+- **Changes** The shared dashboard transport MUST hold no more than four
+  active slots per process, check the hourly read cap again at dispatch
+  including possible in-flight charges, and reserve a rolling 60-second
+  local budget of 80 read points and 100 total points. Each read costs one
+  local point and each write five. This is a conservative local estimate,
+  not a measurement of GitHub's actual secondary-limit point costs.
+  Waiting writes have priority, and the queue times out after 20 seconds.
+  Explicit 429, primary exhaustion or secondary-rate-limit 403 responses
+  MUST pause further outbound reads and writes until the later applicable
+  reset or Retry-After, or at least 60 seconds when neither is available.
+  Ordinary permission refusals do not impose a cooldown. Held reads use an
+  existing ETag answer where available; uncached operations report 429.
+  No automatic retry or credential switching is allowed. The existing
+  paced hourly read share and paid-call accounting remain in effect.
+- **Acceptance** Simulate 300 simultaneous reads: at most 80 starts in
+  the same minute and four active slots; reserve capacity for writes,
+  expire the rolling window, and release slots on timeout or rejection.
+  Verify conditional 304 requests count towards the transport limit,
+  cached reads still work when held, secondary throttling stops new
+  network requests, and the hourly check includes pending slots.
+- **Evidence** Log dispatch attempts, held operations, throttles and
+  peak slots alongside paid-call accounting. These are per-process
+  protections and do not prove aggregate quota usage or installation
+  on other machines.

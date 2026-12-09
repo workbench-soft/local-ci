@@ -1,7 +1,6 @@
-/**
- * The GitHub calls the page pays for, and the quota GitHub reports on each answer.
- * Agents use the same gh token, so the page slows down and pauses its background reads when the quota runs low.
- */
+import { githubThrottle } from './github-throttle.ts';
+
+// Primary quota accounting: the dashboard and agents share the same token.
 type Quota = { limit: number; remaining: number; resetMs: number };
 // The calls the page paid in the quota hour that ends at resetMs.
 export type Hour = { resetMs: number; paid: number };
@@ -34,10 +33,7 @@ export function kindOf(path: string): string {
     .replace(/\/\d+(?=\/|$)/g, '/N');
 }
 
-/**
- * Counts a call unless it cost no quota: a 304, or a refusal once the quota is spent.
- * Keeps the quota GitHub reported.
- */
+/** Count paid answers, excluding 304s and refusals after exhaustion. */
 export function noteAnswer(path: string, response: Pick<Response, 'status' | 'headers'>): void {
   const limit = Number(response.headers.get('x-ratelimit-limit'));
   const remaining = Number(response.headers.get('x-ratelimit-remaining'));
@@ -62,16 +58,16 @@ export function quotaLow(now = Date.now(), share = lowShare): boolean {
   return !!quota && now < quota.resetMs && quota.remaining < quota.limit * share;
 }
 
-/**
- * True while one more paid read would take the page past its share of the hour so far, or the quota is low.
- * GitHub then gets no read: the page shows its last answer, and the agents keep the rest of the hour.
- */
-export function pageOverBudget(now = Date.now()): boolean {
+/** Hold back reads when paid and possibly in-flight calls reach the paced share, or quota is low. */
+export function pageOverBudget(now = Date.now(), pending = 0): boolean {
   const quota = store.quota;
   const hour = store.hour;
   if (!quota || !hour || now >= hour.resetMs) return false;
   const elapsed = Math.min(1, Math.max(0, 1 - (hour.resetMs - now) / hourMs));
-  return hour.paid >= quota.limit * (store.share ?? followerShare) * Math.max(elapsed, 1 / 8) || quotaLow(now);
+  return (
+    hour.paid + pending >= quota.limit * (store.share ?? followerShare) * Math.max(elapsed, 1 / 8) ||
+    quota.remaining - pending < quota.limit * lowShare
+  );
 }
 
 /** One line on the calls paid since the last line, most first, then starts a new count. */
@@ -89,9 +85,13 @@ export function budgetLine(now = Date.now()): string {
   return `GitHub calls paid in ${minutes} min: ${total}${quota}${kinds ? `. ${kinds}` : ''}`;
 }
 
-/** The built server writes the line to dashboard.log every 10 minutes. */
+/** The built server writes both primary charges and HTTP starts to dashboard.log every 10 minutes. */
 export function startBudgetLog(): void {
   if (store.logging) return;
   store.logging = true;
-  setInterval(() => console.log(`${new Date().toISOString()} ${budgetLine()}`), logMs).unref();
+  setInterval(() => {
+    const time = new Date().toISOString();
+    console.log(`${time} ${budgetLine()}`);
+    console.log(`${time} ${githubThrottle().trafficLine()}`);
+  }, logMs).unref();
 }

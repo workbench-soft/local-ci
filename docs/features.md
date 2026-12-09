@@ -186,9 +186,16 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   10% of the quota hour, spread over it: 8% on the PC that runs the org
   loops, 2% on each other one, and an eighth of that at once for the first
   load. Below half the quota left the page reads none. Past the cap a read
-  shows its last answer, and cancels and reruns still go. The ETag answers
+  shows its last answer; cancels and reruns still go within the transport limit. The ETag answers
   and the hour's spend stay in `github-cache.json`, so a restart pays only
-  for what changed.
+  for what changed. Each dashboard process also limits HTTP starts to 80
+  read points and 100 total points per rolling minute (writes cost five),
+  with at most four active slots, priority for waiting writes, and a 20 s
+  queue timeout. Conditional reads count too. An explicit primary or
+  secondary rate limit stops new reads and writes until the server's reset
+  or Retry-After, or at least one minute without either. A held cached read
+  still uses its last answer; an uncached operation reports 429. The log
+  records all HTTP starts, held attempts, throttles and peak active slots.
 - **One PC for the org** the cancellation sweep, the cloud router, self-heal
   and the Play tick run on the PC that holds the `LOCALCI_LEADER` org
   variable. It renews the lease every 4 minutes, and another PC takes it
