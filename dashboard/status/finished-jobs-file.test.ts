@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { beforeEach, test } from 'node:test';
 import { loadFinishedJobs, saveFinishedJobs } from './finished-jobs-file.ts';
 import { finishedRunJobs } from './run-jobs.ts';
+import { orgStore } from './org-state.ts';
+import { resetGitHubTestState } from './github-test-state.ts';
 
 process.env.GITHUB_TOKEN = 'test-token';
 
@@ -29,6 +31,7 @@ globalThis.fetch = (async (url: string) => {
 const dropStore = () => delete (globalThis as Record<symbol, unknown>)[Symbol.for('local-ci.org-status')];
 
 beforeEach(() => {
+  resetGitHubTestState();
   calls = [];
   dropStore();
 });
@@ -50,9 +53,16 @@ test('jobs saved before a restart load at start, and the page reads no jobs call
 });
 
 test('the cap of 2000 drops the run no load asked for the longest, not one still in use', async () => {
-  for (let id = 1; id <= 2000; id++) await finishedRunJobs('workbench-soft/app', id, 1);
+  const jobs = await finishedRunJobs('workbench-soft/app', 1, 1);
+  assert.equal(jobs.length, 1);
+  // Model a warm cache without trying to send 2000 GitHub reads in one minute.
+  const cache = orgStore().finishedJobs;
+  for (let id = 2; id <= 2000; id++) cache.set(id, { attempt: 1, jobs: Promise.resolve(jobs) });
+  assert.equal(cache.size, 2000);
   await finishedRunJobs('workbench-soft/app', 1, 1);
   await finishedRunJobs('workbench-soft/app', 2001, 1);
+  assert.equal(cache.size, 2000);
+  assert.equal(cache.has(2), false);
   calls = [];
   await finishedRunJobs('workbench-soft/app', 1, 1);
   assert.equal(calls.length, 0);
