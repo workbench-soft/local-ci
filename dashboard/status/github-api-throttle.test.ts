@@ -4,6 +4,7 @@ import { callGitHub, getJson, githubStatus } from './github-api.ts';
 import { budgetStore, pageOverBudget } from './github-budget.ts';
 import { githubThrottle } from './github-throttle.ts';
 import { orgStore } from './org-state.ts';
+import { resetGitHubTestState } from './github-test-state.ts';
 
 const path = '/repos/example/project/runs';
 let oldToken: string | undefined;
@@ -11,11 +12,7 @@ beforeEach(() => {
   oldToken = process.env.GITHUB_TOKEN;
   process.env.GITHUB_TOKEN = 'test-only';
   orgStore().etagged.clear();
-  const budget = budgetStore();
-  budget.quota = null;
-  delete budget.hour;
-  delete budget.share;
-  delete (globalThis as Record<symbol, unknown>)[Symbol.for('local-ci.github-throttle')];
+  resetGitHubTestState();
 });
 afterEach(() => {
   mock.restoreAll();

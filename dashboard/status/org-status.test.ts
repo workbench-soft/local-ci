@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
+import { resetGitHubTestState } from './github-test-state.ts';
 
 process.env.GITHUB_TOKEN = 'test-token';
 
@@ -47,6 +48,7 @@ let copy = 0;
 const freshModule = () => import(`./org-status.ts?copy=${++copy}`) as Promise<typeof import('./org-status.ts')>;
 
 beforeEach(() => {
+  resetGitHubTestState();
   calls = [];
   route = healthyOrg;
   delete (globalThis as Record<symbol, unknown>)[Symbol.for('local-ci.org-status')];
