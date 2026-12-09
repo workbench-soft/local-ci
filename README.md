@@ -120,7 +120,9 @@ runner. The runner scripts also work alone:
 - **Priority** the boot task runs at normal priority, and `Runner.Listener`
   and `Runner.Worker` start above normal through their `PerfOptions` key in
   the registry. At 100% CPU they still reach GitHub, where below normal
-  runners went offline. Build steps run at normal.
+  runners went offline. Build steps run at normal, and a job that asked for
+  `heavy` runs below normal, so a Gradle, Cargo or Tauri build leaves the
+  CPU to browser tests and other light jobs.
 - **Watchdog** a runner that GitHub shows offline 10 minutes after its task
   started gets a restart: from the update task every 5 minutes, and from
   `START.cmd`. `windows\runner-watchdog.ps1` holds the check.

@@ -106,7 +106,7 @@ function Get-ToolDirs {
 	return $dirs
 }
 
-function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [string]$toolCache) {
+function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [string]$toolCache, [bool]$heavy) {
 	Set-Content -LiteralPath (Join-Path $runnerDir 'start.cmd') -Encoding ascii -Value "@echo off`r`nset `"PATH=$($toolDirs -join ';');%PATH%`"`r`ncall `"%~dp0run.cmd`""
 	$path = $toolDirs + ([Environment]::GetEnvironmentVariable('Path', 'Machine') -split ';') + ([Environment]::GetEnvironmentVariable('Path', 'User') -split ';')
 	Set-Content -LiteralPath (Join-Path $runnerDir '.path') -Encoding ascii -Value (($path | Where-Object { $_ } | Select-Object -Unique) -join ';')
@@ -134,6 +134,8 @@ function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [strin
 	$jobVars.ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE = $actionCache
 	# Before each job the runner cleans its own work folder of old checkouts, see runner/clean-work.ps1.
 	$jobVars.ACTIONS_RUNNER_HOOK_JOB_STARTED = $cleanHook
+	# The hook puts the heavy jobs of these runners below normal, see runner/job-priority.ps1.
+	if ($heavy) { $jobVars.RUNNER_HEAVY = '1' }
 	Set-Content -LiteralPath (Join-Path $runnerDir '.env') -Encoding ascii -Value ($jobVars.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" })
 }
 
@@ -354,12 +356,12 @@ Remove-Job $cacheJob -Force
 # A copy outside this clone, so a move of the repo keeps the hook path in .env valid.
 $cleanHook = Join-Path $HOME 'actions-runner\hooks\clean-work-windows.sh'
 New-Item -ItemType Directory -Force -Path (Split-Path $cleanHook) | Out-Null
-Copy-Item -Force -LiteralPath (Join-Path $PSScriptRoot 'clean-work.ps1'), (Join-Path $PSScriptRoot 'clean-work-windows.sh') -Destination (Split-Path $cleanHook)
+Copy-Item -Force -LiteralPath (Join-Path $PSScriptRoot 'clean-work.ps1'), (Join-Path $PSScriptRoot 'job-priority.ps1'), (Join-Path $PSScriptRoot 'clean-work-windows.sh') -Destination (Split-Path $cleanHook)
 Write-Step 'Starting Runner.Listener and Runner.Worker at above normal priority'
 Set-RunnerPriority
 foreach ($runner in $runners) {
 	Write-Step "Writing start.cmd, .path and the job variables for $($runner.Name), and starting it at boot"
-	Write-RunnerEnvironment $runner.Dir $toolDirs $toolCache
+	Write-RunnerEnvironment $runner.Dir $toolDirs $toolCache ($runner.Labels -match '(^|,)heavy(,|$)')
 	Start-Runner $runner
 }
 

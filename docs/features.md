@@ -44,7 +44,8 @@ runner for `workbench-soft`. Private repos then build on it for 0 minutes.
 - **Heavy lane** on Windows the first 2 runners also carry the `heavy`
   label. Jobs that build with Gradle, Cargo or Tauri ask for it, so at most
   2 of them run at once and each gets the CPU it needs. `RUNNER_HEAVY_COUNT`
-  changes the number.
+  changes the number. A heavy job runs below normal CPU priority, so it
+  takes only the CPU that light jobs leave free.
 - **Action cache** the runners share a folder of action zips, filled by
   `runner/cache-actions.ps1` through the GitHub API, so the "Set up job"
   step copies an action in place of downloading it. codeload.github.com gave
