@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Defender also skips the Android SDK in `C:\Android\Sdk` and `%LOCALAPPDATA%\Android\Sdk`, the emulators in `%USERPROFILE%\.android`, the default uv cache, and the folders a PC names in `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `CARGO_HOME`, `RUSTUP_HOME`, `CARGO_TARGET_DIR` and `MISE_DATA_DIR`. On NIFELHEIM the runners' SDK stayed scanned, and the `%LOCALAPPDATA%` one was excluded only by hand.
 - The daily unattended upgrade on the Oracle VM no longer restarts the runner services. `runner/oracle.sh` adds a needrestart rule for `actions.runner.*`; on 2026-12-09 a restart cancelled a running acceptance job.
 - The bash hook wrapper starts the heavy job priority step only on heavy runners, so `runner/clean-work.ps1` and `runner/install.ps1` keep within the source line gate.
 - Jobs that ask for `heavy` run below normal CPU priority. The job-start hook asks GitHub for the job's labels and lowers its `Runner.Worker`, whose steps inherit the class. On run 48207801937 Android builds held the PC at 100% and the browser suites of `chatgpt-auto-continue` ran 3 to 5 times slower and failed. In a local test beside 48 busy loops, a light task got 30 to 50% of a core before and 87 to 90% after.

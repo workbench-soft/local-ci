@@ -20,8 +20,10 @@ test('CLEAN-CI.cmd empties the work root that runner/install.ps1 sets', () => {
   assert.equal(line(cleanCi, 'org'), line(install, 'org'));
 });
 
-test('the Defender exclusions and the watchdog read the work root and the org as runner/install.ps1 does', () => {
+test('the Defender exclusions and the watchdog read the work root, the SDK and the org as runner/install.ps1 does', () => {
   assert.equal(line(read('windows/defender-exclusions.ps1'), 'workRoot'), line(install, 'workRoot'));
+  assert.ok(line(install, 'androidHome'));
+  assert.equal(line(read('windows/defender-exclusions.ps1'), 'androidHome'), line(install, 'androidHome'));
   // The watchdog sets the org inside a function, so its line is indented.
   assert.ok(read('windows/runner-watchdog.ps1').includes(line(install, 'org') ?? 'no org line'));
 });
@@ -65,7 +67,7 @@ test('runner/install.ps1 gives the jobs their own mise, and CLEAN-CI.cmd keeps i
 
 // The uv cache sits outside AppData, and the old one grew to 86 GB with no prune.
 test('Defender skips a moved cache, the updater prunes the uv cache, the trash script reads the work root', () => {
-  assert.match(read('windows/defender-exclusions.ps1'), /\$paths \+= @\(\$env:GRADLE_USER_HOME, \$env:UV_CACHE_DIR\)/);
+  assert.match(read('windows/defender-exclusions.ps1'), /\$named = @\(\$env:GRADLE_USER_HOME, \$env:UV_CACHE_DIR,/);
   // A prune waits while a uv program holds the cache, so the updater checks for one first.
   assert.match(read('windows/update.ps1'), /if \(-not \$busy\) \{[^}]*Start-Process uv -ArgumentList 'cache', 'prune'/);
   assert.ok(

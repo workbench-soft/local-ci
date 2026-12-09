@@ -810,3 +810,30 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
   yields to normal work.
 - **Docs** `README.md`, `docs/architecture.md`, `docs/features.md`,
   `CHANGELOG.md`.
+
+### 2026-12-09 Defender skips the Android SDK and the emulators too
+
+- **Why** the person wants Defender to skip every folder the org's repos
+  and runners use, on each PC. The Defender log of NIFELHEIM showed
+  `C:\Android\Sdk`, the SDK the runners build with since 2026-10-30, and
+  `~/.android`, where the emulators keep their disks, outside the list.
+  `%LOCALAPPDATA%\Android\Sdk` was added by hand on 2026-10-29, so a new PC
+  missed it.
+- **Change** `windows/defender-exclusions.ps1` adds:
+  - **Android SDK** the SDK folder that `runner/install.ps1` picks, and
+    `%LOCALAPPDATA%\Android\Sdk`, which Android Studio and the first copy use.
+  - **Emulators** `~/.android`.
+  - **uv** `%LOCALAPPDATA%\uv`, the uv cache when `UV_CACHE_DIR` is unset.
+  - **Named folders** the folders in `ANDROID_HOME`, `ANDROID_SDK_ROOT`,
+    `CARGO_HOME`, `RUSTUP_HOME`, `CARGO_TARGET_DIR` and `MISE_DATA_DIR`,
+    when a PC sets them.
+- **Rollout** the update task of a runner PC reruns `runner/install.ps1`
+  once this script changes, and the install calls it. A PC without runners
+  gets it from the Windows setup of `workspace` or a run of the script.
+- **Rejected** process exclusions such as `node.exe` and `java.exe`. They
+  skip each file those programs open anywhere on the PC, downloads included.
+  NIFELHEIM has three from 2026-10-29, added by hand, and the script leaves
+  them as they are.
+- **Test** `dashboard/status/clean-sync.test.ts` checks that the script
+  picks the SDK folder as `runner/install.ps1` does.
+- **Docs** `README.md`, `docs/features.md`, `CHANGELOG.md`.

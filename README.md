@@ -167,10 +167,14 @@ runner. The runner scripts also work alone:
   `%USERPROFILE%\actions-runner\bin`. It retries a `gh` call whose
   connection to GitHub failed, and returns any HTTP error at once.
 - **Defender** `windows\defender-exclusions.ps1` holds every Defender
-  exclusion: the runner folders, `C:\ci`, `DEV_DIR`, and the Gradle, Cargo,
-  sccache, pnpm, npm and mise caches, plus the folders in `GRADLE_USER_HOME`
-  and `UV_CACHE_DIR`. The runner script calls it, and it also runs
-  alone. Add a path there. `RUNNER_DEFENDER_EXCLUSIONS=off` skips it.
+  exclusion: the runner folders, `C:\ci`, `DEV_DIR`, the Gradle, Cargo,
+  sccache, pnpm, npm, uv and mise caches, the Android SDK in `C:\Android\Sdk`
+  and `%LOCALAPPDATA%\Android\Sdk`, the emulators in `%USERPROFILE%\.android`,
+  plus the folders in `GRADLE_USER_HOME`, `UV_CACHE_DIR`, `ANDROID_HOME`,
+  `ANDROID_SDK_ROOT`, `CARGO_HOME`, `RUSTUP_HOME`, `CARGO_TARGET_DIR` and
+  `MISE_DATA_DIR`. The runner script calls it, and it also runs alone. A
+  runner PC reruns it within 5 minutes of a change. Add a path there.
+  `RUNNER_DEFENDER_EXCLUSIONS=off` skips it.
 - **Keep builds on the SSD** the work root, the tool cache, the Gradle home
   and the pnpm store hold many small files, so keep them on an SSD. On the
   org PC that is C:, since D: is a hard disk on USB. `RUNNER_WORK_ROOT`
