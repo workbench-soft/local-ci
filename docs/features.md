@@ -63,7 +63,7 @@ runner for `workbench-soft`. Private repos then build on it for 0 minutes.
   apps need. A packaged app such as Claude Desktop writes `%LOCALAPPDATA%`
   into its own folder, so an SDK there is incomplete for the runners.
 - **Defender exclusions** on Windows Defender skips the runner folders, the
-  repos in `DEV_DIR` and the package caches. `windows\defender-exclusions.ps1`
+  repos in `DEV_DIR`, the package caches, the Android SDK and the emulators. `windows\defender-exclusions.ps1`
   holds the list and runs alone. `RUNNER_DEFENDER_EXCLUSIONS=off` skips it.
 - **Limit** Defender then skips the code that jobs and local builds write.
 - **Install log** on Windows the admin window of `runner\install.ps1`
