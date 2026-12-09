@@ -2,7 +2,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
-import { callGitHub, forgetOrgStatus, githubStatus } from './org-status.ts';
+import { callGitHub, forgetOrgStatus, getJson, githubStatus } from './org-status.ts';
 import { releasesRepo } from './releases.ts';
 import { orgName } from './settings.ts';
 import { obsoleteApkReleases, oldArtifacts, type StoredArtifact, type StoredRelease } from './storage-cleanup.ts';
@@ -62,7 +62,7 @@ async function listAll<T>(path: string, key?: string): Promise<T[]> {
   const result: T[] = [];
   for (let page = 1; page <= maxPages; page++) {
     const url = `${path}${path.includes('?') ? '&' : '?'}per_page=${pageSize}&page=${page}`;
-    const payload = (await (await callGitHub(url)).json()) as Record<string, unknown> | T[];
+    const payload = await getJson<Record<string, unknown> | T[]>(url, undefined, true);
     const items = key ? (payload as Record<string, unknown>)[key] : payload;
     if (!Array.isArray(items)) throw new Error(`Unexpected GitHub response for ${path}`);
     result.push(...(items as T[]));

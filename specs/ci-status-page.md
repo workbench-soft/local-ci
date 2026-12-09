@@ -1283,3 +1283,15 @@ The workflow contract test covers both the shell and the failure gate.
   peak slots alongside paid-call accounting. These are per-process
   protections and do not prove aggregate quota usage or installation
   on other machines.
+
+### 2026-12-09 Fresh inventory for cleanup under the quota cap
+
+- **Safety** storage cleanup MUST obtain every required page from a current
+  GitHub response or a server-confirmed 304. A locally held-back cached
+  response MUST NOT authorize deletion planning. A blocked preview reports
+  its error before any cleanup plan is created.
+- **Acceptance** verify a valid conditional response, cached display
+  fallback and rejection of stale cleanup inventory. Keep the real quota
+  limiter active in browser checks. Use an independent, small synthetic
+  repository inventory to exercise the explicit confirmation and the
+  existing failed-inventory recovery scenario.

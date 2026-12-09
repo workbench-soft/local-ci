@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Require revalidated GitHub inventory for storage cleanup; a rate-limited cached response cannot create a deletion plan. Isolate the synthetic cleanup confirmation scenario without disabling the dashboard request cap.
+
 - Bound dashboard GitHub HTTP dispatch to four active slots and a rolling weighted minute budget, including conditional reads. Reserve write capacity, stop on explicit rate limits, account for possible in-flight primary charges, and log all outbound starts separately from paid calls.
 
 - The status pages keep to 10% of the GitHub quota hour together: 8% on the PC that runs the org loops, 2% on each other one. Before, one page could take half. The ETag answers and the hour's spend survive a restart in `github-cache.json`; the 10:39 restart on 2026-12-09 paid 804 calls in 10 minutes. The run history reads 10 runs' jobs per 10 minutes, down from 40.

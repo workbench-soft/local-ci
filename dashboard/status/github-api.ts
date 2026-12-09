@@ -5,9 +5,9 @@ import { dispatchGitHub, type Method } from './github-transport.ts';
 
 type GitHubAnswer = { response: Response; text?: string };
 
-/** A GET sharing ETags with callGitHub, without re-encoding cached JSON. */
-export async function getJson<T>(path: string, accept?: string): Promise<T> {
-  const { response, text } = await requestGitHub(path, 'GET', accept ? { Accept: accept } : {});
+/** Use requireFresh for inventory that must be revalidated before a write. */
+export async function getJson<T>(path: string, accept?: string, requireFresh = false): Promise<T> {
+  const { response, text } = await requestGitHub(path, 'GET', accept ? { Accept: accept } : {}, undefined, requireFresh);
   return JSON.parse(text ?? (await response.text())) as T;
 }
 
@@ -53,10 +53,13 @@ async function requestGitHub(
   method: Method,
   extra: Record<string, string>,
   body?: unknown,
+  requireFresh = false,
 ): Promise<GitHubAnswer> {
   const key = method === 'GET' && !ownCache.test(path) ? `${extra.Accept ?? ''} ${path}` : null;
-  const answer = await githubThrottle().run(method !== 'GET', () => requestInSlot(path, method, extra, body, key));
-  return answer ?? heldBack(path, method, key, 'queue timeout');
+  const answer = await githubThrottle().run(method !== 'GET', () =>
+    requestInSlot(path, method, extra, body, key, requireFresh),
+  );
+  return answer ?? heldBack(path, method, requireFresh ? null : key, 'queue timeout');
 }
 
 async function requestInSlot(
@@ -65,11 +68,12 @@ async function requestInSlot(
   extra: Record<string, string>,
   body: unknown,
   key: string | null,
+  requireFresh: boolean,
 ): Promise<GitHubAnswer> {
   const etagged = orgStore().etagged;
   const kept = key ? etagged.get(key) : undefined;
   const sent = await dispatchGitHub(path, method, extra, body, kept?.etag);
-  if ('blocked' in sent) return heldBack(path, method, key, sent.blocked);
+  if ('blocked' in sent) return heldBack(path, method, requireFresh ? null : key, sent.blocked);
   const response = sent.response;
   if (key && kept && response.status === 304) {
     keepAnswer(etagged, key, kept.etag, kept.body);
