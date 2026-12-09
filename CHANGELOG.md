@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bound dashboard GitHub HTTP dispatch to four active slots and a rolling weighted minute budget, including conditional reads. Reserve write capacity, stop on explicit rate limits, account for possible in-flight primary charges, and log all outbound starts separately from paid calls.
+
 - The status pages keep to 10% of the GitHub quota hour together: 8% on the PC that runs the org loops, 2% on each other one. Before, one page could take half. The ETag answers and the hour's spend survive a restart in `github-cache.json`; the 10:39 restart on 2026-12-09 paid 804 calls in 10 minutes. The run history reads 10 runs' jobs per 10 minutes, down from 40.
 - The cancellation sweep, the cloud router, self-heal and the Play tick run on one PC, the holder of the `LOCALCI_LEADER` org variable, so FENRIR and NIFELHEIM no longer read and fix the whole org twice. Another PC takes over once the lease lapses for 6 minutes, and the self-healing card there names the PC that runs it.
 - The status page reads the jobs of a running build at most once a minute, and of a waiting build only when it changes. Job answers stay out of the ETag cache, so the runs lists keep their ETags and an unchanged repo costs nothing. From 09:37 to 09:47 on 2026-12-09 these two paid 2668 calls.

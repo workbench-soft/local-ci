@@ -1,8 +1,8 @@
-import { noteAnswer, pageOverBudget } from './github-budget.ts';
 import { orgStore } from './org-state.ts';
-import { githubHint, resolveToken } from './github-auth.ts';
+import { githubHint } from './github-auth.ts';
+import { githubThrottle, type BlockReason } from './github-throttle.ts';
+import { dispatchGitHub, type Method } from './github-transport.ts';
 
-type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 type GitHubAnswer = { response: Response; text?: string };
 
 /** A GET sharing ETags with callGitHub, without re-encoding cached JSON. */
@@ -24,9 +24,6 @@ function keepAnswer(etagged: ReturnType<typeof orgStore>['etagged'], key: string
   if (etagged.size > etaggedMax) etagged.delete(etagged.keys().next().value as string);
 }
 
-// Node waits 5 min for a stalled answer, and the sweep and the page would wait with it.
-const githubTimeoutMs = 20_000;
-
 /** The HTTP status of an error from callGitHub, or null for any other error. */
 export function githubStatus(error: unknown): number | null {
   const status = (error as { githubStatus?: unknown } | null)?.githubStatus;
@@ -45,38 +42,35 @@ export async function callGitHub(
   return new Response(text, { status: response.status === 304 ? 200 : response.status, headers: response.headers });
 }
 
+function heldBack(path: string, method: Method, key: string | null, reason: BlockReason): GitHubAnswer {
+  const kept = key ? orgStore().etagged.get(key) : undefined;
+  if (kept) return { response: new Response(null, { status: 304 }), text: kept.body };
+  throw Object.assign(new Error(`The page holds back ${method} ${path}: ${reason}.`), { githubStatus: 429 });
+}
+
 async function requestGitHub(
   path: string,
   method: Method,
   extra: Record<string, string>,
   body?: unknown,
 ): Promise<GitHubAnswer> {
-  // Every GET sends the ETag of its last answer, so an unchanged answer costs no quota.
-  const etagged = orgStore().etagged;
   const key = method === 'GET' && !ownCache.test(path) ? `${extra.Accept ?? ''} ${path}` : null;
+  const answer = await githubThrottle().run(method !== 'GET', () => requestInSlot(path, method, extra, body, key));
+  return answer ?? heldBack(path, method, key, 'queue timeout');
+}
+
+async function requestInSlot(
+  path: string,
+  method: Method,
+  extra: Record<string, string>,
+  body: unknown,
+  key: string | null,
+): Promise<GitHubAnswer> {
+  const etagged = orgStore().etagged;
   const kept = key ? etagged.get(key) : undefined;
-  // Past its share of the hour a read goes unsent, so the agents on the same token keep the rest.
-  // Writes, such as a cancel, still go.
-  if (method === 'GET' && pageOverBudget()) {
-    if (kept) return { response: new Response(null, { status: 304 }), text: kept.body };
-    throw Object.assign(new Error(`The page holds back ${method} ${path} to leave the GitHub quota to the agents.`), {
-      githubStatus: 429,
-    });
-  }
-  const response = await fetch(`https://api.github.com${path}`, {
-    method,
-    ...(body !== undefined && { body: JSON.stringify(body) }),
-    headers: {
-      Authorization: `Bearer ${await resolveToken()}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...(kept && { 'If-None-Match': kept.etag }),
-      ...extra,
-    },
-    cache: 'no-store',
-    signal: AbortSignal.timeout(githubTimeoutMs),
-  });
-  noteAnswer(path, response);
+  const sent = await dispatchGitHub(path, method, extra, body, kept?.etag);
+  if ('blocked' in sent) return heldBack(path, method, key, sent.blocked);
+  const response = sent.response;
   if (key && kept && response.status === 304) {
     keepAnswer(etagged, key, kept.etag, kept.body);
     return { response, text: kept.body };
