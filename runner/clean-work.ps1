@@ -27,12 +27,6 @@ if ($DeleteTrash) {
 	exit 0
 }
 
-# Both installers copy this file beside the hook; a member runner without it skips the priority step.
-$priority = Join-Path $PSScriptRoot 'job-priority.ps1'
-if (Test-Path -LiteralPath $priority) {
-	try { . $priority; Set-HeavyJobPriority } catch { Write-Host "job-priority: skipped, $($_.Exception.Message)" }
-}
-
 try {
 	if (-not $Workspace) { throw 'RUNNER_WORKSPACE is not set' }
 	$root = Split-Path -Parent $Workspace

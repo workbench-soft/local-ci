@@ -792,7 +792,7 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
 - **Change**
   - **Heavy runners** `runner/install.ps1` writes `RUNNER_HEAVY=1` into the
     `.env` of each runner with the `heavy` label.
-  - **Per job** `runner/job-priority.ps1`, which the job-start hook loads,
+  - **Per job** `runner/job-priority.ps1`, which the job-start hook runs on a heavy runner,
     asks the GitHub API for the labels of the job on this runner. When they
     hold `heavy`, it sets the job's `Runner.Worker` to below normal. Windows
     gives a below normal process's children its class, so each step, Gradle
