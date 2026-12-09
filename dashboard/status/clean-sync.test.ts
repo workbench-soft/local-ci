@@ -42,6 +42,10 @@ test('CLEAN-CI.cmd also restarts the member runner and preserves its work-direct
 test('runner/install.ps1 copies the clean hook and points each runner at it', () => {
   assert.match(install, /Join-Path \$PSScriptRoot 'clean-work\.ps1'/);
   assert.match(install, /ACTIONS_RUNNER_HOOK_JOB_STARTED = \$cleanHook/);
+  // The hook loads job-priority.ps1 from its own folder, and only heavy runners get RUNNER_HEAVY.
+  assert.match(install, /Join-Path \$PSScriptRoot 'job-priority\.ps1'/);
+  assert.match(install, /if \(\$heavy\) \{ \$jobVars\.RUNNER_HEAVY = '1' \}/);
+  assert.match(read('runner/clean-work.ps1'), /Join-Path \$PSScriptRoot 'job-priority\.ps1'/);
   assert.match(read('CLEAN-CI.cmd'), /windows\\clean-ci\.ps1/);
 });
 

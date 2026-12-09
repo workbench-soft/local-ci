@@ -352,6 +352,10 @@ flowchart LR
   - **Equal runners** 8 Gradle builds at once crawled. The keeppad release
     took 50 minutes, where a build alone takes 10.
 - **Cost to undo** medium. The heavy jobs of each app repo name the label.
+- **Priority** the job-start hook asks GitHub for the labels of its job, one
+  call per job on a heavy runner. A heavy job gets its `Runner.Worker` set to
+  below normal, which each step inherits. Light jobs stay at normal on every
+  runner, so a browser test keeps its CPU beside 3 Android builds.
 
 ### Setup scripts: PowerShell on Windows, POSIX sh on the Mac
 
