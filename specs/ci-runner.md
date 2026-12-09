@@ -778,3 +778,35 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
   PC and restarts idle runners. Members receive the fix on setup or refresh.
 - **Verification** the Windows regression exercises the wrapper with a local
   temporary script, a path containing spaces, and a nonzero child exit code.
+
+### 2026-12-09 Heavy jobs run below normal CPU priority
+
+- **Why** main Checks run 48207801937 of `chatgpt-auto-continue` failed its
+  Playwright suites while Android builds of other repos (`clang++`, `java`,
+  `hermesc`) held the 16-thread PC at 100% CPU. The suites ran 3 to 5 times
+  slower (flows 135 s against about 40 s) and passed minutes later on a quiet
+  PC. Every job step ran at normal priority: the worker starts above normal
+  through its `PerfOptions` key, and Windows starts the child of an above
+  normal process at normal. A heavy build and a browser test shared the CPU
+  as equals.
+- **Change**
+  - **Heavy runners** `runner/install.ps1` writes `RUNNER_HEAVY=1` into the
+    `.env` of each runner with the `heavy` label.
+  - **Per job** `runner/job-priority.ps1`, which the job-start hook loads,
+    asks the GitHub API for the labels of the job on this runner. When they
+    hold `heavy`, it sets the job's `Runner.Worker` to below normal. Windows
+    gives a below normal process's children its class, so each step, Gradle
+    daemon and compiler of that job starts below normal. Light jobs keep
+    normal priority on every runner, heavy ones included.
+  - **Listener** `Runner.Listener` keeps above normal and renews the job with
+    GitHub, so a starved heavy job stays assigned.
+- **Rejected**
+  - **All jobs of a heavy runner** a per-path `PerfOptions` key would lower
+    the light jobs that land on the 3 heavy runners too, half of them.
+  - **Longer test timeouts** they hide the contention and slow every run.
+- **Limits** the label check costs one `gh api` call per job on a heavy
+  runner. When it fails, the job keeps normal priority and the hook says so.
+  A heavy build on an idle PC still takes every core: below normal only
+  yields to normal work.
+- **Docs** `README.md`, `docs/architecture.md`, `docs/features.md`,
+  `CHANGELOG.md`.
