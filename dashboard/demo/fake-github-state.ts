@@ -9,7 +9,9 @@ export const runs = allRuns.filter((r) =>
       ? r.conclusion === 'success'
       : state === 'failed'
         ? r.status === 'completed' && r.conclusion !== 'cancelled'
-        : true,
+        : state === 'housekeeping'
+          ? r.repo === 'tickalot'
+          : true,
 );
 // Down stops the last two runners of this PC.
 export const down = (i: number) => state === 'down' && i >= 2;
