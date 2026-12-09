@@ -837,3 +837,20 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
 - **Test** `dashboard/status/clean-sync.test.ts` checks that the script
   picks the SDK folder as `runner/install.ps1` does.
 - **Docs** `README.md`, `docs/features.md`, `CHANGELOG.md`.
+
+### 2026-12-10 A runner PC stays awake on mains power
+
+- **Why** NIFELHEIM went into Modern Standby at 04:21 Sydney on 2026-12-10
+  and stayed there until the person pressed the power button at 09:14.
+  Event 41 shows `ConnectedStandbyInProgress=true`. Windows 11 Balanced
+  sleeps after 30 minutes on AC, and this PC's standby is "Network
+  Disconnected", so every runner went offline. The nightly Play bundles of
+  NeuroHop and SongCatcher waited 4.5 hours for a runner, and Workbench
+  Games got none.
+- **Change** `runner/stay-awake.ps1` sets `standby-timeout-ac` and
+  `hibernate-timeout-ac` to 0 on the active power scheme, and
+  `runner/install.ps1` runs it after the Defender step. The screen still
+  turns off, and the battery settings stay. `RUNNER_STAY_AWAKE=off` skips it.
+- **Rollout** the update task reruns `runner/install.ps1` on each runner PC
+  once a file under `runner/` changes, so FENRIR gets it too.
+- **Docs** `README.md`, `CHANGELOG.md`.

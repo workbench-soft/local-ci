@@ -175,6 +175,9 @@ runner. The runner scripts also work alone:
   `MISE_DATA_DIR`. The runner script calls it, and it also runs alone. A
   runner PC reruns it within 5 minutes of a change. Add a path there.
   `RUNNER_DEFENDER_EXCLUSIONS=off` skips it.
+- **Awake at night** `runner\stay-awake.ps1` sets sleep and hibernate on
+  mains power to never, so Modern Standby can't take the runners offline.
+  The screen still turns off. `RUNNER_STAY_AWAKE=off` skips it.
 - **Keep builds on the SSD** the work root, the tool cache, the Gradle home
   and the pnpm store hold many small files, so keep them on an SSD. On the
   org PC that is C:, since D: is a hard disk on USB. `RUNNER_WORK_ROOT`
