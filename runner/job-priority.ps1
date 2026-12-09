@@ -1,4 +1,4 @@
-# Puts a heavy job's Runner.Worker at below normal CPU priority; runner/clean-work.ps1 loads it.
+# Puts a heavy job's Runner.Worker at below normal CPU priority; runner/clean-work-windows.sh runs it.
 # Windows gives a below normal process's children its class, so each step of the job inherits it
 # and a Gradle, Cargo or Tauri build yields the CPU to light jobs. See specs/ci-runner.md.
 function Set-HeavyJobPriority {
@@ -27,3 +27,5 @@ function Set-HeavyJobPriority {
 	}
 	Write-Host 'job-priority: no Runner.Worker above the hook'
 }
+
+try { Set-HeavyJobPriority } catch { Write-Host "job-priority: skipped, $($_.Exception.Message)" }

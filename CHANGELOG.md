@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The bash hook wrapper starts the heavy job priority step only on heavy runners, so `runner/clean-work.ps1` and `runner/install.ps1` keep within the source line gate.
 - Jobs that ask for `heavy` run below normal CPU priority. The job-start hook asks GitHub for the job's labels and lowers its `Runner.Worker`, whose steps inherit the class. On run 48207801937 Android builds held the PC at 100% and the browser suites of `chatgpt-auto-continue` ran 3 to 5 times slower and failed. In a local test beside 48 busy loops, a light task got 30 to 50% of a core before and 87 to 90% after.
 - Require revalidated GitHub inventory for storage cleanup; a rate-limited cached response cannot create a deletion plan. Isolate the synthetic cleanup confirmation scenario without disabling the dashboard request cap.
 

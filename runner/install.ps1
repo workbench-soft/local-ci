@@ -132,10 +132,8 @@ function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [strin
 	# when GitHub throttled it. The runner only reads the folder: runner\cache-actions.ps1 fills it, and
 	# every runner shares it.
 	$jobVars.ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE = $actionCache
-	# Before each job the runner cleans its own work folder of old checkouts, see runner/clean-work.ps1.
-	$jobVars.ACTIONS_RUNNER_HOOK_JOB_STARTED = $cleanHook
-	# The hook puts the heavy jobs of these runners below normal, see runner/job-priority.ps1.
-	if ($heavy) { $jobVars.RUNNER_HEAVY = '1' }
+	# Before each job the hook cleans the work folder (runner/clean-work.ps1) and lowers a heavy job (runner/job-priority.ps1).
+	$jobVars.ACTIONS_RUNNER_HOOK_JOB_STARTED = $cleanHook; if ($heavy) { $jobVars.RUNNER_HEAVY = '1' }
 	Set-Content -LiteralPath (Join-Path $runnerDir '.env') -Encoding ascii -Value ($jobVars.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" })
 }
 

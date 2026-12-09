@@ -25,13 +25,15 @@ test(
       const wrapper = join(root, 'clean-work-windows.sh');
       copyFileSync(new URL('clean-work-windows.sh', runner), wrapper);
       writeFileSync(join(root, 'clean-work.ps1'), "Write-Output 'cleanup ran'\nexit 17\n");
+      // A failing priority step on a heavy runner leaves the cleanup and its exit code alone.
+      writeFileSync(join(root, 'job-priority.ps1'), "Write-Output 'priority ran'\nexit 3\n");
       const result = spawnSync('bash', ['-e', wrapper.replaceAll('\\', '/')], {
         encoding: 'utf8',
-        env: { ...process.env, PSExecutionPolicyPreference: 'Restricted' },
+        env: { ...process.env, PSExecutionPolicyPreference: 'Restricted', RUNNER_HEAVY: '1' },
       });
       assert.equal(result.error, undefined);
       assert.equal(result.status, 17, result.stderr);
-      assert.match(result.stdout, /cleanup ran/);
+      assert.match(result.stdout, /priority ran[\s\S]*cleanup ran/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
