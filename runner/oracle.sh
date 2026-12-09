@@ -50,6 +50,9 @@ archive="actions-runner-linux-arm64-$version.tar.gz"
 # needrestart restarts the services of upgraded libraries after an install, the runners too, which
 # killed a running job on 2026-12-04. Suspended, it only lists them.
 export NEEDRESTART_SUSPEND=1
+# The daily unattended upgrade runs needrestart too: on 2026-12-09 it restarted oracle-1 mid-job.
+# This rule keeps every runner service out of needrestart's restarts.
+echo '$nrconf{override_rc}{qr(^actions\.runner\.)} = 0;' | sudo tee /etc/needrestart/conf.d/50-actions-runner.conf >/dev/null
 # A fresh VM runs its first updates through cloud-init and holds the apt lock.
 sudo cloud-init status --wait >/dev/null || true
 sudo apt-get -o DPkg::Lock::Timeout=600 update -qq

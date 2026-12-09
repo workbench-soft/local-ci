@@ -192,3 +192,17 @@ The VM launch of 2026-11-04 ran from a chat session and stopped with it. Sydney 
 - **Test** `dashboard/status/clean-work-sh.test.ts` runs the hook on a temp
   runner folder on Linux.
 - **Docs** `README.md`, `docs/features.md`, `AGENTS.md`, `CHANGELOG.md`.
+
+### 2026-12-09 Daily upgrades leave the Oracle runners running
+
+- **Why** at 06:36 UTC on 2026-12-09 the daily `apt-daily-upgrade` run on the
+  Oracle VM restarted `actions.runner.workbench-soft.oracle-1` mid-job and
+  cancelled `chatgpt-auto-continue` acceptance run 48244532234.
+  `NEEDRESTART_SUSPEND=1` covered only the install of `runner/oracle.sh`.
+- **Change** `runner/oracle.sh` writes
+  `/etc/needrestart/conf.d/50-actions-runner.conf`, which sets
+  `override_rc` to 0 for `actions.runner.*`. needrestart then lists the
+  runners after an upgrade and leaves them running. The runner restart in
+  `use_hook` already waits for an idle runner, and a later rerun of the
+  install picks up new libraries the same way.
+- **Docs** `CHANGELOG.md`.
