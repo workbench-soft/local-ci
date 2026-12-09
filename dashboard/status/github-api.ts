@@ -7,14 +7,19 @@ type GitHubAnswer = { response: Response; text?: string };
 
 /** Use requireFresh for inventory that must be revalidated before a write. */
 export async function getJson<T>(path: string, accept?: string, requireFresh = false): Promise<T> {
-  const { response, text } = await requestGitHub(path, 'GET', accept ? { Accept: accept } : {}, undefined, requireFresh);
+  const { response, text } = await requestGitHub(
+    path,
+    'GET',
+    accept ? { Accept: accept } : {},
+    undefined,
+    requireFresh,
+  );
   return JSON.parse(text ?? (await response.text())) as T;
 }
 
 const etaggedMax = 1500;
 // Run jobs have their own caches in run-jobs.ts. Kept here they pushed out the runs lists: 591 paid in 10 min.
 const ownCache = /\/actions\/runs\/\d+\/(attempts\/\d+\/)?jobs\b/;
-// A bigger answer is read again in full rather than kept.
 const etaggedBodyMax = 2_000_000;
 
 function keepAnswer(etagged: ReturnType<typeof orgStore>['etagged'], key: string, etag: string, body: string): void {
@@ -24,7 +29,6 @@ function keepAnswer(etagged: ReturnType<typeof orgStore>['etagged'], key: string
   if (etagged.size > etaggedMax) etagged.delete(etagged.keys().next().value as string);
 }
 
-/** The HTTP status of an error from callGitHub, or null for any other error. */
 export function githubStatus(error: unknown): number | null {
   const status = (error as { githubStatus?: unknown } | null)?.githubStatus;
   return typeof status === 'number' ? status : null;
