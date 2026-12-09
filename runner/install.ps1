@@ -237,8 +237,8 @@ if ($extra.Count) {
 	foreach ($runner in $extra) { Remove-Runner $runner $removeToken }
 }
 
-Write-Step 'Adding the runner folders and the package caches to the Defender exclusions'
-& (Join-Path $PSScriptRoot '..\windows\defender-exclusions.ps1')
+Write-Step 'Adding the runner folders and the package caches to the Defender exclusions'; & (Join-Path $PSScriptRoot '..\windows\defender-exclusions.ps1')
+Write-Step 'Keeping the PC awake on mains power, so the runners stay online at night'; & (Join-Path $PSScriptRoot 'stay-awake.ps1')
 
 # The SDK parts the org's Android apps build with. Add one here and run the script again.
 $androidPackages = 'ndk;27.1.12297006', 'platforms;android-36', 'platforms;android-37.0', 'build-tools;35.0.0', 'build-tools;36.0.0', 'build-tools;37.0.0'
