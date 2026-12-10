@@ -158,3 +158,10 @@ their active commits even past the displayed recent-run limit.
 - **Acceptance** choose the newest eligible different-commit run in the same source branch and workflow whose creation time falls within five minutes before the cancellation. Exclude later starts, skipped runs, same-SHA retries and other source scopes. Keep the existing attribution heuristic and active cancellation policy unchanged.
 - **Tests** cover rapid consecutive pushes, same-SHA retries, time boundaries and unrelated workflows or forks.
 - **Docs** features, architecture and changelog.
+
+### 2026-12-11 main gates survive an unrelated newer push
+
+- **Why** on 2026-12-10 the sweep force cancelled 4 of 4 main runs of `Kinetic spatial determinism` in `workbench-soft.github.io`. That workflow runs only when `apps/games/src/shared/spatial/**` changes, so the newer main commit started no run of it and the gate never finished. Run 48660099067 died 28 s after the unrelated push `29c5d0ce`. Main checks are the required evidence for a merged change, and the org rule names the same repo, workflow and source branch.
+- **Changes** `replacementRuns` in `status/superseded.ts` keeps the cross-workflow scope on PR and feature branches. On `main` and `master` the new `status/default-branch-replacements.ts` stops a run only for a newer run of the same workflow with a different commit. A `workflow_run` run there takes the order of its commit's newest push or dispatch, so a late callback of an older commit stops no newer run and a newer callback still replaces it. `cancelledByGitHub` already matched per workflow and stays as it is.
+- **Tests** `status/default-branch-replacements.test.ts` keeps a path-filtered main run beside an unrelated newer push and stops it for a newer run of its own workflow. `status/superseded.test.ts` moves the cross-workflow cases to a feature branch.
+- **Docs** the Behaviour section above, features, architecture and changelog.
