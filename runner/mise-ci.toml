@@ -17,6 +17,11 @@ rust = "latest"
 uv = "0.9"
 yarn = "1"
 
+[settings]
+# A rustup shim runs mise, and mise runs rustup while it installs rust: the shim's mise then waits
+# for the install lock its own parent holds. Jobs reach rustup in ~/.cargo/bin instead.
+shims.exclude = ["rustup", "rustup-init"]
+
 [env]
 RUSTC_WRAPPER = "sccache"
 SCCACHE_CACHE_SIZE = "20G"

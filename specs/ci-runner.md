@@ -657,6 +657,36 @@ machine with several runners builds several jobs at once.
   1. This spec.
   2. `runner/clean-work.ps1`, README and features docs, changelog.
 
+### 2026-12-10 A rust install no longer deadlocks on its own rustup shim
+
+- **Why** app-updater Release run 48470866685 hung 3 hours in
+  `jdx/mise-action` on FENRIR, and Checks run 48470866451 hit its 40 minute
+  limit twice on FENRIR-2. `rust = "latest"` moved to 1.100.1, so each job
+  ran `mise install rust@1.100.1`. Without `CARGO_HOME` or `RUSTUP_HOME`
+  mise looks on PATH for a rustup when it can't follow the proxies in
+  `~/.cargo/bin`, and took `C:\ci\_mise\shims\rustup.exe`. That shim ran
+  mise again, which waited for the rust install lock its own grandparent
+  held. The lock sits in `%TEMP%\mise\lockfiles` and is keyed on the shared
+  `~/.rustup`, so one hung job blocked every rust install on the PC.
+- **Why FENRIR** its `_mise\shims` kept rust shims from 2026-12-07. A plain
+  `mise reshim` drops them, but the admin run of `runner/install.ps1`
+  stopped at its first `mise` call: WinGet installs mise as a symlink in
+  `WinGet\Links`, and build 26300 refuses an elevated process that follows a
+  link the user made ("The symbolic link cannot be followed because its type
+  is disabled").
+- **Changes**
+  - `runner/install.ps1` writes `CARGO_HOME` and `RUSTUP_HOME` into each
+    runner's `.env`, so mise runs `~/.cargo/bin/rustup.exe` itself.
+  - `runner/mise-ci.toml` leaves `rustup` and `rustup-init` out of the
+    shims.
+  - `runner/install.ps1` calls the file the mise link points to, so the admin
+    run reaches `mise install` and `mise reshim` again.
+- **Limits** a runner reads `.env` at start: the count task reruns the
+  script and restarts each runner once it is idle.
+- **Steps**
+  1. This spec.
+  2. `runner/install.ps1`, `runner/mise-ci.toml`, changelog.
+
 ## Member bootstrap storage
 
 The dedicated member installer also uses `~/actions-runner/member-runner`
