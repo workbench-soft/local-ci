@@ -51,6 +51,22 @@ $workRoot = if ($env:RUNNER_WORK_ROOT) { $env:RUNNER_WORK_ROOT } else { Join-Pat
 # The jobs' own mise tools and global config, apart from the PC's. See runner/mise-ci.toml.
 $miseData = Join-Path $workRoot '_mise'
 
+# WinGet installs mise as a symlink in WinGet\Links. Windows 11 build 26300 refuses an elevated
+# process that follows a link the user made: "The symbolic link cannot be followed because its
+# type is disabled". The admin run stopped there on FENRIR, before it installed the CI tools and
+# pruned the stale shims. So this run calls the file the link points to.
+function Resolve-LinkTarget([string]$path) {
+	$item = Get-Item -LiteralPath $path -Force
+	if ($item.LinkType -ne 'SymbolicLink') { return $path }
+	$target = @($item.Target)[0]
+	if (-not [IO.Path]::IsPathRooted($target)) { $target = Join-Path (Split-Path $path) $target }
+	return $target
+}
+$miseCommand = Get-Command mise -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $miseCommand) { throw 'mise is not installed. Run install.ps1 at the root of local-ci first.' }
+$misePath = Resolve-LinkTarget $miseCommand.Source
+function mise { & $misePath @args }
+
 # The SDK sits outside AppData. Claude Desktop is a packaged app, so a tool it
 # runs writes %LOCALAPPDATA% into its own LocalCache folder. An SDK part
 # installed from there is invisible to the runners, which start from a boot task.
@@ -124,6 +140,13 @@ function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [strin
 	# swapped one, such as "github-mcp-server\2.0.3 is being used by another process".
 	$jobVars.MISE_DATA_DIR = $miseData
 	$jobVars.MISE_GLOBAL_CONFIG_FILE = Join-Path $miseData 'config.toml'
+	# Without CARGO_HOME or RUSTUP_HOME, mise looks on PATH for a rustup when it can't follow the
+	# rustup proxies in ~/.cargo/bin, and found its own rustup shim in _mise\shims. That shim ran
+	# mise again, which waited for the rust install lock its parent held: app-updater Release run
+	# 48470866685 hung 3 hours on FENRIR, and every rust install on the PC waited behind it.
+	# Named homes make mise call ~/.cargo/bin/rustup.exe itself.
+	$jobVars.CARGO_HOME = Join-Path $HOME '.cargo'
+	$jobVars.RUSTUP_HOME = Join-Path $HOME '.rustup'
 	if (Test-Path -LiteralPath $androidHome) { $jobVars.ANDROID_HOME = $androidHome; $jobVars.ANDROID_SDK_ROOT = $androidHome }
 	# Two jobs downloading the same SDK part at once leave it half written, so jobs only read the SDK.
 	$jobVars.'ORG_GRADLE_PROJECT_android.builder.sdkDownload' = 'false'
@@ -304,7 +327,7 @@ function Install-CiMise {
 	# stopped there and left the runners unchanged, so the jobs keep the mise they have instead.
 	$miseExe = Join-Path $miseData 'bin\mise.exe'
 	try {
-		Copy-Item -Force -LiteralPath (Get-Command mise -CommandType Application | Select-Object -First 1).Source -Destination $miseExe
+		Copy-Item -Force -LiteralPath $misePath -Destination $miseExe
 	} catch {
 		Write-Host "Kept $miseExe, a job runs it: $($_.Exception.Message)"
 	}

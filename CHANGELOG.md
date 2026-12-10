@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A job's rust install no longer hangs on mise's own rustup shim. `runner/install.ps1` writes `CARGO_HOME` and `RUSTUP_HOME` into each runner's `.env`, `runner/mise-ci.toml` leaves `rustup` out of the shims, and the admin run calls the file behind the WinGet mise link, which an elevated process can't follow on Windows build 26300. On 2026-12-10 app-updater Release run 48470866685 hung 3 hours on FENRIR, and its install lock held every other rust install on the PC.
 - A runner PC stays awake on mains power. `runner/install.ps1` runs `runner/stay-awake.ps1`, which sets sleep and hibernate on AC to never. On 2026-12-10 NIFELHEIM slept in Modern Standby from 04:21 to 09:14 Sydney with its network off, and the nightly Play bundles waited 4.5 hours for a runner.
 - Defender also skips the Android SDK in `C:\Android\Sdk` and `%LOCALAPPDATA%\Android\Sdk`, the emulators in `%USERPROFILE%\.android`, the default uv cache, and the folders a PC names in `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `CARGO_HOME`, `RUSTUP_HOME`, `CARGO_TARGET_DIR` and `MISE_DATA_DIR`. On NIFELHEIM the runners' SDK stayed scanned, and the `%LOCALAPPDATA%` one was excluded only by hand.
 - The daily unattended upgrade on the Oracle VM no longer restarts the runner services. `runner/oracle.sh` adds a needrestart rule for `actions.runner.*`; on 2026-12-09 a restart cancelled a running acceptance job.
