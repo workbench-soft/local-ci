@@ -675,8 +675,9 @@ machine with several runners builds several jobs at once.
   link the user made ("The symbolic link cannot be followed because its type
   is disabled").
 - **Changes**
-  - `runner/install.ps1` writes `CARGO_HOME` and `RUSTUP_HOME` into each
-    runner's `.env`, so mise runs `~/.cargo/bin/rustup.exe` itself.
+  - `runner/install.ps1` loads `runner/job-environment.ps1` to write
+    `CARGO_HOME` and `RUSTUP_HOME` into each runner's `.env`, so mise runs
+    `~/.cargo/bin/rustup.exe` itself.
   - `runner/mise-ci.toml` leaves `rustup` and `rustup-init` out of the
     shims.
   - `runner/install.ps1` calls the file the mise link points to, so the admin
