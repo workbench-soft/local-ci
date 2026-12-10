@@ -3,7 +3,7 @@
 ## One-pager
 
 - **Problem** a build can stop without a replacement or a useful reason.
-- **Fix** replace builds only within one repo, workflow and branch when a different commit starts that build type.
+- **Fix** on `main` replace a build only when a different commit starts the same workflow, so a path-filtered gate finishes. On PR and feature branches a newer commit stops each workflow of the older one.
 - **Checks** app repos build Release beside Checks, and failed Checks stop the releases of that same commit.
 - **History** save each cancellation request, its result and the causing run, commit and PR before stopping a build.
 - **GitHub first** Checks and Release set `concurrency`, so GitHub cancels the older run when a newer push starts, with the PC off too. The sweep stops the runs GitHub leaves.
@@ -12,8 +12,11 @@
 
 ## Behaviour
 
-A newer push or dispatch replaces an active run of the same repo, workflow
-and branch only when the commits differ. A run by hand gets replaced only by a
+On `main` and `master` a newer run replaces an active run only within the same
+repo, workflow and branch, and only when the commits differ. A workflow the
+newer commit doesn't start, such as a path-filtered gate, keeps running to the
+end. On PR and feature branches a newer commit stops each workflow of the
+older one. A run by hand gets replaced only by a
 newer run by hand, since it may be the nightly Play bundle. Identified PRs keep separate scopes
 so forks with the same branch name cannot stop each other. Closing a PR alone stops no build.
 A run with no commit id keeps building. Manual reruns of the same commit
@@ -30,8 +33,10 @@ A cancel GitHub refuses waits before its next try: 20 s, 40 s, 80 s and so on
 up to 5 minutes. The wait ends when the run finishes or the server restarts.
 
 A run that waits for a runner is active too, so a newer run stops it in the
-queue. A `workflow_run` run replaces no build: GitHub stamps it with the
-newest commit of `main`, which can belong to another product of the repo.
+queue. A `workflow_run` run can arrive late with an older commit under a newer
+run id. On `main` it takes the order of the newest push or dispatch of its
+commit, so it replaces only an older callback of its own workflow. Off `main`
+it replaces no build.
 
 ## GitHub cancels first
 
@@ -158,3 +163,10 @@ their active commits even past the displayed recent-run limit.
 - **Acceptance** choose the newest eligible different-commit run in the same source branch and workflow whose creation time falls within five minutes before the cancellation. Exclude later starts, skipped runs, same-SHA retries and other source scopes. Keep the existing attribution heuristic and active cancellation policy unchanged.
 - **Tests** cover rapid consecutive pushes, same-SHA retries, time boundaries and unrelated workflows or forks.
 - **Docs** features, architecture and changelog.
+
+### 2026-12-11 main gates survive an unrelated newer push
+
+- **Why** on 2026-12-10 the sweep force cancelled 4 of 4 main runs of `Kinetic spatial determinism` in `workbench-soft.github.io`. That workflow runs only when `apps/games/src/shared/spatial/**` changes, so the newer main commit started no run of it and the gate never finished. Run 48660099067 died 28 s after the unrelated push `29c5d0ce`. Main checks are the required evidence for a merged change, and the org rule names the same repo, workflow and source branch.
+- **Changes** `replacementRuns` in `status/superseded.ts` keeps the cross-workflow scope on PR and feature branches. On `main` and `master` the new `status/default-branch-replacements.ts` stops a run only for a newer run of the same workflow with a different commit. A `workflow_run` run there takes the order of its commit's newest push or dispatch, so a late callback of an older commit stops no newer run and a newer callback still replaces it. `cancelledByGitHub` already matched per workflow and stays as it is.
+- **Tests** `status/default-branch-replacements.test.ts` keeps a path-filtered main run beside an unrelated newer push and stops it for a newer run of its own workflow. `status/superseded.test.ts` moves the cross-workflow cases to a feature branch.
+- **Docs** the Behaviour section above, features, architecture and changelog.

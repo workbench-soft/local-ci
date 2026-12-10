@@ -29,6 +29,6 @@ test('superseded PR and release work still cancels to protect CI capacity', () =
   const nextPr = run(2, { branch: 'feature', event: 'pull_request' });
   assert.deepEqual(replacementRuns([oldPr, nextPr]), [{ run: oldPr, replacement: nextPr }]);
   const oldRelease = run(1, { workflow: 'Release', workflowId: 14 });
-  const newChecks = run(2);
-  assert.deepEqual(replacementRuns([oldRelease, newChecks]), [{ run: oldRelease, replacement: newChecks }]);
+  const newRelease = run(3, { workflow: 'Release', workflowId: 14 });
+  assert.deepEqual(replacementRuns([oldRelease, run(2), newRelease]), [{ run: oldRelease, replacement: newRelease }]);
 });
