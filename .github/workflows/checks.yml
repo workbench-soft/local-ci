@@ -71,7 +71,7 @@ jobs:
         run: exit 1
       - name: Preserve recovery layout evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: recovery-layout
           path: dashboard/test-results
@@ -89,7 +89,7 @@ jobs:
         with:
           fetch-depth: 0
       # The source guard installs mise and Node; reuse it for the other pinned tools.
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed 100-line guard
+      - uses: workbench-soft/ci/actions/source-lines@9ace30d118896f3b6b322d94f0c05b248a5b09ad # Reviewed 100-line guard
       - run: mise install
       - run: mise run lint-scripts
       # A syntax error in a .ps1 file shows only when a person runs it.
