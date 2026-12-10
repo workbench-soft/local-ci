@@ -1,5 +1,6 @@
 import type { CancelCause } from './cancel-log.ts';
 import { matchCompletedCancels } from './completed-cancel-matches.ts';
+import { isDefaultBranch, sameWorkflowReplacements } from './default-branch-replacements.ts';
 import type { WorkflowRun } from './org-status.ts';
 import { activeStatuses } from './placement.ts';
 import { protectMainCheck } from './main-check-protection.ts';
@@ -24,8 +25,7 @@ type RunKey = Pick<
 // can belong to an older SHA despite its newer run ID.
 const branchAdvanceEvents = new Set(['push', 'workflow_dispatch', 'pull_request', 'pull_request_target']);
 function groupOf(run: RunKey, crossWorkflow = false): string {
-  // All workflows of a source branch are superseded by its newest commit;
-  // forks with identical branch names never cancel one another.
+  // Forks with identical branch names keep apart.
   const source =
     run.headRepo ??
     run.pullRequests.find((pr) => pr.headRepo)?.headRepo ??
@@ -33,9 +33,14 @@ function groupOf(run: RunKey, crossWorkflow = false): string {
   return JSON.stringify([run.repo, source, run.branch, ...(crossWorkflow ? [] : [run.workflowId])]);
 }
 
-/** Every active run of an older commit is stopped when its source branch advances. */
+/** An active run of an older commit stops when its branch advances; on main only for its own workflow. */
 export function replacementRuns<T extends RunKey>(runs: T[]): { run: T; replacement: T }[] {
-  return replaced(runs, (run) => activeStatuses.has(run.status) && !protectMainCheck(run), true);
+  const stopped = (run: T) => activeStatuses.has(run.status) && !protectMainCheck(run);
+  const advances = (run: T) => branchAdvanceEvents.has(run.event);
+  const main = runs.filter((run) => isDefaultBranch(run.branch));
+  const found = sameWorkflowReplacements(main, stopped, (run) => groupOf(run, true), groupOf, advances);
+  for (const { run, replacement } of replaced(runs, stopped)) found.set(run, replacement);
+  return runs.flatMap((run) => (found.has(run) ? [{ run, replacement: found.get(run)! }] : []));
 }
 
 /** Runs GitHub's concurrency stopped soon after a newer commit started the same build. */
@@ -45,23 +50,21 @@ export function cancelledByGitHub<T extends RunKey & Pick<WorkflowRun, 'createdA
   return matchCompletedCancels(runs, groupOf, (run) => branchAdvanceEvents.has(run.event));
 }
 
-function replaced<T extends RunKey>(
-  runs: T[],
-  stopped: (run: T) => boolean,
-  crossWorkflow = false,
-): { run: T; replacement: T }[] {
+/** Off main, every workflow of an older commit stops when its source branch advances. */
+function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean): { run: T; replacement: T }[] {
   const newest = new Map<string, T>();
   for (const run of runs) {
     if (!run.headSha || !branchAdvanceEvents.has(run.event) || run.conclusion === 'skipped') continue;
-    const key = groupOf(run, crossWorkflow);
+    const key = groupOf(run, true);
     if ((newest.get(key)?.id ?? 0) < run.id) newest.set(key, run);
   }
   return runs.flatMap((run) => {
-    const replacement = newest.get(groupOf(run, crossWorkflow));
+    const replacement = newest.get(groupOf(run, true));
     return stopped(run) &&
+      !isDefaultBranch(run.branch) &&
       run.headSha &&
       replacement &&
-      (replacement.id > run.id || (crossWorkflow && run.event === 'workflow_run')) &&
+      (replacement.id > run.id || run.event === 'workflow_run') &&
       replacement.headSha !== run.headSha
       ? [{ run, replacement }]
       : [];

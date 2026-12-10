@@ -346,13 +346,15 @@ workflow. Every 10 seconds the page server stops the runs GitHub leaves.
   server then links the newest eligible different-commit run within five
   minutes before cancellation. A later push cannot hide that evidence.
 
-- **Replaced** an unfinished push, dispatch or PR run stops when a newer run
-  of the same repo, workflow and branch builds a different commit. Each PR
+- **Replaced** on `main` an unfinished run stops when a newer run of the same
+  repo, workflow and branch builds a different commit. A gate the newer
+  commit skips, such as a path-filtered one, finishes. On a PR or feature
+  branch a newer commit stops each workflow of the older one. Each PR
   keeps its own scope, so a fork with the same branch name stops no build.
 - **Failed Checks** a failed Checks run, or a failed checks job inside a
   release workflow, stops the releases of the same repo, branch and commit.
-- **Kept** a closed PR, a rerun of the same commit, and `workflow_run` and
-  `schedule` runs keep building.
+- **Kept** a closed PR and a rerun of the same commit keep building. On
+  `main` a `workflow_run` run stops only for a callback of a newer commit.
 - **In the queue** a run that waits for a runner stops the same way.
 - **Through an update** the old page keeps cancelling while the new one
   builds. The update task starts a page that died within 5 minutes.

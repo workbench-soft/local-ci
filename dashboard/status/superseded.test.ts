@@ -43,20 +43,20 @@ test('a newer push or same-repository PR update replaces the same workflow sourc
   assert.deepEqual(replacementRuns([old, newer, ...others]), [{ run: old, replacement: newer }]);
 });
 
-test('a newer push stops older Checks and Release from the same branch', () => {
-  const oldChecks = run(1, { workflowId: 1, headRepo: 'org/app' });
-  const oldRelease = run(2, { workflowId: 2, workflow: 'Release', headRepo: 'org/app' });
-  const newest = run(3, { workflowId: 1, headRepo: 'org/app' });
+test('off main a newer push stops older Checks and Release from the same branch', () => {
+  const oldChecks = run(1, { workflowId: 1, branch: 'feature', headRepo: 'org/app' });
+  const oldRelease = run(2, { workflowId: 2, workflow: 'Release', branch: 'feature', headRepo: 'org/app' });
+  const newest = run(3, { workflowId: 1, branch: 'feature', headRepo: 'org/app' });
   assert.deepEqual(replacementRuns([oldChecks, oldRelease, newest]), [
     { run: oldChecks, replacement: newest },
     { run: oldRelease, replacement: newest },
   ]);
 });
 
-test('a late callback of an older SHA cannot supersede current main', () => {
-  const oldRelease = run(1, { event: 'workflow_run', workflowId: 2, headSha: 'old' });
-  const currentChecks = run(2, { workflowId: 1, headSha: 'new' });
-  const delayedRelease = run(3, { event: 'workflow_run', workflowId: 2, headSha: 'old' });
+test('off main a late callback of an older SHA cannot supersede the branch head', () => {
+  const oldRelease = run(1, { event: 'workflow_run', workflowId: 2, branch: 'feature', headSha: 'old' });
+  const currentChecks = run(2, { workflowId: 1, branch: 'feature', headSha: 'new' });
+  const delayedRelease = run(3, { event: 'workflow_run', workflowId: 2, branch: 'feature', headSha: 'old' });
   assert.deepEqual(replacementRuns([oldRelease, currentChecks, delayedRelease]), [
     { run: oldRelease, replacement: currentChecks },
     { run: delayedRelease, replacement: currentChecks },
@@ -79,8 +79,8 @@ test('a finished newer build still replaces an older active build on any branch'
 
 test('a newer push hard-stops scheduled and workflow_run jobs on the same branch', () => {
   for (const event of ['schedule', 'workflow_run']) {
-    const old = run(1, { event, branch: 'main' });
-    const push = run(2, { event: 'push', branch: 'main' });
+    const old = run(1, { event, branch: 'feature' });
+    const push = run(2, { event: 'push', branch: 'feature' });
     assert.deepEqual(replacementRuns([old, push]), [{ run: old, replacement: push }]);
   }
 });
