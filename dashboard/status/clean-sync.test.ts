@@ -10,6 +10,7 @@ const read = (file: string) => readFileSync(join(repo, file), 'utf8');
 const line = (source: string, name: string) => new RegExp(`^\\$${name} = .*$`, 'm').exec(source)?.[0];
 
 const install = read('runner/install.ps1');
+const jobEnvironment = read('runner/job-environment.ps1');
 const cleanCi = read('windows/clean-ci.ps1');
 
 test('CLEAN-CI.cmd empties the work root that runner/install.ps1 sets', () => {
@@ -43,10 +44,10 @@ test('CLEAN-CI.cmd also restarts the member runner and preserves its work-direct
 
 test('runner/install.ps1 copies the clean hook and points each runner at it', () => {
   assert.match(install, /Join-Path \$PSScriptRoot 'clean-work\.ps1'/);
-  assert.match(install, /ACTIONS_RUNNER_HOOK_JOB_STARTED = \$cleanHook/);
+  assert.match(jobEnvironment, /ACTIONS_RUNNER_HOOK_JOB_STARTED = \$cleanHook/);
   // The hook runs job-priority.ps1 from its own folder, and only heavy runners get RUNNER_HEAVY.
   assert.match(install, /Join-Path \$PSScriptRoot 'job-priority\.ps1'/);
-  assert.match(install, /if \(\$heavy\) \{ \$jobVars\.RUNNER_HEAVY = '1' \}/);
+  assert.match(jobEnvironment, /if \(\$heavy\) \{ \$jobVars\.RUNNER_HEAVY = '1' \}/);
   assert.match(read('runner/clean-work-windows.sh'), /\$hook_dir\/job-priority\.ps1/);
   assert.match(read('CLEAN-CI.cmd'), /windows\\clean-ci\.ps1/);
 });
@@ -60,8 +61,8 @@ test('CLEAN-CI.cmd starts the runner tasks again when a move fails', () => {
 // The jobs' mise lives under the work root, apart from the PC's tools, and a full clean keeps it.
 test('runner/install.ps1 gives the jobs their own mise, and CLEAN-CI.cmd keeps it', () => {
   assert.match(install, /\$miseData = Join-Path \$workRoot '_mise'/);
-  assert.match(install, /MISE_DATA_DIR = \$miseData/);
-  assert.match(install, /MISE_GLOBAL_CONFIG_FILE = Join-Path \$miseData 'config\.toml'/);
+  assert.match(jobEnvironment, /MISE_DATA_DIR = \$miseData/);
+  assert.match(jobEnvironment, /MISE_GLOBAL_CONFIG_FILE = Join-Path \$miseData 'config\.toml'/);
   assert.match(cleanCi, /Where-Object Name -ne '_mise'/);
 });
 
@@ -83,4 +84,11 @@ test('runner/install.ps1 goes on when a job holds the jobs mise.exe', () => {
 test('runner/install.ps1 puts the retrying gh first on the jobs PATH', () => {
   assert.match(install, /Copy-Item -Force -LiteralPath \(Join-Path \$PSScriptRoot 'gh'\) -Destination \$ghRetryDir/);
   assert.match(install, /\$dirs = @\(\$ghRetryDir, /);
+});
+
+test('the Windows installer loads the job environment and gives rustup explicit homes', () => {
+  assert.match(install, /\. \(Join-Path \$PSScriptRoot 'job-environment\.ps1'\)/);
+  assert.match(install, /Write-RunnerEnvironment \$runner\.Dir/);
+  assert.match(jobEnvironment, /\$jobVars\.CARGO_HOME = Join-Path \$HOME '\.cargo'/);
+  assert.match(jobEnvironment, /\$jobVars\.RUSTUP_HOME = Join-Path \$HOME '\.rustup'/);
 });
