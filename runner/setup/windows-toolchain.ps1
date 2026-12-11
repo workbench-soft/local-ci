@@ -16,6 +16,7 @@ function Install-SetupToolchain([string]$Source) {
 	try {
 		Invoke-SetupNative 'mise.exe' @('trust', '--quiet', $env:MISE_GLOBAL_CONFIG_FILE)
 		Invoke-SetupNative 'mise.exe' @('install', '--yes')
+		Confirm-RunnerFormatter 'mise.exe' -AllowRepair:(Test-RunnerFormatterRepairSafe (Join-Path $HOME 'actions-runner'))
 		Invoke-SetupNative 'mise.exe' @('reshim')
 		$variables = Get-SetupNativeOutput 'mise.exe' @('env', '--json') | ConvertFrom-Json
 		foreach ($property in $variables.PSObject.Properties) {
