@@ -1,5 +1,5 @@
 import { type Artifact, type RunStates, reposToPrune, runStates, staleArtifacts } from './artifact-prune.ts';
-import { callGitHub, fetchOrgStatus, githubStatus } from './org-status.ts';
+import { callGitHub, fetchOrgStatus, getJson, githubStatus } from './org-status.ts';
 import { orgName } from './settings.ts';
 
 // The org's artifact storage is 500 MB on GitHub Free, and old test evidence filled it,
@@ -69,11 +69,11 @@ async function pruneRepo(repo: string, runs: RunStates): Promise<boolean> {
     for (const artifact of batch) {
       try {
         await callGitHub(`/repos/${orgName}/${repo}/actions/artifacts/${artifact.id}`, 'DELETE');
+        bytes += artifact.size_in_bytes;
       } catch (error) {
         // Another PC or the run itself may have deleted it first.
         if (githubStatus(error) !== 404) throw error;
       }
-      bytes += artifact.size_in_bytes;
     }
   } finally {
     if (bytes > 0) {
@@ -87,8 +87,9 @@ async function pruneRepo(repo: string, runs: RunStates): Promise<boolean> {
 async function listArtifacts(repo: string): Promise<Artifact[]> {
   const all: Artifact[] = [];
   for (let page = 1; page <= pageMax; page++) {
-    const response = await callGitHub(`/repos/${orgName}/${repo}/actions/artifacts?per_page=100&page=${page}`);
-    const { artifacts } = (await response.json()) as { artifacts: Artifact[] };
+    // A kept answer would list artifacts already deleted, and each would cost a delete again.
+    const path = `/repos/${orgName}/${repo}/actions/artifacts?per_page=100&page=${page}`;
+    const { artifacts } = await getJson<{ artifacts: Artifact[] }>(path, undefined, true);
     all.push(...artifacts);
     if (artifacts.length < 100) break;
   }

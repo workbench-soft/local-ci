@@ -20,7 +20,7 @@ The loop reads the org status every 10 seconds. A finished run it has not
 seen before starts a pass over its repo. After a restart, every repo with a
 finished run gets a pass, which clears what piled up while the page was off.
 
-A pass lists the repo's artifacts. Those of a run that passed go at once:
+A pass lists the repo's artifacts fresh, never from the page's kept answers. Those of a run that passed go at once:
 reports, screenshots and job hand-offs serve only while their run goes, and
 releases travel through the cache. Those older than 24 hours go too, and an
 hourly pass over every repo catches the ones that age with no new run. The
