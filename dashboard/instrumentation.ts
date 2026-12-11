@@ -14,12 +14,14 @@ export async function register() {
   startBudgetLog();
   // The loops that act on the whole org run on one PC at a time.
   const { startCancellingSuperseded } = await import('./status/cancel-superseded.ts');
+  const { startPruningArtifacts } = await import('./status/artifact-pruner.ts');
   const { startCloudRouter } = await import('./status/cloud-router.ts');
   const { startPlayTick } = await import('./status/play-tick.ts');
   const { startSelfHealing } = await import('./status/self-heal.ts');
   const { startWhenLeader } = await import('./status/org-leader.ts');
   startWhenLeader(() => {
     startCancellingSuperseded();
+    startPruningArtifacts();
     startCloudRouter();
     startPlayTick();
     startSelfHealing();

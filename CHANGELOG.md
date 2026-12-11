@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Only the newest artifact of each name stays. Each time a run finishes, the status page deletes the older artifacts of that repo, so test evidence no longer fills the org storage quota. On 2026-12-11 the org held 3.3 GB of artifacts against the 500 MB of GitHub Free, and uploads failed main Checks in suno-download and tickalot.
 - A path-filtered gate on `main` finishes when an unrelated commit lands after it. The sweep stops a main run only for a newer run of the same workflow, as the org rule says. On 2026-12-10 it force cancelled 4 of 4 main runs of `Kinetic spatial determinism` in `workbench-soft.github.io`, since the newer commits started no run of it. PR and feature branches keep the cross-workflow stop.
 - A job's rust install no longer hangs on mise's own rustup shim. `runner/install.ps1` writes `CARGO_HOME` and `RUSTUP_HOME` into each runner's `.env`, `runner/mise-ci.toml` leaves `rustup` out of the shims, and the admin run calls the file behind the WinGet mise link, which an elevated process can't follow on Windows build 26300. On 2026-12-10 app-updater Release run 48470866685 hung 3 hours on FENRIR, and its install lock held every other rust install on the PC.
 - A runner PC stays awake on mains power. `runner/install.ps1` runs `runner/stay-awake.ps1`, which sets sleep and hibernate on AC to never. On 2026-12-10 NIFELHEIM slept in Modern Standby from 04:21 to 09:14 Sydney with its network off, and the nightly Play bundles waited 4.5 hours for a runner.
