@@ -86,7 +86,7 @@ function Get-Runner([int]$number) {
 	}
 }
 
-# Downloads the latest runner once and returns the zip.
+. (Join-Path $PSScriptRoot 'setup\windows-formatter.ps1')
 . (Join-Path $PSScriptRoot 'archive.ps1')
 
 function Install-Runner($runner, [string]$zip, [string]$token) {
@@ -200,7 +200,7 @@ function Register-CountTask {
 New-Item -ItemType Directory -Force -Path (Split-Path $countFile) | Out-Null
 Set-Content -LiteralPath $countFile -Encoding ascii -Value $count
 Write-Step "Setting up $count runners"
-
+$repairFormatter = Test-RunnerFormatterRepairSafe (Join-Path $HOME 'actions-runner')
 $runners = 1..$count | ForEach-Object { Get-Runner $_ }
 $missing = @($runners | Where-Object { -not (Test-Path -LiteralPath (Join-Path $_.Dir '.runner')) })
 foreach ($runner in $runners | Where-Object { $missing -notcontains $_ }) {
@@ -297,7 +297,6 @@ function Install-CiMise {
 	}
 	$config = Join-Path $miseData 'config.toml'
 	Copy-Item -Force -LiteralPath (Join-Path $PSScriptRoot 'mise-ci.toml') -Destination $config
-	# A job whose folder sits under the work root reads this file as a local config too.
 	mise trust --quiet $config | Out-Null
 	mise set --file $config "ANDROID_HOME=$($androidHome -replace '\\', '/')" | Out-Null
 	$saved = $env:MISE_DATA_DIR, $env:MISE_GLOBAL_CONFIG_FILE
@@ -308,6 +307,7 @@ function Install-CiMise {
 		Push-Location $workRoot
 		mise install --yes | Out-Host
 		if ($LASTEXITCODE -ne 0) { Write-Host "mise install ended with $LASTEXITCODE, the first jobs install the rest" }
+		Confirm-RunnerFormatter $misePath -AllowRepair:$repairFormatter
 		mise reshim | Out-Null
 	} finally {
 		Pop-Location

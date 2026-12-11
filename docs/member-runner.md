@@ -19,6 +19,12 @@ full Xcode/iOS setup and repository signing credentials are not provisioned.
 
 ## What the command does
 
+Windows Full setup also formats and checks a temporary TypeScript file with
+mise-managed oxfmt 0.75.0 before enrollment. A fresh machine automatically
+reinstalls that tool once if its runtime dependencies are incomplete. A
+persistent failure stops setup; a machine with registered runners never
+force-reinstalls a tool that active jobs could be using.
+
 1. Checks platform support and whether the enrollment service is ready.
 2. Downloads one exact source revision into `~/actions-runner/setup/<commit>`.
 3. Installs missing tools: Git, GitHub CLI, mise, Node, pnpm, Python, Rust,

@@ -885,3 +885,13 @@ covered by `dashboard/status/clean-sync.test.ts` as required by `AGENTS.md`.
 - **Rollout** the update task reruns `runner/install.ps1` on each runner PC
   once a file under `runner/` changes, so FENRIR gets it too.
 - **Docs** `README.md`, `CHANGELOG.md`.
+
+### 2026-12-11 Validate the Windows runner formatter before startup
+
+Both Windows Full provisioning paths install mise-managed oxfmt 0.75.0 and
+format and check a disposable file. A fresh PC retries once with a forced
+reinstall when the formatter's runtime dependency tree is incomplete. This
+catches the missing tinypool failure seen in Lumiere Desktop CI. If a runner
+is already registered or running, setup does not force-replace its shared
+installation. A failing probe stops setup instead of starting an unready
+runner. Repo-specific mise pins still govern individual jobs.

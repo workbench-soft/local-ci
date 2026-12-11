@@ -23,6 +23,13 @@ and required operating-system approvals. No registration token is copied.
 
 ## Validation
 
+Windows Full setup installs and runs a known CI formatter version
+(oxfmt 0.75.0) on a temporary file. A missing runtime dependency triggers one
+forced reinstall on a fresh PC, followed by the same format and check. An
+unrepaired failure prevents enrollment; registered runner installations are
+not force-replaced. Lite remains unchanged; repository tool pins remain in
+individual repositories.
+
 Unit tests cover unsupported systems, corrupted downloads, membership
 failures, HTTP errors, credential redaction, concurrent installs, partial
 registrations and retry behavior. Platform suites exercise script parsing,

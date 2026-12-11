@@ -88,4 +88,5 @@ try {
 & { . (Join-Path $PSScriptRoot 'windows-winget.test.ps1') }
 & { . (Join-Path $PSScriptRoot 'windows-hypervisor.test.ps1') }
 & { . (Join-Path $PSScriptRoot 'windows-entry.test.ps1') }
+& { . (Join-Path $PSScriptRoot 'windows-formatter.test.ps1') }
 Write-Host 'Windows bootstrap checks passed.'
