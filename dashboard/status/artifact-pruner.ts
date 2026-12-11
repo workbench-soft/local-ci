@@ -1,13 +1,16 @@
-import { type Artifact, activeRunIds, reposToPrune, staleArtifacts } from './artifact-prune.ts';
+import { type Artifact, type RunStates, reposToPrune, runStates, staleArtifacts } from './artifact-prune.ts';
 import { callGitHub, fetchOrgStatus, githubStatus } from './org-status.ts';
 import { orgName } from './settings.ts';
 
 // The org's artifact storage is 500 MB on GitHub Free, and old test evidence filled it,
-// so uploads failed in Checks. Each finished run leaves only the newest artifact of each name.
+// so uploads failed in Checks. A run that passed leaves none; a failed one, its newest for a day.
 const tickMs = 10_000;
 const pageMax = 20;
 // A delete costs 5 of the page's 100 GitHub points a minute, so one pass takes at most 25.
 const deleteMax = 5;
+// An artifact turns a day old with no new run, so each repo gets a pass every hour too.
+const sweepMs = 60 * 60_000;
+let sweptAt = 0;
 
 let started = false;
 let finished = new Set<number>();
@@ -40,10 +43,14 @@ async function pruneFinished(): Promise<void> {
   const next = reposToPrune(status.runs, finished);
   finished = next.finished;
   for (const repo of next.repos) pending.add(repo);
-  const active = activeRunIds(status.runs);
+  if (Date.now() - sweptAt > sweepMs) {
+    sweptAt = Date.now();
+    for (const run of status.runs) pending.add(run.repo);
+  }
+  const runs = runStates(status.runs);
   for (const repo of pending) {
     try {
-      if (await pruneRepo(repo, active)) pending.delete(repo);
+      if (await pruneRepo(repo, runs)) pending.delete(repo);
     } catch (error) {
       // The page held the call back to keep its GitHub budget; the repo stays for the next tick.
       if (githubStatus(error) === 429) return;
@@ -54,8 +61,8 @@ async function pruneFinished(): Promise<void> {
 }
 
 /** Deletes up to deleteMax older artifacts of the repo. True once none is left. */
-async function pruneRepo(repo: string, active: ReadonlySet<number>): Promise<boolean> {
-  const stale = staleArtifacts(await listArtifacts(repo), active);
+async function pruneRepo(repo: string, runs: RunStates): Promise<boolean> {
+  const stale = staleArtifacts(await listArtifacts(repo), runs);
   const batch = stale.slice(0, deleteMax);
   let bytes = 0;
   try {
