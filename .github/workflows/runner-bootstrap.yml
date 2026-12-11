@@ -33,6 +33,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File runner/setup/windows.test.ps1
+      - name: Format and check a real file with the provisioned formatter
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File runner/setup/formatter-smoke.ps1
       - name: Reach the enrollment service from stock PowerShell
         if: runner.os == 'Windows'
         shell: powershell
