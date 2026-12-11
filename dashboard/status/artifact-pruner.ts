@@ -6,9 +6,13 @@ import { orgName } from './settings.ts';
 // so uploads failed in Checks. Each finished run leaves only the newest artifact of each name.
 const tickMs = 10_000;
 const pageMax = 20;
+// A delete costs 5 of the page's 100 GitHub points a minute, so one pass takes at most 25.
+const deleteMax = 5;
 
 let started = false;
 let finished = new Set<number>();
+// Repos with older artifacts left, kept across ticks until a pass deletes the last of them.
+const pending = new Set<string>();
 
 /** The production server alone deletes each artifact that a newer one of the same name replaced. */
 export function startPruningArtifacts(): void {
@@ -34,32 +38,43 @@ async function pruneFinished(): Promise<void> {
   const status = await fetchOrgStatus();
   if (!status.ok) return;
   const next = reposToPrune(status.runs, finished);
+  finished = next.finished;
+  for (const repo of next.repos) pending.add(repo);
   const active = activeRunIds(status.runs);
-  for (const repo of next.repos) {
+  for (const repo of pending) {
     try {
-      await pruneRepo(repo, active);
+      if (await pruneRepo(repo, active)) pending.delete(repo);
     } catch (error) {
+      // The page held the call back to keep its GitHub budget; the repo stays for the next tick.
+      if (githubStatus(error) === 429) return;
+      pending.delete(repo);
       console.error(`${new Date().toISOString()} Couldn't prune the artifacts of ${repo}: ${error}`);
     }
   }
-  finished = next.finished;
 }
 
-async function pruneRepo(repo: string, active: ReadonlySet<number>): Promise<void> {
+/** Deletes up to deleteMax older artifacts of the repo. True once none is left. */
+async function pruneRepo(repo: string, active: ReadonlySet<number>): Promise<boolean> {
   const stale = staleArtifacts(await listArtifacts(repo), active);
+  const batch = stale.slice(0, deleteMax);
   let bytes = 0;
-  for (const artifact of stale) {
-    try {
-      await callGitHub(`/repos/${orgName}/${repo}/actions/artifacts/${artifact.id}`, 'DELETE');
-    } catch (error) {
-      // Another PC or the run itself may have deleted it first.
-      if (githubStatus(error) !== 404) throw error;
+  try {
+    for (const artifact of batch) {
+      try {
+        await callGitHub(`/repos/${orgName}/${repo}/actions/artifacts/${artifact.id}`, 'DELETE');
+      } catch (error) {
+        // Another PC or the run itself may have deleted it first.
+        if (githubStatus(error) !== 404) throw error;
+      }
+      bytes += artifact.size_in_bytes;
     }
-    bytes += artifact.size_in_bytes;
+  } finally {
+    if (bytes > 0) {
+      const mb = (bytes / 1_048_576).toFixed(1);
+      console.log(`${new Date().toISOString()} Deleted older artifacts (${mb} MB) of ${repo}.`);
+    }
   }
-  if (stale.length === 0) return;
-  const mb = (bytes / 1_048_576).toFixed(1);
-  console.log(`${new Date().toISOString()} Deleted ${stale.length} older artifacts (${mb} MB) of ${repo}.`);
+  return stale.length <= deleteMax;
 }
 
 async function listArtifacts(repo: string): Promise<Artifact[]> {

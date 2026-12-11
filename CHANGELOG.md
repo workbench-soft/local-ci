@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Older artifacts get deleted when the status page is busy too. The page held back each delete for its GitHub minute budget, and the pruner waited for the repo's next finished run. A held-back repo now gets another pass 10 seconds later, with at most 5 deletes each.
 - Windows Full runner provisioning runs a real mise-managed oxfmt format and check before startup. Fresh PCs repair an incomplete formatter installation once; registered runners are not force-repaired, and persistent failures stop setup rather than advertising readiness.
 
 - Only the newest artifact of each name stays. Each time a run finishes, the status page deletes the older artifacts of that repo, so test evidence no longer fills the org storage quota. On 2026-12-11 the org held 3.3 GB of artifacts against the 500 MB of GitHub Free, and uploads failed main Checks in suno-download and tickalot.
