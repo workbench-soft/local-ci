@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A run that passed leaves no artifact, and failure evidence stays 24 hours. Reports and screenshots of green runs filled the org storage, though nobody needs them once the run passed.
 - Older artifacts get deleted when the status page is busy too. The page held back each delete for its GitHub minute budget, and the pruner waited for the repo's next finished run. A held-back repo now gets another pass 10 seconds later, with at most 5 deletes each.
 - Windows Full runner provisioning runs a real mise-managed oxfmt format and check before startup. Fresh PCs repair an incomplete formatter installation once; registered runners are not force-repaired, and persistent failures stop setup rather than advertising readiness.
 

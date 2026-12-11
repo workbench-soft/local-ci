@@ -8,7 +8,7 @@ export type Artifact = {
   workflow_run?: { id?: number | null } | null;
 };
 
-type Run = { id: number; repo: string; status: string };
+type Run = { id: number; repo: string; status: string; conclusion?: string | null };
 
 // A name that carries a commit id, such as kinetic-benchmark-<sha>, gets a new name on each commit.
 // Folding the id keeps only the newest of those too.
@@ -16,11 +16,18 @@ export function artifactKey(name: string): string {
   return name.replace(/[0-9a-f]{40}/g, '*');
 }
 
+/** The runs a pass looks at: those still going keep their artifacts, those that passed need none. */
+export type RunStates = { active: ReadonlySet<number>; passed: ReadonlySet<number> };
+
+// Failure evidence helps for a day; after that a newer run has usually replaced it.
+export const maxAgeMs = 24 * 60 * 60_000;
+
 /**
- * Every live artifact but the newest of its name. An artifact of a run still going stays,
+ * Every live artifact the org no longer needs: those of a run that passed, those older than a day,
+ * and all but the newest of each name. An artifact of a run still going stays,
  * since a later job of that run may download it.
  */
-export function staleArtifacts(artifacts: Artifact[], activeRuns: ReadonlySet<number>): Artifact[] {
+export function staleArtifacts(artifacts: Artifact[], runs: RunStates, now = Date.now()): Artifact[] {
   const live = artifacts.filter((artifact) => !artifact.expired);
   const newest = new Map<string, Artifact>();
   for (const artifact of live) {
@@ -28,10 +35,13 @@ export function staleArtifacts(artifacts: Artifact[], activeRuns: ReadonlySet<nu
     const kept = newest.get(key);
     if (!kept || artifact.created_at > kept.created_at) newest.set(key, artifact);
   }
-  return live.filter(
-    (artifact) =>
-      newest.get(artifactKey(artifact.name)) !== artifact && !activeRuns.has(artifact.workflow_run?.id ?? -1),
-  );
+  return live.filter((artifact) => {
+    const run = artifact.workflow_run?.id ?? -1;
+    if (runs.active.has(run)) return false;
+    if (runs.passed.has(run)) return true;
+    if (now - Date.parse(artifact.created_at) > maxAgeMs) return true;
+    return newest.get(artifactKey(artifact.name)) !== artifact;
+  });
 }
 
 /**
@@ -52,7 +62,13 @@ export function reposToPrune(
   return { repos, finished: seen };
 }
 
-/** The runs still queued or going, whose artifacts stay. */
-export function activeRunIds(runs: Run[]): Set<number> {
-  return new Set(runs.filter((run) => run.status !== 'completed').map((run) => run.id));
+/** The runs still queued or going, and the finished runs that passed. */
+export function runStates(runs: Run[]): RunStates {
+  const active = new Set<number>();
+  const passed = new Set<number>();
+  for (const run of runs) {
+    if (run.status !== 'completed') active.add(run.id);
+    else if (run.conclusion === 'success') passed.add(run.id);
+  }
+  return { active, passed };
 }
