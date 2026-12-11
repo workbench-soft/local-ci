@@ -1,0 +1,37 @@
+# Artifact pruning
+
+## One-pager
+
+- **Problem** GitHub Free gives the org 500 MB of artifact storage. On
+  2026-12-11 the org held 3.3 GB, mostly Kinetic browser screenshots in
+  `workbench-soft.github.io`, and uploads failed main Checks.
+- **Fix** each time a run finishes, the status page deletes every artifact of
+  that repo but the newest of each name.
+- **Where** a loop beside the cancel sweep, on the leader PC only, so no repo
+  workflow needs `actions: write` or a step of its own.
+- **Limits** a repo gets its pass only when the page sees one of its runs
+  finish, so the page has to run. Storage usage on GitHub updates every 6 to
+  12 hours after a delete.
+
+## Behaviour
+
+The loop reads the org status every 10 seconds. A finished run it has not
+seen before starts a pass over its repo. After a restart, every repo with a
+finished run gets a pass, which clears what piled up while the page was off.
+
+A pass lists the repo's artifacts and groups the live ones by name. A
+40-character commit id in a name counts as the same name, so
+`kinetic-benchmark-<sha>` keeps one report. The newest of each group stays.
+An artifact of a run still queued or going stays too, since a later job of
+that run may download it. Expired artifacts take no storage and are left
+alone.
+
+A 404 on delete means another PC or the run deleted it first. Other errors
+are logged and the next finished run in the repo tries again.
+
+`PRUNE_ARTIFACTS=off` in `dashboard\.env.local` turns the loop off.
+
+## Log
+
+- **2026-12-11** added. The person asked to keep only the most recent
+  artifacts and clear the old ones whenever a new one arrives.

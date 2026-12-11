@@ -337,6 +337,11 @@ once, from the main checkout:
   commit. The cancellation history links the causing build, commit and PR.
   Requests are saved before GitHub is called. `CANCEL_SUPERSEDED=off` in
   `dashboard\.env.local` turns it off. A rerun of the install script keeps it.
+- **Old artifacts** each time a run finishes, the server deletes every
+  artifact of that repo but the newest of each name, so only the latest
+  evidence counts against the org storage quota. A commit id in a name counts
+  as the same name, and artifacts of runs still going stay. `PRUNE_ARTIFACTS=off`
+  in `dashboard\.env.local` turns it off.
 - **Release** a run that published a release links to it in the Release
   column.
 - **Status tab** opens by default at `http://localhost:4280`. A key in
