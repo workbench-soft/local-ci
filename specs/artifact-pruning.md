@@ -26,8 +26,12 @@ An artifact of a run still queued or going stays too, since a later job of
 that run may download it. Expired artifacts take no storage and are left
 alone.
 
-A 404 on delete means another PC or the run deleted it first. Other errors
-are logged and the next finished run in the repo tries again.
+A pass deletes at most 5 artifacts, since a delete costs 5 of the page's 100
+GitHub points a minute. A repo with more left stays pending and gets the next
+pass 10 seconds later. A call the page holds back for its budget keeps the
+repo pending too. A 404 on delete means another PC or the run deleted it
+first. Other errors are logged and the next finished run in the repo tries
+again.
 
 `PRUNE_ARTIFACTS=off` in `dashboard\.env.local` turns the loop off.
 
@@ -35,3 +39,6 @@ are logged and the next finished run in the repo tries again.
 
 - **2026-12-11** added. The person asked to keep only the most recent
   artifacts and clear the old ones whenever a new one arrives.
+- **2026-12-12** the page held back every delete for its minute budget, so
+  the first passes deleted nothing. A held-back repo now stays pending, and a
+  pass deletes at most 5.
