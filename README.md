@@ -23,7 +23,12 @@ GitHub sign-in, any two-factor/SSO check and the computer approval. Accept
 the OS administrator prompt when it appears. There is no registration token
 to copy and no requirement to be an organization owner.
 
-Wait for **Ready**: setup confirms that GitHub reports the runner online.
+On first enrollment, wait for **Ready**: setup confirms that GitHub reports
+the runner online.
+On a repeat setup, **Runner service is running. Registration:** confirms
+that the local runner service is running; it does not repeat the GitHub
+online check. If jobs still do not arrive, see
+[registered but offline](docs/member-runner.md#recovery-and-removal).
 Windows starts the runner at boot; macOS runs it while your user is signed
 in. Keep the computer awake and connected during builds. Rerunning reuses
 the tools and preserves existing registrations.
