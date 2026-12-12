@@ -27,10 +27,12 @@ export async function activeRunJobs(fullName: string, run: ApiRun): Promise<RunJ
   const kept = queuedJobs.get(run.id);
   if (kept && kept.updatedAt === run.updated_at && Date.now() - kept.at < queuedJobsTtlMs) {
     const jobs = await kept.jobs;
+    const current = queuedJobs.get(run.id);
+    if (current !== kept && current?.updatedAt === run.updated_at) return current.jobs;
     // A building job's steps move without a change to the run. Read each load, they took 2077 calls in 10 min.
     const building = jobs.some((job) => job.status === 'in_progress');
     // A run with no jobs yet keeps its empty list; a failed call dropped its entry and reads again.
-    if (queuedJobs.get(run.id) === kept && (!building || Date.now() - kept.at < buildingJobsTtlMs)) return jobs;
+    if (current === kept && (!building || Date.now() - kept.at < buildingJobsTtlMs)) return jobs;
   }
   const entry = { at: Date.now(), updatedAt: run.updated_at, jobs: Promise.resolve<RunJob[]>([]) };
   entry.jobs = listRunJobs(fullName, run.id, () => queuedJobs.get(run.id) === entry && queuedJobs.delete(run.id));
