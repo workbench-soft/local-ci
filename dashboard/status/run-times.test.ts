@@ -88,12 +88,13 @@ test('two active runs reuse both calculated and unavailable durations', async (c
   const runs = [activeRun(91), activeRun(92)];
   const past = history.map(toRunJob);
   const baseline = runs.map((run) => run.jobs.map((job) => typicalDuration(job.name, past)));
-  assert.deepEqual(baseline, [[47_000, null], [47_000, null]]);
+  const expected = [47_000, null];
+  assert.deepEqual(baseline, [expected, expected]);
   assert.deepEqual([countBuildSamples(), countPublishSamples()], [2, 2]);
   dates.mock.resetCalls();
 
   await addTypicalTimes(repo, runs);
-
-  assert.deepEqual(runs.map((run) => run.jobs.map((job) => job.typicalMs)), baseline);
+  const actual = runs.map((run) => run.jobs.map((job) => job.typicalMs));
+  assert.deepEqual(actual, baseline);
   assert.deepEqual([countBuildSamples(), countPublishSamples()], [1, 1]);
 });
