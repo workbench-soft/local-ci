@@ -29,9 +29,18 @@ export async function addTypicalTimes(fullName: string, runs: WorkflowRun[]): Pr
       // Queued workflows have no running jobs yet; avoid fetching ten job lists for them.
       if (!related.some((run) => run.jobs.some((job) => job.status === 'in_progress'))) return;
       const jobs = (await Promise.all(past.map((run) => finishedRunJobs(fullName, run.id, run.run_attempt)))).flat();
-      for (const run of related)
-        for (const job of run.jobs.filter((item) => item.status === 'in_progress'))
-          job.typicalMs = typicalDuration(job.name, jobs);
+      const durationByName = new Map<string, number | null>();
+      for (const run of related) {
+        for (const job of run.jobs) {
+          if (job.status !== 'in_progress') continue;
+          let duration = durationByName.get(job.name);
+          if (duration === undefined) {
+            duration = typicalDuration(job.name, jobs);
+            durationByName.set(job.name, duration);
+          }
+          job.typicalMs = duration;
+        }
+      }
     }),
   );
 }
