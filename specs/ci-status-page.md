@@ -81,6 +81,9 @@ estimated time left. The page starts with Windows and opens at each logon.
   `<repo>-v<version>`. `GET /repos/{public}/releases` gives them. A run owns
   the release of its repo created between its start and its last update.
   Of several such runs, the one whose last update came nearest owns it.
+- **Failed check matching** the sweep indexes the newest check attempt by repo,
+  workflow, branch and commit, retaining only failed checks. Each release uses
+  one exact lookup; an older failure cannot override a newer successful check.
 - **Failed step** for a failed run the page reads its jobs and names the
   first failed job and step.
 - **PR and branch** `pull_requests` of a run gives its PR numbers. GitHub

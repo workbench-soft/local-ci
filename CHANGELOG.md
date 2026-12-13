@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Index failed checks by repo, workflow, branch and commit when matching releases; avoid scanning the failed checks for each active release. Cancellation and retry decisions stay unchanged.
+
 - Cancellation log trimming replaces the old journal only after the shorter copy is written. An interrupted or failed trim leaves the saved cancellation reasons intact.
 - The artifact pruner reads a fresh list before it deletes. A kept list, served while the page saved its GitHub budget, named artifacts already gone, and each cost another delete and a false line in the log.
 - A run that passed leaves no artifact, and failure evidence stays 24 hours. Reports and screenshots of green runs filled the org storage, though nobody needs them once the run passed.

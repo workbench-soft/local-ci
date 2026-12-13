@@ -34,12 +34,15 @@ export function failedCheckReleases(
     const key = JSON.stringify([run.repo, run.workflow, run.branch, run.headSha]);
     if ((newest.get(key)?.id ?? 0) < run.id) newest.set(key, run);
   }
-  const checks = [...newest.values()].filter(
-    (run) =>
-      /checks?$|^lint$|^shellcheck$/i.test(run.workflow) &&
-      run.headSha &&
-      (isFailed(run.conclusion) || run.jobs.some((job) => isFailed(job.conclusion))),
-  );
+  // Keep only failed checks in the existing exact-identity index.
+  for (const [key, run] of newest) {
+    if (
+      !/checks?$|^lint$|^shellcheck$/i.test(run.workflow) ||
+      !run.headSha ||
+      (!isFailed(run.conclusion) && !run.jobs.some((job) => isFailed(job.conclusion)))
+    )
+      newest.delete(key);
+  }
   return runs.flatMap((run) => {
     const stoppedAtGuard =
       run.status === 'completed' &&
@@ -57,13 +60,7 @@ export function failedCheckReleases(
     )
       return [];
     const checkName = checksOfRelease[`${run.repo}/${run.workflow}`] ?? checksOfRepo[run.repo] ?? 'Checks';
-    const replacement = checks.find(
-      (check) =>
-        check.workflow === checkName &&
-        check.repo === run.repo &&
-        check.branch === run.branch &&
-        check.headSha === run.headSha,
-    );
+    const replacement = newest.get(JSON.stringify([run.repo, checkName, run.branch, run.headSha]));
     return replacement ? [{ run, replacement }] : [];
   });
 }
