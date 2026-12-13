@@ -124,6 +124,10 @@ sequenceDiagram
 
 The server renders the page for each request.
 
+The failed-check release matcher reuses its newest-attempt index for exact
+repo, workflow, branch and commit lookups. This removes the repeated linear
+scan of failed checks while retaining the same cancellation decisions.
+
 - **Host check** `proxy.ts` answers 421 to a request whose Host isn't
   `localhost`, `127.0.0.1` or `[::1]`, so a rebound site name can't reach the
   server actions. `next.config.ts` forbids framing.

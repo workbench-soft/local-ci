@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Index failed checks by repo, workflow, branch and commit when matching releases; avoid scanning the failed checks for each active release. Cancellation and retry decisions stay unchanged.
+
 - The artifact pruner reads a fresh list before it deletes. A kept list, served while the page saved its GitHub budget, named artifacts already gone, and each cost another delete and a false line in the log.
 - A run that passed leaves no artifact, and failure evidence stays 24 hours. Reports and screenshots of green runs filled the org storage, though nobody needs them once the run passed.
 - Older artifacts get deleted when the status page is busy too. The page held back each delete for its GitHub minute budget, and the pruner waited for the repo's next finished run. A held-back repo now gets another pass 10 seconds later, with at most 5 deletes each.
