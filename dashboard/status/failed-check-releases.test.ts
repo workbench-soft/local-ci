@@ -48,7 +48,10 @@ test('indexed matching agrees with the previous scan for mixed and duplicate ide
   ];
   for (const mode of [false, true]) {
     assert.deepEqual(failedCheckReleases(mixed, mode), linearFailedCheckReleases(mixed, mode));
-    assert.deepEqual(failedCheckReleases([...mixed].reverse(), mode), linearFailedCheckReleases([...mixed].reverse(), mode));
+    assert.deepEqual(
+      failedCheckReleases([...mixed].reverse(), mode),
+      linearFailedCheckReleases([...mixed].reverse(), mode),
+    );
   }
   assert.deepEqual(failedCheckReleases(mixed), [{ run: release, replacement: retry }]);
   assert.deepEqual(failedCheckReleases(mixed, true), [{ run: blocked, replacement: retry }]);
@@ -56,9 +59,7 @@ test('indexed matching agrees with the previous scan for mixed and duplicate ide
 });
 
 test('indexed matching preserves decisions on a large snapshot and reports paired timings', () => {
-  const checks = Array.from({ length: 600 }, (_, i) =>
-    run(i + 1, { repo: `app-${i % 40}`, headSha: `sha-${i}` }),
-  );
+  const checks = Array.from({ length: 600 }, (_, i) => run(i + 1, { repo: `app-${i % 40}`, headSha: `sha-${i}` }));
   const releases = checks.map((check, i) =>
     run(i + 601, {
       repo: check.repo,
