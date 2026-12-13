@@ -1,5 +1,6 @@
-import { appendFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { readCancelsFile } from './cancel-log-reader.ts';
 
 /** One force cancel of a run, with the words that say why. */
 export type CancelCause = {
@@ -68,50 +69,19 @@ async function append(entry: CancelEntry): Promise<void> {
   await trim(file).catch(() => {});
 }
 
-// The log had no cap and reached 2.5 MB in 3 weeks. Old runs are long done, so their lines can go.
+// Trim through a temp file so an interrupted rewrite leaves the original evidence intact.
 export const keptLines = 1000;
 const trimAt = 1024 * 1024;
 
 async function trim(file: string): Promise<void> {
   if ((await stat(file)).size < trimAt) return;
   const lines = (await readFile(file, 'utf8')).split('\n').filter(Boolean);
-  await writeFile(file, `${lines.slice(-keptLines).join('\n')}\n`, 'utf8');
+  const temp = `${file}.tmp`;
+  await writeFile(temp, `${lines.slice(-keptLines).join('\n')}\n`, { encoding: 'utf8', flush: true });
+  await rename(temp, file);
 }
 
-// The page reads the log on each render and the sweep every 10 s, so an unchanged file is parsed once.
-let parsed: { file: string; size: number; mtimeMs: number; cancels: Map<number, CancelEntry> } | null = null;
-
-/**
- * The latest reason of each cancelled run, by run id. A missing file gives an empty map.
- * Callers share the map until the file changes, so they only read it.
- */
-export async function readCancels(): Promise<Map<number, CancelEntry>> {
-  const file = cancelFile();
-  let text: string;
-  let size: number;
-  let mtimeMs: number;
-  try {
-    ({ size, mtimeMs } = await stat(/*turbopackIgnore: true*/ file));
-    if (parsed && parsed.file === file && parsed.size === size && parsed.mtimeMs === mtimeMs) return parsed.cancels;
-    text = await readFile(/*turbopackIgnore: true*/ file, 'utf8');
-  } catch {
-    return new Map();
-  }
-  const cancels = new Map<number, CancelEntry>();
-  for (const line of text.split('\n')) {
-    if (!line) continue;
-    try {
-      const entry = JSON.parse(line) as CancelEntry;
-      if (
-        typeof entry.runId === 'number' &&
-        typeof entry.words === 'string' &&
-        cancels.get(entry.runId)?.outcome !== 'accepted'
-      )
-        cancels.set(entry.runId, entry);
-    } catch {
-      // A line cut short by a crash goes, the rest still read.
-    }
-  }
-  parsed = { file, size, mtimeMs, cancels };
-  return cancels;
+/** Read saved cancellation reasons from the configured journal. */
+export function readCancels(): Promise<Map<number, CancelEntry>> {
+  return readCancelsFile(cancelFile());
 }
