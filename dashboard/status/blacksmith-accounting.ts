@@ -34,4 +34,3 @@ export function jobMinutes(job: ApiJob): number {
 }
 
 export const monthOf = (now: Date) => now.toISOString().slice(0, 7);
-
