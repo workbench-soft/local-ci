@@ -20,7 +20,12 @@ test('both Windows installers select the shell cleanup entry point', async () =>
       root,
       work: join(root, '_work'),
     };
-    await writeEnvironment(machine, { PATH: '/bin', MISE_DATA_DIR: '/mise', ANDROID_HOME: '/android' });
+    await writeEnvironment(machine, {
+      NODE_ENV: 'test',
+      PATH: '/bin',
+      MISE_DATA_DIR: '/mise',
+      ANDROID_HOME: '/android',
+    });
     const hook = join(root, 'clean-work-windows.sh');
     const variables = readFileSync(join(root, '.env'), 'utf8').split('\n');
     assert.ok(variables.includes(`ACTIONS_RUNNER_HOOK_JOB_STARTED=${hook}`));
