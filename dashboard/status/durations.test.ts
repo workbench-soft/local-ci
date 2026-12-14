@@ -51,3 +51,21 @@ test('toJobTimings gives each step its time, and none to a step that has not sta
     [5_000, 595_000, null],
   );
 });
+
+test('spanMs clamps a reversed clock to zero for completed and running jobs', () => {
+  assert.equal(spanMs(at(10), start, now), 0);
+  assert.equal(spanMs(at(601), null, now), 0);
+});
+
+test('runDuration skips waiting and pending runs even when timestamps exist', () => {
+  for (const status of ['waiting', 'pending']) {
+    assert.equal(runDuration({ status, startedAt: start, updatedAt: at(30) }, now), null);
+  }
+});
+
+test('formatDuration rounds across minute and hour boundaries', () => {
+  assert.equal(formatDuration(59_499), '59 s');
+  assert.equal(formatDuration(59_500), '1 min');
+  assert.equal(formatDuration(3_599_499), '59 min 59 s');
+  assert.equal(formatDuration(3_599_500), '1 h');
+});
