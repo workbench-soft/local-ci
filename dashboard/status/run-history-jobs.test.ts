@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { summarizeJobs as jobsSummary } from './run-history-jobs.ts';
+import { toHistoryRun as convertRun } from './run-history-runs.ts';
 import { summarizeJobs, toHistoryRun } from './run-history.ts';
 
 const created = '2026-12-08T00:00:00Z';
@@ -72,4 +74,9 @@ test('timed out steps retain their failure link and clamp negative wait', () => 
   assert.equal(summary.failedStep, 'Tests');
   assert.equal(summary.failedUrl, timedOut.html_url);
   assert.equal(summary.waitMs, 0);
+});
+
+test('history retains its public conversion and summary exports', () => {
+  assert.equal(toHistoryRun, convertRun);
+  assert.equal(summarizeJobs, jobsSummary);
 });
