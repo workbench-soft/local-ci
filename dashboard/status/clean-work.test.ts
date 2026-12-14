@@ -46,10 +46,10 @@ function runHook(
   );
 }
 
-// The detached delete may still run, so a removed folder shows as gone or as _trash-*.
+// Detached deletion may leave trash folders and its own log while the hook returns.
 const kept = (root: string) =>
   readdirSync(root)
-    .filter((name) => !name.startsWith('_trash-'))
+    .filter((name) => !name.startsWith('_trash-') && name !== 'clean-work-trash.log')
     .sort();
 
 test(
