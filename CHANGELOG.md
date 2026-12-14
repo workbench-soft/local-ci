@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Separate Blacksmith minute calculations from GitHub reads and ledger writes. Billing and saved data stay unchanged.
+
 - Regression tests cover duration rounding at minute and hour boundaries, clock skew, and waiting or pending runs.
 
 - Separate member runner environment planning from filesystem writes. Invalid tool paths are rejected before creating runner directories; the allowlist and Windows cleanup hook stay unchanged.

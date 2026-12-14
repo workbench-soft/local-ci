@@ -206,3 +206,10 @@ The VM launch of 2026-11-04 ran from a chat session and stopped with it. Sydney 
   `use_hook` already waits for an idle runner, and a later rerun of the
   install picks up new libraries the same way.
 - **Docs** `CHANGELOG.md`.
+
+### 2026-12-14 Separate Blacksmith minute calculation
+
+- **Why** the billing calculation shares a module with GitHub reads and disk writes. Tests should exercise the calculation without those dependencies.
+- **Changes** move the month, look-back window and weighted job minutes into `status/blacksmith-accounting.ts`. Keep the existing exports, ledger format, request limits and failure behavior.
+- **Checks** cover Linux and Windows weights, rounding, missing times and UTC month boundaries.
+- **Docs** update the architecture notes and changelog. No user-facing feature changes.
