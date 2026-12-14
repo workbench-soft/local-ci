@@ -4,16 +4,33 @@ import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from '
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { writeEnvironment } from '../../runner/enroll/environment.ts';
+import { machineFor } from '../../runner/enroll/machine.ts';
 
 const runner = new URL('../../runner/', import.meta.url);
 
-test('both Windows installers select the shell cleanup entry point', () => {
+test('both Windows installers select the shell cleanup entry point', async () => {
   const owner = readFileSync(new URL('install.ps1', runner), 'utf8');
-  const member = readFileSync(new URL('enroll/environment.ts', runner), 'utf8');
   assert.match(owner, /\$cleanHook = .*clean-work-windows\.sh/);
   assert.match(owner, /Copy-Item .*clean-work\.ps1.*clean-work-windows\.sh/);
-  assert.match(member, /const hook = .*clean-work-windows\.sh/);
-  assert.match(member, /copyFile\(.*clean-work-windows\.sh.*hook\)/);
+  const root = mkdtempSync(join(tmpdir(), 'runner environment '));
+  try {
+    const machine = {
+      ...machineFor('win32', 'x64', root, 'full'),
+      root,
+      work: join(root, '_work'),
+    };
+    await writeEnvironment(machine, { PATH: '/bin', MISE_DATA_DIR: '/mise', ANDROID_HOME: '/android' });
+    const hook = join(root, 'clean-work-windows.sh');
+    const variables = readFileSync(join(root, '.env'), 'utf8').split('\n');
+    assert.ok(variables.includes(`ACTIONS_RUNNER_HOOK_JOB_STARTED=${hook}`));
+    for (const name of ['clean-work-windows.sh', 'clean-work.ps1']) {
+      const actual = readFileSync(join(root, name), 'utf8');
+      assert.equal(actual, readFileSync(new URL(name, runner), 'utf8'));
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test(
