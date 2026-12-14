@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Separate member runner environment planning from filesystem writes. Invalid tool paths are rejected before creating runner directories; the allowlist and Windows cleanup hook stay unchanged.
+
 - Split run history refresh, finished-run queries and job enrichment into focused modules. Public exports and saved history stay unchanged.
 
 - Index failed checks by repo, workflow, branch and commit when matching releases; avoid scanning the failed checks for each active release. Cancellation and retry decisions stay unchanged.

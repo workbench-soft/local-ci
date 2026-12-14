@@ -18,6 +18,8 @@ and required operating-system approvals. No registration token is copied.
   consumption. No user OAuth token or registration token is printed.
 - The client uses verified upstream runner archives and supplies the token
   via `ACTIONS_RUNNER_INPUT_TOKEN`. It saves only normal runner credentials.
+- Environment planning is independent of filesystem writes. Validate the
+  allowlisted tool paths and Full Windows hook before creating runner folders.
 - One runner is added under `actions-runner/member-runner`. Legacy runners
   and global CI routing are untouched. Unsupported architectures fail early.
 
