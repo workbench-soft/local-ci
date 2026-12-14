@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Regression tests cover duration rounding at minute and hour boundaries, clock skew, and waiting or pending runs.
+
 - Separate member runner environment planning from filesystem writes. Invalid tool paths are rejected before creating runner directories; the allowlist and Windows cleanup hook stay unchanged.
 
 - Split run history refresh, finished-run queries and job enrichment into focused modules. Public exports and saved history stay unchanged.
