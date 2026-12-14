@@ -264,9 +264,10 @@ sequenceDiagram
 
 ## How the Trends tab gets its data
 
-- **History** `status/run-history.ts` reads the finished runs of each org
+- **History** `status/run-history-runs.ts` reads the finished runs of each org
   repo a week at a time, then the jobs of up to 120 recent runs. The built
   server does it at start and every 10 minutes, from `instrumentation.ts`.
+- **Refresh** `status/run-history.ts` owns the shared refresh state and persistence. `status/run-history-jobs.ts` enriches runs with job details.
 - **File** `status/run-history-file.ts` keeps 90 days in
   `dashboard/run-history.json`. `RUN_HISTORY_FILE` picks another file.
   `status/run-history-record.ts` validates saved records before use. A damaged

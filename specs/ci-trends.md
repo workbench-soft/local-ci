@@ -38,18 +38,18 @@ the data stays on the PC.
 
 ## How it works: modules, files, data
 
-- **`status/run-history.ts`** reads the finished runs of each org repo with
+- **`status/run-history-runs.ts`** reads the finished runs of each org repo with
   `GET /repos/{repo}/actions/runs?created=<from>..<to>`, 100 a page, a week
   at a time. GitHub answers 1000 runs at most, so a full week splits in two. A run keeps
   its id, attempt, repo, workflow, branch, event, result, created, started
   and ended times. A rerun replaces the earlier attempt.
-- **Jobs** `GET /repos/{repo}/actions/runs/{id}/jobs` gives each run its
+- **Jobs** `status/run-history-jobs.ts` enriches the runs. `GET /repos/{repo}/actions/runs/{id}/jobs` gives each run its
   machines, through `kindsOfRun` of `status/runner-kind.ts`, the first failed
   job and step, and the time until the first job started.
 - **`status/run-history-file.ts`** keeps the runs in `run-history.json`,
   written to a temp file and renamed. `RUN_HISTORY_FILE` in `.env.local`
   picks another file.
-- **Refresh** the built server refreshes at start and every 10 minutes, from
+- **Refresh** `status/run-history.ts` owns refresh state and persistence. The built server refreshes at start and every 10 minutes, from
   `instrumentation.ts`. A page load in dev refreshes when the data is older
   than 10 minutes. One refresh runs at a time.
 - **`status/trends.ts`** turns the runs into the numbers the tab shows. Days
@@ -223,3 +223,10 @@ the data stays on the PC.
 - **Tests** exercise the first failure step and its job link, skipped jobs,
   repeated runner kinds and nonnegative wait. No runtime or UI changes.
 - **Docs** changelog.
+
+### 2026-12-14 Separate history refresh from GitHub queries
+
+- **Why** the history module mixes refresh state, run pagination and job enrichment in one file.
+- **Changes** move finished-run queries and job enrichment into separate modules. Keep refresh state and persistence in the original module.
+- **Acceptance** preserve the public exports, query windows, retry behavior, job summaries and saved history format. Each source module stays within 100 lines.
+- **Docs** architecture and changelog.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Split run history refresh, finished-run queries and job enrichment into focused modules. Public exports and saved history stay unchanged.
+
 - Index failed checks by repo, workflow, branch and commit when matching releases; avoid scanning the failed checks for each active release. Cancellation and retry decisions stay unchanged.
 
 - Cancellation log trimming replaces the old journal only after the shorter copy is written. An interrupted or failed trim leaves the saved cancellation reasons intact.
