@@ -512,3 +512,12 @@ flowchart LR
 - **Rejected**
   - **Per job downloads** the slow "Set up job" and the broken SDK above.
 - **Cost to undo** low. `runner/install.ps1` and `runner/cache-actions.ps1`.
+
+### Blacksmith accounting boundary
+
+`dashboard/status/blacksmith-accounting.ts` holds the pure job weights, UTC
+month and look-back calculation. `blacksmith-usage.ts` owns GitHub reads and
+the JSON ledger, and re-exports the existing calculation helpers. The split
+lets tests exercise billing rules without network or disk access. Keeping all
+logic in the usage module would couple billing tests to its I/O dependencies.
+The trade-off is one extra internal module and unchanged public imports.
