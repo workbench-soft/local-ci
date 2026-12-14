@@ -71,6 +71,10 @@ are unchanged. The broker refuses enrollment when the Default runner group
 allows public repositories. Members must still trust the code of permitted
 repositories: jobs execute on the member's computer with their user access.
 
+Tool paths are validated before the installer creates the runner environment
+folders. The environment contains only allowlisted values and the generated
+Full Windows cleanup hook.
+
 Only the runner's own credentials remain on disk. The installer does not
 save a GitHub user login for jobs. GitHub's registration credential is
 organization-wide for its short validity; it cannot restrict a malicious
