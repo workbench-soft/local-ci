@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { defaultCloudPolicy, parseCloudPolicy, pausedCloudPolicy, withProvider } from './cloud-policy.ts';
-import { blacksmithHeavy, blacksmithLight, blacksmithWindows, localHeavy, localLight, localWindows, oracleLight, pickRoutes } from './cloud-route.ts';
+import {
+  blacksmithHeavy,
+  blacksmithLight,
+  blacksmithWindows,
+  localHeavy,
+  localLight,
+  localWindows,
+  oracleLight,
+  pickRoutes,
+} from './cloud-route.ts';
 
 const state = {
   oracleOnline: true,
@@ -22,7 +31,11 @@ test('explicitly enabling Blacksmith restores its lanes; disabling it restores t
   const enabled = withProvider(defaultCloudPolicy, 'blacksmith', true);
   assert.deepEqual(lanes(pickRoutes({ ...state, policy: enabled })), [blacksmithLight, blacksmithHeavy, blacksmithWindows]);
   assert.deepEqual(withProvider(enabled, 'blacksmith', false), defaultCloudPolicy);
-  assert.deepEqual(lanes(pickRoutes({ ...state, policy: enabled, blacksmithUsed: null })), [oracleLight, localHeavy, localWindows]);
+  assert.deepEqual(lanes(pickRoutes({ ...state, policy: enabled, blacksmithUsed: null })), [
+    oracleLight,
+    localHeavy,
+    localWindows,
+  ]);
 });
 
 test('Oracle can be paused independently; an unavailable policy leaves both clouds paused', () => {
@@ -32,7 +45,15 @@ test('Oracle can be paused independently; an unavailable policy leaves both clou
 });
 
 test('only explicit boolean settings are accepted', () => {
-  for (const invalid of [undefined, '', 'null', '[]', '{}', '{"blacksmith":true}', '{"blacksmith":"false","oracle":true}'])
+  for (const invalid of [
+    undefined,
+    '',
+    'null',
+    '[]',
+    '{}',
+    '{"blacksmith":true}',
+    '{"blacksmith":"false","oracle":true}',
+  ])
     assert.equal(parseCloudPolicy(invalid), null);
   assert.deepEqual(parseCloudPolicy('{"blacksmith":false,"oracle":true}'), defaultCloudPolicy);
   assert.deepEqual(parseCloudPolicy('{"blacksmith":true,"oracle":false}'), { blacksmith: true, oracle: false });

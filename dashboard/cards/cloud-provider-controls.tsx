@@ -48,7 +48,11 @@ export function CloudProviderControls({ snapshot }: { snapshot: PolicySnapshot }
         Organization-wide CI routing only. Blacksmith may charge beyond its free allowance. Pausing it cancels known
         active Blacksmith jobs; existing Oracle jobs may finish.
       </p>
-      {snapshot.error && <p role="alert" className="action-error small">{snapshot.error}</p>}
+      {snapshot.error && (
+        <p role="alert" className="action-error small">
+          {snapshot.error}
+        </p>
+      )}
       {pending && <p role="status" className="muted small">Saving cloud settings...</p>}
       {note && (
         <p role={note.failed ? 'alert' : 'status'} className={note.failed ? 'action-error small' : 'muted small'}>

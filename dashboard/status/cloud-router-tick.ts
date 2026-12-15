@@ -24,9 +24,11 @@ export async function tickCloudRouter(store: RouterStore, now: number): Promise<
   const status = await fetchOrgStatus();
   if (!status.ok) report(status.error);
   const runs = status.ok ? status.runs : [];
-  state.oracleOnline = status.ok && !!status.runners?.some(
-    (runner) => runner.status === 'online' && runner.labels.some((label) => label.toLowerCase() === 'oracle'),
-  );
+  state.oracleOnline =
+    status.ok &&
+    !!status.runners?.some(
+      (runner) => runner.status === 'online' && runner.labels.some((label) => label.toLowerCase() === 'oracle'),
+    );
   // Stop paid work even if a later usage query or variable write fails.
   if (!policy.blacksmith) {
     state.used = null;
