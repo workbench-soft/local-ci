@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
-import { rename, rm } from "node:fs/promises";
+import { mkdtemp, rename, rm } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream } from "node:stream/web";
@@ -16,8 +17,9 @@ export async function verifiedDownload(
   destination: string,
   transport: typeof fetch = fetch,
 ): Promise<void> {
-  const partial = `${destination}.part`;
   const hash = createHash("sha256");
+  const temporary = await mkdtemp(join(dirname(destination), ".runner-download-"));
+  const partial = join(temporary, "archive");
   let size = 0;
   try {
     let url = asset.url;
@@ -59,6 +61,6 @@ export async function verifiedDownload(
       throw new Error("Runner SHA256 mismatch. Nothing from this download was installed.");
     await rename(partial, destination);
   } finally {
-    await rm(partial, { force: true });
+    await rm(temporary, { recursive: true, force: true });
   }
 }
