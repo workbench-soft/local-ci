@@ -1,5 +1,21 @@
+import type { Locator, Page } from 'playwright';
 import { describe, expect, it } from 'vitest';
 import { dashboardPage } from './browser';
+
+async function expectSaved(page: Page, toggle: Locator, enabled: boolean) {
+  const controls = page.locator('.cloud-providers');
+  await expect
+    .poll(async () => ({
+      pressed: await toggle.getAttribute('aria-pressed'),
+      alerts: await controls.getByRole('alert').allTextContents(),
+      status: await controls.getByRole('status').allTextContents(),
+    }))
+    .toEqual({
+      pressed: String(enabled),
+      alerts: [],
+      status: ['Saved for the organization. The active router will apply the new routes.'],
+    });
+}
 
 describe('Blacksmith provider toggle', () => {
   const open = dashboardPage('light', 390);
@@ -14,10 +30,10 @@ describe('Blacksmith provider toggle', () => {
     await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
     await toggle.focus();
     await toggle.press('Enter');
-    await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('true');
+    await expectSaved(page, toggle, true);
     await expect(page).toBeAccessible();
     await toggle.press('Enter');
-    await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
+    await expectSaved(page, toggle, false);
     await expect(page).toBeAccessible();
     await page.reload();
     await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
@@ -31,21 +47,24 @@ describe('Oracle provider toggle', () => {
   });
 
   it('is accessible, pauses independently and persists across reload', async () => {
-    const page = await open();
+    // The repeated policy changes have their own small inventory; the limiter stays active.
+    const page = await open('providers');
     await expect(page).toBeAccessible();
     const toggle = page.getByRole('button', { name: 'Oracle', exact: true });
     const blacksmith = page.getByRole('button', { name: 'Blacksmith', exact: true });
     await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('true');
     await toggle.click();
-    await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
+    await expectSaved(page, toggle, false);
     await expect.poll(() => blacksmith.getAttribute('aria-pressed')).toBe('false');
     const box = await toggle.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     await expect(page).toBeAccessible();
     await page.reload();
     await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
+    await expect.poll(() => toggle.isEnabled()).toBe(true);
     await toggle.click();
-    await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('true');
+    await expectSaved(page, toggle, true);
+    await expect.poll(() => blacksmith.getAttribute('aria-pressed')).toBe('false');
     await expect(page).toBeAccessible();
   });
 });
