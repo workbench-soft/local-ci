@@ -23,6 +23,10 @@ export function command(
   } = {},
 ): Promise<void> {
   return new Promise((resolve, reject) => {
+    const failure = (code: number | null) =>
+      new Error(
+        `${basename(program)} failed (exit ${code ?? "interrupted"}). Setup can be run again.`,
+      );
     const child = spawn(program, args, {
       cwd: options.cwd,
       env: options.env ?? cleanEnvironment(),
@@ -31,19 +35,15 @@ export function command(
       windowsHide: true,
       signal: AbortSignal.timeout(options.timeout ?? 600_000),
     });
-    child.once("error", () =>
+    child.once("error", (error) =>
       reject(
-        new Error(`Could not run ${basename(program)}. Check that the required tool is installed.`),
+        error.name === "AbortError"
+          ? failure(null)
+          : new Error(`Could not run ${basename(program)}. Check that the required tool is installed.`),
       ),
     );
     child.once("exit", (code) =>
-      code === 0
-        ? resolve()
-        : reject(
-            new Error(
-              `${basename(program)} failed (exit ${code ?? "interrupted"}). Setup can be run again.`,
-            ),
-          ),
+      code === 0 ? resolve() : reject(failure(code)),
     );
   });
 }
