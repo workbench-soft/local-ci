@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Test Oracle pause and reload on an isolated inventory, require confirmed saves, and cover held policy reads and budget recovery without changing the quota.
+
 - CI: expose the built dashboard browser journeys through `mise run e2e`.
 
 - Add reversible organization-wide Blacksmith and Oracle routing controls. Blacksmith defaults off, unknown usage cannot enable it, and known active Blacksmith runs are stopped when paused.

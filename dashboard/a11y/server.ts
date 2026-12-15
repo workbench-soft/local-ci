@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export type DashboardState = 'busy' | 'idle' | 'failed' | 'down' | 'empty' | 'housekeeping';
+export type DashboardState = 'busy' | 'idle' | 'failed' | 'down' | 'empty' | 'housekeeping' | 'providers';
 
 export function dashboardServer() {
   let child: ChildProcess | undefined;

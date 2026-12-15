@@ -9,7 +9,7 @@ export const runs = allRuns.filter((r) =>
       ? r.conclusion === 'success'
       : state === 'failed'
         ? r.status === 'completed' && r.conclusion !== 'cancelled'
-        : state === 'housekeeping'
+        : state === 'housekeeping' || state === 'providers'
           ? r.repo === 'tickalot'
           : true,
 );

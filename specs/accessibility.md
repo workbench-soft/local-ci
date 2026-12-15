@@ -102,3 +102,20 @@ passed for that commit, and the version tag
 [v2026.12.04.4](https://github.com/workbench-soft/local-ci/releases/tag/v2026.12.04.4)
 resolves to it. This verifies the normal CI and release gates. An installed
 machine's current dashboard version remains a separate operational observation.
+
+## Provider control acceptance
+
+[E2E-LOCALCI-01](https://github.com/workbench-soft/workspace/blob/main/specs/e2e-tests.md)
+keeps the full busy page scans and Blacksmith keyboard journey. The Oracle
+pause, reload and re-enable journey uses a separate one-repo synthetic
+inventory, as housekeeping does, to leave room for the required fresh reads.
+All original role/state, target-size and accessibility assertions remain;
+saves require the actual confirmation and no error message. The production
+limiter remains active.
+
+The store regression fills its real rolling budget using intercepted
+requests, proves a held preflight sends no write, and verifies a fresh
+retry after the window expires. No live credentials, policy or routes change.
+This isolates a reproduced refusal mechanism; the earlier browser failure
+did not record an error message, so its exact cause and post-merge browser
+acceptance remain unverified.
