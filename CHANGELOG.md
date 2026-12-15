@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Provider E2E typecheck** use the supported Playwright enabled-state assertion after the Blacksmith reload journey.
+
 - Isolate both provider-toggle E2E journeys from the busy inventory, require confirmed saves, and cover held policy reads and budget recovery without changing the quota.
 
 - CI: expose the built dashboard browser journeys through `mise run e2e`.
