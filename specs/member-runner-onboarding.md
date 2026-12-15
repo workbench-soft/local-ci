@@ -16,6 +16,9 @@ and required operating-system approvals. No registration token is copied.
 - The browser and polling client use distinct secrets. The service uses
   short-lived, one-use OAuth state, PKCE, browser binding and atomic credential
   consumption. No user OAuth token or registration token is printed.
+- The client reads enrollment responses incrementally, limits them to 16 KiB
+  of UTF-8 bytes, cancels oversized streams and reports interrupted responses
+  as connection failures without exposing transport details.
 - The client uses verified upstream runner archives and supplies the token
   via `ACTIONS_RUNNER_INPUT_TOKEN`. It saves only normal runner credentials.
 - Environment planning is independent of filesystem writes. Validate the

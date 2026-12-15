@@ -1,5 +1,34 @@
 import { BROKER } from "./types.ts";
 
+const responseLimit = 16_384;
+const connectionError =
+  "Cannot reach Workbench enrollment. Check your connection and run the command again.";
+
+async function readResponse(response: Response): Promise<string> {
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let content = "";
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read().catch(() => {
+        throw new Error(connectionError);
+      });
+      if (done) return content + decoder.decode();
+      size += value.byteLength;
+      if (size > responseLimit) {
+        // Stop receiving an oversized response rather than buffering it all.
+        void reader.cancel().catch(() => {});
+        throw new Error("Unexpected enrollment response.");
+      }
+      content += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export interface JsonResponse {
   status: number;
   body: Record<string, unknown>;
@@ -31,12 +60,9 @@ export async function request(
       ...(options.body ? { body: JSON.stringify(options.body) } : {}),
     });
   } catch {
-    throw new Error(
-      "Cannot reach Workbench enrollment. Check your connection and run the command again.",
-    );
+    throw new Error(connectionError);
   }
-  const content = await response.text();
-  if (content.length > 16_384) throw new Error("Unexpected enrollment response.");
+  const content = await readResponse(response);
   let body: unknown;
   try {
     body = JSON.parse(content);

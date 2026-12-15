@@ -38,3 +38,45 @@ test("rejects endpoint injection, HTML login walls, oversized responses and netw
     /Cannot reach/,
   );
 });
+
+test("stops an oversized enrollment stream without waiting for its end", async () => {
+  let cancelled = false;
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(new Uint8Array(16_384));
+      controller.enqueue(new Uint8Array(1));
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  await assert.rejects(
+    request("/health", {}, async () => new Response(stream)),
+    /Unexpected enrollment response/,
+  );
+  assert.equal(cancelled, true);
+});
+
+test("decodes split UTF-8 and reports interrupted response bodies safely", async () => {
+  const bytes = new TextEncoder().encode('{"message":"é"}');
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      const split = bytes.indexOf(0xc3) + 1;
+      controller.enqueue(bytes.slice(0, split));
+      controller.enqueue(bytes.slice(split));
+      controller.close();
+    },
+  });
+  assert.deepEqual((await request("/health", {}, async () => new Response(stream))).body, {
+    message: "é",
+  });
+  const broken = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.error(new Error("private transport details"));
+    },
+  });
+  await assert.rejects(
+    request("/health", {}, async () => new Response(broken)),
+    { message: "Cannot reach Workbench enrollment. Check your connection and run the command again." },
+  );
+});
