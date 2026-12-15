@@ -106,9 +106,9 @@ machine's current dashboard version remains a separate operational observation.
 ## Provider control acceptance
 
 [E2E-LOCALCI-01](https://github.com/workbench-soft/workspace/blob/main/specs/e2e-tests.md)
-keeps the full busy page scans and Blacksmith keyboard journey. The Oracle
-pause, reload and re-enable journey uses a separate one-repo synthetic
-inventory, as housekeeping does, to leave room for the required fresh reads.
+keeps full busy-page scans in their own scenarios. Both Blacksmith keyboard
+and Oracle pause, reload and re-enable journeys use a separate one-repo
+synthetic inventory, as housekeeping does, to leave room for required fresh reads.
 All original role/state, target-size and accessibility assertions remain;
 saves require the actual confirmation and no error message. The production
 limiter remains active.

@@ -1,5 +1,9 @@
 # TODO
 
+## Resolved
+
+- [x] Blacksmith provider E2E exhausted the GitHub read budget while using the busy inventory; both provider write journeys now use the isolated fixture. [E2E-LOCALCI-01]
+
 ## Code
 
 - [ ] `runner/gh` reruns a whole command whose first request went out: `--paginate` prints pages again, and `release create` makes a second draft when the upload host fails. `gh secret set X < file` retries with empty stdin. [app-audit]
