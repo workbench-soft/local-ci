@@ -213,3 +213,29 @@ The VM launch of 2026-11-04 ran from a chat session and stopped with it. Sydney 
 - **Changes** move the month, look-back window and weighted job minutes into `status/blacksmith-accounting.ts`. Keep the existing exports, ledger format, request limits and failure behavior.
 - **Checks** cover Linux and Windows weights, rounding, missing times and UTC month boundaries.
 - **Docs** update the architecture notes and changelog. No user-facing feature changes.
+
+### 2026-12-15 Central cloud provider controls
+
+- **Default** Blacksmith MUST be paused unless explicitly enabled. Oracle
+  MAY remain enabled by default. A missing organization policy MUST use
+  those defaults; an unreadable or malformed policy MUST pause both.
+- **Controls** the Local CI Cloud runners card MUST expose separate,
+  reversible Blacksmith and Oracle controls. Their desired states MUST be
+  stored together in the GitHub organization Actions variable
+  `LOCALCI_CLOUD_PROVIDERS`, not on one PC. A successful save MUST read back
+  the policy and distinguish it from the routes last applied by the leader.
+- **Routing** the active router MUST reread the policy each tick, skip
+  disabled providers in all three lanes, and update the private-repo runner
+  variables. Blacksmith MUST NOT be selected with unknown usage, a failed
+  policy read or a suspended installation. Errors MUST remain visible.
+- **Pause** active and queued Blacksmith jobs known to the router MUST be
+  cancelled when Blacksmith is disabled, without automatically retrying them
+  on Blacksmith. Oracle jobs already running MAY finish. Provider settings,
+  runner registrations and credentials MUST remain intact.
+- **Limits** the routing policy is not a provider-side spending cap.
+  Existing hard-coded runner labels, external AI services, an offline router
+  and inaccessible GitHub repositories require separate verification.
+- **Checks** exercise default, explicit enable/disable, unavailable policy
+  and the fallback routes, plus keyboard and narrow-screen controls.
+- **Docs** `README.md`, `docs/features.md`, `docs/architecture.md`,
+  `docs/user-flows.md` and `CHANGELOG.md`.
