@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Isolate each runner archive download in its own temporary directory. Failed downloads leave other partial files untouched.
+
 - Give overlapping GitHub cache saves separate temporary files so they cannot corrupt or remove each other's pending snapshot. Clean up failed replacements.
 
 - Bound member runner enrollment response streams to 16 KiB before buffering. Oversized responses are cancelled, and interrupted response bodies report a safe connection error.
