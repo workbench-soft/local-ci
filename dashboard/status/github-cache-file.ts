@@ -48,8 +48,16 @@ export async function loadGitHubCache(file = githubCacheFile(), now = Date.now()
   return loaded;
 }
 
+// Saves in one process run one after another, because overlapping renames onto the same file can fail (EPERM on Windows).
+let saving: Promise<unknown> = Promise.resolve();
+export function saveGitHubCache(file = githubCacheFile()): Promise<number> {
+  const run = saving.then(() => writeGitHubCache(file));
+  saving = run.catch(() => undefined);
+  return run;
+}
+
 // A crash mid write would leave half a file, so the answers land in a temp file first.
-export async function saveGitHubCache(file = githubCacheFile()): Promise<number> {
+async function writeGitHubCache(file: string): Promise<number> {
   const answers: Answer[] = [];
   let size = 0;
   for (const [key, { etag, body }] of [...orgStore().etagged].reverse()) {
