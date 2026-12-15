@@ -59,13 +59,8 @@ jobs:
           trap 'git restore -- .' EXIT
           mise x -- pnpm format
           git diff -- .
-      - run: mise x -- pnpm a11y:coverage
-      - run: mise x -- pnpm build
-        env:
-          NEXT_TELEMETRY_DISABLED: "1"
-      # The accessibility suite launches default headless Chromium, so it needs only the headless shell.
-      - run: mise x -- pnpm exec playwright install --only-shell chromium
-      - run: mise x -- pnpm a11y:browser
+      - run: mise run e2e
+        working-directory: .
       - name: Enforce formatting result
         if: always() && steps.format_check.outcome == 'failure'
         run: exit 1

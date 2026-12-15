@@ -8,7 +8,22 @@ shfmt = "3.14.1"
 [tasks.lint]
 description = "Lint and format check the dashboard and the install scripts"
 depends = ["lint-scripts"]
-run = ["pnpm --dir dashboard lint", "pnpm --dir dashboard format:check", "pnpm --dir dashboard a11y:coverage"]
+run = [
+  "pnpm --dir dashboard lint",
+  "pnpm --dir dashboard format:check",
+  "pnpm --dir dashboard a11y:coverage",
+]
+
+[tasks.e2e]
+description = "Build the dashboard and exercise recovery, provider controls and persistence in Chromium"
+dir = "dashboard"
+env = { NEXT_TELEMETRY_DISABLED = "1" }
+run = [
+  "pnpm a11y:coverage",
+  "pnpm build",
+  "pnpm exec playwright install --only-shell chromium",
+  "pnpm a11y:browser",
+]
 
 [tasks.a11y]
 description = "Audit the built dashboard in both themes and at desktop and phone widths"
