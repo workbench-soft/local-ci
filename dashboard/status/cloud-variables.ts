@@ -47,7 +47,8 @@ export async function setCloudVariables(store: Applied, routes: Routes, now: num
     store.applied = '';
     throw new Error(`Cloud routes not fully applied: ${failed.join('; ')}`);
   }
-  if (changed.size) console.log(`${new Date().toISOString()} Set cloud routes in ${changed.size} repo(s). ${routes.why}`);
+  if (changed.size)
+    console.log(`${new Date().toISOString()} Set cloud routes in ${changed.size} repo(s). ${routes.why}`);
   store.applied = key;
   store.appliedAt = now;
 }

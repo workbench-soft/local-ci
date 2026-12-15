@@ -53,7 +53,11 @@ export function CloudProviderControls({ snapshot }: { snapshot: PolicySnapshot }
           {snapshot.error}
         </p>
       )}
-      {pending && <p role="status" className="muted small">Saving cloud settings...</p>}
+      {pending && (
+        <p role="status" className="muted small">
+          Saving cloud settings...
+        </p>
+      )}
       {note && (
         <p role={note.failed ? 'alert' : 'status'} className={note.failed ? 'action-error small' : 'muted small'}>
           {note.text}

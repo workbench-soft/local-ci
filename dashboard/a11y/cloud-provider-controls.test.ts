@@ -4,6 +4,7 @@ import { dashboardPage } from './browser';
 describe('Blacksmith provider toggle', () => {
   const open = dashboardPage('light', 390);
   it('is accessible and can be enabled and paused again by keyboard', async () => {
+    await expect.soft(await open()).toBeAccessible();
     const page = await open();
     const toggle = page.getByRole('button', { name: 'Blacksmith', exact: true });
     await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
@@ -22,6 +23,7 @@ describe('Blacksmith provider toggle', () => {
 describe('Oracle provider toggle', () => {
   const open = dashboardPage('dark', 390);
   it('is accessible, pauses independently and persists across reload', async () => {
+    await expect.soft(await open()).toBeAccessible();
     const page = await open();
     const toggle = page.getByRole('button', { name: 'Oracle', exact: true });
     const blacksmith = page.getByRole('button', { name: 'Blacksmith', exact: true });

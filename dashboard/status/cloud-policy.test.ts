@@ -24,12 +24,20 @@ const lanes = (routes: ReturnType<typeof pickRoutes>) => [routes.light, routes.h
 
 test('Blacksmith defaults off and Oracle remains available', () => {
   assert.deepEqual(defaultCloudPolicy, { blacksmith: false, oracle: true });
-  assert.deepEqual(lanes(pickRoutes({ ...state, policy: defaultCloudPolicy })), [oracleLight, localHeavy, localWindows]);
+  assert.deepEqual(lanes(pickRoutes({ ...state, policy: defaultCloudPolicy })), [
+    oracleLight,
+    localHeavy,
+    localWindows,
+  ]);
 });
 
 test('explicitly enabling Blacksmith restores its lanes; disabling it restores the other routes', () => {
   const enabled = withProvider(defaultCloudPolicy, 'blacksmith', true);
-  assert.deepEqual(lanes(pickRoutes({ ...state, policy: enabled })), [blacksmithLight, blacksmithHeavy, blacksmithWindows]);
+  assert.deepEqual(lanes(pickRoutes({ ...state, policy: enabled })), [
+    blacksmithLight,
+    blacksmithHeavy,
+    blacksmithWindows,
+  ]);
   assert.deepEqual(withProvider(enabled, 'blacksmith', false), defaultCloudPolicy);
   assert.deepEqual(lanes(pickRoutes({ ...state, policy: enabled, blacksmithUsed: null })), [
     oracleLight,
@@ -41,7 +49,10 @@ test('explicitly enabling Blacksmith restores its lanes; disabling it restores t
 test('Oracle can be paused independently; an unavailable policy leaves both clouds paused', () => {
   assert.deepEqual(withProvider(defaultCloudPolicy, 'oracle', false), pausedCloudPolicy);
   assert.deepEqual(lanes(pickRoutes({ ...state, policy: pausedCloudPolicy })), [localLight, localHeavy, localWindows]);
-  assert.deepEqual(withProvider({ blacksmith: true, oracle: true }, 'oracle', false), { blacksmith: true, oracle: false });
+  assert.deepEqual(withProvider({ blacksmith: true, oracle: true }, 'oracle', false), {
+    blacksmith: true,
+    oracle: false,
+  });
 });
 
 test('only explicit boolean settings are accepted', () => {

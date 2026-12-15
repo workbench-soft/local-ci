@@ -56,10 +56,10 @@ export async function CloudCard({ state, now }: { state: RouterState; now: numbe
       <details className="fold small">
         <summary>How it routes</summary>
         <p className="muted">
-          Enabled providers are tried in order: Blacksmith, Oracle, GitHub within its budget, then this PC. The
-          page server sets CI_RUNNER, CI_HEAVY_RUNNER and CI_WINDOWS_RUNNER in each private repo, which the workflows
-          read. GitHub counts Windows minutes twice and macOS ten times. Jobs move to this PC at {state.githubStop}{' '}
-          GitHub minutes, so a running build finishes before GitHub cancels it.
+          Enabled providers are tried in order: Blacksmith, Oracle, GitHub within its budget, then this PC. The page
+          server sets CI_RUNNER, CI_HEAVY_RUNNER and CI_WINDOWS_RUNNER in each private repo, which the workflows read.
+          GitHub counts Windows minutes twice and macOS ten times. Jobs move to this PC at {state.githubStop} GitHub
+          minutes, so a running build finishes before GitHub cancels it.
         </p>
       </details>
       {state.error && <p className="banner danger small">{state.error}</p>}
