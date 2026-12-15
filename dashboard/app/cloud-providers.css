@@ -9,6 +9,12 @@
   gap: var(--s2);
 }
 
+.cloud-provider-option {
+  display: grid;
+  gap: var(--s1);
+  text-align: center;
+}
+
 .cloud-provider-buttons .action {
   min-height: var(--s12);
   min-width: var(--s12);
