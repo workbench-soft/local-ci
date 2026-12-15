@@ -24,7 +24,8 @@ describe('Blacksmith provider toggle', () => {
   });
 
   it('is accessible and can be enabled and paused again by keyboard', async () => {
-    const page = await open();
+    // Keep write journeys off the busy inventory so fresh policy reads retain budget.
+    const page = await open('providers');
     await expect(page).toBeAccessible();
     const toggle = page.getByRole('button', { name: 'Blacksmith', exact: true });
     await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
