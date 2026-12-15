@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CI: expose the built dashboard browser journeys through `mise run e2e`.
+
 - Add reversible organization-wide Blacksmith and Oracle routing controls. Blacksmith defaults off, unknown usage cannot enable it, and known active Blacksmith runs are stopped when paused.
 
 - Isolate each runner archive download in its own temporary directory. Failed downloads leave other partial files untouched.
