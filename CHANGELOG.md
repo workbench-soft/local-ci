@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Give overlapping GitHub cache saves separate temporary files so they cannot corrupt or remove each other's pending snapshot. Clean up failed replacements.
+
 - Bound member runner enrollment response streams to 16 KiB before buffering. Oversized responses are cancelled, and interrupted response bodies report a safe connection error.
 
 - Separate Blacksmith minute calculations from GitHub reads and ledger writes. Billing and saved data stay unchanged.

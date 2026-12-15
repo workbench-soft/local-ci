@@ -1,4 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { budgetStore, type Hour } from './github-budget.ts';
 import { orgStore } from './org-state.ts';
@@ -58,9 +59,14 @@ export async function saveGitHubCache(file = githubCacheFile()): Promise<number>
   }
   const saved: Saved = { hour: budgetStore().hour, answers };
   await mkdir(dirname(file), { recursive: true });
-  const temp = `${file}.tmp`;
-  await writeFile(temp, JSON.stringify(saved));
-  await rename(temp, file);
+  // Each writer owns its temp file, even when an earlier save is still running.
+  const temp = `${file}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(temp, JSON.stringify(saved));
+    await rename(temp, file);
+  } finally {
+    await rm(temp, { force: true });
+  }
   return answers.length;
 }
 

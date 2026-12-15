@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -40,4 +40,24 @@ test('the hour spend comes back until its reset, and a broken file loads nothing
   const broken = join(dir, 'broken.json');
   await writeFile(broken, '{"answers": [');
   assert.equal(await loadGitHubCache(broken, now), 0);
+});
+
+test('overlapping saves each publish a complete cache without sharing a temp file', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'gh-cache-'));
+  const file = join(dir, 'github-cache.json');
+  dropStore();
+  assert.deepEqual(await getJson('/repos/o/app/actions/runs'), { runs: 1 });
+  const counts = await Promise.all(Array.from({ length: 8 }, () => saveGitHubCache(file)));
+  assert.deepEqual(counts, Array(8).fill(1));
+  assert.deepEqual(await readdir(dir), ['github-cache.json']);
+  dropStore();
+  assert.equal(await loadGitHubCache(file), 1);
+});
+
+test('a failed cache replacement removes only its own temporary file', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'gh-cache-'));
+  const file = join(dir, 'github-cache.json');
+  await mkdir(file);
+  await assert.rejects(saveGitHubCache(file));
+  assert.deepEqual(await readdir(dir), ['github-cache.json']);
 });
