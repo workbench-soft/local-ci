@@ -40,7 +40,9 @@ export type RouterStore = {
   applied: string;
   appliedAt: number;
 };
-const store: RouterStore = ((globalThis as Record<symbol, RouterStore | undefined>)[Symbol.for('local-ci.cloud-router')] ??= {
+const store: RouterStore = ((globalThis as Record<symbol, RouterStore | undefined>)[
+  Symbol.for('local-ci.cloud-router')
+] ??= {
   state: {
     at: null,
     routes: null,
