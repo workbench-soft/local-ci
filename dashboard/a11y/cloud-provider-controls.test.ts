@@ -38,6 +38,7 @@ describe('Blacksmith provider toggle', () => {
     await expect(page).toBeAccessible();
     await page.reload();
     await expect.poll(() => toggle.getAttribute('aria-pressed')).toBe('false');
+    await expect(toggle).toBeEnabled();
   });
 });
 
