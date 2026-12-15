@@ -31,17 +31,20 @@ export function CloudProviderControls({ snapshot }: { snapshot: PolicySnapshot }
     <div className="cloud-providers">
       <div className="cloud-provider-buttons" role="group" aria-label="Cloud provider routing">
         {providers.map(([provider, label]) => (
-          <button
-            key={provider}
-            type="button"
-            className="action"
-            aria-label={label}
-            aria-pressed={snapshot.policy[provider]}
-            disabled={pending || !!snapshot.error}
-            onClick={() => toggle(provider)}
-          >
-            {label}: {snapshot.policy[provider] ? 'On' : 'Off'}
-          </button>
+          <div key={provider} className="cloud-provider-option">
+            <button
+              type="button"
+              className="action"
+              aria-pressed={snapshot.policy[provider]}
+              disabled={pending || !!snapshot.error}
+              onClick={() => toggle(provider)}
+            >
+              {label}
+            </button>
+            <span className="muted small" aria-hidden="true">
+              {snapshot.policy[provider] ? 'On' : 'Off'}
+            </span>
+          </div>
         ))}
       </div>
       <p className="muted small">
