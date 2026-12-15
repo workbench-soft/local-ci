@@ -263,8 +263,8 @@ running, then opens `http://localhost:4280`.
 
 ## Cloud runners first
 
-Jobs build on Blacksmith, then Oracle, then GitHub runners while the free
-minutes last, then on this PC. The status page server sets three variables in
+Jobs build on enabled cloud providers, then GitHub runners within their
+free allowance, then on this PC. Blacksmith is paused by default. The status page server sets three variables in
 each private repo, and each job reads one:
 
 ```yaml
@@ -277,10 +277,13 @@ runs-on: ${{ fromJSON(vars.CI_HEAVY_RUNNER || '["self-hosted","heavy"]') }}
 | Heavy: Gradle, Cargo, Tauri | `CI_HEAVY_RUNNER` | Blacksmith 4 vCPU | | `ubuntu-latest` | `[self-hosted, heavy]` |
 | Windows builds | `CI_WINDOWS_RUNNER` | Blacksmith 2 vCPU Windows | | `windows-latest` | `[self-hosted, Windows]` |
 
-- **Blacksmith** on once the Blacksmith app is installed in the org at
-  [app.blacksmith.sh](https://app.blacksmith.sh). The page stops at 2700 of
-  the 3000 free minutes, since Blacksmith bills past 3000.
-  `BLACKSMITH_BUDGET` in `dashboard\.env.local` changes the stop.
+- **Provider controls** the Cloud runners card saves Blacksmith and Oracle
+  independently for the organization in `LOCALCI_CLOUD_PROVIDERS`. Blacksmith
+  defaults off; Oracle defaults on. The active router applies the saved policy.
+- **Blacksmith** requires explicit enablement, an active app installation and
+  known usage. The router stops at no more than 2700 of 3000 free minutes;
+  `BLACKSMITH_BUDGET` in `dashboard\.env.local` may lower that stop. Routing
+  is not a provider-side spending cap. Pause external paid services separately.
 - **Oracle** `./runner/oracle-vm.sh` creates the Always Free Ampere A1 VM
   through the `oci` CLI. It retries until Sydney has a free host, then runs
   `./runner/oracle.sh ubuntu@<vm address>` on it. Heavy

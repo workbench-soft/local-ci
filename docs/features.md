@@ -110,8 +110,12 @@ Spec: [ci-status-page](../specs/ci-status-page.md).
 
 ## Cloud runners first
 
-CI jobs build on Blacksmith, then Oracle, then GitHub runners while their
-free minutes last, then on this PC. The PC stays free for work.
+CI jobs build on enabled cloud providers, then GitHub runners within their
+free allowance, then on this PC. Blacksmith is paused by default.
+The Cloud runners card has independent organization-wide Blacksmith and
+Oracle controls. A failed policy read pauses both. The active server applies
+saved settings; pausing Blacksmith cancels known active Blacksmith jobs.
+These controls do not suspend external provider accounts or stop charges directly.
 
 - **Light jobs** lint and tests go to Blacksmith 2 vCPU, else to the Oracle
   VM when its runner is online, else to `ubuntu-latest`, else to

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add reversible organization-wide Blacksmith and Oracle routing controls. Blacksmith defaults off, unknown usage cannot enable it, and known active Blacksmith runs are stopped when paused.
+
 - Isolate each runner archive download in its own temporary directory. Failed downloads leave other partial files untouched.
 
 - Give overlapping GitHub cache saves separate temporary files so they cannot corrupt or remove each other's pending snapshot. Clean up failed replacements.

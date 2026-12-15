@@ -1,9 +1,12 @@
+import type { CloudPolicy } from './cloud-policy.ts';
+
 /** What the router knows when it picks the runners. */
 export type CloudState = {
+  policy: CloudPolicy;
   oracleOnline: boolean;
   /** The Blacksmith app is installed in the org, and no job got stuck on it within the hour. */
   blacksmithOn: boolean;
-  blacksmithUsed: number;
+  blacksmithUsed: number | null;
   blacksmithBudget: number;
   /** Null until the billing API answers, which counts as no minutes left. */
   githubUsed: number | null;
@@ -32,13 +35,21 @@ const left = (name: string, used: number, budget: number) =>
  * Heavy and Windows jobs skip Oracle, since Android and Windows don't build on ARM Linux.
  */
 export function pickRoutes(state: CloudState): Routes {
-  const blacksmith = state.blacksmithOn && state.blacksmithUsed < state.blacksmithBudget;
+  const blacksmith =
+    state.policy.blacksmith &&
+    state.blacksmithOn &&
+    state.blacksmithUsed !== null &&
+    state.blacksmithUsed < state.blacksmithBudget;
   const github = state.githubUsed !== null && state.githubUsed < state.githubBudget;
   const pick = (first: string[], oracle: string[] | null, hosted: string[], pc: string[]) =>
-    blacksmith ? first : oracle && state.oracleOnline ? oracle : github ? hosted : pc;
+    blacksmith ? first : oracle && state.policy.oracle && state.oracleOnline ? oracle : github ? hosted : pc;
   const why = [
-    state.blacksmithOn ? left('Blacksmith', state.blacksmithUsed, state.blacksmithBudget) : 'Blacksmith is off',
-    state.oracleOnline ? 'Oracle is online' : 'Oracle is offline',
+    !state.policy.blacksmith
+      ? 'Blacksmith is paused'
+      : !state.blacksmithOn || state.blacksmithUsed === null
+        ? 'Blacksmith is unavailable or its usage is unknown'
+        : left('Blacksmith', state.blacksmithUsed, state.blacksmithBudget),
+    !state.policy.oracle ? 'Oracle is paused' : state.oracleOnline ? 'Oracle is online' : 'Oracle is offline',
     state.githubUsed === null ? 'GitHub minutes unknown' : left('GitHub', state.githubUsed, state.githubBudget),
   ];
   return {
@@ -69,19 +80,4 @@ export function variablesToSet(current: Record<string, string | undefined>, rout
     .map(([name, labels]) => [name, JSON.stringify(labels)]);
 }
 
-// A cloud runner picks a job up within a minute, so 5 minutes in the queue means it is missing or down.
-export const stuckAfterMs = 5 * 60_000;
-
-/** Runs with a job that waits for Blacksmith longer than the stuck limit. */
-export function stuckOnBlacksmith<
-  R extends { id: number; jobs: { status: string; labels: string[]; startedAt: string | null }[]; createdAt: string },
->(runs: R[], now: number): R[] {
-  return runs.filter((run) =>
-    run.jobs.some(
-      (job) =>
-        job.status === 'queued' &&
-        job.labels.some((label) => label.toLowerCase().startsWith('blacksmith')) &&
-        now - Date.parse(job.startedAt ?? run.createdAt) > stuckAfterMs,
-    ),
-  );
-}
+export { stuckAfterMs, stuckOnBlacksmith } from './cloud-stuck.ts';

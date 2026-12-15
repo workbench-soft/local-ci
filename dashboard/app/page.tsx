@@ -1,4 +1,5 @@
 import { CancellationHistory } from '@/cards/cancellation-history';
+import { CloudCard } from '@/cards/cloud-card';
 import { ColorKey } from '@/cards/machine-filter';
 import { LiveJobsCard } from '@/cards/live-jobs-card';
 import { PullRequestsCard } from '@/cards/pull-requests-card';
@@ -48,6 +49,7 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
                 </section>
               )}
               <PullRequestsCard pullRequests={d.pullRequests} runs={d.rows} now={d.now} error={d.pullRequestsError} />
+              <CloudCard state={routerState()} now={d.now} />
               <SystemDetails
                 problems={d.problems}
                 healing={d.healing}
@@ -59,7 +61,6 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
                 now={d.now}
                 machine={d.machine}
                 machines={d.machines}
-                cloud={routerState()}
               />
             </div>
           )}

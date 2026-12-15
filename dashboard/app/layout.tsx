@@ -6,6 +6,7 @@ import './trends.css';
 import './run-recovery.css';
 import './pr-overview.css';
 import './accessibility-links.css';
+import './cloud-providers.css';
 
 export const metadata: Metadata = {
   title: 'Local CI',
