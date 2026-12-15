@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bound member runner enrollment response streams to 16 KiB before buffering. Oversized responses are cancelled, and interrupted response bodies report a safe connection error.
+
 - Separate Blacksmith minute calculations from GitHub reads and ledger writes. Billing and saved data stay unchanged.
 
 - Regression tests cover duration rounding at minute and hour boundaries, clock skew, and waiting or pending runs.
