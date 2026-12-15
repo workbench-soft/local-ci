@@ -1298,3 +1298,11 @@ The workflow contract test covers both the shell and the failure gate.
   limiter active in browser checks. Use an independent, small synthetic
   repository inventory to exercise the explicit confirmation and the
   existing failed-inventory recovery scenario.
+
+### 2026-12-15 Concurrent GitHub cache saves
+
+- Each save writes its own temporary file next to the cache before replacing it.
+  Overlapping saves cannot rename or overwrite one another's temporary files.
+- A failed replacement removes its own temporary file and preserves the destination.
+- Acceptance: overlapping saves complete, a saved cache reloads, and a failed
+  replacement leaves no temporary file.
