@@ -3,6 +3,7 @@
 ## Resolved
 
 - [x] Blacksmith provider E2E exhausted the GitHub read budget while using the busy inventory; both provider write journeys now use the isolated fixture. [E2E-LOCALCI-01]
+- [x] Blacksmith provider E2E used an unsupported Playwright matcher; verify enabled state with the existing boolean assertion. [E2E-LOCALCI-01]
 
 ## Code
 
