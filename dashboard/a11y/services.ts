@@ -2,6 +2,7 @@
 // external services answer from the existing demo fixture, in a private temp dir.
 import '../demo/fake-github.ts';
 import { conditionalFixtureResponse } from './conditional-response.ts';
+import { cloudPolicyResponse } from './cloud-policy-service.ts';
 
 const fixtureFetch = globalThis.fetch;
 globalThis.fetch = async (input, init) => {
@@ -11,6 +12,8 @@ globalThis.fetch = async (input, init) => {
       return Promise.resolve(Response.json({ message: 'Step details are temporarily unavailable' }, { status: 503 }));
     }
     const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+    const policy = cloudPolicyResponse(url, method, init?.body);
+    if (policy) return policy;
     if (method !== 'GET')
       throw new Error(`Unexpected GitHub write in the accessibility fixture: ${method} ${url.pathname}`);
     const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));

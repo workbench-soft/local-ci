@@ -1,0 +1,21 @@
+.cloud-providers {
+  display: grid;
+  gap: var(--s2);
+}
+
+.cloud-provider-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.cloud-provider-buttons .action {
+  min-height: var(--s12);
+  min-width: var(--s12);
+}
+
+.cloud-provider-buttons .action[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}

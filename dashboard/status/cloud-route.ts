@@ -1,9 +1,12 @@
+import type { CloudPolicy } from './cloud-policy.ts';
+
 /** What the router knows when it picks the runners. */
 export type CloudState = {
+  policy: CloudPolicy;
   oracleOnline: boolean;
   /** The Blacksmith app is installed in the org, and no job got stuck on it within the hour. */
   blacksmithOn: boolean;
-  blacksmithUsed: number;
+  blacksmithUsed: number | null;
   blacksmithBudget: number;
   /** Null until the billing API answers, which counts as no minutes left. */
   githubUsed: number | null;
@@ -32,13 +35,21 @@ const left = (name: string, used: number, budget: number) =>
  * Heavy and Windows jobs skip Oracle, since Android and Windows don't build on ARM Linux.
  */
 export function pickRoutes(state: CloudState): Routes {
-  const blacksmith = state.blacksmithOn && state.blacksmithUsed < state.blacksmithBudget;
+  const blacksmith =
+    state.policy.blacksmith &&
+    state.blacksmithOn &&
+    state.blacksmithUsed !== null &&
+    state.blacksmithUsed < state.blacksmithBudget;
   const github = state.githubUsed !== null && state.githubUsed < state.githubBudget;
   const pick = (first: string[], oracle: string[] | null, hosted: string[], pc: string[]) =>
-    blacksmith ? first : oracle && state.oracleOnline ? oracle : github ? hosted : pc;
+    blacksmith ? first : oracle && state.policy.oracle && state.oracleOnline ? oracle : github ? hosted : pc;
   const why = [
-    state.blacksmithOn ? left('Blacksmith', state.blacksmithUsed, state.blacksmithBudget) : 'Blacksmith is off',
-    state.oracleOnline ? 'Oracle is online' : 'Oracle is offline',
+    !state.policy.blacksmith
+      ? 'Blacksmith is paused'
+      : !state.blacksmithOn || state.blacksmithUsed === null
+        ? 'Blacksmith is unavailable or its usage is unknown'
+        : left('Blacksmith', state.blacksmithUsed, state.blacksmithBudget),
+    !state.policy.oracle ? 'Oracle is paused' : state.oracleOnline ? 'Oracle is online' : 'Oracle is offline',
     state.githubUsed === null ? 'GitHub minutes unknown' : left('GitHub', state.githubUsed, state.githubBudget),
   ];
   return {

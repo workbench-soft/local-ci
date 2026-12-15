@@ -93,13 +93,14 @@ sequenceDiagram
   participant G as GitHub
   participant W as workflow job
   R->>G: org runners: is an oracle runner online?
-  R->>G: org apps: is Blacksmith installed?
+  R->>G: read LOCALCI_CLOUD_PROVIDERS, fail closed on errors
+  R->>G: if enabled, is the Blacksmith installation active?
   R->>G: finished runs of the month and their jobs
   R->>R: Blacksmith minutes, kept in cloud-usage.json
   R->>G: billing usage: GitHub minutes of every repo, plus the running GitHub jobs
   R->>G: set CI_RUNNER, CI_HEAVY_RUNNER and CI_WINDOWS_RUNNER in each private repo when they change
   W->>G: runs-on reads the variable, with the PC labels as fallback
-  G-->>W: Blacksmith, Oracle, a GitHub runner or a PC runner takes the job
+  G-->>W: an enabled provider, GitHub or a PC runner takes the job
   R->>G: a job queued on Blacksmith 5 min: cancel, then rerun on the next runner
 ```
 
@@ -307,15 +308,18 @@ flowchart LR
 ### Cloud first: repo variables set by the page server
 
 - **Picked** each job reads `runs-on` from a repo variable, and the status
-  page server sets the variables in each private repo: Blacksmith, then
-  Oracle, then GitHub runners while their free minutes last, then this PC.
+  page server sets the variables in each private repo: enabled Blacksmith,
+  enabled Oracle, GitHub runners within their free allowance, then this PC.
+  The organization variable `LOCALCI_CLOUD_PROVIDERS` stores the two controls;
+  Blacksmith defaults off and Oracle on. A failed read pauses both providers.
   It writes them when the route changes, and checks every repo each 30
   minutes.
 - **Why** builds load the PC the person works on. The variables cost no job,
   no minute and no change per repo when the route moves.
 - **Trade-off** the count of Blacksmith minutes lags until a run finishes,
   so the stop sits at 2700 of 3000. The router runs only while the PC is on,
-  and the variables then keep their last value.
+  and the variables then keep their last value. Provider-side suspension is
+  still necessary to guarantee an external account cannot start paid work.
 - **Rejected**
   - **A route job in each workflow** each run would wait for an extra job,
     and a GitHub runner for it costs minutes.

@@ -18,6 +18,7 @@ import {
 import { blacksmithCpus, kindOfJob, kindsOfRun } from './runner-kind.ts';
 
 const state: CloudState = {
+  policy: { blacksmith: true, oracle: true },
   oracleOnline: false,
   blacksmithOn: true,
   blacksmithUsed: 100,

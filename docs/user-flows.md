@@ -166,6 +166,9 @@ flowchart TD
   H -- Purge, confirmed --> J[force cancel, wait, delete the run]
   H -- Purge all, confirmed --> P[gray the rows, purge them 5 at a time, reload, repeat until none match]
   F --> ST[Status tab, open by default: verdict, needs a hand, running now, latest runs, runners, cloud]
+  ST -- Toggle cloud provider --> CP[save and read back organization policy]
+  CP --> CR[active router applies routes and stops known paused Blacksmith jobs]
+  CR --> ST
   ST -- Clean, confirmed --> CL[delete old artifacts and APK releases in batches]
   H -- Apply runner count --> R[write runner-count, start the count task]
   R --> T[runner/install.ps1 as admin adds or removes runners]
