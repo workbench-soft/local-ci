@@ -78,7 +78,6 @@ const log = (message: string) => console.log(new Date().toISOString() + ' Self-h
 const read = async <T>(path: string) => (await (await callGitHub(path)).json()) as T;
 const post = async <T>(path: string, body: unknown) => (await (await callGitHub(path, 'POST', {}, body)).json()) as T;
 const repoPath = (repo: string) => '/repos/' + orgName + '/' + repo;
-const mergeServices = { repoPath, mainSha, block, callGitHub, save, log, forgetOrgStatus };
 
 async function loadState(): Promise<State> {
   try {
@@ -532,7 +531,6 @@ async function verify(state: State, repair: Repair): Promise<void> {
     return block(state, repair, 'AI repair did not run a substantive test or build step.');
   await mergePreparedRepair(state, repair, mergeServices);
 }
-
 
 async function ensureMainChecks(state: State, repair: Repair): Promise<void> {
   if (!repair.mergedSha || !repair.mergedAt || Date.now() - repair.mergedAt < 3 * minute) return;
