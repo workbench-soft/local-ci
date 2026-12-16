@@ -1,14 +1,11 @@
 name: Release
-run-name: Release ${{ github.event.workflow_run.head_sha || github.sha }}
+run-name: Release ${{ github.sha }}
 
-# Release starts once Checks pass on main, so no job holds a runner while it waits.
-# The release carries notes only, since the repo builds no file to ship. The update task on the Windows PC
-# installs it within 5 minutes.
+# Publish notes for main source changes. Checks run independently.
 on:
-  workflow_run:
-    workflows: [Checks]
-    types: [completed]
-  # A run by hand ships main again, once its Checks passed. The local-ci page starts it this way.
+  push:
+    branches: [main]
+    paths: ["**", "!**.md", "!docs/**"]
   workflow_dispatch:
 
 permissions:
@@ -16,9 +13,7 @@ permissions:
   actions: read
 
 env:
-  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
-  CONTROLLER_SHA: ${{ github.workflow_sha }}
-  CHECKS_WORKFLOW: checks.yml
+  SHA: ${{ github.sha }}
 
 defaults:
   run:
@@ -26,21 +21,12 @@ defaults:
 
 jobs:
   release:
-    # Only Checks that passed on a push to main of this repo, or a run by hand on main, start it.
-    if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      contains(fromJSON('["push","workflow_dispatch"]'), github.event.workflow_run.event))
-    # One release at a time, so each one reads the tag of the one before and picks a free version.
-    # A later push waits in line instead of cancelling a release that already waits for its Checks.
+    if: github.ref == 'refs/heads/main'
     concurrency:
-      group: release
-      cancel-in-progress: false
+      group: release-${{ github.ref_name }}
+      cancel-in-progress: true
     # The repo is public, so GitHub runners cost 0 minutes.
     runs-on: ubuntu-latest
-    # A hung step would hold the release line, and each later release waits behind it.
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,41 +35,28 @@ jobs:
           # The release notes and the next version need every earlier tag and commit.
           fetch-depth: 0
 
-      # The workflow may receive a callback for a source older than its controller.
-      - name: Load the controller and check current Checks
-        id: gate
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          controller=$(cd "$RUNNER_TEMP" && mktemp -d "$PWD/release-controller.XXXXXX")
-          git archive "$CONTROLLER_SHA" .github/scripts/release-gate.sh .github/scripts/release-queries.sh | (cd "$controller" && tar -xf -)
-          echo "controller=$controller/.github/scripts" >> "$GITHUB_OUTPUT"
-          sh "$controller/.github/scripts/release-gate.sh" checks
-
-      - name: Require successful Checks for a manual release
-        if: github.event_name == 'workflow_dispatch' && steps.gate.outputs.checks != 'success'
-        run: exit 1
-
       # A push with no change outside Markdown and docs since the last tag cuts no release. A run by hand ships anyway.
       - name: Look for changes since the last release
         id: affected
-        if: steps.gate.outputs.checks == 'success'
         uses: workbench-soft/ci/actions/affected@main
         with:
           since: release
 
       - name: Pick the next version
-        if: steps.affected.outputs.run == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.affected.outputs.run == 'true'
         id: version
         run: echo "tag=v$(.github/scripts/next-version.sh)" >> "$GITHUB_OUTPUT"
 
-      - name: Recheck Checks and publish the release
-        if: steps.affected.outputs.run == 'true'
+      - name: Publish the release notes
+        if: github.event_name == 'workflow_dispatch' || steps.affected.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
-          RELEASE_GATE: ${{ steps.gate.outputs.controller }}/release-gate.sh
         run: |
           .github/scripts/release-notes.sh "$TAG" "$SHA" > "$RUNNER_TEMP/notes.md"
-          sh "$RELEASE_GATE" ready
+          current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [ "$current" != "$SHA" ]; then
+            echo "::notice::Skipped superseded release $SHA; main is $current."
+            exit 0
+          fi
           gh release create "$TAG" --target "$SHA" --notes-file "$RUNNER_TEMP/notes.md" --title "$TAG"

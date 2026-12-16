@@ -370,6 +370,8 @@ workflow. Every 10 seconds the page server stops the runs GitHub leaves.
 - **Off** `CANCEL_SUPERSEDED=off` in `dashboard\.env.local` turns it off, and
   a rerun of the install script keeps that line. `pnpm dev` doesn't cancel.
 
+- **Release independence** a failed check never cancels a release for the same source.
+
 Spec: [build-cancellation](../specs/build-cancellation.md).
 
 ## Releases

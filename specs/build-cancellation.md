@@ -4,7 +4,7 @@
 
 - **Problem** a build can stop without a replacement or a useful reason.
 - **Fix** on `main` replace a build only when a different commit starts the same workflow, so a path-filtered gate finishes. On PR and feature branches a newer commit stops each workflow of the older one.
-- **Checks** app repos build Release beside Checks, and failed Checks stop the releases of that same commit.
+- **Checks** report independently of publication. The sweep stops superseded source revisions.
 - **History** save each cancellation request, its result and the causing run, commit and PR before stopping a build.
 - **GitHub first** Checks and Release set `concurrency`, so GitHub cancels the older run when a newer push starts, with the PC off too. The sweep stops the runs GitHub leaves.
 - **Stays up** the sweep runs inside the status page, so an update builds the new page beside the running one and swaps them in seconds.
@@ -22,12 +22,9 @@ so forks with the same branch name cannot stop each other. Closing a PR alone st
 A run with no commit id keeps building. Manual reruns of the same commit
 are not replacements. Other products and build types keep running.
 
-In the app repos, Release builds on the push beside Checks and publishes
-once Checks pass. A failed Checks run, or a failed job in it, stops active
-release workflows of the same repo, branch and commit. A release workflow
-with its checks as a job of its own, such as `Deploy` of spotthecam, stops
-when that job fails. local-ci itself starts Release only after Checks pass.
-The dashboard does not infer a dependency from an unrelated workflow failure.
+A failed or pending Checks run does not stop an active release. Release
+workflows decide whether their production build and publication prerequisites
+succeeded. The sweep still cancels stale releases on newer source revisions.
 
 A cancel GitHub refuses waits before its next try: 20 s, 40 s, 80 s and so on
 up to 5 minutes. The wait ends when the run finishes or the server restarts.
@@ -53,8 +50,7 @@ with `cancel-in-progress: true`, from the `repo-ci` templates.
   after a newer commit started the same build. It writes the newer run as
   the cause, so the row says why. A run a person cancelled in that window
   gets the same line.
-- **Sweep** it still stops the runs of a merged PR, the repos without the
-  block and a release whose Checks failed.
+- **Sweep** it stops superseded runs that GitHub leaves active.
 
 ## The sweep stays up
 
@@ -86,12 +82,17 @@ after a temporary logging error. Status and Releases show linked evidence.
 The first accepted cancellation remains the cause; later retries cannot overwrite it.
 Manual stops record that the page requested them. External cancellations
 without evidence show an unknown cause rather than an invented cause.
-If the publication guard stops a release before the sweep, the history records
-the blocked publication and links the matching failed checks without another
-cancellation request. Busy repos retain check results and replacements for
+Previously recorded Checks-related cancellations remain in the history. Busy repos retain check results and replacements for
 their active commits even past the displayed recent-run limit.
 
 ## Changes
+
+### 2026-12-17 Independent release cancellation
+
+REL01 and REL02 follow the [workspace rollout](https://github.com/workbench-soft/workspace/blob/main/specs/release-check-independence.md).
+LocalCI stops cancelling releases because a quality check fails on the same
+commit. Newer source revisions and manual cancellation keep their existing
+behavior. Verification covers matching failed Checks and stale releases.
 
 ### 2026-11-05 scope cancellation and record its cause
 

@@ -4,7 +4,6 @@ import type { WorkflowRun } from './org-status.ts';
 import {
   cancelIsDue,
   cancelledByGitHub,
-  failedCheckReleases,
   noteRefusedCancel,
   type RefusedCancels,
   replacementRuns,
@@ -120,57 +119,14 @@ test('a newer commit hard-stops started and queued release jobs on the same bran
   assert.equal(replacementRuns([other, run(12, { repo: 'memories', workflow: 'Release' })]).length, 1);
 });
 
-test('failed Checks cancel releases only of the same repo, branch and SHA', () => {
-  const checks = run(1, { status: 'completed', conclusion: 'failure' });
-  const release = run(2, { workflow: 'Release Android', headSha: checks.headSha });
-  const others = [
-    run(3, { workflow: 'Release', headSha: 'different' }),
-    run(4, { workflow: 'Release', headSha: checks.headSha, repo: 'other' }),
-    run(5, { workflow: 'Release', headSha: checks.headSha, branch: 'feature' }),
-    run(6, { workflow: 'Unrelated build', headSha: checks.headSha }),
-  ];
-  assert.deepEqual(failedCheckReleases([checks, release, ...others]), [{ run: release, replacement: checks }]);
-});
-
-test('a failed Checks job stops a release before other check jobs finish', () => {
-  const checks = run(1, { jobs: [{ conclusion: 'failure' } as WorkflowRun['jobs'][number]] });
-  const release = run(2, { workflow: 'Release', headSha: checks.headSha });
-  assert.equal(failedCheckReleases([checks, release]).length, 1);
-  assert.deepEqual(failedCheckReleases([{ ...checks, jobs: [] }, release]), []);
-});
-
-test('monorepo products use their own Checks workflow', () => {
-  const mobile = run(1, { repo: 'memories', conclusion: 'failure' });
-  const desktop = run(2, { repo: 'memories', workflow: 'Desktop release', headSha: mobile.headSha });
-  const camera = run(3, { repo: 'memories', workflow: 'Shuttrix release', headSha: mobile.headSha });
-  assert.deepEqual(failedCheckReleases([mobile, desktop, camera]), []);
-  const checks = run(4, {
-    repo: 'memories',
-    workflow: 'Desktop checks',
-    headSha: mobile.headSha,
-    conclusion: 'failure',
-  });
-  assert.deepEqual(failedCheckReleases([mobile, checks, desktop, camera]), [{ run: desktop, replacement: checks }]);
-});
-
-test('a new check attempt supersedes an earlier failure of the same commit', () => {
-  const old = run(1, { conclusion: 'failure' });
-  const latest = run(2, { headSha: old.headSha });
-  const release = run(3, { workflow: 'Release', headSha: old.headSha });
-  assert.deepEqual(failedCheckReleases([old, latest, release]), []);
-});
-
-test('a release blocked by its publication guard records the matching failed check without another stop', () => {
-  const checks = run(1, { conclusion: 'failure' });
-  const release = run(2, {
-    workflow: 'Release',
-    headSha: checks.headSha,
-    status: 'completed',
-    conclusion: 'failure',
-    jobs: [{ failedStep: 'Wait for matching checks before publication' } as WorkflowRun['jobs'][number]],
-  });
-  assert.deepEqual(failedCheckReleases([checks, release]), []);
-  assert.deepEqual(failedCheckReleases([checks, release], true), [{ run: release, replacement: checks }]);
+test('pending and failed Checks do not supersede a release of the same revision', () => {
+  const release = run(2, { workflow: 'Release Android', workflowId: 2, headSha: 'current' });
+  for (const checks of [
+    run(1, { headSha: 'current', jobs: [{ conclusion: 'failure' } as WorkflowRun['jobs'][number]] }),
+    run(3, { headSha: 'current', status: 'completed', conclusion: 'failure' }),
+  ]) {
+    assert.deepEqual(replacementRuns([checks, release]), []);
+  }
 });
 
 test('a cancel GitHub refuses waits longer before each try, up to 5 minutes', () => {

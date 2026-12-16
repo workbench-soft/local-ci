@@ -71,8 +71,6 @@ function replaced<T extends RunKey>(runs: T[], stopped: (run: T) => boolean): { 
   });
 }
 
-export { failedCheckReleases } from './failed-check-releases.ts';
-
 /** The cancels GitHub refused, by run id: how often, and when the next try is due. */
 export type RefusedCancels = Map<number, { failures: number; retryAt: number }>;
 

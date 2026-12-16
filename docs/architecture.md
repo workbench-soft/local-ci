@@ -60,14 +60,14 @@ flowchart LR
 
 ## Outside services
 
-| Service | Used for |
-| --- | --- |
-| Homebrew, winget | tools and apps |
-| npm through mise | the Copilot CLI and agent-browser |
-| GitHub API | the clones, the runner release and its registration token, the runners and runs on the status page and storage cleanup, the variables `CI_RUNNER`, `CI_HEAVY_RUNNER` and `CI_WINDOWS_RUNNER` |
-| Blacksmith | cloud runners for the org, 3000 free 2 vCPU minutes a month |
-| Oracle Cloud | an Always Free ARM VM that runs `oracle` runners |
-| `github.com/actions/runner` releases | the runner download and its SHA256 |
+| Service                              | Used for                                                                                                                                                                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homebrew, winget                     | tools and apps                                                                                                                                                                               |
+| npm through mise                     | the Copilot CLI and agent-browser                                                                                                                                                            |
+| GitHub API                           | the clones, the runner release and its registration token, the runners and runs on the status page and storage cleanup, the variables `CI_RUNNER`, `CI_HEAVY_RUNNER` and `CI_WINDOWS_RUNNER` |
+| Blacksmith                           | cloud runners for the org, 3000 free 2 vCPU minutes a month                                                                                                                                  |
+| Oracle Cloud                         | an Always Free ARM VM that runs `oracle` runners                                                                                                                                             |
+| `github.com/actions/runner` releases | the runner download and its SHA256                                                                                                                                                           |
 
 ## How a runner gets a job
 
@@ -472,8 +472,8 @@ flowchart LR
   - **Sweep** a run dies up to 30 seconds late, and only while the page
     server runs. Runs with unknown commit identities stay. Repeating the same
     commit keeps the running build.
-  - **Publication** Release starts only once matching Checks pass, so a
-    stopped dashboard cannot publish an unchecked build.
+  - **Publication** the dashboard cancels superseded source revisions.
+    Production workflows own their release prerequisites and Checks report independently.
 - **Kept apart** a Release run from `workflow_run` takes its run id as the
   group. It publishes one commit, and a newer push leaves it alone. A workflow
   that uploads or deploys in the run of the push keeps
@@ -485,19 +485,11 @@ flowchart LR
 - **Cost to undo** low. Set `CANCEL_SUPERSEDED=off` in `.env.local`, or drop
   the block from the templates.
 
-### Release of this repo: after Checks, through `workflow_run`
+### Release of this repository
 
-- **Picked** `release.yml` starts on `workflow_run` once Checks pass on a push
-  to `main`. Releases wait in line in the `release` group.
-- **Why** a Release that waited for Checks in a script held a runner, so
-  Checks starved and releases timed out.
-- **Trade-off** the release lands only after Checks end, a few minutes later
-  than a build beside Checks.
-- **Rejected**
-  - **Release beside Checks, waiting in a step** the starved runners above.
-  - **A release-gate build job** the repo builds no file to ship, so it has
-    nothing to build ahead of Checks.
-- **Cost to undo** low. `release.yml` alone.
+Main pushes and manual runs publish notes for the current source. LocalCI
+Checks and AutoHeal report quality results independently. The Windows updater
+deploys the tagged release to the status page.
 
 ### Runner speed fixes on Windows
 

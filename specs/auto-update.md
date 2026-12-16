@@ -3,13 +3,13 @@
 ## What it does for the person
 
 The Windows PC installs each new release of local-ci by itself. A merge into
-`main` that passes Checks reaches the status page and the runners within
+`main` that publishes a release reaches the status page and the runners within
 minutes. No `git pull` or `install.ps1` by hand.
 
 ## User flows
 
 1. A PR merges into `main`.
-2. Checks passes, and Release tags the commit, such as `v2026.10.31.1`.
+2. Release tags the current commit independently of Checks, such as `v2026.10.31.1`.
 3. Within 5 minutes the `local-ci update` task on the Windows PC runs.
 4. The task moves the checkout to that tag.
 5. The task runs `dashboard\install.ps1` when the page code changed, and
@@ -45,7 +45,7 @@ installs on the next run.
 - **Default branch only** a checkout on another branch stays as it is.
 - **Local edits** a pull that would overwrite an edited file stops, and the
   log says so.
-- **Releases only** a commit on `main` installs once Checks passes and Release
+- **Releases only** a commit on `main` installs once Release
   tags it.
 - **Dev tools** the root `install.ps1` asks questions, so the task skips it.
 - **Manual installers** a direct run of `dashboard\install.ps1` or

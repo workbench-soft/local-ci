@@ -104,10 +104,10 @@ irm https://raw.githubusercontent.com/workbench-soft/local-ci/main/bootstrap.ps1
 The last question of each installer is whether to register the machine as a
 runner. The runner scripts also work alone:
 
-| Machine | Script | Labels | Starts |
-| --- | --- | --- | --- |
-| Mac | `runner/install.sh` | `self-hosted, macOS, ARM64, android, local` | launchd service while logged in |
-| Windows | `runner/install.ps1` | `self-hosted, Windows, X64, local` | scheduled task at boot, before anyone logs in |
+| Machine | Script               | Labels                                      | Starts                                        |
+| ------- | -------------------- | ------------------------------------------- | --------------------------------------------- |
+| Mac     | `runner/install.sh`  | `self-hosted, macOS, ARM64, android, local` | launchd service while logged in               |
+| Windows | `runner/install.ps1` | `self-hosted, Windows, X64, local`          | scheduled task at boot, before anyone logs in |
 
 - **Token** the script gets a registration token from `gh api`. A login
   without the `admin:org` scope gets the runner settings URL to copy a token
@@ -271,11 +271,11 @@ each private repo, and each job reads one:
 runs-on: ${{ fromJSON(vars.CI_HEAVY_RUNNER || '["self-hosted","heavy"]') }}
 ```
 
-| Lane | Variable | 1 | 2 | 3 | 4 |
-| --- | --- | --- | --- | --- | --- |
-| Light: lint, tests | `CI_RUNNER` | Blacksmith 2 vCPU | Oracle VM | `ubuntu-latest` | `[self-hosted, local]` |
-| Heavy: Gradle, Cargo, Tauri | `CI_HEAVY_RUNNER` | Blacksmith 4 vCPU | | `ubuntu-latest` | `[self-hosted, heavy]` |
-| Windows builds | `CI_WINDOWS_RUNNER` | Blacksmith 2 vCPU Windows | | `windows-latest` | `[self-hosted, Windows]` |
+| Lane                        | Variable            | 1                         | 2         | 3                | 4                        |
+| --------------------------- | ------------------- | ------------------------- | --------- | ---------------- | ------------------------ |
+| Light: lint, tests          | `CI_RUNNER`         | Blacksmith 2 vCPU         | Oracle VM | `ubuntu-latest`  | `[self-hosted, local]`   |
+| Heavy: Gradle, Cargo, Tauri | `CI_HEAVY_RUNNER`   | Blacksmith 4 vCPU         |           | `ubuntu-latest`  | `[self-hosted, heavy]`   |
+| Windows builds              | `CI_WINDOWS_RUNNER` | Blacksmith 2 vCPU Windows |           | `windows-latest` | `[self-hosted, Windows]` |
 
 - **Provider controls** the Cloud runners card saves Blacksmith and Oracle
   independently for the organization in `LOCALCI_CLOUD_PROVIDERS`. Blacksmith
@@ -392,19 +392,14 @@ once, from the main checkout:
 
 ## Releases
 
-Each push to `main` that passes Checks gets a release on the
+Each qualifying push to `main` gets a release on the
 [Releases page](https://github.com/workbench-soft/local-ci/releases), such as
 `v2026.10.30.1`. Its notes list the commits since the release before.
 `START.cmd` and the update task install the newest release.
 
-- **After Checks** `release.yml` starts on `workflow_run` once Checks pass on
-  a push to `main`, so no job holds a runner while it waits.
-- **One at a time** a later release waits in the `release` group, so two
-  releases don't pick the same tag.
-- **Current Checks** automatic and manual releases read the newest trusted
-  Checks run for the target commit at entry and before publishing. Pending,
-  failed or unavailable results block publication; no tag is pushed separately.
-- **By hand** a run of Release started by hand stops unless Checks passed.
+- **Source** `release.yml` starts from a main push or manual run. Checks report independently.
+- **Publication** the workflow verifies the current main revision immediately before publishing its tag and notes.
+- **Cancellation** newer revisions supersede older releases. A failed check on the same revision does not stop a release.
 
 The org's apps and sites ship from Archon, the launcher in `workspace`. The
 Status tab keeps one storage button:
@@ -465,25 +460,25 @@ A Mac gets Swift with Xcode. npm adds
 [brew.sh](https://brew.sh) is the source. A Mac without Homebrew gets it from
 the script first.
 
-| Formula | Why |
-| --- | --- |
-| [git](https://formulae.brew.sh/formula/git) | newer than the one Apple ships |
-| [gh](https://formulae.brew.sh/formula/gh) | GitHub CLI |
-| [mise](https://formulae.brew.sh/formula/mise) | node, pnpm, yarn and Python 3.15 versions per project. On Windows a `python3` forwarder in `.local/bin` of the home folder runs the same Python |
-| [fzf](https://formulae.brew.sh/formula/fzf) | the branch picker behind `git sb` |
-| [jq](https://formulae.brew.sh/formula/jq) | git-aliases and gh-review-notify read JSON with it |
-| [shellcheck](https://formulae.brew.sh/formula/shellcheck) | `lint.sh` in git-aliases calls it |
-| [shfmt](https://formulae.brew.sh/formula/shfmt) | the same `lint.sh` formats with it |
-| [terminal-notifier](https://formulae.brew.sh/formula/terminal-notifier) | gh-review-notify shows macOS notifications with it |
-| [mkcert](https://formulae.brew.sh/formula/mkcert) | HTTPS certificates for local servers |
-| [agent-browser](https://agent-browser.dev/) | a browser that coding agents drive |
+| Formula                                                                 | Why                                                                                                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [git](https://formulae.brew.sh/formula/git)                             | newer than the one Apple ships                                                                                                                  |
+| [gh](https://formulae.brew.sh/formula/gh)                               | GitHub CLI                                                                                                                                      |
+| [mise](https://formulae.brew.sh/formula/mise)                           | node, pnpm, yarn and Python 3.15 versions per project. On Windows a `python3` forwarder in `.local/bin` of the home folder runs the same Python |
+| [fzf](https://formulae.brew.sh/formula/fzf)                             | the branch picker behind `git sb`                                                                                                               |
+| [jq](https://formulae.brew.sh/formula/jq)                               | git-aliases and gh-review-notify read JSON with it                                                                                              |
+| [shellcheck](https://formulae.brew.sh/formula/shellcheck)               | `lint.sh` in git-aliases calls it                                                                                                               |
+| [shfmt](https://formulae.brew.sh/formula/shfmt)                         | the same `lint.sh` formats with it                                                                                                              |
+| [terminal-notifier](https://formulae.brew.sh/formula/terminal-notifier) | gh-review-notify shows macOS notifications with it                                                                                              |
+| [mkcert](https://formulae.brew.sh/formula/mkcert)                       | HTTPS certificates for local servers                                                                                                            |
+| [agent-browser](https://agent-browser.dev/)                             | a browser that coding agents drive                                                                                                              |
 
-| Cask | Why |
-| --- | --- |
-| [visual-studio-code](https://formulae.brew.sh/cask/visual-studio-code) | editor |
-| [docker-desktop](https://formulae.brew.sh/cask/docker-desktop) | containers |
-| [maccy](https://formulae.brew.sh/cask/maccy) | clipboard history |
-| [claude](https://formulae.brew.sh/cask/claude) | the Claude desktop app |
+| Cask                                                                           | Why                         |
+| ------------------------------------------------------------------------------ | --------------------------- |
+| [visual-studio-code](https://formulae.brew.sh/cask/visual-studio-code)         | editor                      |
+| [docker-desktop](https://formulae.brew.sh/cask/docker-desktop)                 | containers                  |
+| [maccy](https://formulae.brew.sh/cask/maccy)                                   | clipboard history           |
+| [claude](https://formulae.brew.sh/cask/claude)                                 | the Claude desktop app      |
 | [android-platform-tools](https://formulae.brew.sh/cask/android-platform-tools) | adb, for testing on a phone |
 
 ## Node toolchain
@@ -536,11 +531,11 @@ They are private in `workbench-soft`, so the script logs into `gh` first. Then
 `gh repo clone` puts each one in `WBS_ROOT`, or `~/Documents/Dev` when it is unset, and the repo's own
 `install.sh` installs it:
 
-| Repo | What it gives |
-| --- | --- |
-| [git-aliases](https://github.com/workbench-soft/git-aliases) | short git commands: `git sb`, `git db`, `git m` and more |
-| [agent-skills](https://github.com/workbench-soft/agent-skills) | Copilot skills: writing-style, review, create-pr, implement-ticket, address-comments |
-| [gh-review-notify](https://github.com/workbench-soft/gh-review-notify) | a macOS notification for each new PR review comment, from a LaunchAgent |
+| Repo                                                                   | What it gives                                                                        |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [git-aliases](https://github.com/workbench-soft/git-aliases)           | short git commands: `git sb`, `git db`, `git m` and more                             |
+| [agent-skills](https://github.com/workbench-soft/agent-skills)         | Copilot skills: writing-style, review, create-pr, implement-ticket, address-comments |
+| [gh-review-notify](https://github.com/workbench-soft/gh-review-notify) | a macOS notification for each new PR review comment, from a LaunchAgent              |
 
 ## GitHub CLI
 
