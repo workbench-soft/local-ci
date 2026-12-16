@@ -17,7 +17,6 @@ import {
 
 const sha = 'a'.repeat(40);
 const other = 'b'.repeat(40);
-
 test('recognizes the actual formatter failures before generic lint or infrastructure errors', () => {
   assert.equal(
     classifyFailure('Found 0 warnings and 0 errors.\nFormat issues found in above 3 files.', 'lint', 'failure'),
