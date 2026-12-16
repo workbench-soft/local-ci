@@ -12,6 +12,8 @@ import {
   type HealingEvent,
 } from './self-heal-view.ts';
 import { formatRevision, probeAiRepair, type FileEdit } from './self-heal-format.ts';
+import { mergePreparedRepair } from './self-heal-merge.ts';
+import { mergeAfterPreparation } from './repair-verification-policy.ts';
 import {
   failedRequirements,
   mergeRequirements,
@@ -25,7 +27,6 @@ import {
   classifyFailure,
   isRepairKind,
   followupAllowed,
-  mergeAfterPreparation,
   verificationRetryAllowed,
   recoveryCandidates,
   releaseCandidates,
@@ -226,6 +227,8 @@ function aiEnabled(repo: string): boolean {
   return process.env.CI_HEAL_AI !== 'off' && !/^(?:ci|agent-skills(?:-private)?)$/.test(repo);
 }
 
+const mergeServices = { repoPath, mainSha, block, callGitHub, save, log, forgetOrgStatus };
+
 async function prepare(
   state: State,
   run: WorkflowRun,
@@ -293,7 +296,7 @@ async function prepare(
     repair.pr = pr.number;
     repair.phase = 'verifying';
     await save(state);
-    if (mergeAfterPreparation(repair.kind!)) await mergePreparedRepair(state, repair);
+    if (mergeAfterPreparation(repair.kind!)) await mergePreparedRepair(state, repair, mergeServices);
     log(run.repo + ': opened corrective PR #' + pr.number + ' (' + edits.length + ' files)');
     forgetOrgStatus();
   } catch (error) {
@@ -526,33 +529,9 @@ async function verify(state: State, repair: Repair): Promise<void> {
   }
   if (repair.kind === 'ai' && !aiValidated)
     return block(state, repair, 'AI repair did not run a substantive test or build step.');
-  await mergePreparedRepair(state, repair);
+  await mergePreparedRepair(state, repair, mergeServices);
 }
 
-/** SHA-guarded merge; GitHub still enforces required protections. */
-async function mergePreparedRepair(state: State, repair: Repair): Promise<void> {
-  const base = repoPath(repair.repo);
-  const head = repair.head;
-  if (!head || !repair.pr) return block(state, repair, 'Missing repair head or PR.');
-  if ((await mainSha(repair.repo)) !== repair.base)
-    return block(state, repair, 'Main changed before the repair merge attempt.');
-  if (repair.mergeAttempted) return;
-  repair.mergeAttempted = true;
-  await save(state);
-  const response = await callGitHub(base + '/pulls/' + repair.pr + '/merge', 'PUT', {}, {
-    sha: head,
-    merge_method: 'squash',
-    commit_title: 'fix: automated CI repair [ci-heal]',
-  });
-  const merged = (await response.json()) as { merged: boolean; sha: string };
-  if (!merged.merged) return block(state, repair, 'GitHub did not accept the merge.');
-  repair.phase = 'merged';
-  repair.mergedSha = merged.sha;
-  repair.mergedAt = Date.now();
-  await save(state);
-  log(repair.repo + ': merged corrective PR #' + repair.pr);
-  forgetOrgStatus();
-}
 
 async function ensureMainChecks(state: State, repair: Repair): Promise<void> {
   if (!repair.mergedSha || !repair.mergedAt || Date.now() - repair.mergedAt < 3 * minute) return;

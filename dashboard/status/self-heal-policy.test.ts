@@ -5,7 +5,6 @@ import {
   classifyFailure,
   recoveryCandidates,
   followupAllowed,
-  mergeAfterPreparation,
   verificationRetryAllowed,
   releaseCandidates,
   rebuildMissingReleaseCache,
@@ -65,11 +64,6 @@ test('repair paths cannot change policy, workflow, dependency, or executable con
   assert.throws(() => repairBranch('main'));
 });
 
-test('only deterministic repairs can merge before optional branch checks', () => {
-  for (const kind of ['oxfmt', 'ruff-format', 'ruff-lint', 'oxlint', 'markdownlint', 'rustfmt', 'ktlint', 'shfmt'] as const)
-    assert.equal(mergeAfterPreparation(kind), true, kind);
-  assert.equal(mergeAfterPreparation('ai'), false);
-});
 
 test('a repair requires every check to pass on exactly its own branch and head', () => {
   const branch = repairBranch(sha);
