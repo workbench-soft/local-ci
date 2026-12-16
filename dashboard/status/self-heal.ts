@@ -13,7 +13,6 @@ import {
 } from './self-heal-view.ts';
 import { formatRevision, probeAiRepair, type FileEdit } from './self-heal-format.ts';
 import { mergePreparedRepair } from './self-heal-merge.ts';
-const mergeServices = { repoPath, mainSha, block, callGitHub, save, log, forgetOrgStatus };
 import { mergeAfterPreparation } from './repair-verification-policy.ts';
 import {
   failedRequirements,
@@ -79,6 +78,7 @@ const log = (message: string) => console.log(new Date().toISOString() + ' Self-h
 const read = async <T>(path: string) => (await (await callGitHub(path)).json()) as T;
 const post = async <T>(path: string, body: unknown) => (await (await callGitHub(path, 'POST', {}, body)).json()) as T;
 const repoPath = (repo: string) => '/repos/' + orgName + '/' + repo;
+const mergeServices = { repoPath, mainSha, block, callGitHub, save, log, forgetOrgStatus };
 
 async function loadState(): Promise<State> {
   try {
