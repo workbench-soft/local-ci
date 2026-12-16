@@ -13,6 +13,7 @@ import {
 } from './self-heal-view.ts';
 import { formatRevision, probeAiRepair, type FileEdit } from './self-heal-format.ts';
 import { mergePreparedRepair } from './self-heal-merge.ts';
+const mergeServices = { repoPath, mainSha, block, callGitHub, save, log, forgetOrgStatus };
 import { mergeAfterPreparation } from './repair-verification-policy.ts';
 import {
   failedRequirements,
@@ -486,7 +487,7 @@ async function verify(state: State, repair: Repair): Promise<void> {
       await dispatch(repair.repo, workflow.id, repair.branch);
     }
   }
-  if (mergeAfterPreparation(repair.kind ?? 'ai')) return mergePreparedRepair(state, repair);
+  if (mergeAfterPreparation(repair.kind ?? 'ai')) return mergePreparedRepair(state, repair, mergeServices);
   if (!verifiedChecks(runs, head, repair.branch)) return;
   // Migrate in-flight repairs from older releases using their original failing run.
   if (!repair.requirements?.length && repair.sourceRun && repair.sourceWorkflow) {

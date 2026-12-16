@@ -64,7 +64,6 @@ test('repair paths cannot change policy, workflow, dependency, or executable con
   assert.throws(() => repairBranch('main'));
 });
 
-
 test('a repair requires every check to pass on exactly its own branch and head', () => {
   const branch = repairBranch(sha);
   const green = { status: 'completed', conclusion: 'success', head_sha: other, head_branch: branch };
