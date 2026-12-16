@@ -17,7 +17,6 @@ import {
 
 const sha = 'a'.repeat(40);
 const other = 'b'.repeat(40);
-
 test('recognizes the actual formatter failures before generic lint or infrastructure errors', () => {
   assert.equal(
     classifyFailure('Found 0 warnings and 0 errors.\nFormat issues found in above 3 files.', 'lint', 'failure'),
@@ -63,7 +62,6 @@ test('repair paths cannot change policy, workflow, dependency, or executable con
   assert.equal(repairBranch(sha), 'ci-heal/' + sha);
   assert.throws(() => repairBranch('main'));
 });
-
 
 test('a repair requires every check to pass on exactly its own branch and head', () => {
   const branch = repairBranch(sha);

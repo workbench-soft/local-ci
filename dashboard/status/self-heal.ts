@@ -78,6 +78,7 @@ const log = (message: string) => console.log(new Date().toISOString() + ' Self-h
 const read = async <T>(path: string) => (await (await callGitHub(path)).json()) as T;
 const post = async <T>(path: string, body: unknown) => (await (await callGitHub(path, 'POST', {}, body)).json()) as T;
 const repoPath = (repo: string) => '/repos/' + orgName + '/' + repo;
+const mergeServices = { repoPath, mainSha, block, callGitHub, save, log, forgetOrgStatus };
 
 async function loadState(): Promise<State> {
   try {
@@ -486,7 +487,7 @@ async function verify(state: State, repair: Repair): Promise<void> {
       await dispatch(repair.repo, workflow.id, repair.branch);
     }
   }
-  if (mergeAfterPreparation(repair.kind ?? 'ai')) return mergePreparedRepair(state, repair);
+  if (mergeAfterPreparation(repair.kind ?? 'ai')) return mergePreparedRepair(state, repair, mergeServices);
   if (!verifiedChecks(runs, head, repair.branch)) return;
   // Migrate in-flight repairs from older releases using their original failing run.
   if (!repair.requirements?.length && repair.sourceRun && repair.sourceWorkflow) {
