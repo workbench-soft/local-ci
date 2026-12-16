@@ -25,6 +25,7 @@ import {
   classifyFailure,
   isRepairKind,
   followupAllowed,
+  mergeAfterPreparation,
   verificationRetryAllowed,
   recoveryCandidates,
   releaseCandidates,
@@ -292,6 +293,7 @@ async function prepare(
     repair.pr = pr.number;
     repair.phase = 'verifying';
     await save(state);
+    if (mergeAfterPreparation(repair.kind!)) await mergePreparedRepair(state, repair);
     log(run.repo + ': opened corrective PR #' + pr.number + ' (' + edits.length + ' files)');
     forgetOrgStatus();
   } catch (error) {
@@ -481,6 +483,7 @@ async function verify(state: State, repair: Repair): Promise<void> {
       await dispatch(repair.repo, workflow.id, repair.branch);
     }
   }
+  if (mergeAfterPreparation(repair.kind ?? 'ai')) return mergePreparedRepair(state, repair);
   if (!verifiedChecks(runs, head, repair.branch)) return;
   // Migrate in-flight repairs from older releases using their original failing run.
   if (!repair.requirements?.length && repair.sourceRun && repair.sourceWorkflow) {
@@ -523,28 +526,31 @@ async function verify(state: State, repair: Repair): Promise<void> {
   }
   if (repair.kind === 'ai' && !aiValidated)
     return block(state, repair, 'AI repair did not run a substantive test or build step.');
-  // Check again immediately before the conditional merge. GitHub also enforces any branch rules.
-  if ((await mainSha(repair.repo)) !== repair.base) return;
-  if (repair.mergeAttempted) return block(state, repair, 'A previous merge attempt was interrupted.');
+  await mergePreparedRepair(state, repair);
+}
+
+/** SHA-guarded merge; GitHub still enforces required protections. */
+async function mergePreparedRepair(state: State, repair: Repair): Promise<void> {
+  const base = repoPath(repair.repo);
+  const head = repair.head;
+  if (!head || !repair.pr) return block(state, repair, 'Missing repair head or PR.');
+  if ((await mainSha(repair.repo)) !== repair.base)
+    return block(state, repair, 'Main changed before the repair merge attempt.');
+  if (repair.mergeAttempted) return;
   repair.mergeAttempted = true;
   await save(state);
-  const response = await callGitHub(
-    base + '/pulls/' + repair.pr + '/merge',
-    'PUT',
-    {},
-    {
-      sha: head,
-      merge_method: 'squash',
-      commit_title: 'fix: automated CI repair [ci-heal]',
-    },
-  );
+  const response = await callGitHub(base + '/pulls/' + repair.pr + '/merge', 'PUT', {}, {
+    sha: head,
+    merge_method: 'squash',
+    commit_title: 'fix: automated CI repair [ci-heal]',
+  });
   const merged = (await response.json()) as { merged: boolean; sha: string };
   if (!merged.merged) return block(state, repair, 'GitHub did not accept the merge.');
   repair.phase = 'merged';
   repair.mergedSha = merged.sha;
   repair.mergedAt = Date.now();
   await save(state);
-  log(repair.repo + ': merged verified corrective PR #' + repair.pr);
+  log(repair.repo + ': merged corrective PR #' + repair.pr);
   forgetOrgStatus();
 }
 

@@ -41,15 +41,16 @@ existing dashboard GitHub authentication and repository-pinned tools.
   dependency, configuration and instruction files are excluded. A large
   or unsupported patch stops the repair rather than weakening a gate.
 - The controller creates a corrective pull request and checks every
-  registered validation workflow on the exact repair head. Missing
-  dispatchable checks are started automatically. It merges only when all
-  are green, the base and head are unchanged, and GitHub accepts the merge.
-  The previously failing jobs and steps must actually succeed on the final
-  revision, not merely be skipped in an otherwise successful workflow.
+  registered validation workflow on the exact repair head. Deterministic
+  formatter and safe lint repairs attempt a SHA-guarded merge immediately,
+  without waiting for optional checks. GitHub-required protections remain.
+  AI source repairs require every check to pass on the exact head; the
+  originally failing jobs and steps must run and succeed, not be skipped.
   Missing evidence triggers a single automatic validation dispatch if supported;
   incomplete or still-skipped evidence blocks the merge.
-  A newly exposed deterministic failure can receive another fix on the same
-  PR, up to three total passes; all checks must pass on the latest head.
+  A newly exposed deterministic failure during AI validation can receive
+  another fix on the same PR, up to three passes. Deterministic repairs use
+  post-merge main Checks and bounded follow-up recovery.
   Transient verification failures receive one retry. AI patches may be
   followed by pinned formatting, but not another AI or lint-fix pass.
   Interrupted ref updates and confirmed successful merges are reconciled

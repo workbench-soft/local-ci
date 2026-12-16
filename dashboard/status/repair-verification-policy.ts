@@ -1,6 +1,9 @@
 import type { Recovery, RepairKind } from './repair-kinds.ts';
 import { isRepairKind } from './repair-kinds.ts';
 
+/** Deterministic changes may merge before optional branch checks. */
+export const mergeAfterPreparation = (kind: RepairKind | 'ai'): boolean => kind !== 'ai';
+
 /** A deterministic follow-up is allowed only on our exact recorded branch, with bounded passes. */
 export function followupAllowed(
   repair: { kind?: string; passes?: number; base: string; head?: string },
