@@ -2,20 +2,13 @@ import { loggedCancellation, readCancels, type CancelCause } from './cancel-log.
 import { callGitHub, fetchOrgStatus, forgetOrgStatus, githubStatus } from './org-status.ts';
 import { orgName } from './settings.ts';
 import { recordCompletedCancels } from './cancel-completed-log.ts';
-import {
-  cancelCause,
-  cancelIsDue,
-  failedCheckReleases,
-  noteRefusedCancel,
-  type RefusedCancels,
-  replacementRuns,
-} from './superseded.ts';
+import { cancelCause, cancelIsDue, noteRefusedCancel, type RefusedCancels, replacementRuns } from './superseded.ts';
 
 let started = false;
 // Only the sweep reads it, so it lives in this module. A restart of the server starts the waits over.
 const refused: RefusedCancels = new Map();
 
-/** The production server alone cancels replaced builds and releases whose Checks failed. */
+/** The production server alone cancels builds superseded by newer source. */
 export function startCancellingSuperseded(): void {
   if (started || process.env.CANCEL_SUPERSEDED === 'off') return;
   started = true;
@@ -45,13 +38,6 @@ async function cancelSuperseded(): Promise<void> {
       repo: run.repo,
       words: 'A newer commit started the same build',
       cause: cancelCause('superseded', replacement),
-    });
-  }
-  for (const { run, replacement } of failedCheckReleases(status.runs)) {
-    decisions.set(run.id, {
-      repo: run.repo,
-      words: 'Checks failed for this commit',
-      cause: cancelCause('checks-failed', replacement),
     });
   }
   const recorded = await readCancels();

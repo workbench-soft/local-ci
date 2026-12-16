@@ -7,12 +7,11 @@
 - **Fix** the Releases page dispatches supported CI releases, builds locally in a temporary clone and installs either APK through ADB. Install Dev also unlocks the developer settings of the app.
 - **How** CI runs target `main`; local builds use each supported app's build script and the latest fetched `main`.
 - **Risks** a local build needs its app clone, build script and signing or build secrets on this PC. ADB needs one authorized phone.
-- **This repo** Release starts on `workflow_run` once Checks pass on `main`, one release at a time.
+- **This repo** Release starts from main source pushes or a manual run, independently of Checks.
 
 ## What it does for the person
 
-Release starts on `workflow_run` once `Checks` pass on a push to `main`.
-A passing commit gets a GitHub release
+A qualifying main push gets a GitHub release independently of Checks
 in this repo, such as `v2026.10.30.1`. Its notes list the commits since the
 release before. From the Releases page, a person can also dispatch an app's
 release workflow on `main`, install its published APK over ADB, or build an
@@ -23,9 +22,9 @@ settings with the key in `WORKBENCH_DEV_KEY`.
 ## User flows
 
 1. A PR merges into `main`.
-2. `Checks` starts on the push. Release starts once Checks pass.
+2. `Checks` and Release start independently on the push.
 3. Release tags the commit and publishes the notes on the Releases page.
-   A later release waits for the one before it.
+   A newer source revision supersedes the old release.
 4. To release by hand, the person chooses an app and presses **Release on CI**.
    Local CI dispatches its release workflow against `main`. While it is queued
    or running, the button is gray and disabled. A second dispatch is also
@@ -43,8 +42,7 @@ settings with the key in `WORKBENCH_DEV_KEY`.
 
 ## How it works
 
-- **`.github/workflows/release.yml`** starts on `workflow_run` once Checks
-  pass on a push to `main`.
+- **`.github/workflows/release.yml`** publishes the current main source from a push or manual run.
   It runs on `ubuntu-latest`, free for a public repo.
 - **`.github/scripts/next-version.sh`** picks the tag: the date, then the
   number of the release that day.
@@ -79,9 +77,14 @@ settings with the key in `WORKBENCH_DEV_KEY`.
 - **Temporary files** the build clone is removed after each run. The APK stays
   in the OS temp folder until install, or up to 6 hours; the next local build
   clears expired folders.
-- **Failed check** a red `Checks` run or a PR run starts no release.
 
 ## Changes
+
+### 2026-12-17 Publish LocalCI directly from main
+
+REL02 moves the LocalCI notes workflow to main source pushes and verifies
+the current main revision before publishing. Quality diagnostics report
+separately.
 
 ### 2026-11-09 Release starts after Checks
 
