@@ -913,6 +913,9 @@ runner. Repo-specific mise pins still govern individual jobs.
   its cache with the `zstd` shim.
 - **Limits** a step that sets its own `NODE_OPTIONS` replaces the preload.
 - **Rollout** the update task reruns `runner/install.ps1`, so FENRIR gets it too.
+- **Test** `dashboard/status/old-links.test.ts`.
+- [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
+- [ ] JUNC02: a Release passes `pnpm install` on FENRIR. Depends on: JUNC01.
 
 ### 2026-12-17 Local symlink evaluation on each runner
 
@@ -925,6 +928,21 @@ runner. Repo-specific mise pins still govern individual jobs.
   are off. A refusal, such as from a group policy, leaves a warning.
 - **Open** SYM01: a FENRIR install log shows the setting, and a pytest job passes there.
 - **Test** `dashboard/status/symlink-evaluation.test.ts`.
-- **Test** `dashboard/status/old-links.test.ts`.
-- [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
-- [ ] JUNC02: a Release passes `pnpm install` on FENRIR. Depends on: JUNC01.
+
+### 2026-12-17 Script execution policy on each runner
+
+- **Why** FENRIR failed each default-shell PowerShell step before any repo
+  code, with "running scripts is disabled on this system". The runner runs
+  `powershell -command ". '_temp\<guid>.ps1'"`, and that dot-source obeys the
+  execution policy. Windows 11 ships LocalMachine as Restricted. NIFELHEIM has
+  RemoteSigned and passes. Seen in memories Shuttrix checks runs 49962795010,
+  49970242702 and 49987327821.
+- **Change** `runner/execution-policy.ps1` prints `Get-ExecutionPolicy -List`
+  in the install log. It sets LocalMachine to RemoteSigned when it is
+  Restricted, AllSigned or Undefined, and CurrentUser when it is Restricted or
+  AllSigned, since the runners run as the install user. A group policy at
+  MachinePolicy or UserPolicy leaves a warning, since the install can't change it.
+- **Rollout** the update task reruns `runner/install.ps1`, so FENRIR gets it too.
+- **Test** `dashboard/status/execution-policy.test.ts`.
+- [x] POL01: the policy step and the test. Depends on: none.
+- [ ] POL02: a default-shell PowerShell step passes on FENRIR. Depends on: POL01.
