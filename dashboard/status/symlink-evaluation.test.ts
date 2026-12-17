@@ -26,6 +26,27 @@ test('the installer runs the symlink step', () => {
 });
 
 test('turns local links on only when they are off', { skip: process.platform !== 'win32' }, () => {
-  assert.match(run('DISABLED'), /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1/);
-  assert.match(run('ENABLED'), /CALLS:behavior query SymlinkEvaluation\r?\n/);
+  assert.match(
+    run('DISABLED'),
+    /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1\|behavior query/,
+  );
+  assert.match(run('ENABLED'), /CALLS:behavior query SymlinkEvaluation\|behavior query SymlinkEvaluation\r?\n/);
 });
+
+test('then proves a read through fresh links', { skip: process.platform !== 'win32' }, () => {
+  assert.match(run('ENABLED'), /junction: read 'ok' through the link/);
+});
+
+const probe = fileURLToPath(new URL('../../runner/link-probe.ps1', import.meta.url));
+test(
+  'the probe reads through a symlink, a relative symlink and a junction',
+  { skip: process.platform !== 'win32' },
+  () => {
+    const result = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', probe], {
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    for (const kind of ['symlink', 'relative symlink', 'junction'])
+      assert.match(result.stdout, new RegExp(`(^|\\n)${kind}: read 'ok'`));
+  },
+);

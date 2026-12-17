@@ -939,6 +939,17 @@ runner. Repo-specific mise pins still govern individual jobs.
   log and runs `fsutil behavior set SymlinkEvaluation L2L:1` when local links
   are off. A refusal, such as from a group policy, leaves a warning.
 - **Open** SYM01: a FENRIR install log shows the setting, and a pytest job passes there.
+- **Probe** guitar-upscale Deploy site run 49962856528 failed 3 times on
+  FENRIR-4 in `opennextjs-cloudflare build`: "UNKNOWN: unknown error, stat"
+  (errno -4094) through the directory symlinks Next makes in
+  `.next\standalone`. libuv reports error 1463 as UNKNOWN. `runner/link-probe.ps1`
+  reads a file through a fresh absolute symlink, a relative symlink and a
+  junction, prints the runner, the elevation and the setting, and fails with
+  an error that names the PC. The install runs it after the fix and warns.
+  The Link probe workflow runs it in 16 jobs on the local Windows runners each
+  day and on dispatch, since runners carry no PC label.
+- **Open** SYM02: a Link probe job passes on a FENRIR runner, and a
+  guitar-upscale cloudflare deploy passes there.
 - **Test** `dashboard/status/symlink-evaluation.test.ts`.
 - **Test** `dashboard/status/old-links.test.ts`.
 - [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
