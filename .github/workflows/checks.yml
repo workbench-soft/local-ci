@@ -41,7 +41,7 @@ jobs:
       - run: git config --global core.autocrlf false
         working-directory: ${{ runner.temp }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm lint
       - run: mise x -- pnpm typecheck
@@ -66,7 +66,7 @@ jobs:
         run: exit 1
       - name: Preserve recovery layout evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: recovery-layout
           path: dashboard/test-results
@@ -84,7 +84,7 @@ jobs:
         with:
           fetch-depth: 0
       # The source guard installs mise and Node; reuse it for the other pinned tools.
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed 100-line guard
+      - uses: workbench-soft/ci/actions/source-lines@a1bf5fd4764adf4ab2896c80984065f7f38b68d9 # Reviewed 100-line guard
       - run: mise install
       - run: mise run lint-scripts
       # A syntax error in a .ps1 file shows only when a person runs it.
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           install_args: node@24
       - name: Exercise Oracle cleanup in temporary directories
