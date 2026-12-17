@@ -949,6 +949,13 @@ runner. Repo-specific mise pins still govern individual jobs.
   The Link probe workflow of the private `workspace` repo runs it in 16 jobs
   on the local Windows runners each day and on dispatch, since runners carry no
   PC label and the org runner group serves private repos only.
+- **Found** workspace Link probe run 50042233553: on FENRIR-3 and FENRIR-4,
+  elevated, both symlinks failed with "its type is disabled" while the
+  junction passed, and `fsutil behavior query SymlinkEvaluation` printed
+  "Error 2: The system cannot find the file specified." `symlink-evaluation.ps1`
+  looked only for a DISABLED line, so it skipped the fix there. NIFELHEIM-6
+  passed and shows local links ENABLED. The script now sets `L2L:1` unless the
+  query reads ENABLED, and the probe prints the registry values behind it.
 - **Open** SYM02: a Link probe job passes on a FENRIR runner, and a
   guitar-upscale cloudflare deploy passes there.
 - **Test** `dashboard/status/symlink-evaluation.test.ts`.

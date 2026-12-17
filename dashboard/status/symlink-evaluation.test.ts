@@ -7,11 +7,14 @@ import { test } from 'node:test';
 const script = fileURLToPath(new URL('../../runner/symlink-evaluation.ps1', import.meta.url));
 
 // A fake fsutil reports the given state and records each set call.
-const run = (localState: string) => {
+const run = (
+  localState: string,
+  query = `'Local-to-local symbolic link evaluation is: ${localState}'; 'Remote-to-local symbolic link evaluation is: DISABLED'`,
+) => {
   const fake = [
     '$global:calls = @()',
     'function fsutil { $global:calls += ($args -join " ");',
-    `  if ($args[1] -eq 'query') { 'Local-to-local symbolic link evaluation is: ${localState}'; 'Remote-to-local symbolic link evaluation is: DISABLED' } else { $global:LASTEXITCODE = 0 } }`,
+    `  if ($args[1] -eq 'query') { ${query} } else { $global:LASTEXITCODE = 0 } }`,
     `& '${script}'`,
     '"CALLS:" + ($global:calls -join "|")',
   ].join('\n');
@@ -19,6 +22,12 @@ const run = (localState: string) => {
   assert.equal(result.status, 0, result.stderr);
   return result.stdout;
 };
+
+test('turns local links on when the query finds no setting', { skip: process.platform !== 'win32' }, () => {
+  // FENRIR-4 printed this and refused local links in Link probe run 50042233553.
+  const output = run('', '"Error 2: The system cannot find the file specified."');
+  assert.match(output, /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1/);
+});
 
 test('the installer runs the symlink step', () => {
   const install = readFileSync(new URL('../../runner/install.ps1', import.meta.url), 'utf8');
