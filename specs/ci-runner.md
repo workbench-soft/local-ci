@@ -923,7 +923,10 @@ runner. Repo-specific mise pins still govern individual jobs.
 - **Change** `runner/execution-policy.ps1` prints the machine policy of Windows
   PowerShell in the install log and sets it to RemoteSigned when it is
   Restricted, AllSigned or unset. A group policy still wins and leaves a warning.
-- **Open** EP01: a FENRIR install log shows the policy, and a PowerShell step passes there.
+- **Verified** EP01: after #323, the default-shell `git clean` step that failed
+  passes on FENRIR-4 in memories Checks 49991864175 (job 154097197118) and
+  Shuttrix release 49991843767 (job 154100415094, on FENRIR). The install log
+  on FENRIR isn't readable from NIFELHEIM, so that half stays unchecked.
 - **Test** `dashboard/status/execution-policy.test.ts`.
 
 ### 2026-12-17 Local symlink evaluation on each runner
