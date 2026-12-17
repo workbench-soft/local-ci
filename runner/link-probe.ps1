@@ -8,7 +8,12 @@ if (-not $Root) { $Root = [IO.Path]::GetTempPath() }
 $dir = Join-Path $Root "link-probe-$PID"
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 Write-Host "Runner $env:RUNNER_NAME on $env:COMPUTERNAME, elevated: $admin, Windows build $([Environment]::OSVersion.Version.Build)"
-Write-Host ((fsutil behavior query SymlinkEvaluation) -join "`n")
+Write-Host ((fsutil behavior query SymlinkEvaluation 2>&1) -join "`n")
+# The values behind the setting, and a group policy that can hold it.
+foreach ($key in "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem", "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Filesystems\NTFS") {
+	$values = Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue
+	if ($values) { $values.PSObject.Properties | Where-Object Name -match "Sym" | ForEach-Object { Write-Host "$key $($_.Name) = $($_.Value)" } }
+}
 
 $failed = @()
 try {

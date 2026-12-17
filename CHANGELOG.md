@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Symlinks on FENRIR** the runner install also turns local symbolic links on when Windows answers the setting query with "Error 2: The system cannot find the file specified.", as FENRIR did while it refused every directory symlink.
 - **Link probe on Windows runners** each runner install, and a Link probe workflow in `workspace`, read a file through a fresh symlink and a junction, and fail with the PC's name when a job can't follow them. guitar-upscale's site deploy failed on FENRIR-4 with "UNKNOWN: unknown error, stat" under `.next\standalone`.
 - **Design system** The cloud provider buttons take their 8 px gap from the shared control-gap token.
 - **jq in Windows jobs** a job finds jq from any folder, and the PC's own mise shims leave the job PATH. Memories Desktop release run 49989776958 stopped on FENRIR-3 with "`mise x` resolved jq to `...\mise\shims\jq.exe`, which is another shim".

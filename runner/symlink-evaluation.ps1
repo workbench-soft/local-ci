@@ -1,10 +1,12 @@
 # Error 1463, "The symbolic link cannot be followed because its type is disabled", means
-# Windows has a class of symlink evaluation off. FENRIR failed pnpm, mise and pytest with it,
-# while NIFELHEIM, with local links on as Windows ships, passed the same jobs. So each admin
-# run prints the setting and turns local links back on when they are off.
-$state = (fsutil behavior query SymlinkEvaluation) -join "`n"
+# Windows has a class of symlink evaluation off. FENRIR failed pnpm, mise, pytest and Next's
+# standalone build with it, while NIFELHEIM, with local links on as Windows ships, passed. So
+# each admin run prints the setting and turns local links back on unless they read ENABLED.
+$state = (fsutil behavior query SymlinkEvaluation 2>&1) -join "`n"
 Write-Host $state
-if ($state -match 'Local-to-local[^\n]*DISABLED') {
+# FENRIR answered the query with "Error 2: The system cannot find the file specified." and still
+# refused local links, so anything short of an ENABLED line gets the fix.
+if ($state -notmatch 'Local-to-local[^\n]*ENABLED') {
 	fsutil behavior set SymlinkEvaluation L2L:1 | Out-Null
 	if ($LASTEXITCODE -eq 0) {
 		Write-Host 'Turned on local-to-local symbolic link evaluation'
