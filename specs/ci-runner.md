@@ -956,6 +956,12 @@ runner. Repo-specific mise pins still govern individual jobs.
   looked only for a DISABLED line, so it skipped the fix there. NIFELHEIM-6
   passed and shows local links ENABLED. The script now sets `L2L:1` unless the
   query reads ENABLED, and the probe prints the registry values behind it.
+- **Round 2** Link probe run 50045546082, after the install of #330: FENRIR-2
+  shows `SymlinkLocalToLocalEvaluation = 1` and the L2L line ENABLED, then
+  "Error 2" at the next class, and both symlinks still fail. The other three
+  values are missing. A failed query now writes all four, `L2L:1 L2R:0 R2L:0
+  R2R:0`: each remote class off is the strict choice, and CI needs none. A
+  reboot may be needed before the kernel reads them.
 - **Open** SYM02: a Link probe job passes on a FENRIR runner, and a
   guitar-upscale cloudflare deploy passes there.
 - **Test** `dashboard/status/symlink-evaluation.test.ts`.

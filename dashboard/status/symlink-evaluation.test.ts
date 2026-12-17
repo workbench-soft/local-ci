@@ -26,7 +26,10 @@ const run = (
 test('turns local links on when the query finds no setting', { skip: process.platform !== 'win32' }, () => {
   // FENRIR-4 printed this and refused local links in Link probe run 50042233553.
   const output = run('', '"Error 2: The system cannot find the file specified."');
-  assert.match(output, /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1/);
+  assert.match(
+    output,
+    /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1 L2R:0 R2L:0 R2R:0\|/,
+  );
 });
 
 test('the installer runs the symlink step', () => {
@@ -37,7 +40,7 @@ test('the installer runs the symlink step', () => {
 test('turns local links on only when they are off', { skip: process.platform !== 'win32' }, () => {
   assert.match(
     run('DISABLED'),
-    /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1\|behavior query/,
+    /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1\|behavior query SymlinkEvaluation\r?\n/,
   );
   assert.match(run('ENABLED'), /CALLS:behavior query SymlinkEvaluation\|behavior query SymlinkEvaluation\r?\n/);
 });
