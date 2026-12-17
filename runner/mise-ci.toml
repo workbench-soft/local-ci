@@ -10,6 +10,8 @@ ccache = "4.14.3"
 "github:facebook/zstd" = "1.5"
 "github:mozilla/sccache" = "0.19"
 java = "temurin-21"
+# A bash step calls jq from any folder, also outside the repo, where no mise.toml pins it.
+jq = "1"
 node = "22"
 pnpm = "latest"
 python = "3.15"
