@@ -2,7 +2,7 @@
 # OpenNext do. guitar-upscale's deploy failed on FENRIR-4 with "UNKNOWN: unknown error, stat"
 # (errno -4094) under .next\standalone, where Windows error 1463 ("its type is disabled") ends up.
 # Exit 1 means a job on this PC can't follow links. symlink-evaluation.ps1 runs it after its fix,
-# and the Link probe workflow runs it in jobs, which run elevated like the runner.
+# and the Link probe workflow of workspace runs it in jobs, which run elevated like the runner.
 param([string]$Root = $env:RUNNER_TEMP)
 if (-not $Root) { $Root = [IO.Path]::GetTempPath() }
 $dir = Join-Path $Root "link-probe-$PID"
