@@ -6,7 +6,7 @@
 .cloud-provider-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s2);
+  gap: var(--wbs-layout-control-gap);
 }
 
 .cloud-provider-option {
