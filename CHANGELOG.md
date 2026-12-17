@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Link probe on Windows runners** a new Link probe workflow and each runner install read a file through a fresh symlink and a junction, and fail with the PC's name when a job can't follow them. guitar-upscale's site deploy failed on FENRIR-4 with "UNKNOWN: unknown error, stat" under `.next\standalone`.
 - **Design system** The cloud provider buttons take their 8 px gap from the shared control-gap token.
 - **jq in Windows jobs** a job finds jq from any folder, and the PC's own mise shims leave the job PATH. Memories Desktop release run 49989776958 stopped on FENRIR-3 with "`mise x` resolved jq to `...\mise\shims\jq.exe`, which is another shim".
 - **PowerShell steps on Windows runners** the runner install sets the machine execution policy to RemoteSigned when Windows blocks scripts, so FENRIR stops failing PowerShell steps with "running scripts is disabled".
