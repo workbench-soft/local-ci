@@ -1,0 +1,152 @@
+/* Generated from Workbench Soft design tokens. Do not edit. */
+
+:root {
+  --wbs-spacing-none: 0px;
+  --wbs-spacing-xs: 4px;
+  --wbs-spacing-sm: 8px;
+  --wbs-spacing-md: 12px;
+  --wbs-spacing-lg: 16px;
+  --wbs-spacing-xl: 24px;
+  --wbs-spacing-2xl: 32px;
+  --wbs-spacing-3xl: 48px;
+  --wbs-spacing-4xl: 64px;
+  --wbs-radius-none: 0px;
+  --wbs-radius-small: 4px;
+  --wbs-radius-control: 8px;
+  --wbs-radius-panel: 12px;
+  --wbs-radius-dialog: 16px;
+  --wbs-radius-pill: 999px;
+  --wbs-size-icon-small: 16px;
+  --wbs-size-icon: 20px;
+  --wbs-size-icon-large: 24px;
+  --wbs-size-control-minimum: 44px;
+  --wbs-size-android-touch-minimum: 48px;
+  --wbs-border-default: 1px;
+  --wbs-border-focus: 2px;
+  --wbs-layout-control-gap: 8px;
+  --wbs-layout-group-gap: 12px;
+  --wbs-layout-section-gap: 16px;
+  --wbs-layout-region-gap: 24px;
+  --wbs-layout-panel-padding: 16px;
+  --wbs-layout-panel-padding-minimum: 12px;
+  --wbs-layout-dialog-padding: 24px;
+  --wbs-typography-caption-size: 0.75rem;
+  --wbs-typography-caption-line-height: 1rem;
+  --wbs-typography-label-size: 0.875rem;
+  --wbs-typography-label-line-height: 1.25rem;
+  --wbs-typography-body-size: 1rem;
+  --wbs-typography-body-line-height: 1.5rem;
+  --wbs-typography-heading-small-size: 1.25rem;
+  --wbs-typography-heading-small-line-height: 1.75rem;
+  --wbs-typography-heading-size: 1.5rem;
+  --wbs-typography-heading-line-height: 2rem;
+  --wbs-typography-title-size: 2rem;
+  --wbs-typography-title-line-height: 2.5rem;
+  --wbs-typography-display-size: 2.5rem;
+  --wbs-typography-display-line-height: 3rem;
+  --wbs-weight-regular: 400;
+  --wbs-weight-medium: 500;
+  --wbs-weight-semibold: 600;
+  --wbs-weight-bold: 700;
+  --wbs-elevation-flat: 0;
+  --wbs-elevation-raised: 1;
+  --wbs-elevation-overlay: 2;
+  --wbs-elevation-modal: 3;
+  --wbs-motion-instant: 0ms;
+  --wbs-motion-fast: 120ms;
+  --wbs-motion-normal: 200ms;
+  --wbs-motion-slow: 320ms;
+  --wbs-component-button-minimum: 44px;
+  --wbs-component-button-android-minimum: 48px;
+  --wbs-component-button-radius: 8px;
+  --wbs-component-button-gap: 8px;
+  --wbs-component-button-label-size: 0.875rem;
+  --wbs-component-panel-padding: 16px;
+  --wbs-component-panel-gap: 12px;
+  --wbs-component-panel-radius: 12px;
+  --wbs-component-dialog-padding: 24px;
+  --wbs-component-dialog-radius: 16px;
+}
+
+:root, [data-wbs-theme="light"] {
+  color-scheme: light;
+  --wbs-color-canvas: #F5F7FA;
+  --wbs-color-surface: #FFFFFF;
+  --wbs-color-raised: #FFFFFF;
+  --wbs-color-text: #182230;
+  --wbs-color-muted: #465568;
+  --wbs-color-border: #68798B;
+  --wbs-color-accent: #17623C;
+  --wbs-color-on-accent: #FFFFFF;
+  --wbs-color-focus: #0D56B3;
+  --wbs-color-success: #17623C;
+  --wbs-color-warning: #805000;
+  --wbs-color-danger: #A11D2B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-wbs-theme]), :root[data-wbs-theme="system"] {
+    color-scheme: dark;
+    --wbs-color-canvas: #111923;
+    --wbs-color-surface: #192A38;
+    --wbs-color-raised: #263544;
+    --wbs-color-text: #F1F5F9;
+    --wbs-color-muted: #B8C9D9;
+    --wbs-color-border: #8599AD;
+    --wbs-color-accent: #A9F3BA;
+    --wbs-color-on-accent: #172C20;
+    --wbs-color-focus: #A9F3BA;
+    --wbs-color-success: #A9F3BA;
+    --wbs-color-warning: #FFDC9B;
+    --wbs-color-danger: #FFADB5;
+  }
+}
+
+[data-wbs-theme="dark"] {
+  color-scheme: dark;
+  --wbs-color-canvas: #111923;
+  --wbs-color-surface: #192A38;
+  --wbs-color-raised: #263544;
+  --wbs-color-text: #F1F5F9;
+  --wbs-color-muted: #B8C9D9;
+  --wbs-color-border: #8599AD;
+  --wbs-color-accent: #A9F3BA;
+  --wbs-color-on-accent: #172C20;
+  --wbs-color-focus: #A9F3BA;
+  --wbs-color-success: #A9F3BA;
+  --wbs-color-warning: #FFDC9B;
+  --wbs-color-danger: #FFADB5;
+}
+
+[data-wbs-theme="lumiere-dark"] {
+  color-scheme: dark;
+  --wbs-color-canvas: #101014;
+  --wbs-color-surface: #1C1C24;
+  --wbs-color-raised: #24242E;
+  --wbs-color-text: #F2F2F5;
+  --wbs-color-muted: #9A9AA8;
+  --wbs-color-border: #787888;
+  --wbs-color-accent: #E8B04A;
+  --wbs-color-on-accent: #101014;
+  --wbs-color-focus: #FFFFFF;
+  --wbs-color-success: #A9F3BA;
+  --wbs-color-warning: #FFDC9B;
+  --wbs-color-danger: #FFADB5;
+}
+
+[data-wbs-theme="paint-dark"] {
+  color-scheme: dark;
+  --wbs-color-canvas: #141310;
+  --wbs-color-surface: #201E1B;
+  --wbs-color-raised: #2A2722;
+  --wbs-color-text: #F7F1E6;
+  --wbs-color-muted: #B9B1A4;
+  --wbs-color-border: #817461;
+  --wbs-color-accent: #E5C88B;
+  --wbs-color-on-accent: #211B11;
+  --wbs-color-focus: #F7F1E6;
+  --wbs-color-success: #A9F3BA;
+  --wbs-color-warning: #FFDC9B;
+  --wbs-color-danger: #FFADB5;
+}
+

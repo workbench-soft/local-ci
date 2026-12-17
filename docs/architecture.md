@@ -517,3 +517,11 @@ the JSON ledger, and re-exports the existing calculation helpers. The split
 lets tests exercise billing rules without network or disk access. Keeping all
 logic in the usage module would couple billing tests to its I/O dependencies.
 The trade-off is one extra internal module and unchanged public imports.
+
+## Design snapshot
+
+`dashboard/design/vendor/wbs/` holds a read-only copy of the shared design tokens, guide
+and component catalog. The Next.js layout loads `tokens.css` in its own low-priority CSS layer.
+`mise run design-check` verifies the copy offline and refuses a new raw color.
+The current product colors stay in `dashboard/design/raw-values.json` as a baseline.
+Plan and progress: [DF02-LOCALCI-01](https://github.com/workbench-soft/agent-skills-private/blob/main/specs/design-distribution.md#df02-wave2--remaining-app-repositories).

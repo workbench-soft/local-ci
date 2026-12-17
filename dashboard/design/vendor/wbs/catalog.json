@@ -1,0 +1,3008 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceRevision": "4d55c759dc5085540a6a86b06ec892143684d9d8",
+  "records": [
+    {
+      "accessibility": {
+        "accessibleName": "Required; use the visible action label.",
+        "announcements": [
+          "Communicate busy progress without changing the accessible name.",
+          "Disable activation when unavailable."
+        ],
+        "focus": "Visible and unobscured; retained during busy state.",
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "role": "button"
+      },
+      "anatomy": [
+        {
+          "id": "label",
+          "purpose": "Name the action.",
+          "required": true
+        },
+        {
+          "id": "leading-icon",
+          "purpose": "Reinforce the label.",
+          "required": false
+        },
+        {
+          "id": "trailing-icon",
+          "purpose": "Clarify the action.",
+          "required": false
+        },
+        {
+          "id": "busy-indicator",
+          "purpose": "Show ongoing work without changing the label width.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "design/web-button-example.html",
+          "platform": "web",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6",
+          "scenario": "Four action variants and long label",
+          "state": "default",
+          "theme": "system",
+          "viewport": "responsive"
+        },
+        {
+          "path": "design/web-button-example.html",
+          "platform": "web",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6",
+          "scenario": "Saving with stable target and live status",
+          "state": "busy",
+          "theme": "system",
+          "viewport": "responsive"
+        },
+        {
+          "path": "design/web-button-example.html",
+          "platform": "web",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6",
+          "scenario": "Unavailable action",
+          "state": "disabled",
+          "theme": "system",
+          "viewport": "responsive"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/app.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6",
+          "scenario": "React action variants and busy state",
+          "state": "default",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "The control navigates to another location or represents a persistent choice.",
+        "compositionNotes": "Keep the accessible name, focus and label width stable while busy. Suppress repeat activation; keep independent controls spaced.",
+        "related": [
+          "icon-button",
+          "segmented-control"
+        ],
+        "useWhen": "The person needs to invoke a command with a clear label."
+      },
+      "id": "button",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Button",
+      "purpose": "Make a command and its consequences understandable before activation.",
+      "schemaVersion": "1.0.0",
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "busy"
+      ],
+      "summary": "A labeled control that triggers an action.",
+      "tokenRoles": [
+        "component.button.androidMinimum",
+        "component.button.gap",
+        "component.button.labelSize",
+        "component.button.minimum",
+        "component.button.radius",
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.motion.fast",
+        "semantic.motion.instant",
+        "semantic.size.icon",
+        "semantic.spacing.md",
+        "semantic.spacing.xs",
+        "semantic.typography.caption.lineHeight",
+        "semantic.typography.caption.size",
+        "semantic.typography.label.lineHeight",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "danger",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "design/web-button.css",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "design/web-button.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/web-button.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "A command with harmful or irreversible consequences."
+        },
+        {
+          "id": "primary",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "design/web-button.css",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "design/web-button.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/web-button.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "The main next action."
+        },
+        {
+          "id": "quiet",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "design/web-button.css",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "design/web-button.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/web-button.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "A low-emphasis command."
+        },
+        {
+          "id": "secondary",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "design/web-button.css",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "design/web-button.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/web-button.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "7fb61c4d93a6304d0794af043f3b038d4ebb37d6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "A supporting action."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Use a visible heading for standalone content. The interactive variant's native primary target needs its own accessible name.",
+        "announcements": [
+          "A visible heading names the card when it is exposed as a standalone article."
+        ],
+        "focus": "The article has no tab stop. The primary action precedes the supporting actions in keyboard order.",
+        "keyboard": [
+          "Nested controls retain their native keyboard behavior.",
+          "Enter activates the native primary link. Enter or Space activates the primary button."
+        ],
+        "role": "article"
+      },
+      "anatomy": [
+        {
+          "id": "surface",
+          "purpose": "Contain related content on a consistent surface.",
+          "required": true
+        },
+        {
+          "id": "heading",
+          "purpose": "Give standalone content a visible name.",
+          "required": false
+        },
+        {
+          "id": "body",
+          "purpose": "Present the main information.",
+          "required": false
+        },
+        {
+          "id": "primary-action",
+          "purpose": "Give the interactive variant one visible native link or command.",
+          "required": false
+        },
+        {
+          "id": "supporting-actions",
+          "purpose": "Expose independent native actions after the primary target, when present.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/card-interactive.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "e4a494b17e1cd6eb1323d7147906e01d730c7489",
+          "scenario": "Project link, draft command and independent Pin action with a long label",
+          "state": "focus-visible",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/card.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b",
+          "scenario": "Flat project and raised detail articles with independent nested actions",
+          "state": "default",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "A single action or a plain text block does not need a card.",
+        "compositionNotes": "Use flat by default and raised for surface hierarchy. Use interactive for one clear primary link or command with descriptive content. Keep the article passive and render supporting controls as siblings of the primary action.",
+        "related": [
+          "button",
+          "icon-button"
+        ],
+        "useWhen": "Group related content that benefits from a bounded surface and shared padding."
+      },
+      "id": "card",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Card",
+      "purpose": "Group related information while keeping the page hierarchy and each action clear.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "focus-visible": "The primary link or button in the interactive variant shows a visible focus outline. Supporting controls keep their own focus treatment."
+      },
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "summary": "A bounded surface that groups related content.",
+      "tokenRoles": [
+        "component.panel.gap",
+        "component.panel.padding",
+        "component.panel.radius",
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.color.dark.border",
+        "semantic.color.dark.focus",
+        "semantic.color.dark.raised",
+        "semantic.color.dark.surface",
+        "semantic.color.dark.text",
+        "semantic.color.light.border",
+        "semantic.color.light.focus",
+        "semantic.color.light.raised",
+        "semantic.color.light.surface",
+        "semantic.color.light.text",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.focus",
+        "semantic.color.lumiereDark.raised",
+        "semantic.color.lumiereDark.surface",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.focus",
+        "semantic.color.paintDark.raised",
+        "semantic.color.paintDark.surface",
+        "semantic.color.paintDark.text",
+        "semantic.elevation.flat",
+        "semantic.elevation.raised",
+        "semantic.layout.controlGap",
+        "semantic.radius.control",
+        "semantic.size.controlMinimum",
+        "semantic.spacing.sm",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "flat",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/card.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "path": "packages/web-ui/src/card.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                }
+              ]
+            }
+          },
+          "purpose": "Default content surface on the page canvas."
+        },
+        {
+          "id": "interactive",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/card.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "e4a494b17e1cd6eb1323d7147906e01d730c7489"
+                },
+                {
+                  "path": "packages/web-ui/src/card.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "e4a494b17e1cd6eb1323d7147906e01d730c7489"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/card-interactive.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "e4a494b17e1cd6eb1323d7147906e01d730c7489"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/card-interactive.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "e4a494b17e1cd6eb1323d7147906e01d730c7489"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/card-interactive.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "e4a494b17e1cd6eb1323d7147906e01d730c7489"
+                }
+              ]
+            }
+          },
+          "purpose": "Groups related content with a visible primary destination or command and optional independent supporting actions."
+        },
+        {
+          "id": "raised",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/card.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "path": "packages/web-ui/src/card.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/card.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "a3bb4d8d0ce494b05265c261a2e46487881aa51b"
+                }
+              ]
+            }
+          },
+          "purpose": "Distinct surface for content that needs separation from adjacent content."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "A stable visible label associated with the control; descriptions do not replace the name.",
+        "announcements": [
+          "Expose checked, unchecked and mixed states through native accessibility or equivalent semantics.",
+          "Associate required and invalid feedback with the control without moving focus."
+        ],
+        "focus": "Visible, independent of checked, mixed or invalid state; disabled controls refuse activation.",
+        "keyboard": [
+          "Tab",
+          "Space"
+        ],
+        "role": "Native checkbox or equivalent platform checkbox semantics."
+      },
+      "anatomy": [
+        {
+          "id": "control",
+          "purpose": "Expose the checked or mixed value and provide a full interaction target.",
+          "required": true
+        },
+        {
+          "id": "label",
+          "purpose": "Name the option or the group affected by the aggregate control.",
+          "required": true
+        },
+        {
+          "id": "description",
+          "purpose": "Explain the consequence or validation requirements.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/checkbox.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e",
+          "scenario": "React binary and aggregate checkboxes with required, invalid, mixed and disabled states",
+          "state": "mixed",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "One mutually exclusive choice needs radio semantics, an immediate on/off setting needs a switch, or an action needs a button.",
+        "compositionNotes": "Use the full labeled target and keep independent rows separated. For an aggregate checkbox, derive checked and mixed from enabled children. Activating mixed or unchecked selects every enabled child; activating checked clears them. Disabled children retain their values, and an aggregate with no enabled children is disabled. Do not submit the mixed aggregate as a separate boolean value.",
+        "related": [
+          "segmented-control",
+          "text-field"
+        ],
+        "useWhen": "An independent option can be selected alongside other options, or a group needs select-all behavior."
+      },
+      "id": "checkbox",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Checkbox",
+      "purpose": "Select or clear one or more independent options without excluding other choices.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "invalid": "An unsatisfied choice constraint is associated with explanatory text without clearing the selection.",
+        "mixed": "The group has both selected and unselected eligible options; the state is derived, not a third independent value.",
+        "required": "A mandatory choice has a visible indication and native or equivalent validation semantics."
+      },
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "focus-visible",
+        "disabled",
+        "invalid",
+        "mixed",
+        "required"
+      ],
+      "summary": "A labeled control for an independent choice or the aggregate state of a group.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.radius.control",
+        "semantic.radius.small",
+        "semantic.size.androidTouchMinimum",
+        "semantic.size.controlMinimum",
+        "semantic.size.iconSmall",
+        "semantic.spacing.sm",
+        "semantic.spacing.xs",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "binary",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/checkbox.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "path": "packages/web-ui/src/checkbox.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/checkbox.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/checkbox.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/checkbox.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/checkbox-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                }
+              ]
+            }
+          },
+          "purpose": "Select or clear one independent option, including form choices."
+        },
+        {
+          "id": "mixed",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/checkbox.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "path": "packages/web-ui/src/checkbox.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/checkbox.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/checkbox.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/checkbox.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/checkbox-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "56881b01194cc5128ba034d0b90b3b153273fd1e"
+                }
+              ]
+            }
+          },
+          "purpose": "Represent and change the aggregate selection of a group of independent choices."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Required; use the visible title.",
+        "announcements": [
+          "Expose the title and description when the dialog opens."
+        ],
+        "focus": "Move focus into the modal; contain keyboard focus and restore it after dismissal. Confirmation flows explicitly focus the safe action.",
+        "keyboard": [
+          "Tab",
+          "Shift+Tab",
+          "Escape"
+        ],
+        "role": "dialog"
+      },
+      "anatomy": [
+        {
+          "id": "title",
+          "purpose": "Name the task or decision.",
+          "required": true
+        },
+        {
+          "id": "description",
+          "purpose": "Explain the task or consequence.",
+          "required": true
+        },
+        {
+          "id": "content",
+          "purpose": "Contain the task and its controls.",
+          "required": true
+        },
+        {
+          "id": "close-action",
+          "purpose": "Provide a visible localized exit.",
+          "required": true
+        },
+        {
+          "id": "footer",
+          "purpose": "Group the actions.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/dialog-confirmation.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "333f313260a9e1b79541e715fa226f3b10725782",
+          "scenario": "Irreversible draft deletion with explicit safe focus and cancel or confirm actions",
+          "state": "open",
+          "theme": "light and dark",
+          "viewport": "320 and 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/dialog.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6",
+          "scenario": "Focused export task with modal keyboard handling",
+          "state": "open",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "A routine editor tool, inspection or reversible operation needs the underlying workspace.",
+        "compositionNotes": "Use a title and description, a visible close action, bounded scrolling content and accessible action controls. Preserve task-specific form behavior and explicit focus restoration when no trigger is mounted. For irreversible confirmation, the consumer MUST explicitly focus the safe action with onOpenAutoFocus and commit destructive work only after explicit activation.",
+        "related": [
+          "button",
+          "icon-button"
+        ],
+        "useWhen": "A focused task or blocking decision requires the surrounding interface to be inert."
+      },
+      "id": "dialog",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Dialog",
+      "purpose": "Keep a focused task or necessary decision separate while preserving the surrounding work.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "closed": "Modal content is dismissed and focus returns to the trigger or logical task control.",
+        "open": "The modal content is present and focus is contained."
+      },
+      "states": [
+        "default",
+        "focus-visible",
+        "closed",
+        "open"
+      ],
+      "summary": "A modal surface for a blocking decision or focused task.",
+      "tokenRoles": [
+        "component.dialog.padding",
+        "component.dialog.radius",
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.elevation.modal",
+        "semantic.layout.controlGap",
+        "semantic.layout.sectionGap",
+        "semantic.spacing.lg",
+        "semantic.spacing.sm",
+        "semantic.typography.body.lineHeight",
+        "semantic.typography.body.size",
+        "semantic.typography.headingSmall.lineHeight",
+        "semantic.typography.headingSmall.size",
+        "semantic.weight.semibold"
+      ],
+      "variants": [
+        {
+          "id": "confirmation",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/dialog.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "333f313260a9e1b79541e715fa226f3b10725782"
+                },
+                {
+                  "path": "packages/web-ui/src/dialog.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "333f313260a9e1b79541e715fa226f3b10725782"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/dialog-confirmation.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "333f313260a9e1b79541e715fa226f3b10725782"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/dialog-confirmation.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "333f313260a9e1b79541e715fa226f3b10725782"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/dialog-confirmation.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "333f313260a9e1b79541e715fa226f3b10725782"
+                }
+              ]
+            }
+          },
+          "purpose": "Resolve a genuinely blocking decision; initial focus on the safe choice for irreversible actions."
+        },
+        {
+          "id": "focused-task",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/dialog.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/dialog.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/dialog.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/dialog.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/dialog.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "Complete a bounded task before returning to the primary workspace."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Required independently of tooltip.",
+        "announcements": [
+          "Pressed state for toggle variant."
+        ],
+        "focus": "Visible and unobscured.",
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "role": "button"
+      },
+      "anatomy": [
+        {
+          "id": "icon",
+          "purpose": "Identify the action.",
+          "required": true
+        },
+        {
+          "id": "tooltip",
+          "purpose": "Supplementary visual description.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/app.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6",
+          "scenario": "React icon-only grid toggle with stable accessible name",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "The action requires a visible explanation.",
+        "compositionNotes": "Keep the full target, stable accessible name and supplementary tooltip.",
+        "related": [],
+        "useWhen": "An action has a familiar symbol."
+      },
+      "id": "icon-button",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Icon button",
+      "purpose": "Expose a recognizable secondary action without a visible label.",
+      "schemaVersion": "1.0.0",
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "focus-visible",
+        "disabled",
+        "busy"
+      ],
+      "summary": "An icon-only action with a full target.",
+      "tokenRoles": [
+        "component.button.androidMinimum",
+        "component.button.minimum",
+        "semantic.border.focus",
+        "semantic.motion.fast",
+        "semantic.radius.control",
+        "semantic.size.icon",
+        "semantic.size.iconLarge"
+      ],
+      "variants": [
+        {
+          "id": "primary",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/icon-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "Primary action when the symbol is unambiguous."
+        },
+        {
+          "id": "quiet",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/icon-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "Low-emphasis action."
+        },
+        {
+          "id": "secondary",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/icon-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "Supporting action."
+        },
+        {
+          "id": "toggle",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/action-states.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/action.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/action-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "path": "packages/web-ui/src/icon-button.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/browser.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/actions.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "9dff19b905196b63914d6799ae61f9bc9d7eebb6"
+                }
+              ]
+            }
+          },
+          "purpose": "Action with a pressed state."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "A stable visible group label and distinct visible option labels; supplementary descriptions are associated separately.",
+        "announcements": [
+          "Expose checked and unchecked state for each option, and the accessible group name.",
+          "Associate descriptions and required or invalid feedback without moving focus."
+        ],
+        "focus": "Focus remains distinguishable from selection. Disabled options are not keyboard activation targets; a group does not steal focus on validation.",
+        "keyboard": [
+          "Tab",
+          "Arrow keys",
+          "Space"
+        ],
+        "role": "Native fieldset with legend and same-name radio inputs, or equivalent named radio-group and radio semantics."
+      },
+      "anatomy": [
+        {
+          "id": "group-label",
+          "purpose": "Give the group a visible name distinct from individual option names.",
+          "required": true
+        },
+        {
+          "id": "option",
+          "purpose": "Present a native or equivalent radio control with a full labeled target.",
+          "required": true
+        },
+        {
+          "id": "description",
+          "purpose": "Explain an option or the group without replacing its visible label.",
+          "required": false
+        },
+        {
+          "id": "error",
+          "purpose": "Explain unmet required or invalid selection without clearing the current value.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/radio-group.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "3196b55e31b47f43abd9df81f85183358d51fe58",
+          "scenario": "React vertical and wrapping horizontal groups with distinct labels, disabled options, required selection and validation",
+          "state": "error",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Options are independent choices, immediate on/off settings, persistent joined modes, commands, or a long list better served by a select.",
+        "compositionNotes": "Use a distinct group label, unique stable option values, and one selected value at most. Preserve the controlled selection even when options change or become disabled; never silently select another option. Disabled options refuse activation. For web, prefer a fieldset and legend with native radio inputs sharing a name. Each full label is an independent target; horizontal options wrap instead of shrinking. Associate descriptions and required or invalid feedback without replacing accessible names.",
+        "related": [
+          "checkbox",
+          "segmented-control",
+          "text-field"
+        ],
+        "useWhen": "A form or setting presents a small group of mutually exclusive alternatives with visible labels."
+      },
+      "id": "radio-group",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Radio group",
+      "purpose": "Choose exactly one option from a set of alternatives without implying independent selection or an immediate action.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "invalid": "Associate an explanatory message with the group without changing the current selection.",
+        "required": "Expose a mandatory choice through native or equivalent group validation; keep a visible indication."
+      },
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "focus-visible",
+        "disabled",
+        "invalid",
+        "required"
+      ],
+      "summary": "A named group of individually labeled mutually exclusive options.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.layout.groupGap",
+        "semantic.radius.control",
+        "semantic.size.androidTouchMinimum",
+        "semantic.size.controlMinimum",
+        "semantic.size.iconSmall",
+        "semantic.spacing.sm",
+        "semantic.spacing.xs",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "horizontal",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/radio-group.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "path": "packages/web-ui/src/radio-group.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/radio-group.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/radio-group.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/radio-group.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/radio-group-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                }
+              ]
+            }
+          },
+          "purpose": "Arrange short related options inline; wrap into further rows when their content no longer fits."
+        },
+        {
+          "id": "vertical",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/radio-group.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "path": "packages/web-ui/src/radio-group.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/radio-group.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/radio-group.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/radio-group.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/radio-group-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "3196b55e31b47f43abd9df81f85183358d51fe58"
+                }
+              ]
+            }
+          },
+          "purpose": "Stack options with readable labels and optional supporting descriptions."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Required for the group and each choice; visible labels remain stable.",
+        "announcements": [
+          "Announce checked state for single selection and pressed state for multiple selection."
+        ],
+        "focus": "Visible and distinct from selected; keyboard order follows reading order.",
+        "keyboard": [
+          "Tab",
+          "Arrow keys for single selection",
+          "Space",
+          "Enter where supported by toggle buttons"
+        ],
+        "role": "Single: radio group and radio options; multiple: named group of toggle buttons."
+      },
+      "anatomy": [
+        {
+          "id": "group",
+          "purpose": "Provide a shared accessible name and grouping.",
+          "required": true
+        },
+        {
+          "id": "segment",
+          "purpose": "Expose each choice and its selected state.",
+          "required": true
+        },
+        {
+          "id": "label",
+          "purpose": "Name each choice.",
+          "required": true
+        },
+        {
+          "id": "icon",
+          "purpose": "Reinforce a choice label.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/segments.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0",
+          "scenario": "React radio-group and independent toggle-button choices with disabled and selected states",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Choices are independent commands, numerous, or cannot remain readable at supported widths.",
+        "compositionNotes": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups.",
+        "related": [
+          "button",
+          "icon-button"
+        ],
+        "useWhen": "A small set of closely related modes or filters needs persistent selection."
+      },
+      "id": "segmented-control",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Segmented control",
+      "purpose": "Switch between closely related options without obscuring the current selection.",
+      "schemaVersion": "1.0.0",
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "focus-visible",
+        "disabled"
+      ],
+      "summary": "A joined group of labeled mode or filter choices.",
+      "tokenRoles": [
+        "component.button.androidMinimum",
+        "component.button.labelSize",
+        "component.button.minimum",
+        "component.button.radius",
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.layout.groupGap",
+        "semantic.motion.fast",
+        "semantic.motion.instant",
+        "semantic.size.icon",
+        "semantic.typography.label.lineHeight"
+      ],
+      "variants": [
+        {
+          "id": "multiple",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/segmented-control.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                },
+                {
+                  "path": "packages/web-ui/src/segmented-control.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/segments.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/segments.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/segments.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                }
+              ]
+            }
+          },
+          "purpose": "Toggle independent choices within a related filter group."
+        },
+        {
+          "id": "single",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/segmented-control.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                },
+                {
+                  "path": "packages/web-ui/src/segmented-control.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/segments.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/segments.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/segments.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "4f9205eb1912c03da1d09ab507541c96ae7f90f0"
+                }
+              ]
+            }
+          },
+          "purpose": "Choose exactly one of a small set of mutually exclusive modes."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "A persistent visible label associated with the control or trigger; current value and status remain separate.",
+        "announcements": [
+          "Expose the selected and disabled states and required/invalid semantics.",
+          "Announce searchable result count, empty and load failure without changing the committed value."
+        ],
+        "focus": "Visible while selected or invalid. Preserve platform keyboard behavior. Searchable Escape or selection restores trigger focus; Tab and outside activation preserve their destination.",
+        "keyboard": [
+          "Tab",
+          "Native selection keys",
+          "Arrow keys",
+          "Enter",
+          "Escape"
+        ],
+        "role": "Native select or native-equivalent picker; searchable uses a tested combobox/listbox or equivalent accessible composite."
+      },
+      "anatomy": [
+        {
+          "id": "label",
+          "purpose": "Name the field independently of its current value.",
+          "required": true
+        },
+        {
+          "id": "trigger",
+          "purpose": "Show the committed value or a localized unselected prompt and open the picker.",
+          "required": true
+        },
+        {
+          "id": "list",
+          "purpose": "Present labeled, uniquely identified options with selected and unavailable states.",
+          "required": true
+        },
+        {
+          "id": "search",
+          "purpose": "Filter options in the searchable variant without changing the committed value.",
+          "required": false
+        },
+        {
+          "id": "hint",
+          "purpose": "Explain the expected value.",
+          "required": false
+        },
+        {
+          "id": "status",
+          "purpose": "Distinguish loading, no choices, no matches and load failure.",
+          "required": false
+        },
+        {
+          "id": "error",
+          "purpose": "Associate validation feedback with the field without clearing its value.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/searchable-select.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "cc87527158b69add94d952d839e44a4adab90d2d",
+          "scenario": "Searchable React select with required form validation, localized source states, 1000 choices and explicit commit or cancellation",
+          "state": "open",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/select.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "92a1060434721a707f605216a14e2bb03788b432",
+          "scenario": "Native React select with required selection, unavailable-value recovery and empty disabled choices",
+          "state": "error",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Use TextField for free text, RadioGroup for a small visible set, Switch for an immediate setting and Menu for commands.",
+        "compositionNotes": "Keep a visible label, stable unique nonempty option values and a controlled committed value or explicit unselected state. A changed query or highlight does not commit. Disabled options do not activate. Do not silently replace a value when options refresh. The native variant delegates popup and cancellation behavior to the platform; the searchable variant commits only an explicit choice, cancels uncommitted changes on Escape, and returns focus to its trigger after Escape or selection, while Tab and outside activation preserve the destination. Localize prompts, result counts, empty and failure messages. Keep validation distinct from loading or load failure. For a noneditable value use a labeled read-only display rather than a disabled picker.",
+        "related": [
+          "text-field",
+          "radio-group",
+          "switch"
+        ],
+        "useWhen": "A form or setting asks for one value from a closed list; prefer native for simple lists and searchable for longer lists where finding a value benefits from filtering."
+      },
+      "id": "select",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Select",
+      "purpose": "Choose one value from a closed set without treating a query or highlighted option as a committed selection.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "invalid": "Associate a validation message without clearing the committed value.",
+        "no-matches": "A completed search returned no matching options; distinguish it from an empty source or load failure.",
+        "open": "The picker is open; focus and the highlighted option remain separate from the committed value.",
+        "required": "Expose a mandatory choice and keep a visible indication."
+      },
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "focus-visible",
+        "disabled",
+        "empty",
+        "loading",
+        "error",
+        "invalid",
+        "no-matches",
+        "open",
+        "required"
+      ],
+      "summary": "A labeled value picker with native and searchable variants.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.color.dark.accent",
+        "semantic.color.dark.border",
+        "semantic.color.dark.danger",
+        "semantic.color.dark.focus",
+        "semantic.color.dark.muted",
+        "semantic.color.dark.surface",
+        "semantic.color.dark.text",
+        "semantic.color.light.accent",
+        "semantic.color.light.border",
+        "semantic.color.light.danger",
+        "semantic.color.light.focus",
+        "semantic.color.light.muted",
+        "semantic.color.light.surface",
+        "semantic.color.light.text",
+        "semantic.color.lumiereDark.accent",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.danger",
+        "semantic.color.lumiereDark.focus",
+        "semantic.color.lumiereDark.muted",
+        "semantic.color.lumiereDark.surface",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.paintDark.accent",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.danger",
+        "semantic.color.paintDark.focus",
+        "semantic.color.paintDark.muted",
+        "semantic.color.paintDark.surface",
+        "semantic.color.paintDark.text",
+        "semantic.elevation.overlay",
+        "semantic.layout.controlGap",
+        "semantic.layout.groupGap",
+        "semantic.radius.control",
+        "semantic.size.androidTouchMinimum",
+        "semantic.size.controlMinimum",
+        "semantic.size.iconSmall",
+        "semantic.spacing.md",
+        "semantic.spacing.sm",
+        "semantic.spacing.xs",
+        "semantic.typography.body.lineHeight",
+        "semantic.typography.body.size",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "native",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/select.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                },
+                {
+                  "path": "packages/web-ui/src/select-value.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                },
+                {
+                  "path": "packages/web-ui/src/select.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/select.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/select.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/select.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/select-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/select-value.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "92a1060434721a707f605216a14e2bb03788b432"
+                }
+              ]
+            }
+          },
+          "purpose": "Prefer the native platform picker for a short uncomplicated list with no search."
+        },
+        {
+          "id": "searchable",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/searchable-select.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "path": "packages/web-ui/src/searchable-feedback.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "path": "packages/web-ui/src/searchable-options.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "path": "packages/web-ui/src/searchable-picker.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "path": "packages/web-ui/src/searchable-select-filter.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "path": "packages/web-ui/src/searchable-select-labels.ts",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "path": "packages/web-ui/src/searchable-select-proxy.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "path": "packages/web-ui/src/searchable-select.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/searchable-select-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/searchable-select-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/searchable-select.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/searchable-select-filter.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/searchable-select-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "cc87527158b69add94d952d839e44a4adab90d2d"
+                }
+              ]
+            }
+          },
+          "purpose": "Filter a longer set through an accessible combobox/listbox or equivalent proven picker."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "A stable visible label associated with the switch; the description does not replace the name.",
+        "announcements": [
+          "Expose checked and unchecked states through native switch semantics.",
+          "Keep the label unchanged when the setting changes.",
+          "Announce busy and failure status without moving focus; restore the prior value after a failed update."
+        ],
+        "focus": "Visible and independent of checked, busy or error state; disabled switches refuse activation.",
+        "keyboard": [
+          "Tab",
+          "Space",
+          "Enter or Select on TV"
+        ],
+        "role": "Native checkbox exposed with switch semantics, or the platform's native switch control."
+      },
+      "anatomy": [
+        {
+          "id": "control",
+          "purpose": "Expose the checked state and provide a full, usable interaction target.",
+          "required": true
+        },
+        {
+          "id": "label",
+          "purpose": "Name the setting with stable text that does not change with its value.",
+          "required": true
+        },
+        {
+          "id": "description",
+          "purpose": "Explain the setting or its effect.",
+          "required": false
+        },
+        {
+          "id": "status",
+          "purpose": "Explain an in-progress update or a failed update.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/switch.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1",
+          "scenario": "React standard switch with a stable label, controlled busy, failure recovery and disabled state",
+          "state": "busy",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Use Checkbox for independent choices, RadioGroup for one choice among alternatives, or a button for an action.",
+        "compositionNotes": "Keep the visible label stable in both states. The full labeled row activates the native switch. For asynchronous updates, expose busy and prevent repeat activation; on failure restore the prior checked value and show an associated explanation. Disabled switches do not activate. Do not use color alone to communicate the state.",
+        "related": [
+          "checkbox",
+          "radio-group"
+        ],
+        "useWhen": "A person changes one setting immediately and can see its current on or off state."
+      },
+      "id": "switch",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Switch",
+      "purpose": "Turn one setting on or off while keeping its label and current state clear.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "busy": "The setting update is in progress; prevent duplicate activation and keep the stable label and visible focus.",
+        "error": "The update failed; restore the previous checked value and explain the failure without changing the label."
+      },
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "focus-visible",
+        "disabled",
+        "busy",
+        "error"
+      ],
+      "summary": "A labeled control for an immediate on/off setting.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.color.dark.accent",
+        "semantic.color.dark.border",
+        "semantic.color.dark.focus",
+        "semantic.color.dark.muted",
+        "semantic.color.dark.surface",
+        "semantic.color.dark.text",
+        "semantic.color.light.accent",
+        "semantic.color.light.border",
+        "semantic.color.light.focus",
+        "semantic.color.light.muted",
+        "semantic.color.light.surface",
+        "semantic.color.light.text",
+        "semantic.color.lumiereDark.accent",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.focus",
+        "semantic.color.lumiereDark.muted",
+        "semantic.color.lumiereDark.surface",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.paintDark.accent",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.focus",
+        "semantic.color.paintDark.muted",
+        "semantic.color.paintDark.surface",
+        "semantic.color.paintDark.text",
+        "semantic.layout.controlGap",
+        "semantic.motion.fast",
+        "semantic.motion.instant",
+        "semantic.radius.pill",
+        "semantic.size.androidTouchMinimum",
+        "semantic.size.controlMinimum",
+        "semantic.spacing.xs",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/switch.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1"
+                },
+                {
+                  "path": "packages/web-ui/switch-forced-colors.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1"
+                },
+                {
+                  "path": "packages/web-ui/switch.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/switch.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/switch.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/switch.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/switch-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "45a45d6734244d8bef82cfa90dd4d7f28cf24eb1"
+                }
+              ]
+            }
+          },
+          "purpose": "Change one setting immediately between on and off."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "A persistent visible label associated with a stable control ID.",
+        "announcements": [
+          "Required, invalid and read-only semantics through native attributes and ARIA.",
+          "Associated hints, affixes and errors; error feedback does not move focus."
+        ],
+        "focus": "Visible and independent of invalid or read-only state; disabled is not editable or focusable.",
+        "keyboard": [
+          "Tab",
+          "Native editing and selection keys",
+          "Native multiline Enter"
+        ],
+        "role": "Native input (text, search or password) or textarea."
+      },
+      "anatomy": [
+        {
+          "id": "label",
+          "purpose": "Name the field independently of its placeholder.",
+          "required": true
+        },
+        {
+          "id": "control",
+          "purpose": "Accept or display a text value using native editing behavior.",
+          "required": true
+        },
+        {
+          "id": "hint",
+          "purpose": "Explain the expected value.",
+          "required": false
+        },
+        {
+          "id": "error",
+          "purpose": "Explain an invalid value without clearing it.",
+          "required": false
+        },
+        {
+          "id": "prefix",
+          "purpose": "Provide a noninteractive unit or context before the value.",
+          "required": false
+        },
+        {
+          "id": "suffix",
+          "purpose": "Provide a noninteractive unit or context after the value.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/fields.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130",
+          "scenario": "React text fields with all four variants, validation, read-only and disabled states",
+          "state": "error",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "A short closed set of choices is better served by a select, radio group or segmented control.",
+        "compositionNotes": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated.",
+        "related": [],
+        "useWhen": "The task requires free-form text, search or credential input."
+      },
+      "id": "text-field",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Text field",
+      "purpose": "Enter or edit text while retaining the value, input context, and validation feedback.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "read-only": "The value remains focusable and selectable but cannot be edited.",
+        "required": "Native validation and a visible required indicator identify a mandatory value."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "error",
+        "read-only",
+        "required"
+      ],
+      "summary": "A native text control with a persistent label and associated guidance.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.radius.control",
+        "semantic.size.androidTouchMinimum",
+        "semantic.size.controlMinimum",
+        "semantic.spacing.md",
+        "semantic.spacing.sm",
+        "semantic.typography.body.lineHeight",
+        "semantic.typography.body.size",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "multiline",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/text-field.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "path": "packages/web-ui/text-field.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/text-field.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ]
+            }
+          },
+          "purpose": "Enter longer text with line breaks."
+        },
+        {
+          "id": "password",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/text-field.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "path": "packages/web-ui/text-field.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/text-field.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ]
+            }
+          },
+          "purpose": "Enter a masked credential using native autofill and editing."
+        },
+        {
+          "id": "search",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/text-field.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "path": "packages/web-ui/text-field.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/text-field.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ]
+            }
+          },
+          "purpose": "Enter a search query with native search semantics."
+        },
+        {
+          "id": "single-line",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/text-field.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "path": "packages/web-ui/text-field.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/fields.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/text-field.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "51675b0ba1ff5f6874af90d63a7fdac0e566f130"
+                }
+              ]
+            }
+          },
+          "purpose": "Enter a short plain-text value."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Keep the visible or accessible name on the trigger and append the tooltip text as a description.",
+        "announcements": [
+          "Expose the tooltip as an associated description and retain other trigger description references."
+        ],
+        "focus": "The trigger keeps focus. The tooltip does not create a tab stop.",
+        "keyboard": [
+          "Keyboard focus reveals the description.",
+          "Escape dismisses it while focus stays on the trigger."
+        ],
+        "role": "tooltip"
+      },
+      "anatomy": [
+        {
+          "id": "trigger",
+          "purpose": "A focusable, independently named control with native activation.",
+          "required": true
+        },
+        {
+          "id": "message",
+          "purpose": "Short plain text linked as an accessible description.",
+          "required": true
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/tooltip.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "7cccf891ef2e9fb7a6f6bdd501b60bc40c4cbb07",
+          "scenario": "A zoom control retains an existing description and an edge-aligned control keeps the hint in view.",
+          "state": "open",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "The copy is essential to complete the task or contains any interactive controls.",
+        "compositionNotes": "Keep the label on the trigger and use plain text in the tooltip. Give a themed React surface a portal container inside the same theme.",
+        "related": [
+          "button",
+          "icon-button"
+        ],
+        "useWhen": "An independently named control benefits from brief, supplementary context."
+      },
+      "id": "tooltip",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Tooltip",
+      "purpose": "Give an independently named control additional context on hover or focus.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "closed": "Escape or leaving the trigger and message dismisses the tooltip while preserving the trigger behavior.",
+        "open": "The description is available while the trigger has keyboard focus or the pointer is over the trigger or message."
+      },
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "closed",
+        "open"
+      ],
+      "summary": "A short supplementary description anchored to a control.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.color.dark.border",
+        "semantic.color.dark.raised",
+        "semantic.color.dark.text",
+        "semantic.color.light.border",
+        "semantic.color.light.raised",
+        "semantic.color.light.text",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.raised",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.raised",
+        "semantic.color.paintDark.text",
+        "semantic.elevation.overlay",
+        "semantic.radius.control",
+        "semantic.spacing.sm",
+        "semantic.spacing.xs",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size"
+      ],
+      "variants": [
+        {
+          "id": "description",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/tooltip.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7cccf891ef2e9fb7a6f6bdd501b60bc40c4cbb07"
+                },
+                {
+                  "path": "packages/web-ui/tooltip.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7cccf891ef2e9fb7a6f6bdd501b60bc40c4cbb07"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/tooltip.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7cccf891ef2e9fb7a6f6bdd501b60bc40c4cbb07"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/tooltip-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7cccf891ef2e9fb7a6f6bdd501b60bc40c4cbb07"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/tooltip.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7cccf891ef2e9fb7a6f6bdd501b60bc40c4cbb07"
+                }
+              ]
+            }
+          },
+          "purpose": "Explain what a control does or what it affects."
+        }
+      ]
+    }
+  ]
+}

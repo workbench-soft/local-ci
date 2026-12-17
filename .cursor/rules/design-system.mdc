@@ -1,0 +1,7 @@
+---
+description: Load the design system before changing the Local CI dashboard
+globs: ['dashboard/app/**/*', 'dashboard/cards/**/*', 'dashboard/design/**/*']
+alwaysApply: false
+---
+
+The agent MUST follow the design-system instructions in `AGENTS.md`.

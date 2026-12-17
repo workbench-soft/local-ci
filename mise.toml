@@ -49,3 +49,15 @@ description = "Take the README screenshots of the status page, with made up runs
 dir = "dashboard"
 tools = { oxipng = "10.2.1" }
 run = ["node --no-warnings demo/run.ts", "oxipng -o 4 --strip safe ../docs/screenshots/*.png"]
+
+[tasks.design-check]
+description = "Verify the dashboard's pinned design snapshot and the raw-color baseline"
+run = "pnpm --dir dashboard design:check"
+
+[tasks.design-sync]
+description = "Sync the dashboard design snapshot from the approved canonical source"
+usage = '''
+arg "<source>" help="Path to the canonical repository checkout"
+arg "<sha>" help="Approved full source commit SHA"
+'''
+run = 'node "{{usage.source}}/design/sync.mjs" dashboard web "{{usage.sha}}"'
