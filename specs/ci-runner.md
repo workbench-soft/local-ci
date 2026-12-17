@@ -946,8 +946,9 @@ runner. Repo-specific mise pins still govern individual jobs.
   reads a file through a fresh absolute symlink, a relative symlink and a
   junction, prints the runner, the elevation and the setting, and fails with
   an error that names the PC. The install runs it after the fix and warns.
-  The Link probe workflow runs it in 16 jobs on the local Windows runners each
-  day and on dispatch, since runners carry no PC label.
+  The Link probe workflow of the private `workspace` repo runs it in 16 jobs
+  on the local Windows runners each day and on dispatch, since runners carry no
+  PC label and the org runner group serves private repos only.
 - **Open** SYM02: a Link probe job passes on a FENRIR runner, and a
   guitar-upscale cloudflare deploy passes there.
 - **Test** `dashboard/status/symlink-evaluation.test.ts`.
