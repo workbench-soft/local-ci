@@ -908,6 +908,9 @@ runner. Repo-specific mise pins still govern individual jobs.
 - **Old links** pnpm keeps a link that already points to the right place.
   `runner/clean-work-windows.sh` moves each old `node_modules` to the trash,
   once per runner, and leaves `.junctions-1` in its work folder.
+- **mise** `_mise\bin` with the jobs' `mise.exe` comes first on the jobs' PATH. A shim
+  found the WinGet link, and songfactory Release 49964306437 could not unpack
+  its cache with the `zstd` shim.
 - **Limits** a step that sets its own `NODE_OPTIONS` replaces the preload.
 - **Rollout** the update task reruns `runner/install.ps1`, so FENRIR gets it too.
 - **Test** `dashboard/status/old-links.test.ts`.

@@ -117,8 +117,8 @@ function Get-ToolDirs {
 	$gitRoot = if ($git) { Split-Path (Split-Path $git.Source) } else { Join-Path $env:ProgramFiles 'Git' }
 	# The gh of runner/gh comes first, so a bash step retries a call that never reached GitHub.
 	$dirs = @($ghRetryDir, "$gitRoot\bin", "$gitRoot\usr\bin")
-	# install.ps1 puts mise's python in the shims and python3 forwarders in .local\bin.
-	$dirs += (Join-Path $HOME '.local\bin'), (Join-Path $miseData 'shims')
+	# install.ps1 puts mise's python in the shims and python3 forwarders in .local\bin. A shim then finds the real mise.exe, not WinGet's link.
+	$dirs += (Join-Path $miseData 'bin'), (Join-Path $HOME '.local\bin'), (Join-Path $miseData 'shims')
 	return $dirs
 }
 
