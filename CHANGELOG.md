@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Design system** The cloud provider buttons take their 8 px gap from the shared control-gap token.
 - **jq in Windows jobs** a job finds jq from any folder, and the PC's own mise shims leave the job PATH. Memories Desktop release run 49989776958 stopped on FENRIR-3 with "`mise x` resolved jq to `...\mise\shims\jq.exe`, which is another shim".
 - **PowerShell steps on Windows runners** the runner install sets the machine execution policy to RemoteSigned when Windows blocks scripts, so FENRIR stops failing PowerShell steps with "running scripts is disabled".
 - **Symlinks on Windows runners** the runner install turns local symbolic links back on when Windows has them off, so FENRIR stops failing with "The symbolic link cannot be followed because its type is disabled".
