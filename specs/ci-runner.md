@@ -913,6 +913,18 @@ runner. Repo-specific mise pins still govern individual jobs.
   its cache with the `zstd` shim.
 - **Limits** a step that sets its own `NODE_OPTIONS` replaces the preload.
 - **Rollout** the update task reruns `runner/install.ps1`, so FENRIR gets it too.
+
+### 2026-12-17 Local symlink evaluation on each runner
+
+- **Why** after the junction preload, FENRIR still failed with error 1463,
+  "its type is disabled": pytest's `pytest-current` link in songfactory and
+  mp3-upscaler, and a `package.json` link in aspirationstyle. The error means
+  a class of `SymlinkEvaluation` is off. NIFELHEIM has local links on and passes.
+- **Change** `runner/symlink-evaluation.ps1` prints the setting in the install
+  log and runs `fsutil behavior set SymlinkEvaluation L2L:1` when local links
+  are off. A refusal, such as from a group policy, leaves a warning.
+- **Open** SYM01: a FENRIR install log shows the setting, and a pytest job passes there.
+- **Test** `dashboard/status/symlink-evaluation.test.ts`.
 - **Test** `dashboard/status/old-links.test.ts`.
 - [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
 - [ ] JUNC02: a Release passes `pnpm install` on FENRIR. Depends on: JUNC01.

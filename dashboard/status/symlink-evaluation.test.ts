@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+
+const script = fileURLToPath(new URL('../../runner/symlink-evaluation.ps1', import.meta.url));
+
+// A fake fsutil reports the given state and records each set call.
+const run = (localState: string) => {
+  const fake = [
+    '$global:calls = @()',
+    'function fsutil { $global:calls += ($args -join " ");',
+    `  if ($args[1] -eq 'query') { 'Local-to-local symbolic link evaluation is: ${localState}'; 'Remote-to-local symbolic link evaluation is: DISABLED' } else { $global:LASTEXITCODE = 0 } }`,
+    `& '${script}'`,
+    '"CALLS:" + ($global:calls -join "|")',
+  ].join('\n');
+  const result = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', fake], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout;
+};
+
+test('the installer runs the symlink step', () => {
+  const install = readFileSync(new URL('../../runner/install.ps1', import.meta.url), 'utf8');
+  assert.match(install, /'symlink-evaluation\.ps1'/);
+});
+
+test('turns local links on only when they are off', { skip: process.platform !== 'win32' }, () => {
+  assert.match(run('DISABLED'), /CALLS:behavior query SymlinkEvaluation\|behavior set SymlinkEvaluation L2L:1/);
+  assert.match(run('ENABLED'), /CALLS:behavior query SymlinkEvaluation\r?\n/);
+});
