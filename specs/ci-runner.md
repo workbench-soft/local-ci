@@ -914,6 +914,18 @@ runner. Repo-specific mise pins still govern individual jobs.
 - **Limits** a step that sets its own `NODE_OPTIONS` replaces the preload.
 - **Rollout** the update task reruns `runner/install.ps1`, so FENRIR gets it too.
 
+### 2026-12-17 Execution policy on each runner
+
+- **Why** FENRIR-3 failed a plain `run:` step of memories Checks with "running
+  scripts is disabled": GitHub dot-sources each PowerShell step from a temp
+  `.ps1` file, and Windows client editions ship with the Restricted policy.
+  NIFELHEIM runs RemoteSigned and passes.
+- **Change** `runner/execution-policy.ps1` prints the machine policy of Windows
+  PowerShell in the install log and sets it to RemoteSigned when it is
+  Restricted, AllSigned or unset. A group policy still wins and leaves a warning.
+- **Open** EP01: a FENRIR install log shows the policy, and a PowerShell step passes there.
+- **Test** `dashboard/status/execution-policy.test.ts`.
+
 ### 2026-12-17 Local symlink evaluation on each runner
 
 - **Why** after the junction preload, FENRIR still failed with error 1463,

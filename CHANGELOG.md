@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **PowerShell steps on Windows runners** the runner install sets the machine execution policy to RemoteSigned when Windows blocks scripts, so FENRIR stops failing PowerShell steps with "running scripts is disabled".
 - **Symlinks on Windows runners** the runner install turns local symbolic links back on when Windows has them off, so FENRIR stops failing with "The symbolic link cannot be followed because its type is disabled".
 - **Design system** Pin the shared design snapshot and check it, with the raw-color baseline, in lint and the build.
 - **pnpm on Windows runners** links packages with junctions in every step, so `pnpm install` stops failing on FENRIR with "UNKNOWN: unknown error, open". Each runner drops its old `node_modules` once.
