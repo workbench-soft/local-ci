@@ -940,3 +940,23 @@ runner. Repo-specific mise pins still govern individual jobs.
 - **Test** `dashboard/status/old-links.test.ts`.
 - [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
 - [ ] JUNC02: a Release passes `pnpm install` on FENRIR. Depends on: JUNC01.
+
+### 2026-12-17 The PC's mise shims leave the job PATH
+
+- **Why** memories Desktop release run 49989776958 stopped on FENRIR-3 in
+  "Publish the update manifest". A bash step ran jq from
+  `$RUNNER_TEMP/installer`, where no `mise.toml` pins jq. The jobs' shim in
+  `C:\ci\_mise\shims` then looked further down PATH and found the PC's shim
+  in `%LOCALAPPDATA%\mise\shims`, which `.path` took from the User PATH:
+  "`mise x` resolved jq to ...\mise\shims\jq.exe, which is another shim".
+- **Why not NIFELHEIM** its `.path` holds the same folder, but WinGet's own
+  jq in `WinGet\Links` comes first, so publish passed on NIFELHEIM-6 in run
+  49826075128. FENRIR has no WinGet jq.
+- **Changes**
+  - `runner/job-path.ps1` builds `.path` and drops each `mise\shims` folder
+    that isn't one of the tool folders.
+  - `runner/mise-ci.toml` pins `jq = "1"`, so the jobs' shim finds its own jq.
+- **Limits** a runner reads `.path` at start: the count task reruns
+  `runner/install.ps1` and restarts each runner once it is idle.
+- **Open** SHIM01: a memories Desktop release passes publish on a FENRIR runner.
+- **Test** `runner/job-path.test.ps1`, in the Runner bootstrap workflow.

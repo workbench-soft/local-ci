@@ -1,8 +1,9 @@
 # Dot-sourced by runner/install.ps1 to write each Windows runner's launch files and job environment.
+. (Join-Path $PSScriptRoot 'job-path.ps1')
 function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [string]$toolCache, [bool]$heavy) {
 	Set-Content -LiteralPath (Join-Path $runnerDir 'start.cmd') -Encoding ascii -Value "@echo off`r`nset `"PATH=$($toolDirs -join ';');%PATH%`"`r`ncall `"%~dp0run.cmd`""
-	$path = $toolDirs + ([Environment]::GetEnvironmentVariable('Path', 'Machine') -split ';') + ([Environment]::GetEnvironmentVariable('Path', 'User') -split ';')
-	Set-Content -LiteralPath (Join-Path $runnerDir '.path') -Encoding ascii -Value (($path | Where-Object { $_ } | Select-Object -Unique) -join ';')
+	$path = Get-JobPath $toolDirs ([Environment]::GetEnvironmentVariable('Path', 'Machine') -split ';') ([Environment]::GetEnvironmentVariable('Path', 'User') -split ';')
+	Set-Content -LiteralPath (Join-Path $runnerDir '.path') -Encoding ascii -Value $path
 
 	# The setup-* actions then download a tool once for every runner, not once per runner.
 	$jobVars = [ordered]@{ LANG = 'en_US.UTF-8'; RUNNER_TOOL_CACHE = $toolCache; AGENT_TOOLSDIRECTORY = $toolCache }
