@@ -1,0 +1,90 @@
+.wbs-button-root {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+.wbs-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--wbs-component-button-minimum);
+  min-block-size: var(--wbs-component-button-minimum);
+  max-inline-size: 100%;
+  gap: var(--wbs-component-button-gap);
+  padding: var(--wbs-spacing-xs) var(--wbs-spacing-md);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-component-button-radius);
+  background: var(--wbs-color-surface);
+  color: var(--wbs-color-text);
+  font-family: inherit;
+  font-size: var(--wbs-component-button-label-size);
+  font-weight: var(--wbs-weight-medium);
+  line-height: var(--wbs-typography-label-line-height);
+  cursor: pointer;
+}
+.wbs-button[data-variant="primary"] {
+  background: var(--wbs-color-accent);
+  color: var(--wbs-color-on-accent);
+  border-color: var(--wbs-color-accent);
+}
+.wbs-button[data-variant="quiet"] {
+  background: transparent;
+  border-color: transparent;
+}
+.wbs-button[data-variant="danger"] {
+  color: var(--wbs-color-danger);
+  border-color: var(--wbs-color-danger);
+}
+.wbs-button-label,
+.wbs-button-progress {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.wbs-button-icon {
+  flex: none;
+  inline-size: var(--wbs-size-icon);
+  block-size: var(--wbs-size-icon);
+  pointer-events: none;
+}
+.wbs-button-progress {
+  visibility: hidden;
+  font-size: var(--wbs-typography-caption-size);
+  line-height: var(--wbs-typography-caption-line-height);
+}
+.wbs-button[aria-busy="true"] .wbs-button-progress {
+  visibility: visible;
+}
+.wbs-button:focus-visible {
+  outline: var(--wbs-border-focus) solid var(--wbs-color-focus);
+  outline-offset: var(--wbs-border-focus);
+}
+.wbs-button:not(:disabled):not([aria-disabled="true"]):hover .wbs-button-label {
+  text-decoration: underline;
+}
+.wbs-button:not(:disabled):not([aria-disabled="true"]):active {
+  box-shadow: inset 0 0 0 var(--wbs-border-default) currentColor;
+}
+.wbs-button[aria-busy="true"] {
+  cursor: progress;
+}
+.wbs-button:disabled {
+  background: var(--wbs-color-surface);
+  color: var(--wbs-color-muted);
+  border-color: var(--wbs-color-border);
+  cursor: not-allowed;
+}
+.wbs-button-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  .wbs-button:focus-visible {
+    outline-color: Highlight;
+  }
+}

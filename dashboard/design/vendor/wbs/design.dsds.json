@@ -1,0 +1,4471 @@
+{
+  "schemaVersion": "0.21.2",
+  "$schema": "https://designsystemdocspec.org/v0.21.2/dsds.bundled.schema.json",
+  "name": "Workbench Soft design system",
+  "entries": [
+    {
+      "kind": "token",
+      "id": "component.button.androidMinimum",
+      "name": "component.button.androidMinimum",
+      "description": "Apply the platform minimum to Android buttons.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.gap",
+      "name": "component.button.gap",
+      "description": "Keep the canonical action spacing between button parts.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.labelSize",
+      "name": "component.button.labelSize",
+      "description": "Use the label role for action text instead of choosing a local font size.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.minimum",
+      "name": "component.button.minimum",
+      "description": "Apply the standard full button target independently of label or icon dimensions.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.radius",
+      "name": "component.button.radius",
+      "description": "Preserve the shared control shape across button variants.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.dialog.padding",
+      "name": "component.dialog.padding",
+      "description": "Keep a focused dialog's content comfortably separated from its edge.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.dialog.radius",
+      "name": "component.dialog.radius",
+      "description": "Use the shared dialog surface shape.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.panel.gap",
+      "name": "component.panel.gap",
+      "description": "Separate related control groups within a panel.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.panel.padding",
+      "name": "component.panel.padding",
+      "description": "Use the standard panel padding around contents.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.panel.radius",
+      "name": "component.panel.radius",
+      "description": "Preserve the shared panel shape.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px0",
+      "name": "primitive.dimension.px0",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px1",
+      "name": "primitive.dimension.px1",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px12",
+      "name": "primitive.dimension.px12",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px14",
+      "name": "primitive.dimension.px14",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px16",
+      "name": "primitive.dimension.px16",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px2",
+      "name": "primitive.dimension.px2",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px20",
+      "name": "primitive.dimension.px20",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px24",
+      "name": "primitive.dimension.px24",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px28",
+      "name": "primitive.dimension.px28",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px32",
+      "name": "primitive.dimension.px32",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px4",
+      "name": "primitive.dimension.px4",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px40",
+      "name": "primitive.dimension.px40",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px44",
+      "name": "primitive.dimension.px44",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px48",
+      "name": "primitive.dimension.px48",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px64",
+      "name": "primitive.dimension.px64",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px8",
+      "name": "primitive.dimension.px8",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px999",
+      "name": "primitive.dimension.px999",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.fast",
+      "name": "primitive.duration.fast",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.instant",
+      "name": "primitive.duration.instant",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.normal",
+      "name": "primitive.duration.normal",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.slow",
+      "name": "primitive.duration.slow",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.flat",
+      "name": "primitive.elevation.flat",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.modal",
+      "name": "primitive.elevation.modal",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.overlay",
+      "name": "primitive.elevation.overlay",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.raised",
+      "name": "primitive.elevation.raised",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.amberDeep",
+      "name": "primitive.palette.amberDeep",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.amberLight",
+      "name": "primitive.palette.amberLight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.blue",
+      "name": "primitive.palette.blue",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.forest",
+      "name": "primitive.palette.forest",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.ink",
+      "name": "primitive.palette.ink",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereBorder",
+      "name": "primitive.palette.lumiereBorder",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereFocus",
+      "name": "primitive.palette.lumiereFocus",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereGold",
+      "name": "primitive.palette.lumiereGold",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereMuted",
+      "name": "primitive.palette.lumiereMuted",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereNight",
+      "name": "primitive.palette.lumiereNight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereRaised",
+      "name": "primitive.palette.lumiereRaised",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereSurface",
+      "name": "primitive.palette.lumiereSurface",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereText",
+      "name": "primitive.palette.lumiereText",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.midnight",
+      "name": "primitive.palette.midnight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.mint",
+      "name": "primitive.palette.mint",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.mist",
+      "name": "primitive.palette.mist",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.nightRaised",
+      "name": "primitive.palette.nightRaised",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.nightSurface",
+      "name": "primitive.palette.nightSurface",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintBorder",
+      "name": "primitive.palette.paintBorder",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintCanvas",
+      "name": "primitive.palette.paintCanvas",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintGold",
+      "name": "primitive.palette.paintGold",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintMuted",
+      "name": "primitive.palette.paintMuted",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintOnGold",
+      "name": "primitive.palette.paintOnGold",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintRaised",
+      "name": "primitive.palette.paintRaised",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintSurface",
+      "name": "primitive.palette.paintSurface",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintText",
+      "name": "primitive.palette.paintText",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.pine",
+      "name": "primitive.palette.pine",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.redDeep",
+      "name": "primitive.palette.redDeep",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.redLight",
+      "name": "primitive.palette.redLight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.silver",
+      "name": "primitive.palette.silver",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.slate",
+      "name": "primitive.palette.slate",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.slateBorder",
+      "name": "primitive.palette.slateBorder",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.snow",
+      "name": "primitive.palette.snow",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.steel",
+      "name": "primitive.palette.steel",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.white",
+      "name": "primitive.palette.white",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.bold",
+      "name": "primitive.weight.bold",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.medium",
+      "name": "primitive.weight.medium",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.regular",
+      "name": "primitive.weight.regular",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.semibold",
+      "name": "primitive.weight.semibold",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.border.default",
+      "name": "semantic.border.default",
+      "description": "Keep outlines and dividers visible without competing with content.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.border.focus",
+      "name": "semantic.border.focus",
+      "description": "Make keyboard focus visible independently of selection and validation.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.accent",
+      "name": "semantic.color.dark.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.border",
+      "name": "semantic.color.dark.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.canvas",
+      "name": "semantic.color.dark.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.danger",
+      "name": "semantic.color.dark.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.focus",
+      "name": "semantic.color.dark.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.muted",
+      "name": "semantic.color.dark.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.onAccent",
+      "name": "semantic.color.dark.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.raised",
+      "name": "semantic.color.dark.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.success",
+      "name": "semantic.color.dark.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.surface",
+      "name": "semantic.color.dark.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.text",
+      "name": "semantic.color.dark.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.warning",
+      "name": "semantic.color.dark.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.accent",
+      "name": "semantic.color.light.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.border",
+      "name": "semantic.color.light.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.canvas",
+      "name": "semantic.color.light.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.danger",
+      "name": "semantic.color.light.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.focus",
+      "name": "semantic.color.light.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.muted",
+      "name": "semantic.color.light.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.onAccent",
+      "name": "semantic.color.light.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.raised",
+      "name": "semantic.color.light.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.success",
+      "name": "semantic.color.light.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.surface",
+      "name": "semantic.color.light.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.text",
+      "name": "semantic.color.light.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.warning",
+      "name": "semantic.color.light.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.accent",
+      "name": "semantic.color.lumiereDark.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.border",
+      "name": "semantic.color.lumiereDark.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.canvas",
+      "name": "semantic.color.lumiereDark.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.danger",
+      "name": "semantic.color.lumiereDark.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.focus",
+      "name": "semantic.color.lumiereDark.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.muted",
+      "name": "semantic.color.lumiereDark.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.onAccent",
+      "name": "semantic.color.lumiereDark.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.raised",
+      "name": "semantic.color.lumiereDark.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.success",
+      "name": "semantic.color.lumiereDark.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.surface",
+      "name": "semantic.color.lumiereDark.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.text",
+      "name": "semantic.color.lumiereDark.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.warning",
+      "name": "semantic.color.lumiereDark.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.accent",
+      "name": "semantic.color.paintDark.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.border",
+      "name": "semantic.color.paintDark.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.canvas",
+      "name": "semantic.color.paintDark.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.danger",
+      "name": "semantic.color.paintDark.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.focus",
+      "name": "semantic.color.paintDark.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.muted",
+      "name": "semantic.color.paintDark.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.onAccent",
+      "name": "semantic.color.paintDark.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.raised",
+      "name": "semantic.color.paintDark.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.success",
+      "name": "semantic.color.paintDark.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.surface",
+      "name": "semantic.color.paintDark.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.text",
+      "name": "semantic.color.paintDark.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.warning",
+      "name": "semantic.color.paintDark.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.flat",
+      "name": "semantic.elevation.flat",
+      "description": "Use for content in the base plane.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.modal",
+      "name": "semantic.elevation.modal",
+      "description": "Reserve the highest semantic elevation for modal surfaces.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.overlay",
+      "name": "semantic.elevation.overlay",
+      "description": "Use for menus and nonmodal overlays above ordinary surfaces.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.raised",
+      "name": "semantic.elevation.raised",
+      "description": "Distinguish a raised surface from its surrounding plane.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.controlGap",
+      "name": "semantic.layout.controlGap",
+      "description": "Separate independent controls so adjacent actions do not cause accidental activation.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.dialogPadding",
+      "name": "semantic.layout.dialogPadding",
+      "description": "Separate focused dialog content from the surrounding region.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.groupGap",
+      "name": "semantic.layout.groupGap",
+      "description": "Show the relationship between controls by making groups distinct.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.panelPadding",
+      "name": "semantic.layout.panelPadding",
+      "description": "Keep content comfortably inside cards and panels.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.panelPaddingMinimum",
+      "name": "semantic.layout.panelPaddingMinimum",
+      "description": "Retain the compact padding floor on constrained screens.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.regionGap",
+      "name": "semantic.layout.regionGap",
+      "description": "Separate major areas such as canvas, toolbar and sidebar.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.sectionGap",
+      "name": "semantic.layout.sectionGap",
+      "description": "Mark a new topic within a form or panel.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.fast",
+      "name": "semantic.motion.fast",
+      "description": "Use for brief control feedback such as hover and press.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.instant",
+      "name": "semantic.motion.instant",
+      "description": "Remove nonessential motion in reduced-motion mode; never delay a state change.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.normal",
+      "name": "semantic.motion.normal",
+      "description": "Use for opening or closing a bounded panel when movement clarifies context.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.slow",
+      "name": "semantic.motion.slow",
+      "description": "Use only for larger context changes; avoid sluggish transitions.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.control",
+      "name": "semantic.radius.control",
+      "description": "Identify interactive controls with a consistent corner shape.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.dialog",
+      "name": "semantic.radius.dialog",
+      "description": "Use for modal surfaces at the top of the visual hierarchy.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.none",
+      "name": "semantic.radius.none",
+      "description": "Use for continuous or intentionally square surfaces.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.panel",
+      "name": "semantic.radius.panel",
+      "description": "Use for cards and panels; larger surfaces need a larger radius.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.pill",
+      "name": "semantic.radius.pill",
+      "description": "Keep ends fully rounded for pills, toggles and avatars.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.small",
+      "name": "semantic.radius.small",
+      "description": "Soften small shapes such as badges without making them pill-shaped.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.androidTouchMinimum",
+      "name": "semantic.size.androidTouchMinimum",
+      "description": "Preserve the Android touch target in native logical units.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.controlMinimum",
+      "name": "semantic.size.controlMinimum",
+      "description": "Preserve a full pointer and touch target independent of glyph size.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.icon",
+      "name": "semantic.size.icon",
+      "description": "Use for ordinary control and list glyphs alongside readable text.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.iconLarge",
+      "name": "semantic.size.iconLarge",
+      "description": "Use for standalone glyphs where recognition needs more space.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.iconSmall",
+      "name": "semantic.size.iconSmall",
+      "description": "Use for glyphs beside compact text; retain the full independent hit target.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.2xl",
+      "name": "semantic.spacing.2xl",
+      "description": "Use for wider page gutters and major visual separation when space permits.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.3xl",
+      "name": "semantic.spacing.3xl",
+      "description": "Use for generous reading or marketing layouts, not routine control gaps.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.4xl",
+      "name": "semantic.spacing.4xl",
+      "description": "Reserve for large visual regions; reduce on constrained layouts.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.lg",
+      "name": "semantic.spacing.lg",
+      "description": "Separate sections or provide the standard panel padding and minimum page gutter.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.md",
+      "name": "semantic.spacing.md",
+      "description": "Separate related groups or provide compact internal padding.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.none",
+      "name": "semantic.spacing.none",
+      "description": "Only for joined segments and continuous surfaces; independent targets need separation.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.sm",
+      "name": "semantic.spacing.sm",
+      "description": "Use for small gaps; independent controls must retain the layout control gap.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.xl",
+      "name": "semantic.spacing.xl",
+      "description": "Separate major regions and provide the standard page gutter or dialog padding.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.xs",
+      "name": "semantic.spacing.xs",
+      "description": "Keep tightly related text, icons and units visually connected.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.body.lineHeight",
+      "name": "semantic.typography.body.lineHeight",
+      "description": "Use for reading, descriptions and editable text. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.body.size",
+      "name": "semantic.typography.body.size",
+      "description": "Use for reading, descriptions and editable text.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.caption.lineHeight",
+      "name": "semantic.typography.caption.lineHeight",
+      "description": "Use for secondary metadata, never the only label of a primary control. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.caption.size",
+      "name": "semantic.typography.caption.size",
+      "description": "Use for secondary metadata, never the only label of a primary control.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.display.lineHeight",
+      "name": "semantic.typography.display.lineHeight",
+      "description": "Reserve for prominent display text; it competes with other hierarchy. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.display.size",
+      "name": "semantic.typography.display.size",
+      "description": "Reserve for prominent display text; it competes with other hierarchy.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.heading.lineHeight",
+      "name": "semantic.typography.heading.lineHeight",
+      "description": "Use for section titles. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.heading.size",
+      "name": "semantic.typography.heading.size",
+      "description": "Use for section titles.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.headingSmall.lineHeight",
+      "name": "semantic.typography.headingSmall.lineHeight",
+      "description": "Use for card and panel titles. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.headingSmall.size",
+      "name": "semantic.typography.headingSmall.size",
+      "description": "Use for card and panel titles.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.label.lineHeight",
+      "name": "semantic.typography.label.lineHeight",
+      "description": "Use for action and field labels, tabs and dense table rows. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.label.size",
+      "name": "semantic.typography.label.size",
+      "description": "Use for action and field labels, tabs and dense table rows.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.title.lineHeight",
+      "name": "semantic.typography.title.lineHeight",
+      "description": "Use for the primary screen title. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.title.size",
+      "name": "semantic.typography.title.size",
+      "description": "Use for the primary screen title.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.bold",
+      "name": "semantic.weight.bold",
+      "description": "Reserve strong emphasis for the clearest hierarchy.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.medium",
+      "name": "semantic.weight.medium",
+      "description": "Give controls and short labels a little emphasis.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.regular",
+      "name": "semantic.weight.regular",
+      "description": "Use for ordinary reading text.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.semibold",
+      "name": "semantic.weight.semibold",
+      "description": "Distinguish headings or important labels without a new text size.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "component",
+      "id": "button",
+      "name": "Button",
+      "description": "A labeled control that triggers an action.",
+      "purpose": "Make a command and its consequences understandable before activation.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "The person needs to invoke a command with a clear label."
+            },
+            {
+              "title": "Alternatives",
+              "body": "The control navigates to another location or represents a persistent choice."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the accessible name, focus and label width stable while busy. Suppress repeat activation; keep independent controls spaced."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "label",
+              "title": "label",
+              "body": "Required: Name the action."
+            },
+            {
+              "id": "leading-icon",
+              "title": "leading-icon",
+              "body": "Optional: Reinforce the label."
+            },
+            {
+              "id": "trailing-icon",
+              "title": "trailing-icon",
+              "body": "Optional: Clarify the action."
+            },
+            {
+              "id": "busy-indicator",
+              "title": "busy-indicator",
+              "body": "Optional: Show ongoing work without changing the label width."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "danger",
+              "title": "danger",
+              "body": "A command with harmful or irreversible consequences.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "primary",
+              "title": "primary",
+              "body": "The main next action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "quiet",
+              "title": "quiet",
+              "body": "A low-emphasis command.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "secondary",
+              "title": "secondary",
+              "body": "A supporting action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "button"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Required; use the visible action label."
+            },
+            {
+              "title": "Focus",
+              "body": "Visible and unobscured; retained during busy state."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter; Space"
+            },
+            {
+              "title": "Announcements",
+              "body": "Communicate busy progress without changing the accessible name.\n\nDisable activation when unavailable."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.button.androidMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.gap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.labelSize",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.minimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.radius",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.motion.fast",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.motion.instant",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.icon",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.md",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.xs",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.caption.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.caption.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.medium",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "icon-button",
+          "rel": "relates-to"
+        },
+        {
+          "to": "segmented-control",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.button.androidMinimum",
+            "component.button.gap",
+            "component.button.labelSize",
+            "component.button.minimum",
+            "component.button.radius",
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.layout.controlGap",
+            "semantic.motion.fast",
+            "semantic.motion.instant",
+            "semantic.size.icon",
+            "semantic.spacing.md",
+            "semantic.spacing.xs",
+            "semantic.typography.caption.lineHeight",
+            "semantic.typography.caption.size",
+            "semantic.typography.label.lineHeight",
+            "semantic.weight.medium"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "focus-visible",
+            "disabled",
+            "busy"
+          ],
+          "stateDescriptions": {},
+          "variants": [
+            {
+              "id": "danger",
+              "purpose": "A command with harmful or irreversible consequences.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "primary",
+              "purpose": "The main next action.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "quiet",
+              "purpose": "A low-emphasis command.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "secondary",
+              "purpose": "A supporting action.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "card",
+      "name": "Card",
+      "description": "A bounded surface that groups related content.",
+      "purpose": "Group related information while keeping the page hierarchy and each action clear.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "Group related content that benefits from a bounded surface and shared padding."
+            },
+            {
+              "title": "Alternatives",
+              "body": "A single action or a plain text block does not need a card."
+            },
+            {
+              "title": "Composition",
+              "body": "Use flat by default and raised for surface hierarchy. Use interactive for one clear primary link or command with descriptive content. Keep the article passive and render supporting controls as siblings of the primary action."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "surface",
+              "title": "surface",
+              "body": "Required: Contain related content on a consistent surface."
+            },
+            {
+              "id": "heading",
+              "title": "heading",
+              "body": "Optional: Give standalone content a visible name."
+            },
+            {
+              "id": "body",
+              "title": "body",
+              "body": "Optional: Present the main information."
+            },
+            {
+              "id": "primary-action",
+              "title": "primary-action",
+              "body": "Optional: Give the interactive variant one visible native link or command."
+            },
+            {
+              "id": "supporting-actions",
+              "title": "supporting-actions",
+              "body": "Optional: Expose independent native actions after the primary target, when present."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "flat",
+              "title": "flat",
+              "body": "Default content surface on the page canvas.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "interactive",
+              "title": "interactive",
+              "body": "Groups related content with a visible primary destination or command and optional independent supporting actions.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "raised",
+              "title": "raised",
+              "body": "Distinct surface for content that needs separation from adjacent content.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "article"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Use a visible heading for standalone content. The interactive variant's native primary target needs its own accessible name."
+            },
+            {
+              "title": "Focus",
+              "body": "The article has no tab stop. The primary action precedes the supporting actions in keyboard order."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Nested controls retain their native keyboard behavior.; Enter activates the native primary link. Enter or Space activates the primary button."
+            },
+            {
+              "title": "Announcements",
+              "body": "A visible heading names the card when it is exposed as a standalone article."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.panel.gap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.panel.padding",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.panel.radius",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.elevation.flat",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.elevation.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.control",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.medium",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "button",
+          "rel": "relates-to"
+        },
+        {
+          "to": "icon-button",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.panel.gap",
+            "component.panel.padding",
+            "component.panel.radius",
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.color.dark.border",
+            "semantic.color.dark.focus",
+            "semantic.color.dark.raised",
+            "semantic.color.dark.surface",
+            "semantic.color.dark.text",
+            "semantic.color.light.border",
+            "semantic.color.light.focus",
+            "semantic.color.light.raised",
+            "semantic.color.light.surface",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.border",
+            "semantic.color.lumiereDark.focus",
+            "semantic.color.lumiereDark.raised",
+            "semantic.color.lumiereDark.surface",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.border",
+            "semantic.color.paintDark.focus",
+            "semantic.color.paintDark.raised",
+            "semantic.color.paintDark.surface",
+            "semantic.color.paintDark.text",
+            "semantic.elevation.flat",
+            "semantic.elevation.raised",
+            "semantic.layout.controlGap",
+            "semantic.radius.control",
+            "semantic.size.controlMinimum",
+            "semantic.spacing.sm",
+            "semantic.typography.label.lineHeight",
+            "semantic.typography.label.size",
+            "semantic.weight.medium"
+          ],
+          "states": [
+            "default",
+            "focus-visible"
+          ],
+          "stateDescriptions": {
+            "focus-visible": "The primary link or button in the interactive variant shows a visible focus outline. Supporting controls keep their own focus treatment."
+          },
+          "variants": [
+            {
+              "id": "flat",
+              "purpose": "Default content surface on the page canvas.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "interactive",
+              "purpose": "Groups related content with a visible primary destination or command and optional independent supporting actions.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "raised",
+              "purpose": "Distinct surface for content that needs separation from adjacent content.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "checkbox",
+      "name": "Checkbox",
+      "description": "A labeled control for an independent choice or the aggregate state of a group.",
+      "purpose": "Select or clear one or more independent options without excluding other choices.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "An independent option can be selected alongside other options, or a group needs select-all behavior."
+            },
+            {
+              "title": "Alternatives",
+              "body": "One mutually exclusive choice needs radio semantics, an immediate on/off setting needs a switch, or an action needs a button."
+            },
+            {
+              "title": "Composition",
+              "body": "Use the full labeled target and keep independent rows separated. For an aggregate checkbox, derive checked and mixed from enabled children. Activating mixed or unchecked selects every enabled child; activating checked clears them. Disabled children retain their values, and an aggregate with no enabled children is disabled. Do not submit the mixed aggregate as a separate boolean value."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "control",
+              "title": "control",
+              "body": "Required: Expose the checked or mixed value and provide a full interaction target."
+            },
+            {
+              "id": "label",
+              "title": "label",
+              "body": "Required: Name the option or the group affected by the aggregate control."
+            },
+            {
+              "id": "description",
+              "title": "description",
+              "body": "Optional: Explain the consequence or validation requirements."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "binary",
+              "title": "binary",
+              "body": "Select or clear one independent option, including form choices.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "mixed",
+              "title": "mixed",
+              "body": "Represent and change the aggregate selection of a group of independent choices.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "Native checkbox or equivalent platform checkbox semantics."
+            },
+            {
+              "title": "Accessible name",
+              "body": "A stable visible label associated with the control; descriptions do not replace the name."
+            },
+            {
+              "title": "Focus",
+              "body": "Visible, independent of checked, mixed or invalid state; disabled controls refuse activation."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Space"
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose checked, unchecked and mixed states through native accessibility or equivalent semantics.\n\nAssociate required and invalid feedback with the control without moving focus."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.control",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.small",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.androidTouchMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.iconSmall",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.xs",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.medium",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "segmented-control",
+          "rel": "relates-to"
+        },
+        {
+          "to": "text-field",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.layout.controlGap",
+            "semantic.radius.control",
+            "semantic.radius.small",
+            "semantic.size.androidTouchMinimum",
+            "semantic.size.controlMinimum",
+            "semantic.size.iconSmall",
+            "semantic.spacing.sm",
+            "semantic.spacing.xs",
+            "semantic.typography.label.lineHeight",
+            "semantic.typography.label.size",
+            "semantic.weight.medium"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "selected",
+            "focus-visible",
+            "disabled",
+            "invalid",
+            "mixed",
+            "required"
+          ],
+          "stateDescriptions": {
+            "invalid": "An unsatisfied choice constraint is associated with explanatory text without clearing the selection.",
+            "mixed": "The group has both selected and unselected eligible options; the state is derived, not a third independent value.",
+            "required": "A mandatory choice has a visible indication and native or equivalent validation semantics."
+          },
+          "variants": [
+            {
+              "id": "binary",
+              "purpose": "Select or clear one independent option, including form choices.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "mixed",
+              "purpose": "Represent and change the aggregate selection of a group of independent choices.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "dialog",
+      "name": "Dialog",
+      "description": "A modal surface for a blocking decision or focused task.",
+      "purpose": "Keep a focused task or necessary decision separate while preserving the surrounding work.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "A focused task or blocking decision requires the surrounding interface to be inert."
+            },
+            {
+              "title": "Alternatives",
+              "body": "A routine editor tool, inspection or reversible operation needs the underlying workspace."
+            },
+            {
+              "title": "Composition",
+              "body": "Use a title and description, a visible close action, bounded scrolling content and accessible action controls. Preserve task-specific form behavior and explicit focus restoration when no trigger is mounted. For irreversible confirmation, the consumer MUST explicitly focus the safe action with onOpenAutoFocus and commit destructive work only after explicit activation."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "title",
+              "title": "title",
+              "body": "Required: Name the task or decision."
+            },
+            {
+              "id": "description",
+              "title": "description",
+              "body": "Required: Explain the task or consequence."
+            },
+            {
+              "id": "content",
+              "title": "content",
+              "body": "Required: Contain the task and its controls."
+            },
+            {
+              "id": "close-action",
+              "title": "close-action",
+              "body": "Required: Provide a visible localized exit."
+            },
+            {
+              "id": "footer",
+              "title": "footer",
+              "body": "Optional: Group the actions."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "confirmation",
+              "title": "confirmation",
+              "body": "Resolve a genuinely blocking decision; initial focus on the safe choice for irreversible actions.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "focused-task",
+              "title": "focused-task",
+              "body": "Complete a bounded task before returning to the primary workspace.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "dialog"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Required; use the visible title."
+            },
+            {
+              "title": "Focus",
+              "body": "Move focus into the modal; contain keyboard focus and restore it after dismissal. Confirmation flows explicitly focus the safe action."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Shift+Tab; Escape"
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the title and description when the dialog opens."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.dialog.padding",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.dialog.radius",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.elevation.modal",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.sectionGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.lg",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.headingSmall.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.headingSmall.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.semibold",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "button",
+          "rel": "relates-to"
+        },
+        {
+          "to": "icon-button",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.dialog.padding",
+            "component.dialog.radius",
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.elevation.modal",
+            "semantic.layout.controlGap",
+            "semantic.layout.sectionGap",
+            "semantic.spacing.lg",
+            "semantic.spacing.sm",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size",
+            "semantic.typography.headingSmall.lineHeight",
+            "semantic.typography.headingSmall.size",
+            "semantic.weight.semibold"
+          ],
+          "states": [
+            "default",
+            "focus-visible",
+            "closed",
+            "open"
+          ],
+          "stateDescriptions": {
+            "closed": "Modal content is dismissed and focus returns to the trigger or logical task control.",
+            "open": "The modal content is present and focus is contained."
+          },
+          "variants": [
+            {
+              "id": "confirmation",
+              "purpose": "Resolve a genuinely blocking decision; initial focus on the safe choice for irreversible actions.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "focused-task",
+              "purpose": "Complete a bounded task before returning to the primary workspace.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "icon-button",
+      "name": "Icon button",
+      "description": "An icon-only action with a full target.",
+      "purpose": "Expose a recognizable secondary action without a visible label.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "An action has a familiar symbol."
+            },
+            {
+              "title": "Alternatives",
+              "body": "The action requires a visible explanation."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the full target, stable accessible name and supplementary tooltip."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "icon",
+              "title": "icon",
+              "body": "Required: Identify the action."
+            },
+            {
+              "id": "tooltip",
+              "title": "tooltip",
+              "body": "Optional: Supplementary visual description."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "primary",
+              "title": "primary",
+              "body": "Primary action when the symbol is unambiguous.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "quiet",
+              "title": "quiet",
+              "body": "Low-emphasis action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "secondary",
+              "title": "secondary",
+              "body": "Supporting action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "toggle",
+              "title": "toggle",
+              "body": "Action with a pressed state.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "button"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Required independently of tooltip."
+            },
+            {
+              "title": "Focus",
+              "body": "Visible and unobscured."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter; Space"
+            },
+            {
+              "title": "Announcements",
+              "body": "Pressed state for toggle variant."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.button.androidMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.minimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.motion.fast",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.control",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.icon",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.iconLarge",
+          "rel": "depends-on"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.button.androidMinimum",
+            "component.button.minimum",
+            "semantic.border.focus",
+            "semantic.motion.fast",
+            "semantic.radius.control",
+            "semantic.size.icon",
+            "semantic.size.iconLarge"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "selected",
+            "focus-visible",
+            "disabled",
+            "busy"
+          ],
+          "stateDescriptions": {},
+          "variants": [
+            {
+              "id": "primary",
+              "purpose": "Primary action when the symbol is unambiguous.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "quiet",
+              "purpose": "Low-emphasis action.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "secondary",
+              "purpose": "Supporting action.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "toggle",
+              "purpose": "Action with a pressed state.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "radio-group",
+      "name": "Radio group",
+      "description": "A named group of individually labeled mutually exclusive options.",
+      "purpose": "Choose exactly one option from a set of alternatives without implying independent selection or an immediate action.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "A form or setting presents a small group of mutually exclusive alternatives with visible labels."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Options are independent choices, immediate on/off settings, persistent joined modes, commands, or a long list better served by a select."
+            },
+            {
+              "title": "Composition",
+              "body": "Use a distinct group label, unique stable option values, and one selected value at most. Preserve the controlled selection even when options change or become disabled; never silently select another option. Disabled options refuse activation. For web, prefer a fieldset and legend with native radio inputs sharing a name. Each full label is an independent target; horizontal options wrap instead of shrinking. Associate descriptions and required or invalid feedback without replacing accessible names."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "group-label",
+              "title": "group-label",
+              "body": "Required: Give the group a visible name distinct from individual option names."
+            },
+            {
+              "id": "option",
+              "title": "option",
+              "body": "Required: Present a native or equivalent radio control with a full labeled target."
+            },
+            {
+              "id": "description",
+              "title": "description",
+              "body": "Optional: Explain an option or the group without replacing its visible label."
+            },
+            {
+              "id": "error",
+              "title": "error",
+              "body": "Optional: Explain unmet required or invalid selection without clearing the current value."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "horizontal",
+              "title": "horizontal",
+              "body": "Arrange short related options inline; wrap into further rows when their content no longer fits.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "vertical",
+              "title": "vertical",
+              "body": "Stack options with readable labels and optional supporting descriptions.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "Native fieldset with legend and same-name radio inputs, or equivalent named radio-group and radio semantics."
+            },
+            {
+              "title": "Accessible name",
+              "body": "A stable visible group label and distinct visible option labels; supplementary descriptions are associated separately."
+            },
+            {
+              "title": "Focus",
+              "body": "Focus remains distinguishable from selection. Disabled options are not keyboard activation targets; a group does not steal focus on validation."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Arrow keys; Space"
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose checked and unchecked state for each option, and the accessible group name.\n\nAssociate descriptions and required or invalid feedback without moving focus."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.groupGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.control",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.androidTouchMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.iconSmall",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.xs",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.medium",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "checkbox",
+          "rel": "relates-to"
+        },
+        {
+          "to": "segmented-control",
+          "rel": "relates-to"
+        },
+        {
+          "to": "text-field",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.layout.controlGap",
+            "semantic.layout.groupGap",
+            "semantic.radius.control",
+            "semantic.size.androidTouchMinimum",
+            "semantic.size.controlMinimum",
+            "semantic.size.iconSmall",
+            "semantic.spacing.sm",
+            "semantic.spacing.xs",
+            "semantic.typography.label.lineHeight",
+            "semantic.typography.label.size",
+            "semantic.weight.medium"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "selected",
+            "focus-visible",
+            "disabled",
+            "invalid",
+            "required"
+          ],
+          "stateDescriptions": {
+            "invalid": "Associate an explanatory message with the group without changing the current selection.",
+            "required": "Expose a mandatory choice through native or equivalent group validation; keep a visible indication."
+          },
+          "variants": [
+            {
+              "id": "horizontal",
+              "purpose": "Arrange short related options inline; wrap into further rows when their content no longer fits.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "vertical",
+              "purpose": "Stack options with readable labels and optional supporting descriptions.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "segmented-control",
+      "name": "Segmented control",
+      "description": "A joined group of labeled mode or filter choices.",
+      "purpose": "Switch between closely related options without obscuring the current selection.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "A small set of closely related modes or filters needs persistent selection."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Choices are independent commands, numerous, or cannot remain readable at supported widths."
+            },
+            {
+              "title": "Composition",
+              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "group",
+              "title": "group",
+              "body": "Required: Provide a shared accessible name and grouping."
+            },
+            {
+              "id": "segment",
+              "title": "segment",
+              "body": "Required: Expose each choice and its selected state."
+            },
+            {
+              "id": "label",
+              "title": "label",
+              "body": "Required: Name each choice."
+            },
+            {
+              "id": "icon",
+              "title": "icon",
+              "body": "Optional: Reinforce a choice label."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "multiple",
+              "title": "multiple",
+              "body": "Toggle independent choices within a related filter group.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "single",
+              "title": "single",
+              "body": "Choose exactly one of a small set of mutually exclusive modes.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "Single: radio group and radio options; multiple: named group of toggle buttons."
+            },
+            {
+              "title": "Accessible name",
+              "body": "Required for the group and each choice; visible labels remain stable."
+            },
+            {
+              "title": "Focus",
+              "body": "Visible and distinct from selected; keyboard order follows reading order."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Arrow keys for single selection; Space; Enter where supported by toggle buttons"
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce checked state for single selection and pressed state for multiple selection."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.button.androidMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.labelSize",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.minimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.button.radius",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.groupGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.motion.fast",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.motion.instant",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.icon",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "button",
+          "rel": "relates-to"
+        },
+        {
+          "to": "icon-button",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.button.androidMinimum",
+            "component.button.labelSize",
+            "component.button.minimum",
+            "component.button.radius",
+            "semantic.border.focus",
+            "semantic.layout.controlGap",
+            "semantic.layout.groupGap",
+            "semantic.motion.fast",
+            "semantic.motion.instant",
+            "semantic.size.icon",
+            "semantic.typography.label.lineHeight"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "selected",
+            "focus-visible",
+            "disabled"
+          ],
+          "stateDescriptions": {},
+          "variants": [
+            {
+              "id": "multiple",
+              "purpose": "Toggle independent choices within a related filter group.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "single",
+              "purpose": "Choose exactly one of a small set of mutually exclusive modes.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "select",
+      "name": "Select",
+      "description": "A labeled value picker with native and searchable variants.",
+      "purpose": "Choose one value from a closed set without treating a query or highlighted option as a committed selection.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "A form or setting asks for one value from a closed list; prefer native for simple lists and searchable for longer lists where finding a value benefits from filtering."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use TextField for free text, RadioGroup for a small visible set, Switch for an immediate setting and Menu for commands."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep a visible label, stable unique nonempty option values and a controlled committed value or explicit unselected state. A changed query or highlight does not commit. Disabled options do not activate. Do not silently replace a value when options refresh. The native variant delegates popup and cancellation behavior to the platform; the searchable variant commits only an explicit choice, cancels uncommitted changes on Escape, and returns focus to its trigger after Escape or selection, while Tab and outside activation preserve the destination. Localize prompts, result counts, empty and failure messages. Keep validation distinct from loading or load failure. For a noneditable value use a labeled read-only display rather than a disabled picker."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "label",
+              "title": "label",
+              "body": "Required: Name the field independently of its current value."
+            },
+            {
+              "id": "trigger",
+              "title": "trigger",
+              "body": "Required: Show the committed value or a localized unselected prompt and open the picker."
+            },
+            {
+              "id": "list",
+              "title": "list",
+              "body": "Required: Present labeled, uniquely identified options with selected and unavailable states."
+            },
+            {
+              "id": "search",
+              "title": "search",
+              "body": "Optional: Filter options in the searchable variant without changing the committed value."
+            },
+            {
+              "id": "hint",
+              "title": "hint",
+              "body": "Optional: Explain the expected value."
+            },
+            {
+              "id": "status",
+              "title": "status",
+              "body": "Optional: Distinguish loading, no choices, no matches and load failure."
+            },
+            {
+              "id": "error",
+              "title": "error",
+              "body": "Optional: Associate validation feedback with the field without clearing its value."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "native",
+              "title": "native",
+              "body": "Prefer the native platform picker for a short uncomplicated list with no search.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "searchable",
+              "title": "searchable",
+              "body": "Filter a longer set through an accessible combobox/listbox or equivalent proven picker.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "Native select or native-equivalent picker; searchable uses a tested combobox/listbox or equivalent accessible composite."
+            },
+            {
+              "title": "Accessible name",
+              "body": "A persistent visible label associated with the control or trigger; current value and status remain separate."
+            },
+            {
+              "title": "Focus",
+              "body": "Visible while selected or invalid. Preserve platform keyboard behavior. Searchable Escape or selection restores trigger focus; Tab and outside activation preserve their destination."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Native selection keys; Arrow keys; Enter; Escape"
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the selected and disabled states and required/invalid semantics.\n\nAnnounce searchable result count, empty and load failure without changing the committed value."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.elevation.overlay",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.groupGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.control",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.androidTouchMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.iconSmall",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.md",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.xs",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.medium",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "text-field",
+          "rel": "relates-to"
+        },
+        {
+          "to": "radio-group",
+          "rel": "relates-to"
+        },
+        {
+          "to": "switch",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.color.dark.accent",
+            "semantic.color.dark.border",
+            "semantic.color.dark.danger",
+            "semantic.color.dark.focus",
+            "semantic.color.dark.muted",
+            "semantic.color.dark.surface",
+            "semantic.color.dark.text",
+            "semantic.color.light.accent",
+            "semantic.color.light.border",
+            "semantic.color.light.danger",
+            "semantic.color.light.focus",
+            "semantic.color.light.muted",
+            "semantic.color.light.surface",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.accent",
+            "semantic.color.lumiereDark.border",
+            "semantic.color.lumiereDark.danger",
+            "semantic.color.lumiereDark.focus",
+            "semantic.color.lumiereDark.muted",
+            "semantic.color.lumiereDark.surface",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.accent",
+            "semantic.color.paintDark.border",
+            "semantic.color.paintDark.danger",
+            "semantic.color.paintDark.focus",
+            "semantic.color.paintDark.muted",
+            "semantic.color.paintDark.surface",
+            "semantic.color.paintDark.text",
+            "semantic.elevation.overlay",
+            "semantic.layout.controlGap",
+            "semantic.layout.groupGap",
+            "semantic.radius.control",
+            "semantic.size.androidTouchMinimum",
+            "semantic.size.controlMinimum",
+            "semantic.size.iconSmall",
+            "semantic.spacing.md",
+            "semantic.spacing.sm",
+            "semantic.spacing.xs",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size",
+            "semantic.typography.label.lineHeight",
+            "semantic.typography.label.size",
+            "semantic.weight.medium"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "selected",
+            "focus-visible",
+            "disabled",
+            "empty",
+            "loading",
+            "error",
+            "invalid",
+            "no-matches",
+            "open",
+            "required"
+          ],
+          "stateDescriptions": {
+            "invalid": "Associate a validation message without clearing the committed value.",
+            "no-matches": "A completed search returned no matching options; distinguish it from an empty source or load failure.",
+            "open": "The picker is open; focus and the highlighted option remain separate from the committed value.",
+            "required": "Expose a mandatory choice and keep a visible indication."
+          },
+          "variants": [
+            {
+              "id": "native",
+              "purpose": "Prefer the native platform picker for a short uncomplicated list with no search.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "searchable",
+              "purpose": "Filter a longer set through an accessible combobox/listbox or equivalent proven picker.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "switch",
+      "name": "Switch",
+      "description": "A labeled control for an immediate on/off setting.",
+      "purpose": "Turn one setting on or off while keeping its label and current state clear.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "A person changes one setting immediately and can see its current on or off state."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Checkbox for independent choices, RadioGroup for one choice among alternatives, or a button for an action."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the visible label stable in both states. The full labeled row activates the native switch. For asynchronous updates, expose busy and prevent repeat activation; on failure restore the prior checked value and show an associated explanation. Disabled switches do not activate. Do not use color alone to communicate the state."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "control",
+              "title": "control",
+              "body": "Required: Expose the checked state and provide a full, usable interaction target."
+            },
+            {
+              "id": "label",
+              "title": "label",
+              "body": "Required: Name the setting with stable text that does not change with its value."
+            },
+            {
+              "id": "description",
+              "title": "description",
+              "body": "Optional: Explain the setting or its effect."
+            },
+            {
+              "id": "status",
+              "title": "status",
+              "body": "Optional: Explain an in-progress update or a failed update."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "standard",
+              "title": "standard",
+              "body": "Change one setting immediately between on and off.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "Native checkbox exposed with switch semantics, or the platform's native switch control."
+            },
+            {
+              "title": "Accessible name",
+              "body": "A stable visible label associated with the switch; the description does not replace the name."
+            },
+            {
+              "title": "Focus",
+              "body": "Visible and independent of checked, busy or error state; disabled switches refuse activation."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Space; Enter or Select on TV"
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose checked and unchecked states through native switch semantics.\n\nKeep the label unchanged when the setting changes.\n\nAnnounce busy and failure status without moving focus; restore the prior value after a failed update."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.accent",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.motion.fast",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.motion.instant",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.pill",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.androidTouchMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.xs",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.medium",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "checkbox",
+          "rel": "relates-to"
+        },
+        {
+          "to": "radio-group",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.color.dark.accent",
+            "semantic.color.dark.border",
+            "semantic.color.dark.focus",
+            "semantic.color.dark.muted",
+            "semantic.color.dark.surface",
+            "semantic.color.dark.text",
+            "semantic.color.light.accent",
+            "semantic.color.light.border",
+            "semantic.color.light.focus",
+            "semantic.color.light.muted",
+            "semantic.color.light.surface",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.accent",
+            "semantic.color.lumiereDark.border",
+            "semantic.color.lumiereDark.focus",
+            "semantic.color.lumiereDark.muted",
+            "semantic.color.lumiereDark.surface",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.accent",
+            "semantic.color.paintDark.border",
+            "semantic.color.paintDark.focus",
+            "semantic.color.paintDark.muted",
+            "semantic.color.paintDark.surface",
+            "semantic.color.paintDark.text",
+            "semantic.layout.controlGap",
+            "semantic.motion.fast",
+            "semantic.motion.instant",
+            "semantic.radius.pill",
+            "semantic.size.androidTouchMinimum",
+            "semantic.size.controlMinimum",
+            "semantic.spacing.xs",
+            "semantic.typography.label.lineHeight",
+            "semantic.typography.label.size",
+            "semantic.weight.medium"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "selected",
+            "focus-visible",
+            "disabled",
+            "busy",
+            "error"
+          ],
+          "stateDescriptions": {
+            "busy": "The setting update is in progress; prevent duplicate activation and keep the stable label and visible focus.",
+            "error": "The update failed; restore the previous checked value and explain the failure without changing the label."
+          },
+          "variants": [
+            {
+              "id": "standard",
+              "purpose": "Change one setting immediately between on and off.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "text-field",
+      "name": "Text field",
+      "description": "A native text control with a persistent label and associated guidance.",
+      "purpose": "Enter or edit text while retaining the value, input context, and validation feedback.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "The task requires free-form text, search or credential input."
+            },
+            {
+              "title": "Alternatives",
+              "body": "A short closed set of choices is better served by a select, radio group or segmented control."
+            },
+            {
+              "title": "Composition",
+              "body": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "label",
+              "title": "label",
+              "body": "Required: Name the field independently of its placeholder."
+            },
+            {
+              "id": "control",
+              "title": "control",
+              "body": "Required: Accept or display a text value using native editing behavior."
+            },
+            {
+              "id": "hint",
+              "title": "hint",
+              "body": "Optional: Explain the expected value."
+            },
+            {
+              "id": "error",
+              "title": "error",
+              "body": "Optional: Explain an invalid value without clearing it."
+            },
+            {
+              "id": "prefix",
+              "title": "prefix",
+              "body": "Optional: Provide a noninteractive unit or context before the value."
+            },
+            {
+              "id": "suffix",
+              "title": "suffix",
+              "body": "Optional: Provide a noninteractive unit or context after the value."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "multiline",
+              "title": "multiline",
+              "body": "Enter longer text with line breaks.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "password",
+              "title": "password",
+              "body": "Enter a masked credential using native autofill and editing.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "search",
+              "title": "search",
+              "body": "Enter a search query with native search semantics.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "single-line",
+              "title": "single-line",
+              "body": "Enter a short plain-text value.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "Native input (text, search or password) or textarea."
+            },
+            {
+              "title": "Accessible name",
+              "body": "A persistent visible label associated with a stable control ID."
+            },
+            {
+              "title": "Focus",
+              "body": "Visible and independent of invalid or read-only state; disabled is not editable or focusable."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Native editing and selection keys; Native multiline Enter"
+            },
+            {
+              "title": "Announcements",
+              "body": "Required, invalid and read-only semantics through native attributes and ARIA.\n\nAssociated hints, affixes and errors; error feedback does not move focus."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.border.focus",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.control",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.androidTouchMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.md",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.weight.medium",
+          "rel": "depends-on"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.border.default",
+            "semantic.border.focus",
+            "semantic.layout.controlGap",
+            "semantic.radius.control",
+            "semantic.size.androidTouchMinimum",
+            "semantic.size.controlMinimum",
+            "semantic.spacing.md",
+            "semantic.spacing.sm",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size",
+            "semantic.typography.label.lineHeight",
+            "semantic.typography.label.size",
+            "semantic.weight.medium"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "focus-visible",
+            "disabled",
+            "error",
+            "read-only",
+            "required"
+          ],
+          "stateDescriptions": {
+            "read-only": "The value remains focusable and selectable but cannot be edited.",
+            "required": "Native validation and a visible required indicator identify a mandatory value."
+          },
+          "variants": [
+            {
+              "id": "multiline",
+              "purpose": "Enter longer text with line breaks.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "password",
+              "purpose": "Enter a masked credential using native autofill and editing.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "search",
+              "purpose": "Enter a search query with native search semantics.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "single-line",
+              "purpose": "Enter a short plain-text value.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "tooltip",
+      "name": "Tooltip",
+      "description": "A short supplementary description anchored to a control.",
+      "purpose": "Give an independently named control additional context on hover or focus.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "An independently named control benefits from brief, supplementary context."
+            },
+            {
+              "title": "Alternatives",
+              "body": "The copy is essential to complete the task or contains any interactive controls."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the label on the trigger and use plain text in the tooltip. Give a themed React surface a portal container inside the same theme."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "trigger",
+              "title": "trigger",
+              "body": "Required: A focusable, independently named control with native activation."
+            },
+            {
+              "id": "message",
+              "title": "message",
+              "body": "Required: Short plain text linked as an accessible description."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "description",
+              "title": "description",
+              "body": "Explain what a control does or what it affects.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "tooltip"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Keep the visible or accessible name on the trigger and append the tooltip text as a description."
+            },
+            {
+              "title": "Focus",
+              "body": "The trigger keeps focus. The tooltip does not create a tab stop."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Keyboard focus reveals the description.; Escape dismisses it while focus stays on the trigger."
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the tooltip as an associated description and retain other trigger description references."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.border.default",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.border",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.elevation.overlay",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.control",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.xs",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.label.size",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "button",
+          "rel": "relates-to"
+        },
+        {
+          "to": "icon-button",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.border.default",
+            "semantic.color.dark.border",
+            "semantic.color.dark.raised",
+            "semantic.color.dark.text",
+            "semantic.color.light.border",
+            "semantic.color.light.raised",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.border",
+            "semantic.color.lumiereDark.raised",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.border",
+            "semantic.color.paintDark.raised",
+            "semantic.color.paintDark.text",
+            "semantic.elevation.overlay",
+            "semantic.radius.control",
+            "semantic.spacing.sm",
+            "semantic.spacing.xs",
+            "semantic.typography.label.lineHeight",
+            "semantic.typography.label.size"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "focus-visible",
+            "closed",
+            "open"
+          ],
+          "stateDescriptions": {
+            "closed": "Escape or leaving the trigger and message dismisses the tooltip while preserving the trigger behavior.",
+            "open": "The description is available while the trigger has keyboard focus or the pointer is over the trigger or message."
+          },
+          "variants": [
+            {
+              "id": "description",
+              "purpose": "Explain what a control does or what it affects.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "planned",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "planned",
+                "react-native": "planned",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "$extensions": {
+    "com.workbench-soft.design": {
+      "context": "Generated catalog source revision.",
+      "sourceRevision": "4d55c759dc5085540a6a86b06ec892143684d9d8"
+    }
+  }
+}

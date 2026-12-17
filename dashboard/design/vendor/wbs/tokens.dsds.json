@@ -1,0 +1,1423 @@
+{
+  "schemaVersion": "0.21.2",
+  "$schema": "https://designsystemdocspec.org/v0.21.2/dsds.bundled.schema.json",
+  "name": "Workbench Soft design system",
+  "entries": [
+    {
+      "kind": "token",
+      "id": "component.button.androidMinimum",
+      "name": "component.button.androidMinimum",
+      "description": "Apply the platform minimum to Android buttons.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.gap",
+      "name": "component.button.gap",
+      "description": "Keep the canonical action spacing between button parts.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.labelSize",
+      "name": "component.button.labelSize",
+      "description": "Use the label role for action text instead of choosing a local font size.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.minimum",
+      "name": "component.button.minimum",
+      "description": "Apply the standard full button target independently of label or icon dimensions.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.button.radius",
+      "name": "component.button.radius",
+      "description": "Preserve the shared control shape across button variants.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.dialog.padding",
+      "name": "component.dialog.padding",
+      "description": "Keep a focused dialog's content comfortably separated from its edge.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.dialog.radius",
+      "name": "component.dialog.radius",
+      "description": "Use the shared dialog surface shape.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.panel.gap",
+      "name": "component.panel.gap",
+      "description": "Separate related control groups within a panel.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.panel.padding",
+      "name": "component.panel.padding",
+      "description": "Use the standard panel padding around contents.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "component.panel.radius",
+      "name": "component.panel.radius",
+      "description": "Preserve the shared panel shape.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px0",
+      "name": "primitive.dimension.px0",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px1",
+      "name": "primitive.dimension.px1",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px12",
+      "name": "primitive.dimension.px12",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px14",
+      "name": "primitive.dimension.px14",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px16",
+      "name": "primitive.dimension.px16",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px2",
+      "name": "primitive.dimension.px2",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px20",
+      "name": "primitive.dimension.px20",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px24",
+      "name": "primitive.dimension.px24",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px28",
+      "name": "primitive.dimension.px28",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px32",
+      "name": "primitive.dimension.px32",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px4",
+      "name": "primitive.dimension.px4",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px40",
+      "name": "primitive.dimension.px40",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px44",
+      "name": "primitive.dimension.px44",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px48",
+      "name": "primitive.dimension.px48",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px64",
+      "name": "primitive.dimension.px64",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px8",
+      "name": "primitive.dimension.px8",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.dimension.px999",
+      "name": "primitive.dimension.px999",
+      "description": "Raw dimension building block. Use a semantic or component role in UI.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.fast",
+      "name": "primitive.duration.fast",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.instant",
+      "name": "primitive.duration.instant",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.normal",
+      "name": "primitive.duration.normal",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.duration.slow",
+      "name": "primitive.duration.slow",
+      "description": "Raw duration building block. Use a semantic or component role in UI.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.flat",
+      "name": "primitive.elevation.flat",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.modal",
+      "name": "primitive.elevation.modal",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.overlay",
+      "name": "primitive.elevation.overlay",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.elevation.raised",
+      "name": "primitive.elevation.raised",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.amberDeep",
+      "name": "primitive.palette.amberDeep",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.amberLight",
+      "name": "primitive.palette.amberLight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.blue",
+      "name": "primitive.palette.blue",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.forest",
+      "name": "primitive.palette.forest",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.ink",
+      "name": "primitive.palette.ink",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereBorder",
+      "name": "primitive.palette.lumiereBorder",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereFocus",
+      "name": "primitive.palette.lumiereFocus",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereGold",
+      "name": "primitive.palette.lumiereGold",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereMuted",
+      "name": "primitive.palette.lumiereMuted",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereNight",
+      "name": "primitive.palette.lumiereNight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereRaised",
+      "name": "primitive.palette.lumiereRaised",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereSurface",
+      "name": "primitive.palette.lumiereSurface",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.lumiereText",
+      "name": "primitive.palette.lumiereText",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.midnight",
+      "name": "primitive.palette.midnight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.mint",
+      "name": "primitive.palette.mint",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.mist",
+      "name": "primitive.palette.mist",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.nightRaised",
+      "name": "primitive.palette.nightRaised",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.nightSurface",
+      "name": "primitive.palette.nightSurface",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintBorder",
+      "name": "primitive.palette.paintBorder",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintCanvas",
+      "name": "primitive.palette.paintCanvas",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintGold",
+      "name": "primitive.palette.paintGold",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintMuted",
+      "name": "primitive.palette.paintMuted",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintOnGold",
+      "name": "primitive.palette.paintOnGold",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintRaised",
+      "name": "primitive.palette.paintRaised",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintSurface",
+      "name": "primitive.palette.paintSurface",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.paintText",
+      "name": "primitive.palette.paintText",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.pine",
+      "name": "primitive.palette.pine",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.redDeep",
+      "name": "primitive.palette.redDeep",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.redLight",
+      "name": "primitive.palette.redLight",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.silver",
+      "name": "primitive.palette.silver",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.slate",
+      "name": "primitive.palette.slate",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.slateBorder",
+      "name": "primitive.palette.slateBorder",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.snow",
+      "name": "primitive.palette.snow",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.steel",
+      "name": "primitive.palette.steel",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.palette.white",
+      "name": "primitive.palette.white",
+      "description": "Raw color building block. Use a semantic or component role in UI.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.bold",
+      "name": "primitive.weight.bold",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.medium",
+      "name": "primitive.weight.medium",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.regular",
+      "name": "primitive.weight.regular",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.weight.semibold",
+      "name": "primitive.weight.semibold",
+      "description": "Raw fontWeight building block. Use a semantic or component role in UI.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.border.default",
+      "name": "semantic.border.default",
+      "description": "Keep outlines and dividers visible without competing with content.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.border.focus",
+      "name": "semantic.border.focus",
+      "description": "Make keyboard focus visible independently of selection and validation.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.accent",
+      "name": "semantic.color.dark.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.border",
+      "name": "semantic.color.dark.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.canvas",
+      "name": "semantic.color.dark.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.danger",
+      "name": "semantic.color.dark.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.focus",
+      "name": "semantic.color.dark.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.muted",
+      "name": "semantic.color.dark.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.onAccent",
+      "name": "semantic.color.dark.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.raised",
+      "name": "semantic.color.dark.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.success",
+      "name": "semantic.color.dark.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.surface",
+      "name": "semantic.color.dark.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.text",
+      "name": "semantic.color.dark.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.dark.warning",
+      "name": "semantic.color.dark.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.accent",
+      "name": "semantic.color.light.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.border",
+      "name": "semantic.color.light.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.canvas",
+      "name": "semantic.color.light.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.danger",
+      "name": "semantic.color.light.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.focus",
+      "name": "semantic.color.light.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.muted",
+      "name": "semantic.color.light.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.onAccent",
+      "name": "semantic.color.light.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.raised",
+      "name": "semantic.color.light.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.success",
+      "name": "semantic.color.light.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.surface",
+      "name": "semantic.color.light.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.text",
+      "name": "semantic.color.light.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.light.warning",
+      "name": "semantic.color.light.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.accent",
+      "name": "semantic.color.lumiereDark.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.border",
+      "name": "semantic.color.lumiereDark.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.canvas",
+      "name": "semantic.color.lumiereDark.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.danger",
+      "name": "semantic.color.lumiereDark.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.focus",
+      "name": "semantic.color.lumiereDark.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.muted",
+      "name": "semantic.color.lumiereDark.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.onAccent",
+      "name": "semantic.color.lumiereDark.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.raised",
+      "name": "semantic.color.lumiereDark.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.success",
+      "name": "semantic.color.lumiereDark.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.surface",
+      "name": "semantic.color.lumiereDark.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.text",
+      "name": "semantic.color.lumiereDark.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.lumiereDark.warning",
+      "name": "semantic.color.lumiereDark.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.accent",
+      "name": "semantic.color.paintDark.accent",
+      "description": "Identify the primary action or persistent selection; do not use for decoration alone.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.border",
+      "name": "semantic.color.paintDark.border",
+      "description": "Keep control outlines and boundaries visible against adjacent surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.canvas",
+      "name": "semantic.color.paintDark.canvas",
+      "description": "Provide the base background beneath the app's content.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.danger",
+      "name": "semantic.color.paintDark.danger",
+      "description": "Communicate destructive actions or errors together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.focus",
+      "name": "semantic.color.paintDark.focus",
+      "description": "Make focus visible and distinguish it from selection and pointer feedback.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.muted",
+      "name": "semantic.color.paintDark.muted",
+      "description": "Provide readable secondary text without making essential information depend on it.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.onAccent",
+      "name": "semantic.color.paintDark.onAccent",
+      "description": "Keep content on accent backgrounds readable; use with the accent role.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.raised",
+      "name": "semantic.color.paintDark.raised",
+      "description": "Distinguish menus, popovers and dialogs above ordinary surfaces.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.success",
+      "name": "semantic.color.paintDark.success",
+      "description": "Communicate successful outcomes together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.surface",
+      "name": "semantic.color.paintDark.surface",
+      "description": "Group content on a surface above the canvas.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.text",
+      "name": "semantic.color.paintDark.text",
+      "description": "Provide the highest contrast for primary text and meaningful icons.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.color.paintDark.warning",
+      "name": "semantic.color.paintDark.warning",
+      "description": "Communicate a warning together with text or a meaningful icon.",
+      "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.flat",
+      "name": "semantic.elevation.flat",
+      "description": "Use for content in the base plane.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.modal",
+      "name": "semantic.elevation.modal",
+      "description": "Reserve the highest semantic elevation for modal surfaces.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.overlay",
+      "name": "semantic.elevation.overlay",
+      "description": "Use for menus and nonmodal overlays above ordinary surfaces.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.elevation.raised",
+      "name": "semantic.elevation.raised",
+      "description": "Distinguish a raised surface from its surrounding plane.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.controlGap",
+      "name": "semantic.layout.controlGap",
+      "description": "Separate independent controls so adjacent actions do not cause accidental activation.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.dialogPadding",
+      "name": "semantic.layout.dialogPadding",
+      "description": "Separate focused dialog content from the surrounding region.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.groupGap",
+      "name": "semantic.layout.groupGap",
+      "description": "Show the relationship between controls by making groups distinct.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.panelPadding",
+      "name": "semantic.layout.panelPadding",
+      "description": "Keep content comfortably inside cards and panels.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.panelPaddingMinimum",
+      "name": "semantic.layout.panelPaddingMinimum",
+      "description": "Retain the compact padding floor on constrained screens.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.regionGap",
+      "name": "semantic.layout.regionGap",
+      "description": "Separate major areas such as canvas, toolbar and sidebar.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.layout.sectionGap",
+      "name": "semantic.layout.sectionGap",
+      "description": "Mark a new topic within a form or panel.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.fast",
+      "name": "semantic.motion.fast",
+      "description": "Use for brief control feedback such as hover and press.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.instant",
+      "name": "semantic.motion.instant",
+      "description": "Remove nonessential motion in reduced-motion mode; never delay a state change.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.normal",
+      "name": "semantic.motion.normal",
+      "description": "Use for opening or closing a bounded panel when movement clarifies context.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.motion.slow",
+      "name": "semantic.motion.slow",
+      "description": "Use only for larger context changes; avoid sluggish transitions.",
+      "tokenType": "duration",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.control",
+      "name": "semantic.radius.control",
+      "description": "Identify interactive controls with a consistent corner shape.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.dialog",
+      "name": "semantic.radius.dialog",
+      "description": "Use for modal surfaces at the top of the visual hierarchy.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.none",
+      "name": "semantic.radius.none",
+      "description": "Use for continuous or intentionally square surfaces.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.panel",
+      "name": "semantic.radius.panel",
+      "description": "Use for cards and panels; larger surfaces need a larger radius.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.pill",
+      "name": "semantic.radius.pill",
+      "description": "Keep ends fully rounded for pills, toggles and avatars.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.radius.small",
+      "name": "semantic.radius.small",
+      "description": "Soften small shapes such as badges without making them pill-shaped.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.androidTouchMinimum",
+      "name": "semantic.size.androidTouchMinimum",
+      "description": "Preserve the Android touch target in native logical units.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.controlMinimum",
+      "name": "semantic.size.controlMinimum",
+      "description": "Preserve a full pointer and touch target independent of glyph size.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.icon",
+      "name": "semantic.size.icon",
+      "description": "Use for ordinary control and list glyphs alongside readable text.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.iconLarge",
+      "name": "semantic.size.iconLarge",
+      "description": "Use for standalone glyphs where recognition needs more space.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.size.iconSmall",
+      "name": "semantic.size.iconSmall",
+      "description": "Use for glyphs beside compact text; retain the full independent hit target.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.2xl",
+      "name": "semantic.spacing.2xl",
+      "description": "Use for wider page gutters and major visual separation when space permits.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.3xl",
+      "name": "semantic.spacing.3xl",
+      "description": "Use for generous reading or marketing layouts, not routine control gaps.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.4xl",
+      "name": "semantic.spacing.4xl",
+      "description": "Reserve for large visual regions; reduce on constrained layouts.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.lg",
+      "name": "semantic.spacing.lg",
+      "description": "Separate sections or provide the standard panel padding and minimum page gutter.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.md",
+      "name": "semantic.spacing.md",
+      "description": "Separate related groups or provide compact internal padding.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.none",
+      "name": "semantic.spacing.none",
+      "description": "Only for joined segments and continuous surfaces; independent targets need separation.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.sm",
+      "name": "semantic.spacing.sm",
+      "description": "Use for small gaps; independent controls must retain the layout control gap.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.xl",
+      "name": "semantic.spacing.xl",
+      "description": "Separate major regions and provide the standard page gutter or dialog padding.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.spacing.xs",
+      "name": "semantic.spacing.xs",
+      "description": "Keep tightly related text, icons and units visually connected.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.body.lineHeight",
+      "name": "semantic.typography.body.lineHeight",
+      "description": "Use for reading, descriptions and editable text. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.body.size",
+      "name": "semantic.typography.body.size",
+      "description": "Use for reading, descriptions and editable text.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.caption.lineHeight",
+      "name": "semantic.typography.caption.lineHeight",
+      "description": "Use for secondary metadata, never the only label of a primary control. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.caption.size",
+      "name": "semantic.typography.caption.size",
+      "description": "Use for secondary metadata, never the only label of a primary control.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.display.lineHeight",
+      "name": "semantic.typography.display.lineHeight",
+      "description": "Reserve for prominent display text; it competes with other hierarchy. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.display.size",
+      "name": "semantic.typography.display.size",
+      "description": "Reserve for prominent display text; it competes with other hierarchy.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.heading.lineHeight",
+      "name": "semantic.typography.heading.lineHeight",
+      "description": "Use for section titles. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.heading.size",
+      "name": "semantic.typography.heading.size",
+      "description": "Use for section titles.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.headingSmall.lineHeight",
+      "name": "semantic.typography.headingSmall.lineHeight",
+      "description": "Use for card and panel titles. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.headingSmall.size",
+      "name": "semantic.typography.headingSmall.size",
+      "description": "Use for card and panel titles.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.label.lineHeight",
+      "name": "semantic.typography.label.lineHeight",
+      "description": "Use for action and field labels, tabs and dense table rows. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.label.size",
+      "name": "semantic.typography.label.size",
+      "description": "Use for action and field labels, tabs and dense table rows.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.title.lineHeight",
+      "name": "semantic.typography.title.lineHeight",
+      "description": "Use for the primary screen title. Keep the paired line-height role as text scales.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.typography.title.size",
+      "name": "semantic.typography.title.size",
+      "description": "Use for the primary screen title.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.bold",
+      "name": "semantic.weight.bold",
+      "description": "Reserve strong emphasis for the clearest hierarchy.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.medium",
+      "name": "semantic.weight.medium",
+      "description": "Give controls and short labels a little emphasis.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.regular",
+      "name": "semantic.weight.regular",
+      "description": "Use for ordinary reading text.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.weight.semibold",
+      "name": "semantic.weight.semibold",
+      "description": "Distinguish headings or important labels without a new text size.",
+      "tokenType": "fontWeight",
+      "source": "./tokens.dtcg.json"
+    }
+  ]
+}

@@ -1,0 +1,1422 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceRevision": "4d55c759dc5085540a6a86b06ec892143684d9d8",
+  "records": [
+    {
+      "id": "component.button.androidMinimum",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.size.androidTouchMinimum",
+      "value": 48,
+      "rationale": "Apply the platform minimum to Android buttons."
+    },
+    {
+      "id": "component.button.gap",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.layout.controlGap",
+      "value": 8,
+      "rationale": "Keep the canonical action spacing between button parts."
+    },
+    {
+      "id": "component.button.labelSize",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.typography.label.size",
+      "value": 14,
+      "rationale": "Use the label role for action text instead of choosing a local font size."
+    },
+    {
+      "id": "component.button.minimum",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.size.controlMinimum",
+      "value": 44,
+      "rationale": "Apply the standard full button target independently of label or icon dimensions."
+    },
+    {
+      "id": "component.button.radius",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.radius.control",
+      "value": 8,
+      "rationale": "Preserve the shared control shape across button variants."
+    },
+    {
+      "id": "component.dialog.padding",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.layout.dialogPadding",
+      "value": 24,
+      "rationale": "Keep a focused dialog's content comfortably separated from its edge."
+    },
+    {
+      "id": "component.dialog.radius",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.radius.dialog",
+      "value": 16,
+      "rationale": "Use the shared dialog surface shape."
+    },
+    {
+      "id": "component.panel.gap",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.layout.groupGap",
+      "value": 12,
+      "rationale": "Separate related control groups within a panel."
+    },
+    {
+      "id": "component.panel.padding",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.layout.panelPadding",
+      "value": 16,
+      "rationale": "Use the standard panel padding around contents."
+    },
+    {
+      "id": "component.panel.radius",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.radius.panel",
+      "value": 12,
+      "rationale": "Preserve the shared panel shape."
+    },
+    {
+      "id": "primitive.dimension.px0",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 0,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px1",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 1,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px12",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 12,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px14",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 14,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px16",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 16,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px2",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 2,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px20",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 20,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px24",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 24,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px28",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 28,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px32",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 32,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px4",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 4,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px40",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 40,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px44",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 44,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px48",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 48,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px64",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 64,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px8",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 8,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.dimension.px999",
+      "layer": "primitive",
+      "type": "dimension",
+      "alias": null,
+      "value": 999,
+      "rationale": "Raw dimension building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.duration.fast",
+      "layer": "primitive",
+      "type": "duration",
+      "alias": null,
+      "value": 120,
+      "rationale": "Raw duration building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.duration.instant",
+      "layer": "primitive",
+      "type": "duration",
+      "alias": null,
+      "value": 0,
+      "rationale": "Raw duration building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.duration.normal",
+      "layer": "primitive",
+      "type": "duration",
+      "alias": null,
+      "value": 200,
+      "rationale": "Raw duration building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.duration.slow",
+      "layer": "primitive",
+      "type": "duration",
+      "alias": null,
+      "value": 320,
+      "rationale": "Raw duration building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.elevation.flat",
+      "layer": "primitive",
+      "type": "number",
+      "alias": null,
+      "value": 0,
+      "rationale": "Raw number building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.elevation.modal",
+      "layer": "primitive",
+      "type": "number",
+      "alias": null,
+      "value": 3,
+      "rationale": "Raw number building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.elevation.overlay",
+      "layer": "primitive",
+      "type": "number",
+      "alias": null,
+      "value": 2,
+      "rationale": "Raw number building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.elevation.raised",
+      "layer": "primitive",
+      "type": "number",
+      "alias": null,
+      "value": 1,
+      "rationale": "Raw number building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.amberDeep",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#805000",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.amberLight",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#FFDC9B",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.blue",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#0D56B3",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.forest",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#17623C",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.ink",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#182230",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereBorder",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#787888",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereFocus",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#FFFFFF",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereGold",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#E8B04A",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereMuted",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#9A9AA8",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereNight",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#101014",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereRaised",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#24242E",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereSurface",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#1C1C24",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.lumiereText",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#F2F2F5",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.midnight",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#111923",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.mint",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#A9F3BA",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.mist",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#F5F7FA",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.nightRaised",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#263544",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.nightSurface",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#192A38",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintBorder",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#817461",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintCanvas",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#141310",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintGold",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#E5C88B",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintMuted",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#B9B1A4",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintOnGold",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#211B11",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintRaised",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#2A2722",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintSurface",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#201E1B",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.paintText",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#F7F1E6",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.pine",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#172C20",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.redDeep",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#A11D2B",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.redLight",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#FFADB5",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.silver",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#B8C9D9",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.slate",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#465568",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.slateBorder",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#68798B",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.snow",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#F1F5F9",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.steel",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#8599AD",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.palette.white",
+      "layer": "primitive",
+      "type": "color",
+      "alias": null,
+      "value": "#FFFFFF",
+      "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.weight.bold",
+      "layer": "primitive",
+      "type": "fontWeight",
+      "alias": null,
+      "value": 700,
+      "rationale": "Raw fontWeight building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.weight.medium",
+      "layer": "primitive",
+      "type": "fontWeight",
+      "alias": null,
+      "value": 500,
+      "rationale": "Raw fontWeight building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.weight.regular",
+      "layer": "primitive",
+      "type": "fontWeight",
+      "alias": null,
+      "value": 400,
+      "rationale": "Raw fontWeight building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.weight.semibold",
+      "layer": "primitive",
+      "type": "fontWeight",
+      "alias": null,
+      "value": 600,
+      "rationale": "Raw fontWeight building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "semantic.border.default",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px1",
+      "value": 1,
+      "rationale": "Keep outlines and dividers visible without competing with content."
+    },
+    {
+      "id": "semantic.border.focus",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px2",
+      "value": 2,
+      "rationale": "Make keyboard focus visible independently of selection and validation."
+    },
+    {
+      "id": "semantic.color.dark.accent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.mint",
+      "value": "#A9F3BA",
+      "rationale": "Identify the primary action or persistent selection; do not use for decoration alone."
+    },
+    {
+      "id": "semantic.color.dark.border",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.steel",
+      "value": "#8599AD",
+      "rationale": "Keep control outlines and boundaries visible against adjacent surfaces."
+    },
+    {
+      "id": "semantic.color.dark.canvas",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.midnight",
+      "value": "#111923",
+      "rationale": "Provide the base background beneath the app's content."
+    },
+    {
+      "id": "semantic.color.dark.danger",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.redLight",
+      "value": "#FFADB5",
+      "rationale": "Communicate destructive actions or errors together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.dark.focus",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.mint",
+      "value": "#A9F3BA",
+      "rationale": "Make focus visible and distinguish it from selection and pointer feedback."
+    },
+    {
+      "id": "semantic.color.dark.muted",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.silver",
+      "value": "#B8C9D9",
+      "rationale": "Provide readable secondary text without making essential information depend on it."
+    },
+    {
+      "id": "semantic.color.dark.onAccent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.pine",
+      "value": "#172C20",
+      "rationale": "Keep content on accent backgrounds readable; use with the accent role."
+    },
+    {
+      "id": "semantic.color.dark.raised",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.nightRaised",
+      "value": "#263544",
+      "rationale": "Distinguish menus, popovers and dialogs above ordinary surfaces."
+    },
+    {
+      "id": "semantic.color.dark.success",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.mint",
+      "value": "#A9F3BA",
+      "rationale": "Communicate successful outcomes together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.dark.surface",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.nightSurface",
+      "value": "#192A38",
+      "rationale": "Group content on a surface above the canvas."
+    },
+    {
+      "id": "semantic.color.dark.text",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.snow",
+      "value": "#F1F5F9",
+      "rationale": "Provide the highest contrast for primary text and meaningful icons."
+    },
+    {
+      "id": "semantic.color.dark.warning",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.amberLight",
+      "value": "#FFDC9B",
+      "rationale": "Communicate a warning together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.light.accent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.forest",
+      "value": "#17623C",
+      "rationale": "Identify the primary action or persistent selection; do not use for decoration alone."
+    },
+    {
+      "id": "semantic.color.light.border",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.slateBorder",
+      "value": "#68798B",
+      "rationale": "Keep control outlines and boundaries visible against adjacent surfaces."
+    },
+    {
+      "id": "semantic.color.light.canvas",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.mist",
+      "value": "#F5F7FA",
+      "rationale": "Provide the base background beneath the app's content."
+    },
+    {
+      "id": "semantic.color.light.danger",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.redDeep",
+      "value": "#A11D2B",
+      "rationale": "Communicate destructive actions or errors together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.light.focus",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.blue",
+      "value": "#0D56B3",
+      "rationale": "Make focus visible and distinguish it from selection and pointer feedback."
+    },
+    {
+      "id": "semantic.color.light.muted",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.slate",
+      "value": "#465568",
+      "rationale": "Provide readable secondary text without making essential information depend on it."
+    },
+    {
+      "id": "semantic.color.light.onAccent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.white",
+      "value": "#FFFFFF",
+      "rationale": "Keep content on accent backgrounds readable; use with the accent role."
+    },
+    {
+      "id": "semantic.color.light.raised",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.white",
+      "value": "#FFFFFF",
+      "rationale": "Distinguish menus, popovers and dialogs above ordinary surfaces."
+    },
+    {
+      "id": "semantic.color.light.success",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.forest",
+      "value": "#17623C",
+      "rationale": "Communicate successful outcomes together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.light.surface",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.white",
+      "value": "#FFFFFF",
+      "rationale": "Group content on a surface above the canvas."
+    },
+    {
+      "id": "semantic.color.light.text",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.ink",
+      "value": "#182230",
+      "rationale": "Provide the highest contrast for primary text and meaningful icons."
+    },
+    {
+      "id": "semantic.color.light.warning",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.amberDeep",
+      "value": "#805000",
+      "rationale": "Communicate a warning together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.lumiereDark.accent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereGold",
+      "value": "#E8B04A",
+      "rationale": "Identify the primary action or persistent selection; do not use for decoration alone."
+    },
+    {
+      "id": "semantic.color.lumiereDark.border",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereBorder",
+      "value": "#787888",
+      "rationale": "Keep control outlines and boundaries visible against adjacent surfaces."
+    },
+    {
+      "id": "semantic.color.lumiereDark.canvas",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereNight",
+      "value": "#101014",
+      "rationale": "Provide the base background beneath the app's content."
+    },
+    {
+      "id": "semantic.color.lumiereDark.danger",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.redLight",
+      "value": "#FFADB5",
+      "rationale": "Communicate destructive actions or errors together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.lumiereDark.focus",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereFocus",
+      "value": "#FFFFFF",
+      "rationale": "Make focus visible and distinguish it from selection and pointer feedback."
+    },
+    {
+      "id": "semantic.color.lumiereDark.muted",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereMuted",
+      "value": "#9A9AA8",
+      "rationale": "Provide readable secondary text without making essential information depend on it."
+    },
+    {
+      "id": "semantic.color.lumiereDark.onAccent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereNight",
+      "value": "#101014",
+      "rationale": "Keep content on accent backgrounds readable; use with the accent role."
+    },
+    {
+      "id": "semantic.color.lumiereDark.raised",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereRaised",
+      "value": "#24242E",
+      "rationale": "Distinguish menus, popovers and dialogs above ordinary surfaces."
+    },
+    {
+      "id": "semantic.color.lumiereDark.success",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.mint",
+      "value": "#A9F3BA",
+      "rationale": "Communicate successful outcomes together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.lumiereDark.surface",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereSurface",
+      "value": "#1C1C24",
+      "rationale": "Group content on a surface above the canvas."
+    },
+    {
+      "id": "semantic.color.lumiereDark.text",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.lumiereText",
+      "value": "#F2F2F5",
+      "rationale": "Provide the highest contrast for primary text and meaningful icons."
+    },
+    {
+      "id": "semantic.color.lumiereDark.warning",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.amberLight",
+      "value": "#FFDC9B",
+      "rationale": "Communicate a warning together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.paintDark.accent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintGold",
+      "value": "#E5C88B",
+      "rationale": "Identify the primary action or persistent selection; do not use for decoration alone."
+    },
+    {
+      "id": "semantic.color.paintDark.border",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintBorder",
+      "value": "#817461",
+      "rationale": "Keep control outlines and boundaries visible against adjacent surfaces."
+    },
+    {
+      "id": "semantic.color.paintDark.canvas",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintCanvas",
+      "value": "#141310",
+      "rationale": "Provide the base background beneath the app's content."
+    },
+    {
+      "id": "semantic.color.paintDark.danger",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.redLight",
+      "value": "#FFADB5",
+      "rationale": "Communicate destructive actions or errors together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.paintDark.focus",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintText",
+      "value": "#F7F1E6",
+      "rationale": "Make focus visible and distinguish it from selection and pointer feedback."
+    },
+    {
+      "id": "semantic.color.paintDark.muted",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintMuted",
+      "value": "#B9B1A4",
+      "rationale": "Provide readable secondary text without making essential information depend on it."
+    },
+    {
+      "id": "semantic.color.paintDark.onAccent",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintOnGold",
+      "value": "#211B11",
+      "rationale": "Keep content on accent backgrounds readable; use with the accent role."
+    },
+    {
+      "id": "semantic.color.paintDark.raised",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintRaised",
+      "value": "#2A2722",
+      "rationale": "Distinguish menus, popovers and dialogs above ordinary surfaces."
+    },
+    {
+      "id": "semantic.color.paintDark.success",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.mint",
+      "value": "#A9F3BA",
+      "rationale": "Communicate successful outcomes together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.color.paintDark.surface",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintSurface",
+      "value": "#201E1B",
+      "rationale": "Group content on a surface above the canvas."
+    },
+    {
+      "id": "semantic.color.paintDark.text",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.paintText",
+      "value": "#F7F1E6",
+      "rationale": "Provide the highest contrast for primary text and meaningful icons."
+    },
+    {
+      "id": "semantic.color.paintDark.warning",
+      "layer": "semantic",
+      "type": "color",
+      "alias": "primitive.palette.amberLight",
+      "value": "#FFDC9B",
+      "rationale": "Communicate a warning together with text or a meaningful icon."
+    },
+    {
+      "id": "semantic.elevation.flat",
+      "layer": "semantic",
+      "type": "number",
+      "alias": "primitive.elevation.flat",
+      "value": 0,
+      "rationale": "Use for content in the base plane."
+    },
+    {
+      "id": "semantic.elevation.modal",
+      "layer": "semantic",
+      "type": "number",
+      "alias": "primitive.elevation.modal",
+      "value": 3,
+      "rationale": "Reserve the highest semantic elevation for modal surfaces."
+    },
+    {
+      "id": "semantic.elevation.overlay",
+      "layer": "semantic",
+      "type": "number",
+      "alias": "primitive.elevation.overlay",
+      "value": 2,
+      "rationale": "Use for menus and nonmodal overlays above ordinary surfaces."
+    },
+    {
+      "id": "semantic.elevation.raised",
+      "layer": "semantic",
+      "type": "number",
+      "alias": "primitive.elevation.raised",
+      "value": 1,
+      "rationale": "Distinguish a raised surface from its surrounding plane."
+    },
+    {
+      "id": "semantic.layout.controlGap",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "semantic.spacing.sm",
+      "value": 8,
+      "rationale": "Separate independent controls so adjacent actions do not cause accidental activation."
+    },
+    {
+      "id": "semantic.layout.dialogPadding",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "semantic.spacing.xl",
+      "value": 24,
+      "rationale": "Separate focused dialog content from the surrounding region."
+    },
+    {
+      "id": "semantic.layout.groupGap",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "semantic.spacing.md",
+      "value": 12,
+      "rationale": "Show the relationship between controls by making groups distinct."
+    },
+    {
+      "id": "semantic.layout.panelPadding",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "semantic.spacing.lg",
+      "value": 16,
+      "rationale": "Keep content comfortably inside cards and panels."
+    },
+    {
+      "id": "semantic.layout.panelPaddingMinimum",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "semantic.spacing.md",
+      "value": 12,
+      "rationale": "Retain the compact padding floor on constrained screens."
+    },
+    {
+      "id": "semantic.layout.regionGap",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "semantic.spacing.xl",
+      "value": 24,
+      "rationale": "Separate major areas such as canvas, toolbar and sidebar."
+    },
+    {
+      "id": "semantic.layout.sectionGap",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "semantic.spacing.lg",
+      "value": 16,
+      "rationale": "Mark a new topic within a form or panel."
+    },
+    {
+      "id": "semantic.motion.fast",
+      "layer": "semantic",
+      "type": "duration",
+      "alias": "primitive.duration.fast",
+      "value": 120,
+      "rationale": "Use for brief control feedback such as hover and press."
+    },
+    {
+      "id": "semantic.motion.instant",
+      "layer": "semantic",
+      "type": "duration",
+      "alias": "primitive.duration.instant",
+      "value": 0,
+      "rationale": "Remove nonessential motion in reduced-motion mode; never delay a state change."
+    },
+    {
+      "id": "semantic.motion.normal",
+      "layer": "semantic",
+      "type": "duration",
+      "alias": "primitive.duration.normal",
+      "value": 200,
+      "rationale": "Use for opening or closing a bounded panel when movement clarifies context."
+    },
+    {
+      "id": "semantic.motion.slow",
+      "layer": "semantic",
+      "type": "duration",
+      "alias": "primitive.duration.slow",
+      "value": 320,
+      "rationale": "Use only for larger context changes; avoid sluggish transitions."
+    },
+    {
+      "id": "semantic.radius.control",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px8",
+      "value": 8,
+      "rationale": "Identify interactive controls with a consistent corner shape."
+    },
+    {
+      "id": "semantic.radius.dialog",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px16",
+      "value": 16,
+      "rationale": "Use for modal surfaces at the top of the visual hierarchy."
+    },
+    {
+      "id": "semantic.radius.none",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px0",
+      "value": 0,
+      "rationale": "Use for continuous or intentionally square surfaces."
+    },
+    {
+      "id": "semantic.radius.panel",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px12",
+      "value": 12,
+      "rationale": "Use for cards and panels; larger surfaces need a larger radius."
+    },
+    {
+      "id": "semantic.radius.pill",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px999",
+      "value": 999,
+      "rationale": "Keep ends fully rounded for pills, toggles and avatars."
+    },
+    {
+      "id": "semantic.radius.small",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px4",
+      "value": 4,
+      "rationale": "Soften small shapes such as badges without making them pill-shaped."
+    },
+    {
+      "id": "semantic.size.androidTouchMinimum",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px48",
+      "value": 48,
+      "rationale": "Preserve the Android touch target in native logical units."
+    },
+    {
+      "id": "semantic.size.controlMinimum",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px44",
+      "value": 44,
+      "rationale": "Preserve a full pointer and touch target independent of glyph size."
+    },
+    {
+      "id": "semantic.size.icon",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px20",
+      "value": 20,
+      "rationale": "Use for ordinary control and list glyphs alongside readable text."
+    },
+    {
+      "id": "semantic.size.iconLarge",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px24",
+      "value": 24,
+      "rationale": "Use for standalone glyphs where recognition needs more space."
+    },
+    {
+      "id": "semantic.size.iconSmall",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px16",
+      "value": 16,
+      "rationale": "Use for glyphs beside compact text; retain the full independent hit target."
+    },
+    {
+      "id": "semantic.spacing.2xl",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px32",
+      "value": 32,
+      "rationale": "Use for wider page gutters and major visual separation when space permits."
+    },
+    {
+      "id": "semantic.spacing.3xl",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px48",
+      "value": 48,
+      "rationale": "Use for generous reading or marketing layouts, not routine control gaps."
+    },
+    {
+      "id": "semantic.spacing.4xl",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px64",
+      "value": 64,
+      "rationale": "Reserve for large visual regions; reduce on constrained layouts."
+    },
+    {
+      "id": "semantic.spacing.lg",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px16",
+      "value": 16,
+      "rationale": "Separate sections or provide the standard panel padding and minimum page gutter."
+    },
+    {
+      "id": "semantic.spacing.md",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px12",
+      "value": 12,
+      "rationale": "Separate related groups or provide compact internal padding."
+    },
+    {
+      "id": "semantic.spacing.none",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px0",
+      "value": 0,
+      "rationale": "Only for joined segments and continuous surfaces; independent targets need separation."
+    },
+    {
+      "id": "semantic.spacing.sm",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px8",
+      "value": 8,
+      "rationale": "Use for small gaps; independent controls must retain the layout control gap."
+    },
+    {
+      "id": "semantic.spacing.xl",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px24",
+      "value": 24,
+      "rationale": "Separate major regions and provide the standard page gutter or dialog padding."
+    },
+    {
+      "id": "semantic.spacing.xs",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px4",
+      "value": 4,
+      "rationale": "Keep tightly related text, icons and units visually connected."
+    },
+    {
+      "id": "semantic.typography.body.lineHeight",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px24",
+      "value": 24,
+      "rationale": "Use for reading, descriptions and editable text. Keep the paired line-height role as text scales."
+    },
+    {
+      "id": "semantic.typography.body.size",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px16",
+      "value": 16,
+      "rationale": "Use for reading, descriptions and editable text."
+    },
+    {
+      "id": "semantic.typography.caption.lineHeight",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px16",
+      "value": 16,
+      "rationale": "Use for secondary metadata, never the only label of a primary control. Keep the paired line-height role as text scales."
+    },
+    {
+      "id": "semantic.typography.caption.size",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px12",
+      "value": 12,
+      "rationale": "Use for secondary metadata, never the only label of a primary control."
+    },
+    {
+      "id": "semantic.typography.display.lineHeight",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px48",
+      "value": 48,
+      "rationale": "Reserve for prominent display text; it competes with other hierarchy. Keep the paired line-height role as text scales."
+    },
+    {
+      "id": "semantic.typography.display.size",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px40",
+      "value": 40,
+      "rationale": "Reserve for prominent display text; it competes with other hierarchy."
+    },
+    {
+      "id": "semantic.typography.heading.lineHeight",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px32",
+      "value": 32,
+      "rationale": "Use for section titles. Keep the paired line-height role as text scales."
+    },
+    {
+      "id": "semantic.typography.heading.size",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px24",
+      "value": 24,
+      "rationale": "Use for section titles."
+    },
+    {
+      "id": "semantic.typography.headingSmall.lineHeight",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px28",
+      "value": 28,
+      "rationale": "Use for card and panel titles. Keep the paired line-height role as text scales."
+    },
+    {
+      "id": "semantic.typography.headingSmall.size",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px20",
+      "value": 20,
+      "rationale": "Use for card and panel titles."
+    },
+    {
+      "id": "semantic.typography.label.lineHeight",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px20",
+      "value": 20,
+      "rationale": "Use for action and field labels, tabs and dense table rows. Keep the paired line-height role as text scales."
+    },
+    {
+      "id": "semantic.typography.label.size",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px14",
+      "value": 14,
+      "rationale": "Use for action and field labels, tabs and dense table rows."
+    },
+    {
+      "id": "semantic.typography.title.lineHeight",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px40",
+      "value": 40,
+      "rationale": "Use for the primary screen title. Keep the paired line-height role as text scales."
+    },
+    {
+      "id": "semantic.typography.title.size",
+      "layer": "semantic",
+      "type": "dimension",
+      "alias": "primitive.dimension.px32",
+      "value": 32,
+      "rationale": "Use for the primary screen title."
+    },
+    {
+      "id": "semantic.weight.bold",
+      "layer": "semantic",
+      "type": "fontWeight",
+      "alias": "primitive.weight.bold",
+      "value": 700,
+      "rationale": "Reserve strong emphasis for the clearest hierarchy."
+    },
+    {
+      "id": "semantic.weight.medium",
+      "layer": "semantic",
+      "type": "fontWeight",
+      "alias": "primitive.weight.medium",
+      "value": 500,
+      "rationale": "Give controls and short labels a little emphasis."
+    },
+    {
+      "id": "semantic.weight.regular",
+      "layer": "semantic",
+      "type": "fontWeight",
+      "alias": "primitive.weight.regular",
+      "value": 400,
+      "rationale": "Use for ordinary reading text."
+    },
+    {
+      "id": "semantic.weight.semibold",
+      "layer": "semantic",
+      "type": "fontWeight",
+      "alias": "primitive.weight.semibold",
+      "value": 600,
+      "rationale": "Distinguish headings or important labels without a new text size."
+    }
+  ]
+}

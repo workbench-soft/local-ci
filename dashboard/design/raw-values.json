@@ -1,0 +1,7 @@
+{
+  "roots": ["app", "cards"],
+  "baseline": {
+    "app/tokens.css": 53,
+    "app/trends.css": 8
+  }
+}

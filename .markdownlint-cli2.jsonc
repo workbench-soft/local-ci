@@ -13,6 +13,7 @@
   },
   // CLAUDE.md holds only the @AGENTS.md import line.
   "ignores": [
+    "dashboard/design/vendor/wbs/**",
     "**/node_modules/**",
     "**/target/**",
     "**/dist/**",

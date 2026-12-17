@@ -1,5 +1,14 @@
 # Agent rules
 
+## Design system
+
+- The agent MUST read the [vendored design guide](dashboard/design/vendor/wbs/DESIGN.md)
+  and the [canonical source](https://github.com/workbench-soft/agent-skills-private/blob/main/DESIGN.md) before changing the dashboard UI.
+- The agent MUST load the [design-tools skill](https://github.com/workbench-soft/agent-skills-private/blob/main/skills/design-tools/SKILL.md) before running a design command.
+- The agent MUST run `mise run design-check` after a UI change, and
+  `mise run design-sync -- <source> <approved-sha>` to move the snapshot.
+  Files under `dashboard/design/vendor/wbs/` MUST stay as the sync wrote them.
+
 ## Skills
 
 Repo skills MUST sit in `.agents/skills/`, a folder each, where Codex reads them. `.claude/skills` MUST link to that folder for Claude Code and Copilot.
