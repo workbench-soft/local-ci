@@ -13,6 +13,9 @@ function Write-RunnerEnvironment([string]$runnerDir, [string[]]$toolDirs, [strin
 	$jobVars.pnpm_config_package_import_method = 'copy'
 	# A node_modules made from the old store gets replaced without a prompt.
 	$jobVars.pnpm_config_confirm_modules_purge = 'false'
+	# Windows build 26300 stops this elevated runner from following a true symlink, and pnpm makes those.
+	# The preload turns each into a junction, in the steps that call pnpm without ci/actions/setup too.
+	$jobVars.NODE_OPTIONS = '--require "{0}"' -f ((Join-Path (Split-Path $cleanHook) 'pnpm-junctions.cjs') -replace '\\', '/')
 	# With the PC's mise, every job installed its 25 global tools and failed when a session held or
 	# swapped one, such as "github-mcp-server\2.0.3 is being used by another process".
 	$jobVars.MISE_DATA_DIR = $miseData

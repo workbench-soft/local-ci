@@ -895,3 +895,21 @@ catches the missing tinypool failure seen in Lumiere Desktop CI. If a runner
 is already registered or running, setup does not force-replace its shared
 installation. A failing probe stops setup instead of starting an unready
 runner. Repo-specific mise pins still govern individual jobs.
+
+### 2026-12-17 pnpm links with junctions in every Windows job
+
+- **Why** `pnpm install` failed on FENRIR with "UNKNOWN: unknown error, open"
+  in servohop, memories, tripforge and neuroigry. An elevated runner makes true
+  symlinks, and Windows build 26300 refuses to follow them. `actions/setup` of
+  `ci` fixes its own install only, so a step that calls pnpm itself still broke.
+- **Change** `runner/job-environment.ps1` loads `runner/pnpm-junctions.cjs`
+  through `NODE_OPTIONS` for each job. The file is the copy of
+  `actions/setup/pnpm-junctions.cjs` in `ci`.
+- **Old links** pnpm keeps a link that already points to the right place.
+  `runner/clean-work-windows.sh` moves each old `node_modules` to the trash,
+  once per runner, and leaves `.junctions-1` in its work folder.
+- **Limits** a step that sets its own `NODE_OPTIONS` replaces the preload.
+- **Rollout** the update task reruns `runner/install.ps1`, so FENRIR gets it too.
+- **Test** `dashboard/status/old-links.test.ts`.
+- [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
+- [ ] JUNC02: a Release passes `pnpm install` on FENRIR. Depends on: JUNC01.
