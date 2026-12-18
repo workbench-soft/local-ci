@@ -962,8 +962,10 @@ runner. Repo-specific mise pins still govern individual jobs.
   values are missing. A failed query now writes all four, `L2L:1 L2R:0 R2L:0
   R2R:0`: each remote class off is the strict choice, and CI needs none. A
   reboot may be needed before the kernel reads them.
-- **Open** SYM02: a Link probe job passes on a FENRIR runner, and a
-  guitar-upscale cloudflare deploy passes there.
+- **Verified** SYM02: after #331, with no reboot, workspace Link probe run
+  50048274087 passes on FENRIR-4 with all four values written, and
+  guitar-upscale Deploy site run 50175954161 passes its cloudflare job on
+  FENRIR-4.
 - **Test** `dashboard/status/symlink-evaluation.test.ts`.
 - **Test** `dashboard/status/old-links.test.ts`.
 - [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
