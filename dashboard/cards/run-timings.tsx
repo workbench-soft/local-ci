@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@workbench-soft/web-ui';
 import { useRunTimings } from './use-run-timings';
 import { TimingJobs } from './timing-jobs';
 
@@ -28,9 +29,9 @@ export function RunTimings({
           <p className="error small" role="alert">
             Could not read the steps. {error} {jobs ? 'The steps below are from the last successful check.' : ''}
           </p>
-          <button type="button" className="action" disabled={loading} onClick={retry}>
+          <Button variant="secondary" disabled={loading} onClick={retry}>
             Retry timings
-          </button>
+          </Button>
         </div>
       )}
       {jobs?.length === 0 && <p className="muted small">GitHub lists no jobs for this run.</p>}

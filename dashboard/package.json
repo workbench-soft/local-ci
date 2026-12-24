@@ -17,6 +17,7 @@
     "a11y": "pnpm a11y:coverage && pnpm build && pnpm a11y:browser"
   },
   "dependencies": {
+    "@workbench-soft/web-ui": "file:vendor/workbench-soft-web-ui-0.22.0.tgz",
     "lucide-react": "^1.85.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
