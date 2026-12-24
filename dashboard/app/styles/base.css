@@ -1,0 +1,82 @@
+/* The page in the house look. Each tone means one thing: ok worked, accent builds, warn waits or looks
+   worse, danger broke, gray ended with no result. app/tokens.css holds the values. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/22px 'Segoe UI Variable Text',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  /* Only main scrolls; the outer shell must not become a second scroll box. */
+  overflow: clip;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent-ink);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-chip);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.error,
+.action-error,
+.install-error {
+  color: var(--danger);
+}
+
+.install-ok {
+  color: var(--ok);
+}

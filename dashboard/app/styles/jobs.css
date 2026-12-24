@@ -1,0 +1,92 @@
+/* A running job: the repo, the place, the step, a bar and the time left. */
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s2) var(--s4);
+  align-items: center;
+}
+
+.job-main {
+  display: grid;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.job-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s2);
+}
+
+.job-title a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+}
+
+.progress {
+  display: grid;
+  gap: var(--s1);
+  margin-top: var(--s1);
+  max-width: 560px;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  font-variant-numeric: tabular-nums;
+}
+
+.over-text {
+  color: var(--warn);
+}
+
+.meter {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width var(--slow) var(--ease);
+}
+
+.meter.over > span,
+.meter.warn > span {
+  background: var(--warn);
+}
+
+.meter.thin {
+  height: 4px;
+  width: 48px;
+}
+
+.meter.thin > span {
+  background: var(--line-strong);
+}
+
+.meter.thin.warn > span {
+  background: var(--warn);
+}
+
+.runner-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}

@@ -1,0 +1,74 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: 0;
+}
+
+.stat {
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-ctl);
+  background: var(--sunken);
+  min-width: 0;
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.stat dd {
+  margin: 0;
+}
+
+.stat-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.stat.warn .stat-value {
+  color: var(--warn);
+}
+
+.stat.bad .stat-value {
+  color: var(--danger);
+}
+
+.sparkline {
+  width: 72px;
+  height: 28px;
+  flex: none;
+  overflow: visible;
+}
+
+.sparkline path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sparkline circle {
+  fill: var(--accent);
+  stroke: var(--sunken);
+  stroke-width: 2;
+}
+
+.sparkline .hit {
+  fill: transparent;
+}

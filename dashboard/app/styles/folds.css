@@ -1,0 +1,45 @@
+/* Folds, banners and facts. */
+.fold > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+  list-style-position: inside;
+}
+
+.fold > summary:hover {
+  color: var(--text);
+}
+
+.fold[open] > summary {
+  margin-bottom: var(--s2);
+}
+
+.banner {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-ctl);
+}
+
+.banner.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.banner.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--s4);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}

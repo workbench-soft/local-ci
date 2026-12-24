@@ -1,0 +1,85 @@
+/* The bar at the top: the name, the tabs, the machine pick and the refresh time. */
+.topbar {
+  flex: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s6);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--s3) var(--s6);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--text);
+  font-weight: 650;
+  font-size: 15px;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border-radius: var(--r-chip);
+  background: var(--accent);
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--s1);
+  padding: 3px;
+  border-radius: var(--r-ctl);
+  background: var(--sunken);
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 5px var(--s3);
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.tabs a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tabs a[aria-current='page'] {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.topbar .machine-filter {
+  margin-left: auto;
+}
+
+.topbar-in > .muted,
+.topbar-in > .error {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

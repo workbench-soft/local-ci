@@ -1,0 +1,74 @@
+/* The verdict: is CI fine, then four numbers. */
+.verdict {
+  --tone: var(--ok);
+  --tone-soft: var(--ok-soft);
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  gap: var(--s6);
+  align-items: center;
+  padding: var(--s6);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.verdict {
+  border-left: 4px solid var(--tone);
+}
+
+.verdict.busy {
+  --tone: var(--accent);
+  --tone-soft: var(--accent-soft);
+}
+
+.verdict.warn {
+  --tone: var(--warn);
+  --tone-soft: var(--warn-soft);
+}
+
+.verdict.bad {
+  --tone: var(--danger);
+  --tone-soft: var(--danger-soft);
+}
+
+.verdict-main {
+  display: flex;
+  gap: var(--s4);
+  align-items: center;
+}
+
+.verdict-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+.verdict-icon .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.verdict h1 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--tone);
+}
+
+.verdict.busy h1,
+.verdict.ok h1 {
+  color: var(--text);
+}
+
+.verdict-line {
+  color: var(--muted);
+}
