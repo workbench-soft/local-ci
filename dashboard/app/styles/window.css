@@ -1,0 +1,67 @@
+/* A window under 960 px stacks the verdict; a phone turns each run into a card. */
+@media (max-width: 960px) {
+  .verdict {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topbar .machine-filter {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar-in,
+  main {
+    padding-inline: var(--s4);
+  }
+
+  .topbar-in {
+    gap: var(--s2) var(--s3);
+  }
+
+  .topbar-in > .muted {
+    width: 100%;
+  }
+
+  .card,
+  .verdict {
+    padding: var(--s4);
+  }
+
+  .verdict h1 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .problem {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .problem .fixes,
+  .job .run-controls {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .job {
+    grid-template-columns: 1fr;
+  }
+
+  .action,
+  .chip,
+  .field {
+    min-height: 40px;
+  }
+
+  .lanes {
+    grid-template-columns: 1fr;
+  }
+}

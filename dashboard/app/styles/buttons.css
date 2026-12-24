@@ -1,0 +1,74 @@
+/* Buttons: quiet by default, the accent for the one fix, red text for what deletes. */
+.action,
+.chip,
+.field,
+.runner-count input,
+.trends select {
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+a.action:hover {
+  text-decoration: none;
+}
+
+.action .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: 0;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--line-strong);
+}
+
+.action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.action.main {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.action.main:hover:not(:disabled) {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.action.danger {
+  color: var(--danger);
+}
+
+.action.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}

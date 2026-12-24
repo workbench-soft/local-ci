@@ -1,0 +1,82 @@
+/* Tables */
+.table-scroll {
+  max-height: 720px;
+  overflow: auto;
+  margin: 0 calc(-1 * var(--s5));
+  padding: 0 var(--s5);
+  background: var(--panel);
+}
+
+.run-cell a,
+.runner .small a,
+.history a {
+  text-decoration: underline;
+}
+
+.table-overflow {
+  overflow: auto;
+  background: var(--panel);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 10px var(--s2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr {
+  transition: background var(--fast) var(--ease);
+}
+
+tbody tr:hover {
+  background: var(--hover);
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort:hover {
+  color: var(--text);
+}
+
+.icon.arrow {
+  width: 9px;
+  height: 9px;
+}

@@ -1,0 +1,80 @@
+.runs .result-cell {
+  min-width: 128px;
+}
+
+.runs .took-cell {
+  min-width: 100px;
+}
+
+.took {
+  white-space: nowrap;
+}
+
+.failed-step {
+  display: block;
+  margin-top: 2px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.place {
+  margin-top: 2px;
+}
+
+.local-row td {
+  background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+}
+
+.purging-row td {
+  opacity: 0.45;
+}
+
+.took {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.slow-mark {
+  color: var(--warn);
+}
+
+.release-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.pr-link {
+  display: inline-flex;
+  min-width: 28px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 4px;
+  vertical-align: middle;
+}
+
+.pr-link + .pr-link {
+  margin-left: 6px;
+}
+
+.actions-cell .run-controls {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.runs .run-cell {
+  min-width: 200px;
+}
+
+.timings-row td {
+  background: var(--sunken);
+}

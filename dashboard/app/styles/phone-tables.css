@@ -1,0 +1,78 @@
+@media (max-width: 760px) {
+  .table-scroll {
+    max-height: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .runs thead {
+    display: none;
+  }
+
+  .runs,
+  .runs tbody,
+  .runs tr,
+  .runs td {
+    display: block;
+  }
+
+  .runs tr {
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .runs td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .runs td[data-label='Run'] {
+    font-size: 15px;
+  }
+
+  .runs td[data-label='Machine'],
+  .runs td[data-label='Branch'],
+  .runs td[data-label='Started'],
+  .runs td[data-label='Took'],
+  .runs td[data-label='Release'] {
+    display: inline-block;
+    margin-right: var(--s3);
+    font-size: 13px;
+  }
+
+  .runs td[data-label='Release']:empty {
+    display: none;
+  }
+
+  .runs td[data-label='Started']::before {
+    content: 'Started ';
+    color: var(--muted);
+  }
+
+  .runs .actions-cell {
+    padding-top: var(--s2);
+  }
+
+  .runs .actions-cell .run-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .machine-stats td.num {
+    white-space: nowrap;
+  }
+
+  tbody tr:hover {
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

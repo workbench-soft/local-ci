@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Styles** `dashboard/app/styles.css` is now a list of topic files under `dashboard/app/styles/`. The rules and their order stay the same.
 - **Design system** Move the pinned design snapshot to the approved revision `fd8fa469`. Token values stay the same.
 - **Symlinks on FENRIR** the runner install also turns local symbolic links on when Windows answers the setting query with "Error 2: The system cannot find the file specified.", as FENRIR did while it refused every directory symlink. Such a PC gets all four classes written, with the remote ones off.
 - **Link probe on Windows runners** each runner install, and a Link probe workflow in `workspace`, read a file through a fresh symlink and a junction, and fail with the PC's name when a job can't follow them. guitar-upscale's site deploy failed on FENRIR-4 with "UNKNOWN: unknown error, stat" under `.next\standalone`.

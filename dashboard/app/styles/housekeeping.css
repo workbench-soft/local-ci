@@ -1,0 +1,77 @@
+/* Housekeeping at the foot. */
+.housekeeping {
+  box-shadow: none;
+  background: transparent;
+}
+
+.storage-cleanup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+
+.history {
+  margin: 0;
+  padding-left: var(--s5);
+  display: grid;
+  gap: var(--s1);
+  font-size: 13px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.color-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  margin: 0;
+  color: var(--muted);
+}
+
+.color-key strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The gray cards a tab shows from the click until its page comes. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--s4);
+  align-items: start;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.skeleton {
+  min-height: 120px;
+}
+
+.skeleton.tall {
+  min-height: 320px;
+}
+
+.skeleton span {
+  height: 14px;
+  border-radius: var(--r-chip);
+  background: var(--sunken);
+  animation: skeleton-fade 0.9s ease-in-out infinite alternate;
+}
+
+.skeleton span:first-child {
+  width: 30%;
+  height: 18px;
+}
+
+.skeleton span:last-child {
+  width: 60%;
+}
+
+@keyframes skeleton-fade {
+  to {
+    opacity: 0.45;
+  }
+}

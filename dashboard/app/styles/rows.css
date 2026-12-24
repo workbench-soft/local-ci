@@ -1,0 +1,86 @@
+/* Rows: one per problem, job or runner. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.rows > li {
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.problem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s3);
+  align-items: start;
+}
+
+.problem > .icon {
+  margin-top: 3px;
+}
+
+.problem.bad > .icon {
+  color: var(--danger);
+}
+
+.problem.warn > .icon {
+  color: var(--warn);
+}
+
+.problem-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.command {
+  display: block;
+  margin-top: var(--s1);
+  padding: var(--s1) var(--s2);
+  border-radius: var(--r-chip);
+  background: var(--sunken);
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.fixes,
+.run-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.needs:has(.empty) {
+  padding-block: var(--s4);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-ctl);
+  background: var(--sunken);
+}
+
+.empty .icon {
+  color: var(--muted);
+}
+
+.needs .empty .icon {
+  color: var(--ok);
+}
+
+.empty-line {
+  padding: var(--s3) 0;
+}

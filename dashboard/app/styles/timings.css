@@ -1,0 +1,61 @@
+.timings {
+  display: grid;
+  gap: var(--s3);
+}
+
+.timing-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  font-weight: 600;
+}
+
+.timing-steps {
+  margin: var(--s1) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.timing-steps li {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.2fr) 2fr auto;
+  gap: var(--s3);
+  align-items: center;
+  font-size: 13px;
+}
+
+.timing-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel);
+}
+
+.timing-bar > span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 3px;
+  background: var(--ok);
+}
+
+.timing-bar > .busy {
+  background: var(--accent);
+}
+
+.timing-bar > .bad {
+  background: var(--danger);
+}
+
+.timing-bar > .warn {
+  background: var(--warn);
+}
+
+.timing-bar > .muted {
+  background: var(--line-strong);
+}
+
+.timing-time {
+  font-variant-numeric: tabular-nums;
+}
