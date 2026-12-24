@@ -402,6 +402,36 @@
       "prop": "border-radius",
       "old": "2px",
       "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "element": "button",
+      "className": "action",
+      "reason": "dense 32 px row action, the 44 px shared button would make each build row taller"
+    },
+    {
+      "element": "button",
+      "className": "action main",
+      "reason": "same dense 32 px action as the plain one beside it"
+    },
+    {
+      "element": "button",
+      "className": "action danger",
+      "reason": "same dense 32 px action as the plain one beside it"
+    },
+    {
+      "element": "button",
+      "className": "chip",
+      "reason": "filter chip with a count, no shared chip exists"
+    },
+    {
+      "element": "button",
+      "className": "sort",
+      "reason": "sort arrow inside a table heading, no shared table heading exists"
+    },
+    {
+      "element": "button",
+      "className": "took",
+      "reason": "text button inside a table cell that opens the job times, no shared text link exists"
     }
   ]
 }
