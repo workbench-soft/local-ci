@@ -27,7 +27,7 @@
   }
 
   .runs td[data-label='Run'] {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 
   .runs td[data-label='Machine'],
@@ -37,7 +37,7 @@
   .runs td[data-label='Release'] {
     display: inline-block;
     margin-right: var(--s3);
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   .runs td[data-label='Release']:empty {

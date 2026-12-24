@@ -119,3 +119,16 @@ retry after the window expires. No live credentials, policy or routes change.
 This isolates a reproduced refusal mechanism; the earlier browser failure
 did not record an error message, so its exact cause and post-merge browser
 acceptance remain unverified.
+
+## 2026-12-25: text follows the browser's text size
+
+- **Why** the dashboard set its text in px, so a person who sets larger text in
+  the browser saw only the shared buttons grow. The retry button of a run's
+  timings also sat past the right edge of the table at 768 px.
+- **Change** the text sizes and line heights of `dashboard/app/` are in rem,
+  and 12 px labels take the shared caption size. At the default size each
+  element keeps its place and size. The retry stays at the left edge, in view.
+  The search field and the bulk purge fit the card at 320 px with 200% text.
+- **Checks** a render of 4 fixture states at 320, 390, 768 and 1280 px, 100%
+  and 200% text, light and dark: the shared buttons stay on the page, 44 px or
+  taller, with no cut text. `status/text-size.test.ts` refuses a new px size.

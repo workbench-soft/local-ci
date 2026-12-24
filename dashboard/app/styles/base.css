@@ -9,7 +9,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    15px/22px 'Segoe UI Variable Text',
+    0.9375rem/1.375rem 'Segoe UI Variable Text',
     'Segoe UI',
     system-ui,
     -apple-system,
@@ -30,14 +30,14 @@ p {
 }
 
 h2 {
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
   font-weight: var(--wbs-weight-semibold);
 }
 
 h3 {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   font-weight: var(--wbs-weight-semibold);
   color: var(--muted);
 }
@@ -63,8 +63,8 @@ a:hover {
 }
 
 .small {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
 }
 
 .nowrap {

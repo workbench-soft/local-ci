@@ -23,7 +23,7 @@
   grid-template-columns: minmax(120px, 1.2fr) 2fr auto;
   gap: var(--s3);
   align-items: center;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .timing-bar {

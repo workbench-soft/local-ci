@@ -5,8 +5,8 @@
   gap: var(--s1);
   padding: 1px var(--s2);
   border-radius: var(--wbs-radius-pill);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--wbs-typography-caption-size);
+  line-height: 1.125rem;
   font-weight: var(--wbs-weight-semibold);
   white-space: nowrap;
   background: var(--muted-soft);
@@ -46,8 +46,8 @@
   border-radius: var(--wbs-radius-pill);
   background: var(--sunken);
   color: var(--muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--wbs-typography-caption-size);
+  line-height: 1.125rem;
   font-weight: var(--wbs-weight-semibold);
   text-align: center;
   font-variant-numeric: tabular-nums;

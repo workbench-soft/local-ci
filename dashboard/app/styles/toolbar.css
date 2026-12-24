@@ -1,0 +1,25 @@
+/* The filters, the search and the bulk action above a list. */
+.toolbar {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+
+.toolbar .field {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: min(360px, 100%);
+}
+
+.toolbar .run-controls {
+  margin-left: auto;
+  max-width: 100%;
+}
+
+/* Large text on a narrow phone: the label wraps inside the card. */
+.toolbar .run-controls > button {
+  max-width: 100%;
+  white-space: normal;
+}

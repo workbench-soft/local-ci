@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Larger text** the dashboard follows the text size set in the browser. Retry timings stays in view on a tablet-wide window, and the run filters fit a narrow phone.
 - **Design system** The pinned design snapshot moves to `e984ef92`. No token value changes, so no screen changes.
 - **Design system** The pinned design snapshot moves to `45b9b1a4`, with the current component catalog and guides. The dashboard looks the same.
 - **Dashboard buttons** Copy, Purge loaded runs, Clean old releases, Retry timings and the runner count use the shared 44 px button. The buttons in the run rows stay compact.

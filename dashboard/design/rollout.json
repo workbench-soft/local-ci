@@ -239,11 +239,6 @@
       "reason": "component or artwork size: the matching role has another purpose"
     },
     {
-      "prop": "line-height",
-      "old": "24px",
-      "reason": "component or artwork size: the matching role has another purpose"
-    },
-    {
       "prop": "text-underline-offset",
       "old": "2px",
       "reason": "1 or 2 px optical offset: the matching role is a border width"
@@ -292,16 +287,6 @@
       "prop": "flex-shrink",
       "old": "0",
       "reason": "zero, order or ratio value: no role"
-    },
-    {
-      "prop": "font-size",
-      "old": "12px",
-      "reason": "font size in px: the typography role is in rem and would change text scaling"
-    },
-    {
-      "prop": "line-height",
-      "old": "16px",
-      "reason": "component or artwork size: the matching role has another purpose"
     },
     {
       "prop": "padding",
@@ -427,6 +412,28 @@
       "element": "button",
       "className": "took",
       "reason": "text button inside a table cell that opens the job times, no shared text link exists"
+    },
+    {
+      "selector": "h2",
+      "prop": "line-height",
+      "old": "1.5rem",
+      "reason": "large figure or heading size: the role with this value is a line height or has another purpose"
+    },
+    {
+      "prop": "font-size",
+      "old": "1.75rem",
+      "reason": "large figure or heading size: the role with this value is a line height or has another purpose"
+    },
+    {
+      "prop": "line-height",
+      "old": "1.75rem",
+      "reason": "large figure or heading size: the role with this value is a line height or has another purpose"
+    },
+    {
+      "selector": "table",
+      "prop": "font-size",
+      "old": "0.875rem",
+      "reason": "table body text: the role with this value is for labels"
     }
   ]
 }

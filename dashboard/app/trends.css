@@ -129,7 +129,7 @@
   margin: 0 0 8px;
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -164,8 +164,8 @@
 }
 
 .tile-value {
-  font-size: 28px;
-  line-height: 34px;
+  font-size: 1.75rem;
+  line-height: 2.125rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
