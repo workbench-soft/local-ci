@@ -61,6 +61,14 @@
     },
     {
       "kind": "token",
+      "id": "component.field.radius",
+      "name": "component.field.radius",
+      "description": "Keep one corner for text fields and selects. A product theme can map it apart from other controls.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
       "id": "component.panel.gap",
       "name": "component.panel.gap",
       "description": "Separate related control groups within a panel.",
@@ -561,6 +569,14 @@
       "name": "primitive.palette.white",
       "description": "Raw color building block. Use a semantic or component role in UI.",
       "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.tracking.caps",
+      "name": "primitive.tracking.caps",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
       "source": "./tokens.dtcg.json"
     },
     {
@@ -1273,6 +1289,14 @@
       "name": "semantic.spacing.xs",
       "description": "Keep tightly related text, icons and units visually connected.",
       "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "semantic.tracking.caps",
+      "name": "semantic.tracking.caps",
+      "description": "Open up capital letters in a product that shows its action labels in capitals. The value is a share of the text size.",
+      "tokenType": "number",
       "source": "./tokens.dtcg.json"
     },
     {

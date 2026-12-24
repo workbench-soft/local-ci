@@ -61,6 +61,14 @@
     },
     {
       "kind": "token",
+      "id": "component.field.radius",
+      "name": "component.field.radius",
+      "description": "Keep one corner for text fields and selects. A product theme can map it apart from other controls.",
+      "tokenType": "dimension",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
       "id": "component.panel.gap",
       "name": "component.panel.gap",
       "description": "Separate related control groups within a panel.",
@@ -561,6 +569,14 @@
       "name": "primitive.palette.white",
       "description": "Raw color building block. Use a semantic or component role in UI.",
       "tokenType": "color",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
+      "id": "primitive.tracking.caps",
+      "name": "primitive.tracking.caps",
+      "description": "Raw number building block. Use a semantic or component role in UI.",
+      "tokenType": "number",
       "source": "./tokens.dtcg.json"
     },
     {
@@ -1277,6 +1293,14 @@
     },
     {
       "kind": "token",
+      "id": "semantic.tracking.caps",
+      "name": "semantic.tracking.caps",
+      "description": "Open up capital letters in a product that shows its action labels in capitals. The value is a share of the text size.",
+      "tokenType": "number",
+      "source": "./tokens.dtcg.json"
+    },
+    {
+      "kind": "token",
       "id": "semantic.typography.body.lineHeight",
       "name": "semantic.typography.body.lineHeight",
       "description": "Use for reading, descriptions and editable text. Keep the paired line-height role as text scales.",
@@ -1470,7 +1494,7 @@
             {
               "id": "single",
               "title": "single",
-              "body": "Open one section at a time and allow all sections to be closed.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Open one section at a time and allow all sections to be closed.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -1569,8 +1593,8 @@
                 "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -1635,22 +1659,22 @@
             {
               "id": "danger",
               "title": "danger",
-              "body": "Explain a failure or serious condition and, when possible, its corrective action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Explain a failure or serious condition and, when possible, its corrective action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "info",
               "title": "info",
-              "body": "Explain a relevant condition or next step without suggesting failure.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Explain a relevant condition or next step without suggesting failure.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "success",
               "title": "success",
-              "body": "Confirm a completed outcome when persistent feedback is useful.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Confirm a completed outcome when persistent feedback is useful.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "warning",
               "title": "warning",
-              "body": "Explain a risk or a condition that requires attention before continuing.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Explain a risk or a condition that requires attention before continuing.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -1916,11 +1940,11 @@
               "purpose": "Explain a failure or serious condition and, when possible, its corrective action.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -1930,11 +1954,11 @@
               "purpose": "Explain a relevant condition or next step without suggesting failure.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -1944,11 +1968,11 @@
               "purpose": "Confirm a completed outcome when persistent feedback is useful.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -1958,11 +1982,11 @@
               "purpose": "Explain a risk or a condition that requires attention before continuing.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2032,22 +2056,22 @@
             {
               "id": "danger",
               "title": "danger",
-              "body": "A command with harmful or irreversible consequences.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "A command with harmful or irreversible consequences.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "primary",
               "title": "primary",
-              "body": "The main next action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "The main next action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "quiet",
               "title": "quiet",
-              "body": "A low-emphasis command.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "A low-emphasis command.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "secondary",
               "title": "secondary",
-              "body": "A supporting action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "A supporting action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -2203,11 +2227,11 @@
               "purpose": "A command with harmful or irreversible consequences.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2217,11 +2241,11 @@
               "purpose": "The main next action.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2231,11 +2255,11 @@
               "purpose": "A low-emphasis command.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2245,11 +2269,11 @@
               "purpose": "A supporting action.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2324,17 +2348,17 @@
             {
               "id": "flat",
               "title": "flat",
-              "body": "Default content surface on the page canvas.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Default content surface on the page canvas.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "interactive",
               "title": "interactive",
-              "body": "Groups related content with a visible primary destination or command and optional independent supporting actions.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Groups related content with a visible primary destination or command and optional independent supporting actions.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "raised",
               "title": "raised",
-              "body": "Distinct surface for content that needs separation from adjacent content.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Distinct surface for content that needs separation from adjacent content.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -2573,11 +2597,11 @@
               "purpose": "Default content surface on the page canvas.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2587,11 +2611,11 @@
               "purpose": "Groups related content with a visible primary destination or command and optional independent supporting actions.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2601,11 +2625,11 @@
               "purpose": "Distinct surface for content that needs separation from adjacent content.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2670,12 +2694,12 @@
             {
               "id": "binary",
               "title": "binary",
-              "body": "Select or clear one independent option, including form choices.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Select or clear one independent option, including form choices.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "mixed",
               "title": "mixed",
-              "body": "Represent and change the aggregate selection of a group of independent choices.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Represent and change the aggregate selection of a group of independent choices.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -2818,11 +2842,11 @@
               "purpose": "Select or clear one independent option, including form choices.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2832,11 +2856,11 @@
               "purpose": "Represent and change the aggregate selection of a group of independent choices.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -2849,7 +2873,7 @@
       "kind": "component",
       "id": "date-picker",
       "name": "Date Picker",
-      "description": "Choose a calendar date with direct month and year navigation.",
+      "description": "Choose a calendar date, or a whole month in one press.",
       "purpose": "Select one civil date without treating month and year navigation as a committed value.",
       "sections": [
         {
@@ -2906,7 +2930,12 @@
             {
               "id": "calendar",
               "title": "calendar",
-              "body": "Pick a day without typing a date.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: implemented\n- tv: planned\n- web: planned"
+              "body": "Pick a day without typing a date.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "month",
+              "title": "month",
+              "body": "Pick a whole month in one press.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -3040,9 +3069,11 @@
             "default",
             "pressed",
             "selected",
-            "focus-visible"
+            "focus-visible",
+            "disabled"
           ],
           "stateDescriptions": {
+            "disabled": "Days and months outside the first and last allowed dates can't be picked.",
             "focus-visible": "Keyboard focus has its own outline on selected and unselected controls.",
             "selected": "The saved day, or current month or year while browsing, is visually distinct and announced."
           },
@@ -3052,13 +3083,27 @@
               "purpose": "Pick a day without typing a date.",
               "tokenRoles": [],
               "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "month",
+              "purpose": "Pick a whole month in one press.",
+              "tokenRoles": [],
+              "platforms": {
                 "android": "planned",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
+                "ios": "implemented",
                 "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             }
           ]
@@ -3131,12 +3176,12 @@
             {
               "id": "confirmation",
               "title": "confirmation",
-              "body": "Resolve a genuinely blocking decision; initial focus on the safe choice for irreversible actions.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Resolve a genuinely blocking decision; initial focus on the safe choice for irreversible actions.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "focused-task",
               "title": "focused-task",
-              "body": "Complete a bounded task before returning to the primary workspace.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Complete a bounded task before returning to the primary workspace.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -3278,11 +3323,11 @@
               "purpose": "Resolve a genuinely blocking decision; initial focus on the safe choice for irreversible actions.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -3292,11 +3337,286 @@
               "purpose": "Complete a bounded task before returning to the primary workspace.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "empty-state",
+      "name": "Empty state",
+      "description": "An explanation in place of missing content, with a way forward.",
+      "purpose": "Say why content is missing and what people can do next.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "A list, a search or a page has no content to show."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Progress while content loads and Alert when content is still present."
+            },
+            {
+              "title": "Composition",
+              "body": "Word a load failure and missing access differently. Keep filters and work when people try again, and show the busy state on the action."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "illustration",
+              "title": "illustration",
+              "body": "Optional: Decorate the space. Assistive technology skips it."
+            },
+            {
+              "id": "heading",
+              "title": "heading",
+              "body": "Required: Name the cause."
+            },
+            {
+              "id": "explanation",
+              "title": "explanation",
+              "body": "Required: Say what it means and what helps."
+            },
+            {
+              "id": "recovery-action",
+              "title": "recovery-action",
+              "body": "Optional: Start, clear the filter or try again."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "error",
+              "title": "error",
+              "body": "The content could not load, or access is missing.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "first-use",
+              "title": "first-use",
+              "body": "No content exists yet.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "no-results",
+              "title": "no-results",
+              "body": "A search or filter matches no item.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "No role of its own. The title is a heading."
+            },
+            {
+              "title": "Accessible name",
+              "body": "The visible heading."
+            },
+            {
+              "title": "Focus",
+              "body": "Showing the state leaves focus where it is. Only the action takes focus."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space activates the recovery action."
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce no results and errors politely when they replace content."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.color.dark.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.danger",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.groupGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.panelPadding",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "alert",
+          "rel": "relates-to"
+        },
+        {
+          "to": "button",
+          "rel": "relates-to"
+        },
+        {
+          "to": "progress",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.color.dark.danger",
+            "semantic.color.dark.muted",
+            "semantic.color.dark.text",
+            "semantic.color.light.danger",
+            "semantic.color.light.muted",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.danger",
+            "semantic.color.lumiereDark.muted",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.danger",
+            "semantic.color.paintDark.muted",
+            "semantic.color.paintDark.text",
+            "semantic.layout.controlGap",
+            "semantic.layout.groupGap",
+            "semantic.layout.panelPadding",
+            "semantic.size.controlMinimum",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size"
+          ],
+          "states": [
+            "focus-visible",
+            "busy",
+            "empty",
+            "error"
+          ],
+          "stateDescriptions": {},
+          "variants": [
+            {
+              "id": "error",
+              "purpose": "The content could not load, or access is missing.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "first-use",
+              "purpose": "No content exists yet.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "no-results",
+              "purpose": "A search or filter matches no item.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -3356,22 +3676,22 @@
             {
               "id": "primary",
               "title": "primary",
-              "body": "Primary action when the symbol is unambiguous.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Primary action when the symbol is unambiguous.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "quiet",
               "title": "quiet",
-              "body": "Low-emphasis action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Low-emphasis action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "secondary",
               "title": "secondary",
-              "body": "Supporting action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Supporting action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "toggle",
               "title": "toggle",
-              "body": "Action with a pressed state.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Action with a pressed state.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -3468,11 +3788,11 @@
               "purpose": "Primary action when the symbol is unambiguous.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -3482,11 +3802,11 @@
               "purpose": "Low-emphasis action.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -3496,11 +3816,11 @@
               "purpose": "Supporting action.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -3510,11 +3830,318 @@
               "purpose": "Action with a pressed state.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "list-row",
+      "name": "List row",
+      "description": "One item of a list with its text, a visual and a trailing action.",
+      "purpose": "Present an item so people can read it, select it or open it.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "People scan items of one kind and act on one of them."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Card for items with their own layout, and Radio group for a short fixed choice."
+            },
+            {
+              "title": "Composition",
+              "body": "Place rows in a list that supplies list semantics. Keep the trailing action beside the row target, so neither sits inside the other. Mark a selected row with more than color."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "leading",
+              "title": "leading",
+              "body": "Optional: Show a decorative visual for the item."
+            },
+            {
+              "id": "title",
+              "title": "title",
+              "body": "Required: Name the item."
+            },
+            {
+              "id": "supporting-text",
+              "title": "supporting-text",
+              "body": "Optional: Add one line of detail."
+            },
+            {
+              "id": "trailing-action",
+              "title": "trailing-action",
+              "body": "Optional: Offer an action of its own beside the row target."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "navigable",
+              "title": "navigable",
+              "body": "The row opens its item.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "selectable",
+              "title": "selectable",
+              "body": "The row marks its item as chosen.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "static",
+              "title": "static",
+              "body": "Read only. The row takes no tap.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "listitem"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Use the title and the supporting text. The trailing action has its own name."
+            },
+            {
+              "title": "Focus",
+              "body": "The row target and the trailing action take focus one after the other. A static row takes none."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space activates the focused target."
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the selected state of a selectable row."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "semantic.color.dark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.muted",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.raised",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.androidTouchMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.spacing.sm",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.caption.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.caption.size",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "card",
+          "rel": "relates-to"
+        },
+        {
+          "to": "menu",
+          "rel": "relates-to"
+        },
+        {
+          "to": "radio-group",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "semantic.color.dark.muted",
+            "semantic.color.dark.raised",
+            "semantic.color.dark.surface",
+            "semantic.color.dark.text",
+            "semantic.color.light.muted",
+            "semantic.color.light.raised",
+            "semantic.color.light.surface",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.muted",
+            "semantic.color.lumiereDark.raised",
+            "semantic.color.lumiereDark.surface",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.muted",
+            "semantic.color.paintDark.raised",
+            "semantic.color.paintDark.surface",
+            "semantic.color.paintDark.text",
+            "semantic.layout.controlGap",
+            "semantic.size.androidTouchMinimum",
+            "semantic.size.controlMinimum",
+            "semantic.spacing.sm",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size",
+            "semantic.typography.caption.lineHeight",
+            "semantic.typography.caption.size"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "pressed",
+            "selected",
+            "focus-visible",
+            "disabled"
+          ],
+          "stateDescriptions": {},
+          "variants": [
+            {
+              "id": "navigable",
+              "purpose": "The row opens its item.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "selectable",
+              "purpose": "The row marks its item as chosen.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "static",
+              "purpose": "Read only. The row takes no tap.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -3574,12 +4201,12 @@
             {
               "id": "action",
               "title": "action",
-              "body": "Open commands from a named trigger.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Open commands from a named trigger.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "context",
               "title": "context",
-              "body": "Open commands for the selected content.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: planned"
+              "body": "Open commands for the selected content.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -3796,11 +4423,11 @@
               "purpose": "Open commands from a named trigger.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -3810,13 +4437,261 @@
               "purpose": "Open commands for the selected content.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "panel",
+      "name": "Panel",
+      "description": "A titled region beside or above the main content.",
+      "purpose": "Keep a secondary view at hand without covering the main content.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "People need an inspector, goals or navigation next to the main content."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Sheet when the width has no room for both. Use Card for content without a toggle."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the header in place when the body is hidden, so focus stays on the toggle. The app holds the open state and keeps the selection and edits inside the body."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "heading",
+              "title": "heading",
+              "body": "Required: Name the region."
+            },
+            {
+              "id": "actions",
+              "title": "actions",
+              "body": "Optional: Hold a few commands for the region."
+            },
+            {
+              "id": "body",
+              "title": "body",
+              "body": "Required: Present content that scrolls on its own when it is long."
+            },
+            {
+              "id": "toggle",
+              "title": "toggle",
+              "body": "Required: Hide the body and show it again."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "collapsible",
+              "title": "collapsible",
+              "body": "A region in the content flow that folds down to its header.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "docked",
+              "title": "docked",
+              "body": "A region fixed to an edge of a wide layout.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "region"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Use the visible heading."
+            },
+            {
+              "title": "Focus",
+              "body": "Focus stays on the toggle when the body is hidden."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space on the toggle hides or shows the body."
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the expanded or collapsed state on the toggle."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.panel.gap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.panel.padding",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.panel.radius",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.radius.none",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "accordion",
+          "rel": "relates-to"
+        },
+        {
+          "to": "card",
+          "rel": "relates-to"
+        },
+        {
+          "to": "sheet",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.panel.gap",
+            "component.panel.padding",
+            "component.panel.radius",
+            "semantic.color.dark.surface",
+            "semantic.color.dark.text",
+            "semantic.color.light.surface",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.surface",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.surface",
+            "semantic.color.paintDark.text",
+            "semantic.layout.controlGap",
+            "semantic.radius.none",
+            "semantic.size.controlMinimum",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size"
+          ],
+          "states": [
+            "focus-visible",
+            "collapsed",
+            "expanded"
+          ],
+          "stateDescriptions": {
+            "collapsed": "Only the header stays, with the control that opens the body again.",
+            "expanded": "The body follows the header."
+          },
+          "variants": [
+            {
+              "id": "collapsible",
+              "purpose": "A region in the content flow that folds down to its header.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "docked",
+              "purpose": "A region fixed to an edge of a wide layout.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
               }
             }
           ]
@@ -3884,12 +4759,12 @@
             {
               "id": "information",
               "title": "information",
-              "body": "Explain a control or condition without interactive content.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Explain a control or condition without interactive content.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "interactive",
               "title": "interactive",
-              "body": "Hold controls, links or form fields that act on the anchored task.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Hold controls, links or form fields that act on the anchored task.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -4049,11 +4924,11 @@
               "purpose": "Explain a control or condition without interactive content.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4063,11 +4938,11 @@
               "purpose": "Hold controls, links or form fields that act on the anchored task.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4132,12 +5007,12 @@
             {
               "id": "determinate",
               "title": "determinate",
-              "body": "Show how much of a known amount of work has finished.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Show how much of a known amount of work has finished.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "indeterminate",
               "title": "indeterminate",
-              "body": "Show activity when the amount of work is unknown.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Show activity when the amount of work is unknown.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -4291,11 +5166,11 @@
               "purpose": "Show how much of a known amount of work has finished.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4305,11 +5180,11 @@
               "purpose": "Show activity when the amount of work is unknown.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4379,12 +5254,12 @@
             {
               "id": "horizontal",
               "title": "horizontal",
-              "body": "Arrange short related options inline; wrap into further rows when their content no longer fits.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Arrange short related options inline; wrap into further rows when their content no longer fits.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "vertical",
               "title": "vertical",
-              "body": "Stack options with readable labels and optional supporting descriptions.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Stack options with readable labels and optional supporting descriptions.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -4529,11 +5404,11 @@
               "purpose": "Arrange short related options inline; wrap into further rows when their content no longer fits.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4543,11 +5418,11 @@
               "purpose": "Stack options with readable labels and optional supporting descriptions.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4560,7 +5435,7 @@
       "kind": "component",
       "id": "segmented-control",
       "name": "Segmented control",
-      "description": "A joined group of labeled mode or filter choices.",
+      "description": "A joined group or a row of chips with labeled mode or filter choices.",
       "purpose": "Switch between closely related options without obscuring the current selection.",
       "sections": [
         {
@@ -4578,7 +5453,7 @@
             },
             {
               "title": "Composition",
-              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups."
+              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice."
             }
           ]
         },
@@ -4615,14 +5490,19 @@
           "title": "Variants and platform availability",
           "freeform": [
             {
+              "id": "chips",
+              "title": "chips",
+              "body": "Pick one or several separate choices that wrap or scroll sideways.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
               "id": "multiple",
               "title": "multiple",
-              "body": "Toggle independent choices within a related filter group.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Toggle independent choices within a related filter group.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "single",
               "title": "single",
-              "body": "Choose exactly one of a small set of mutually exclusive modes.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Choose exactly one of a small set of mutually exclusive modes.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -4744,15 +5624,29 @@
           "stateDescriptions": {},
           "variants": [
             {
-              "id": "multiple",
-              "purpose": "Toggle independent choices within a related filter group.",
+              "id": "chips",
+              "purpose": "Pick one or several separate choices that wrap or scroll sideways.",
               "tokenRoles": [],
               "platforms": {
                 "android": "planned",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "multiple",
+              "purpose": "Toggle independent choices within a related filter group.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4762,11 +5656,11 @@
               "purpose": "Choose exactly one of a small set of mutually exclusive modes.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -4851,12 +5745,12 @@
             {
               "id": "native",
               "title": "native",
-              "body": "Prefer the native platform picker for a short uncomplicated list with no search.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Prefer the native platform picker for a short uncomplicated list with no search.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "searchable",
               "title": "searchable",
-              "body": "Filter a longer set through an accessible combobox/listbox or equivalent proven picker.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Filter a longer set through an accessible combobox/listbox or equivalent proven picker.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -5168,11 +6062,11 @@
               "purpose": "Prefer the native platform picker for a short uncomplicated list with no search.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -5182,11 +6076,250 @@
               "purpose": "Filter a longer set through an accessible combobox/listbox or equivalent proven picker.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "sheet",
+      "name": "Sheet",
+      "description": "A bounded surface that slides over the edge of the work.",
+      "purpose": "Show tools or an inspector beside visible work, then return to it.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "People pick parts or tools, or edit a selection, on a narrow screen."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Dialog for a decision that stops the work, and Panel when the width has room for both."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the selection, edits and scroll position of the work when the sheet opens or closes. Respect the safe areas. Open the expanded variant only on request."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "header",
+              "title": "header",
+              "body": "Required: Name the sheet and hold its close control."
+            },
+            {
+              "id": "close-action",
+              "title": "close-action",
+              "body": "Required: Close or collapse the sheet and return to the work."
+            },
+            {
+              "id": "content",
+              "title": "content",
+              "body": "Required: Scroll on its own inside the bounded height."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "expanded",
+              "title": "expanded",
+              "body": "Long browsing in the full height, opened by an explicit choice.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "routine",
+              "title": "routine",
+              "body": "Tools or an inspector in at most 40% of the height of a narrow screen, so the work stays visible.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "dialog"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Use the visible title."
+            },
+            {
+              "title": "Focus",
+              "body": "Move focus inside on open and back to the trigger or the work on close."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab reaches the controls inside.; Escape or Back closes the sheet."
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce the title when the sheet opens."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.panel.gap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.panel.padding",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.panel.radius",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.elevation.modal",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "dialog",
+          "rel": "relates-to"
+        },
+        {
+          "to": "panel",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.panel.gap",
+            "component.panel.padding",
+            "component.panel.radius",
+            "semantic.color.dark.surface",
+            "semantic.color.dark.text",
+            "semantic.color.light.surface",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.surface",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.surface",
+            "semantic.color.paintDark.text",
+            "semantic.elevation.modal",
+            "semantic.layout.controlGap",
+            "semantic.size.controlMinimum",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size"
+          ],
+          "states": [
+            "focus-visible",
+            "closed",
+            "open"
+          ],
+          "stateDescriptions": {
+            "closed": "The surface is gone and focus is back in the work.",
+            "open": "The surface is visible and input behind it is held back."
+          },
+          "variants": [
+            {
+              "id": "expanded",
+              "purpose": "Long browsing in the full height, opened by an explicit choice.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "routine",
+              "purpose": "Tools or an inspector in at most 40% of the height of a narrow screen, so the work stays visible.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -5256,7 +6389,7 @@
             {
               "id": "standard",
               "title": "standard",
-              "body": "Change one setting immediately between on and off.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Change one setting immediately between on and off.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -5512,11 +6645,11 @@
               "purpose": "Change one setting immediately between on and off.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -5581,12 +6714,12 @@
             {
               "id": "automatic",
               "title": "automatic",
-              "body": "Activate the focused tab when each panel is immediately available.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Activate the focused tab when each panel is immediately available.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "manual",
               "title": "manual",
-              "body": "Move focus among tabs and activate the panel with an explicit action.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Move focus among tabs and activate the panel with an explicit action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -5832,11 +6965,11 @@
               "purpose": "Activate the focused tab when each panel is immediately available.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -5846,11 +6979,11 @@
               "purpose": "Move focus among tabs and activate the panel with an explicit action.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -5881,7 +7014,7 @@
             },
             {
               "title": "Composition",
-              "body": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated."
+              "body": "Preserve native editing and autofill. Keep hints and errors associated with the same control, use the body role for input text, and keep independent field groups separated. Only the search variant may hide its label from sight. The name is still read aloud and a search icon shows."
             }
           ]
         },
@@ -5930,22 +7063,22 @@
             {
               "id": "multiline",
               "title": "multiline",
-              "body": "Enter longer text with line breaks.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Enter longer text with line breaks.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "password",
               "title": "password",
-              "body": "Enter a masked credential using native autofill and editing.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Enter a masked credential using native autofill and editing.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "search",
               "title": "search",
-              "body": "Enter a search query with native search semantics.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Enter a search query with native search semantics.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "single-line",
               "title": "single-line",
-              "body": "Enter a short plain-text value.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Enter a short plain-text value.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -6075,11 +7208,11 @@
               "purpose": "Enter longer text with line breaks.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -6089,11 +7222,11 @@
               "purpose": "Enter a masked credential using native autofill and editing.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -6103,11 +7236,11 @@
               "purpose": "Enter a search query with native search semantics.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -6117,11 +7250,238 @@
               "purpose": "Enter a short plain-text value.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "id": "toast",
+      "name": "Toast",
+      "description": "A short message that confirms a result and then leaves.",
+      "purpose": "Confirm a noncritical result without stopping the work.",
+      "sections": [
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Selection",
+          "freeform": [
+            {
+              "title": "When to use",
+              "body": "An action worked and people can go on without an answer."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Alert for an error or an action people need to take."
+            },
+            {
+              "title": "Composition",
+              "body": "Show one toast at a time. Give more time when assistive technology asks for it, and pause while the pointer or focus is on the toast. Keep the undo action available elsewhere when losing it matters."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Anatomy",
+          "freeform": [
+            {
+              "id": "message",
+              "title": "message",
+              "body": "Required: Say what happened."
+            },
+            {
+              "id": "undo-action",
+              "title": "undo-action",
+              "body": "Optional: Take the result back."
+            },
+            {
+              "id": "dismiss-action",
+              "title": "dismiss-action",
+              "body": "Required: Hide the message before its time."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Variants and platform availability",
+          "freeform": [
+            {
+              "id": "status",
+              "title": "status",
+              "body": "Confirm a finished action.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            },
+            {
+              "id": "undo",
+              "title": "undo",
+              "body": "Confirm a reversible action and offer to take it back.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "Accessibility",
+          "freeform": [
+            {
+              "title": "Role",
+              "body": "status"
+            },
+            {
+              "title": "Accessible name",
+              "body": "The visible message."
+            },
+            {
+              "title": "Focus",
+              "body": "Showing a toast leaves focus where it is. Its actions stay reachable."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space activates undo or dismiss."
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce the message once, politely."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "./catalog.json",
+          "rel": "contract",
+          "role": "Canonical catalog"
+        },
+        {
+          "to": "component.panel.padding",
+          "rel": "depends-on"
+        },
+        {
+          "to": "component.panel.radius",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.dark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.light.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.lumiereDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.surface",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.color.paintDark.text",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.elevation.overlay",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.layout.controlGap",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.size.controlMinimum",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.lineHeight",
+          "rel": "depends-on"
+        },
+        {
+          "to": "semantic.typography.body.size",
+          "rel": "depends-on"
+        }
+      ],
+      "related": [
+        {
+          "to": "alert",
+          "rel": "relates-to"
+        }
+      ],
+      "$extensions": {
+        "com.workbench-soft.design": {
+          "context": "Canonical component or pattern contract; platform status is per variant.",
+          "lifecycle": "active",
+          "catalogKind": "primitive",
+          "tokenRoles": [
+            "component.panel.padding",
+            "component.panel.radius",
+            "semantic.color.dark.surface",
+            "semantic.color.dark.text",
+            "semantic.color.light.surface",
+            "semantic.color.light.text",
+            "semantic.color.lumiereDark.surface",
+            "semantic.color.lumiereDark.text",
+            "semantic.color.paintDark.surface",
+            "semantic.color.paintDark.text",
+            "semantic.elevation.overlay",
+            "semantic.layout.controlGap",
+            "semantic.size.controlMinimum",
+            "semantic.typography.body.lineHeight",
+            "semantic.typography.body.size"
+          ],
+          "states": [
+            "default",
+            "hover",
+            "focus-visible"
+          ],
+          "stateDescriptions": {},
+          "variants": [
+            {
+              "id": "status",
+              "purpose": "Confirm a finished action.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
+                "tv": "planned",
+                "web": "implemented"
+              }
+            },
+            {
+              "id": "undo",
+              "purpose": "Confirm a reversible action and offer to take it back.",
+              "tokenRoles": [],
+              "platforms": {
+                "android": "implemented",
+                "desktop": "planned",
+                "game": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -6181,12 +7541,12 @@
             {
               "id": "contextual",
               "title": "contextual",
-              "body": "Show commands for the current selection or task.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: planned"
+              "body": "Show commands for the current selection or task.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "standard",
               "title": "standard",
-              "body": "Adapt a persistent command group to available width.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Adapt a persistent command group to available width.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -6275,13 +7635,13 @@
               "purpose": "Show commands for the current selection or task.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
-                "web": "planned"
+                "web": "implemented"
               }
             },
             {
@@ -6289,11 +7649,11 @@
               "purpose": "Adapt a persistent command group to available width.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -6353,7 +7713,7 @@
             {
               "id": "description",
               "title": "description",
-              "body": "Explain what a control does or what it affects.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: planned\n- react-native: planned\n- tv: planned\n- web: implemented"
+              "body": "Explain what a control does or what it affects.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -6521,11 +7881,11 @@
               "purpose": "Explain what a control does or what it affects.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
-                "ios": "planned",
-                "react-native": "planned",
+                "ios": "implemented",
+                "react-native": "implemented",
                 "tv": "planned",
                 "web": "implemented"
               }
@@ -6538,7 +7898,7 @@
   "$extensions": {
     "com.workbench-soft.design": {
       "context": "Generated catalog source revision.",
-      "sourceRevision": "fd8fa469dcd279dad3017bf58d643e123474d75f"
+      "sourceRevision": "45b9b1a4279f0695027da2096bbe5737f908a6ca"
     }
   }
 }

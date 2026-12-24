@@ -45,7 +45,7 @@ All agents MUST apply this foundation to new or changed user interfaces in every
 
 - Implementations MUST map the canonical [tokens](design/tokens.json) to native theme resources, CSS variables or equivalent typed constants. Component styles MUST use semantic aliases instead of scattered literal values.
 - Color roles MUST cover canvas, surface, raised surface, text, muted text, border, accent/on-accent, focus, success, warning and danger. Each theme MUST verify actual foreground/background combinations; status MUST NOT rely on color alone.
-- Radius, elevation, icon size, border, motion and control size MUST use named roles. Product theme palettes MAY override colors while preserving semantics and contrast.
+- Radius, elevation, icon size, border, motion and control size MUST use named roles. Product theme palettes MAY override colors while preserving semantics and contrast. A theme MAY also map the button, card, dialog and field radius to another named radius role, per the [theme contract](specs/design-theme-and-branding.md#corner-radius), and MAY show its button labels in capitals, per [label case](specs/design-theme-and-branding.md#label-case).
 - Light/dark and forced-color modes MUST respect the supported platform; reduced-motion preferences MUST disable nonessential motion.
 
 ## Interaction and responsive layout

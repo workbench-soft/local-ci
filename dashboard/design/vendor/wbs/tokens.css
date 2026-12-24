@@ -48,6 +48,7 @@
   --wbs-weight-medium: 500;
   --wbs-weight-semibold: 600;
   --wbs-weight-bold: 700;
+  --wbs-tracking-caps: 0.14;
   --wbs-elevation-flat: 0;
   --wbs-elevation-raised: 1;
   --wbs-elevation-overlay: 2;
@@ -66,6 +67,7 @@
   --wbs-component-panel-radius: 12px;
   --wbs-component-dialog-padding: 24px;
   --wbs-component-dialog-radius: 16px;
+  --wbs-component-field-radius: 8px;
 }
 
 :root, [data-wbs-theme="light"] {

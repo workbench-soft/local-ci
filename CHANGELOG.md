@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Design system** The pinned design snapshot moves to `45b9b1a4`, with the current component catalog and guides. The dashboard looks the same.
 - **Dashboard buttons** Copy, Purge loaded runs, Clean old releases, Retry timings and the runner count use the shared 44 px button. The buttons in the run rows stay compact.
 - **Design system** The dashboard takes its spacing scale, weights, icon sizes and pill corners from the shared tokens. The values stay the same, and `dashboard/design/rollout.json` holds each decision.
 - **Styles** `dashboard/app/styles.css` is now a list of topic files under `dashboard/app/styles/`. The rules and their order stay the same.

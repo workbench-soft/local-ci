@@ -94,6 +94,8 @@ Text MUST take a role, not a size. Roles keep hierarchy when a platform scales t
 
 Line height MUST stay at the paired value; the 1.33 to 1.5 ratio keeps long lines readable and stops wrapped labels from colliding. Weight MUST carry emphasis inside a role: regular 400 for text, medium 500 for labels, semibold 600 for headings, bold 700 only for short emphasis.
 
+A product theme that shows its button labels in capitals takes the letter space from `tracking-caps` (0.14 of the text size). No other text takes it. [Label case](../../specs/design-theme-and-branding.md#label-case) holds the rule.
+
 The [typography and density contract](../../specs/design-typography-density.md) MUST govern role selection, line length, font fallback and density profiles. Density MUST NOT create a second type scale or smaller target sizes; all profiles MUST use the existing type and spacing roles.
 
 ## Color: which role

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "sourceRevision": "fd8fa469dcd279dad3017bf58d643e123474d75f",
+  "sourceRevision": "45b9b1a4279f0695027da2096bbe5737f908a6ca",
   "records": [
     {
       "id": "component.button.androidMinimum",
@@ -57,6 +57,14 @@
       "alias": "semantic.radius.dialog",
       "value": 16,
       "rationale": "Use the shared dialog surface shape."
+    },
+    {
+      "id": "component.field.radius",
+      "layer": "component",
+      "type": "dimension",
+      "alias": "semantic.radius.control",
+      "value": 8,
+      "rationale": "Keep one corner for text fields and selects. A product theme can map it apart from other controls."
     },
     {
       "id": "component.panel.gap",
@@ -561,6 +569,14 @@
       "alias": null,
       "value": "#FFFFFF",
       "rationale": "Raw color building block. Use a semantic or component role in UI."
+    },
+    {
+      "id": "primitive.tracking.caps",
+      "layer": "primitive",
+      "type": "number",
+      "alias": null,
+      "value": 0.14,
+      "rationale": "Raw number building block. Use a semantic or component role in UI."
     },
     {
       "id": "primitive.weight.bold",
@@ -1273,6 +1289,14 @@
       "alias": "primitive.dimension.px4",
       "value": 4,
       "rationale": "Keep tightly related text, icons and units visually connected."
+    },
+    {
+      "id": "semantic.tracking.caps",
+      "layer": "semantic",
+      "type": "number",
+      "alias": "primitive.tracking.caps",
+      "value": 0.14,
+      "rationale": "Open up capital letters in a product that shows its action labels in capitals. The value is a share of the text size."
     },
     {
       "id": "semantic.typography.body.lineHeight",

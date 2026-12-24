@@ -9,7 +9,7 @@ Product theme and brand adaptation MUST follow the [theme contract](../specs/des
 - The system MUST separate primitive values, semantic roles, component roles and product patterns. Product code MUST consume semantic or component roles, not raw palette values or arbitrary dimensions.
 - The canonical token source MUST use the [DTCG 2025.10 format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) with typed values, aliases and explicit theme modes. Compatibility exports MUST be generated; the old untyped editable format MUST NOT return.
 - Platform packages MUST be generated deterministically from that source. Each release MUST contain an immutable version, source SHA, schema version, generated artifact checksums and migration notes. Builds MUST work offline after dependency resolution.
-- Product themes MAY supply centrally reviewed semantic color and font mappings. They MUST NOT change shared spacing, typography roles, control behavior, minimum targets or accessibility constraints. Existing brand identity MUST remain distinguishable.
+- Product themes MAY supply centrally reviewed semantic color and font mappings, and MAY map four component radii to named radius roles, and MAY show button labels in capitals. They MUST NOT change shared spacing, typography roles, control behavior, minimum targets or accessibility constraints. Existing brand identity MUST remain distinguishable.
 - Product-specific drawing, media, chart data and simulation geometry MAY use domain values outside UI tokens. UI chrome around those domains MUST follow the shared system.
 
 ## Distribution across every stack
@@ -26,6 +26,18 @@ Each platform adapter MUST resolve aliases and theme modes from the same version
 | Native desktop, Qt, Python GUIs and any remaining stack | Generated typed or resource adapter with equivalent roles and interaction contracts                          |
 | webOS and TV                                            | Web adapter plus remote focus, viewing-distance typography and spatial navigation patterns                   |
 | Games, canvas and WebGL                                 | Appropriate platform adapter for all interactive UI, overlays, menus and HUD; separate simulation/art values |
+
+### Families served by another adapter
+
+Desktop, TV and games get no component source of their own. The catalog names the adapter that serves each one in `servedBy`. The status stays `planned` and `openEvidence` lists what is untested, because a passing web or Android check doesn't cover a remote, a native window or a canvas.
+
+| Catalog family | Adapter                                 | Why                                                                                                              |
+| -------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `desktop`      | `web`                                   | Tauri and Electron apps draw their UI in a webview. A native toolkit such as Qt needs its own adapter and record |
+| `tv`           | `web` on webOS, `android` on Android TV | Each app already runs that stack. Both MUST add remote focus and viewing distance checks                         |
+| `game`         | `web` for menus, overlays and the HUD   | The canvas keeps its own drawing and simulation values                                                           |
+
+A family moves to `implemented` once its own focus and input tests exist and the record links them.
 
 ## Components and patterns
 
