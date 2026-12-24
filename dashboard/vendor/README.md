@@ -23,7 +23,7 @@ The application still supplies unmodified axe through its normal AxeBuilder
 integration; this archive does not implicitly opt the dashboard into the optional
 scanner source.
 
-# Web controls release
+## Web controls release
 
 `workbench-soft-web-ui-0.22.0.tgz` is the unchanged archive from
 [Workspace web-ui v0.22.0](https://github.com/workbench-soft/workspace/releases/tag/web-ui-v0.22.0).
