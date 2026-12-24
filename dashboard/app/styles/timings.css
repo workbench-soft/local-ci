@@ -7,7 +7,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--s3);
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 
 .timing-steps {

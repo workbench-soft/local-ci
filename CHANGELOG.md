@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Design system** The dashboard takes its spacing scale, weights, icon sizes and pill corners from the shared tokens. The values stay the same, and `dashboard/design/rollout.json` holds each decision.
 - **Styles** `dashboard/app/styles.css` is now a list of topic files under `dashboard/app/styles/`. The rules and their order stay the same.
 - **Design system** Move the pinned design snapshot to the approved revision `fd8fa469`. Token values stay the same.
 - **Symlinks on FENRIR** the runner install also turns local symbolic links on when Windows answers the setting query with "Error 2: The system cannot find the file specified.", as FENRIR did while it refused every directory symlink. Such a PC gets all four classes written, with the remote ones off.

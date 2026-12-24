@@ -11,10 +11,10 @@
   gap: 6px;
   padding: 4px 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--wbs-radius-pill);
   background: var(--panel);
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
   cursor: pointer;
   transition:
     background var(--fast) var(--ease),

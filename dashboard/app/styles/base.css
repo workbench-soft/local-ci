@@ -32,13 +32,13 @@ p {
 h2 {
   font-size: 17px;
   line-height: 24px;
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 
 h3 {
   font-size: 13px;
   line-height: 18px;
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
   color: var(--muted);
 }
 

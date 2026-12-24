@@ -22,18 +22,18 @@
   --muted-soft: #eceef4;
   --shadow: 0 1px 2px rgb(16 24 40 / 4%), 0 4px 18px rgb(16 24 40 / 6%);
   --shadow-pop: 0 2px 6px rgb(16 24 40 / 8%), 0 12px 40px rgb(16 24 40 / 16%);
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
+  --s1: var(--wbs-spacing-xs);
+  --s2: var(--wbs-spacing-sm);
+  --s3: var(--wbs-spacing-md);
+  --s4: var(--wbs-spacing-lg);
   --s5: 20px;
-  --s6: 24px;
-  --s8: 32px;
-  --s12: 48px;
+  --s6: var(--wbs-spacing-xl);
+  --s8: var(--wbs-spacing-2xl);
+  --s12: var(--wbs-spacing-3xl);
   --r-chip: 6px;
   --r-ctl: 10px;
   --r-card: 14px;
-  --fast: 120ms;
+  --fast: var(--wbs-motion-fast);
   --slow: 180ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   /* The machine colours keep clear of the five tones, so a machine never reads as a state. */

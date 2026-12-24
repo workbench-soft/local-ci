@@ -8,8 +8,8 @@
 }
 
 .icon {
-  width: 16px;
-  height: 16px;
+  width: var(--wbs-size-icon-small);
+  height: var(--wbs-size-icon-small);
   flex: none;
   vertical-align: -3px;
 }

@@ -35,7 +35,7 @@ td {
 th {
   color: var(--muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
   white-space: nowrap;
 }
 

@@ -1,0 +1,407 @@
+{
+  "sourceRevision": "fd8fa469dcd279dad3017bf58d643e123474d75f",
+  "plan": {
+    "css": [
+      {
+        "selector": "h2",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": "h3",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".action",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".chip",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".chip",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".fold > summary",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".color-key strong",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".icon",
+        "prop": "width",
+        "old": "16px",
+        "role": "--wbs-size-icon-small"
+      },
+      {
+        "selector": ".icon",
+        "prop": "height",
+        "old": "16px",
+        "role": "--wbs-size-icon-small"
+      },
+      {
+        "selector": ".job-title a",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".machine",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".pill",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".pill",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".count",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": ".count",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".failed-step",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".pr-link",
+        "prop": "padding-inline",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".lane dd",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".stat dt",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": "th",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".timing-head",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".brand svg",
+        "prop": "width",
+        "old": "24px",
+        "role": "--wbs-size-icon-large"
+      },
+      {
+        "selector": ".brand svg",
+        "prop": "height",
+        "old": "24px",
+        "role": "--wbs-size-icon-large"
+      },
+      {
+        "selector": ".tabs a",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".tabs a",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ":root",
+        "prop": "--s1",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ":root",
+        "prop": "--s2",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ":root",
+        "prop": "--s3",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ":root",
+        "prop": "--s4",
+        "old": "16px",
+        "role": "--wbs-spacing-lg"
+      },
+      {
+        "selector": ":root",
+        "prop": "--s6",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ":root",
+        "prop": "--s8",
+        "old": "32px",
+        "role": "--wbs-spacing-2xl"
+      },
+      {
+        "selector": ":root",
+        "prop": "--s12",
+        "old": "48px",
+        "role": "--wbs-spacing-3xl"
+      },
+      {
+        "selector": ":root",
+        "prop": "--fast",
+        "old": "120ms",
+        "role": "--wbs-motion-fast"
+      }
+    ]
+  },
+  "skipped": [
+    {
+      "prop": "min-width",
+      "old": "32px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "min-height",
+      "old": "32px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "border-top",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "padding-top",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "min-width",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "margin",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "min-height",
+      "old": "24px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "line-height",
+      "old": "24px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "text-underline-offset",
+      "old": "2px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "outline-offset",
+      "old": "2px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "vertical-align",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "width",
+      "old": "1px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "height",
+      "old": "1px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "height",
+      "old": "4px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "width",
+      "old": "48px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "flex",
+      "old": "1",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "min-height",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "flex-shrink",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "font-size",
+      "old": "12px",
+      "reason": "font size in px: the typography role is in rem and would change text scaling"
+    },
+    {
+      "prop": "line-height",
+      "old": "16px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "padding",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "border",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "min-width",
+      "old": "20px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "width",
+      "old": "8px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "height",
+      "old": "8px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "vertical-align",
+      "old": "1px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "gap",
+      "old": "2px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "margin-top",
+      "old": "2px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "width",
+      "old": "64px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "stroke-width",
+      "old": "2",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "top",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "z-index",
+      "old": "1",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "min-width",
+      "old": "2px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    },
+    {
+      "prop": "height",
+      "old": "48px",
+      "reason": "component or artwork size: the matching role has another purpose"
+    },
+    {
+      "prop": "margin-left",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "--s5",
+      "old": "20px",
+      "reason": "local variable: the role with this value has another purpose"
+    },
+    {
+      "prop": "left",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "bottom",
+      "old": "0",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "stroke-width",
+      "old": "1",
+      "reason": "zero, order or ratio value: no role"
+    },
+    {
+      "prop": "border-radius",
+      "old": "2px",
+      "reason": "1 or 2 px optical offset: the matching role is a border width"
+    }
+  ]
+}
