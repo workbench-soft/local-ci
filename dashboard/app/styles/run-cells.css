@@ -14,7 +14,7 @@
   display: block;
   margin-top: 2px;
   color: var(--danger);
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 
 .place {
@@ -58,7 +58,7 @@
   min-height: 28px;
   align-items: center;
   justify-content: center;
-  padding-inline: 4px;
+  padding-inline: var(--wbs-spacing-xs);
   vertical-align: middle;
 }
 

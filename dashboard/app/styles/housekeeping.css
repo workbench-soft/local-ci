@@ -31,7 +31,7 @@
 
 .color-key strong {
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 
 /* The gray cards a tab shows from the click until its page comes. */

@@ -21,7 +21,7 @@
 
 .job-title a {
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 
 .job-meta {
