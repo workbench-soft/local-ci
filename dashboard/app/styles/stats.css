@@ -14,8 +14,8 @@
 
 .stat dt {
   color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--wbs-typography-caption-size);
+  line-height: var(--wbs-typography-caption-line-height);
   font-weight: var(--wbs-weight-semibold);
 }
 
@@ -28,16 +28,16 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s2);
-  font-size: 28px;
-  line-height: 34px;
+  font-size: 1.75rem;
+  line-height: 2.125rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
 .stat-note {
   color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--wbs-typography-caption-size);
+  line-height: var(--wbs-typography-caption-line-height);
 }
 
 .stat.warn .stat-value {

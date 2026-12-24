@@ -21,7 +21,7 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 th,
@@ -34,7 +34,7 @@ td {
 
 th {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--wbs-typography-caption-size);
   font-weight: var(--wbs-weight-semibold);
   white-space: nowrap;
 }

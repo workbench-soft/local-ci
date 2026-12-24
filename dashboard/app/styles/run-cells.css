@@ -75,6 +75,16 @@
   min-width: 200px;
 }
 
+/* The row is as wide as the scrolling table, so its retry stays at the left edge, in view. */
+.timings-row .run-controls {
+  position: sticky;
+  left: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: calc(100vw - 96px);
+}
+
 .timings-row td {
   background: var(--sunken);
 }

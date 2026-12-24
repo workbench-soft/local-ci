@@ -23,7 +23,7 @@
   padding: var(--s3);
   border-radius: var(--r-ctl);
   background: var(--sunken);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .runner-count input {

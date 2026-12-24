@@ -21,7 +21,7 @@
   gap: var(--s2);
   color: var(--text);
   font-weight: 650;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .brand:hover {
@@ -57,7 +57,7 @@
   border-radius: var(--wbs-radius-control);
   color: var(--muted);
   font-weight: var(--wbs-weight-semibold);
-  font-size: 14px;
+  font-size: var(--wbs-typography-label-size);
   transition:
     background var(--fast) var(--ease),
     color var(--fast) var(--ease);
@@ -80,6 +80,6 @@
 
 .topbar-in > .muted,
 .topbar-in > .error {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }

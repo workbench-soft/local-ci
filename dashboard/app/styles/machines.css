@@ -1,7 +1,7 @@
 /* The machine pick in the top bar: each machine keeps its colour. */
 .machine-filter > .muted {
   margin-right: var(--s1);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .machine-filter .chip {
@@ -40,8 +40,8 @@
   padding: 0 6px;
   border: 1px solid currentColor;
   border-radius: var(--r-chip);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--wbs-typography-caption-size);
+  line-height: var(--wbs-typography-caption-line-height);
   font-weight: var(--wbs-weight-semibold);
 }
 
@@ -74,20 +74,4 @@
   border-radius: var(--r-ctl);
   background: var(--panel);
   color: var(--text);
-}
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-}
-
-.toolbar .field {
-  flex: 1 1 220px;
-  max-width: 360px;
-}
-
-.toolbar .run-controls {
-  margin-left: auto;
 }
