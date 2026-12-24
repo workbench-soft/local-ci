@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "sourceRevision": "45b9b1a4279f0695027da2096bbe5737f908a6ca",
+  "sourceRevision": "e984ef92aae91b7b8a0045bba22c7e68978d632e",
   "records": [
     {
       "accessibility": {
@@ -467,7 +467,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -482,7 +482,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -624,7 +624,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -639,7 +639,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -781,7 +781,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -796,7 +796,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -938,7 +938,7 @@
                 {
                   "path": "design/native/WbsFeedback.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -953,7 +953,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1157,7 +1157,7 @@
       ],
       "guidance": {
         "avoidWhen": "The control navigates to another location or represents a persistent choice.",
-        "compositionNotes": "Keep the accessible name, focus and label width stable while busy. Suppress repeat activation; keep independent controls spaced.",
+        "compositionNotes": "Keep the accessible name and focus while busy. Show the running step in words beside the spinner; a button without a named step keeps its label in view. The button does not get narrower. Suppress repeat activation; keep independent controls spaced.",
         "related": [
           "icon-button",
           "segmented-control"
@@ -1207,7 +1207,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1222,7 +1222,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1249,7 +1249,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1264,7 +1264,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1273,7 +1273,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1285,13 +1285,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1373,7 +1373,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1388,7 +1388,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1415,7 +1415,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1430,7 +1430,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1439,7 +1439,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1451,13 +1451,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1539,7 +1539,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1554,7 +1554,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1581,7 +1581,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1596,7 +1596,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1605,7 +1605,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1617,13 +1617,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1705,7 +1705,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1720,7 +1720,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1747,7 +1747,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1762,7 +1762,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -1771,7 +1771,7 @@
                 {
                   "path": "design/react-native/wbs-button.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -1783,13 +1783,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3069,7 +3069,7 @@
                 {
                   "path": "design/native/WbsDatePicker.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3084,7 +3084,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3111,7 +3111,7 @@
                 {
                   "path": "design/native/WbsDatePicker.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3126,7 +3126,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3135,12 +3135,12 @@
                 {
                   "path": "design/date-model.ts",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/date-picker.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "status": "implemented",
@@ -3149,7 +3149,7 @@
                   "kind": "unit",
                   "path": "design/expo-calendar.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3264,10 +3264,38 @@
           "id": "month",
           "platforms": {
             "android": {
-              "openEvidence": [
-                "Compose compile of WbsDatePicker.kt, WbsMonthGrid.kt, WbsMonths.kt"
+              "implementation": [
+                {
+                  "path": "design/native/WbsDatePicker.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMonthGrid.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMonths.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
               ],
-              "status": "planned"
+              "openEvidence": [
+                "Interaction on a device",
+                "TalkBack",
+                "Hardware keyboard",
+                "Text at 200%"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/native-adapters.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
             },
             "desktop": {
               "openEvidence": [
@@ -3292,17 +3320,17 @@
                 {
                   "path": "design/native/WbsDatePicker.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/native/WbsMonthGrid.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/native/WbsMonths.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3317,7 +3345,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3326,17 +3354,17 @@
                 {
                   "path": "design/date-limits.ts",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/date-months.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/date-picker.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3348,19 +3376,19 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/dates.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "unit",
                   "path": "design/expo-calendar.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3672,12 +3700,12 @@
                 {
                   "path": "design/react-native/wbs-dialog.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3689,13 +3717,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -3823,12 +3851,12 @@
                 {
                   "path": "design/react-native/wbs-dialog.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -3840,13 +3868,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4569,7 +4597,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4584,7 +4612,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4611,7 +4639,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4626,7 +4654,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4719,7 +4747,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4734,7 +4762,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4761,7 +4789,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4776,7 +4804,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4869,7 +4897,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4884,7 +4912,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -4911,7 +4939,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -4926,7 +4954,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -5019,7 +5047,7 @@
                 {
                   "path": "design/native/WbsActions.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -5034,7 +5062,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -5061,7 +5089,7 @@
                 {
                   "path": "design/native/WbsActions.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -5076,7 +5104,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8038,7 +8066,7 @@
       ],
       "guidance": {
         "avoidWhen": "Choices are independent commands, numerous, or cannot remain readable at supported widths.",
-        "compositionNotes": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice.",
+        "compositionNotes": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice. A filter with one choice may clear when the person presses that choice again.",
         "related": [
           "button",
           "icon-button"
@@ -8078,10 +8106,44 @@
           "id": "chips",
           "platforms": {
             "android": {
-              "openEvidence": [
-                "Compose compile of WbsChoices.kt, WbsChips.kt, WbsMarks.kt"
+              "implementation": [
+                {
+                  "path": "design/native/WbsChips.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsChoices.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "path": "design/native/WbsMarks.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
               ],
-              "status": "planned"
+              "openEvidence": [
+                "Interaction on a device",
+                "TalkBack",
+                "Hardware keyboard",
+                "Text at 200%"
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/native-adapters.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/native/checks/android/src/test/java/com/workbenchsoft/design/ChipsTest.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
+                }
+              ]
             },
             "desktop": {
               "openEvidence": [
@@ -8106,17 +8168,17 @@
                 {
                   "path": "design/native/WbsChips.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/native/WbsChoices.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/native/WbsFlow.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8131,7 +8193,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8140,12 +8202,12 @@
                 {
                   "path": "design/react-native/wbs-segment.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-segmented-control.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8157,13 +8219,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/chips.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8241,7 +8303,7 @@
                 {
                   "path": "design/native/WbsChoices.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8256,7 +8318,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8283,7 +8345,7 @@
                 {
                   "path": "design/native/WbsChoices.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8298,7 +8360,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8307,7 +8369,7 @@
                 {
                   "path": "design/react-native/wbs-segmented-control.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8319,13 +8381,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8387,7 +8449,7 @@
                 {
                   "path": "design/native/WbsChoices.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8402,7 +8464,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8429,7 +8491,7 @@
                 {
                   "path": "design/native/WbsChoices.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8444,7 +8506,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8453,7 +8515,7 @@
                 {
                   "path": "design/react-native/wbs-segmented-control.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8465,13 +8527,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/actions.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8769,7 +8831,7 @@
                 {
                   "path": "design/native/WbsSelect.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8784,7 +8846,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -8942,7 +9004,7 @@
                 {
                   "path": "design/native/WbsSelect.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -8957,7 +9019,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9277,12 +9339,12 @@
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-sheet.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9294,13 +9356,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -9427,12 +9489,12 @@
                 {
                   "path": "design/react-native/wbs-modal-frame.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-sheet.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -9444,13 +9506,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/overlays.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10397,7 +10459,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10412,7 +10474,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10439,7 +10501,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10454,7 +10516,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10463,12 +10525,12 @@
                 {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10480,13 +10542,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10554,7 +10616,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10569,7 +10631,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10596,7 +10658,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10611,7 +10673,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10620,12 +10682,12 @@
                 {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10637,13 +10699,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10711,7 +10773,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10726,7 +10788,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10753,7 +10815,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10768,7 +10830,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "1c03e5cd875ba463b9a387806e1e0a35bb21996c"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10777,17 +10839,17 @@
                 {
                   "path": "design/react-native/wbs-search-mark.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10799,19 +10861,19 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/chips.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "34105ec90d50197e50ca7b82ff06354e44883a20"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10879,7 +10941,7 @@
                 {
                   "path": "design/native/WbsInputs.kt",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10894,7 +10956,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10921,7 +10983,7 @@
                 {
                   "path": "design/native/WbsInputs.swift",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10936,7 +10998,7 @@
                   "kind": "unit",
                   "path": "design/native-adapters.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "c1dd4511df1e45cd73d1b8e6d3949de5cf287d37"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },
@@ -10945,12 +11007,12 @@
                 {
                   "path": "design/react-native/wbs-text-field.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "path": "design/react-native/wbs-text-input.tsx",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ],
               "openEvidence": [
@@ -10962,13 +11024,13 @@
                   "kind": "interaction",
                   "path": "design/react-native/checks/inputs.test.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 },
                 {
                   "kind": "visual",
                   "path": "design/react-native/checks/rendered.mjs",
                   "repository": "workbench-soft/agent-skills-private",
-                  "revision": "18104fe55210dae6b0b2f8c928039491999d282a"
+                  "revision": "70bb2be6c2ffc3ea80b0e913cf27f9fc609ed150"
                 }
               ]
             },

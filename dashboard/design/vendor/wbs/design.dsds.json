@@ -2017,7 +2017,7 @@
             },
             {
               "title": "Composition",
-              "body": "Keep the accessible name, focus and label width stable while busy. Suppress repeat activation; keep independent controls spaced."
+              "body": "Keep the accessible name and focus while busy. Show the running step in words beside the spinner; a button without a named step keeps its label in view. The button does not get narrower. Suppress repeat activation; keep independent controls spaced."
             }
           ]
         },
@@ -2935,7 +2935,7 @@
             {
               "id": "month",
               "title": "month",
-              "body": "Pick a whole month in one press.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+              "body": "Pick a whole month in one press.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             }
           ]
         },
@@ -3097,7 +3097,7 @@
               "purpose": "Pick a whole month in one press.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
                 "ios": "implemented",
@@ -5453,7 +5453,7 @@
             },
             {
               "title": "Composition",
-              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice."
+              "body": "Joined segments may share borders; each retains a full target and distinguishable focus and selection. Reflow without reducing targets; separate independent groups. Use the joined group for 2 to 4 short modes that fit one line. Use chips for more choices, longer labels or a row of filters. Chips keep the shared control gap and show a check mark on the choice. A filter with one choice may clear when the person presses that choice again."
             }
           ]
         },
@@ -5492,7 +5492,7 @@
             {
               "id": "chips",
               "title": "chips",
-              "body": "Pick one or several separate choices that wrap or scroll sideways.\n\n- android: planned\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
+              "body": "Pick one or several separate choices that wrap or scroll sideways.\n\n- android: implemented\n- desktop: planned\n- game: planned\n- ios: implemented\n- react-native: implemented\n- tv: planned\n- web: implemented"
             },
             {
               "id": "multiple",
@@ -5628,7 +5628,7 @@
               "purpose": "Pick one or several separate choices that wrap or scroll sideways.",
               "tokenRoles": [],
               "platforms": {
-                "android": "planned",
+                "android": "implemented",
                 "desktop": "planned",
                 "game": "planned",
                 "ios": "implemented",
@@ -7898,7 +7898,7 @@
   "$extensions": {
     "com.workbench-soft.design": {
       "context": "Generated catalog source revision.",
-      "sourceRevision": "45b9b1a4279f0695027da2096bbe5737f908a6ca"
+      "sourceRevision": "e984ef92aae91b7b8a0045bba22c7e68978d632e"
     }
   }
 }
