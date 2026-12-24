@@ -10,7 +10,14 @@ MUST expose each exact path, type, resolved value, alias and reason, including
 all color modes. `tokens.dsds.json` MUST reference the DTCG source without
 redeclaring its values. The combined `design.dsds.json` MUST link component and pattern entries to exact token IDs with `depends-on` references; its token entries MUST match `tokens.dsds.json`. Agents MUST NOT edit generated references. The upstream DSDS 0.21.2 schema and the DTCG path/type check MUST reject invalid generated token documentation in Checks.
 
+React API references in canonical output MUST resolve to the reviewed package
+inventory. Token dependencies MUST continue to resolve to canonical DTCG IDs.
+
 For a new control or layout, agents MUST first search the exact semantic or component role in `token-catalog.json`, inspect its rationale and aliases, then consume the matching platform adapter. For example, `semantic.layout.controlGap` resolves the spacing between independent controls; choose it by purpose rather than copying its numeric value. A component role MUST take precedence when the component contract defines one. Missing or orphaned rationale MUST fail generation.
+
+The public documentation snapshot keeps each token ID, resolved value, alias
+and rationale. Its separate manifest binds those facts to the canonical source
+revision. Link by token ID when generating a public page.
 
 ## Why a 4-unit scale
 
@@ -31,6 +38,10 @@ An agent MUST choose the gap by the relationship between the two things, not by 
 | `spacing-none`                 | 0        | Joined segments, continuous surfaces only    | Anywhere else zero makes two controls one target    |
 
 The [adaptive action layout contract](../../specs/design-interface-patterns.md#adaptive-action-layout) MUST keep `layout-control-gap` between independent action slots, including wrapped rows and the overflow trigger. `layout-group-gap` MUST separate groups. The two-row limit MUST use reflow and disclosure, not a smaller spacing token or a smaller hit area; no additional token is needed.
+
+Use `layout-control-gap` between action menu items and toolbar commands.
+Menu items use `size-control-minimum` for the target. The menu reuses the
+raised surface, label typography and focus roles.
 
 A radio group MUST use `size-control-minimum` for each labeled option (`size-android-touch-minimum` on Android), `size-icon-small` for the indicator alone, `layout-control-gap` between independent options including wrapped rows, `layout-group-gap` between the legend and the option group, `spacing-sm` for option padding, and `spacing-xs` for supporting text. The React implementation uses those roles for both variants, including the full option focus outline and wrapping layout. Use the existing label typography, `radius-control` and `border-focus` roles; do not add a radio-specific token.
 
@@ -164,7 +175,17 @@ Interactive Card MUST keep the panel padding, gap and radius. Its primary link r
 
 Tooltip MUST reuse the raised surface, text and border colors, default border, control radius, overlay elevation and label typography. Small spacing separates the message from the trigger and pads the text. The trigger retains its own size and focus tokens.
 
+Alert MUST reuse surface, text, border, success, warning and danger color roles; use the icon role for the decorative symbol, minimum panel padding, control gap, control radius, default border and body typography. Info uses the normal text color; other variants use their respective status color for the symbol, not as the sole status cue. Corrective actions retain their own control roles. A native corrective link uses the control minimum, small inline padding, label typography and canonical focus outline.
+
+Tabs MUST reuse the control minimum and radius, independent control gap, label typography, surface roles and canonical focus outline. Preserve the gap in both axes when labels wrap. Use a visible underline for selection and the section gap before the panel.
+
+Popover MUST reuse the raised surface, text and border roles, panel padding and radius, group gap, overlay elevation, body and heading-small typography and the canonical focus outline. Its entry animation uses `motion-normal` and reduced motion removes it. The information variant keeps focus on the trigger; the interactive variant moves focus into the surface without trapping it.
+
+Accordion headers MUST reuse the control minimum, independent control gap, label typography and focus outline. A list MAY supply its existing row layout while the accordion binds the expansion state. The Compose header uses the Android touch minimum. Both native headers use the small inline padding.
+
 The [component implementation brief](../../specs/design-component-contracts.md) MUST use these existing roles before requesting new ones. The [component state model](../../specs/design-component-state-model.md) MUST govern how roles combine. Focus uses `focus` and `border-focus`, primary action uses `accent` and `on-accent`, overlays use `raised` and the appropriate elevation, and status uses the semantic status role plus text or icon. Hit area and icon size MUST remain separate. State changes use `motion-fast`, bounded overlays `motion-normal`, and reduced motion `motion-instant`; no new literal values are introduced by the brief.
+
+Date Picker uses the control minimum, Android touch minimum and independent control gap for day and navigation buttons. The dialog uses the section gutter, dialog padding and radius. Raised surface and primary text keep the date legible, accent marks selection and the focus border remains distinct. The day layout reflows when the window or text size leaves too little room for full targets.
 
 ## When no token fits
 
