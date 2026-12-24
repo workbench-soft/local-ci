@@ -2,14 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { Button } from '@workbench-soft/web-ui';
 import { previewStorageCleanup, runStorageCleanupBatch } from '@/status/storage-cleanup-actions';
 import { Icon } from './icons';
+import { cleanupQuestion } from './storage-cleanup-question';
 
 type Result = { error: boolean; text: string };
-
-function storageSize(bytes: number): string {
-  return (bytes / 1024 ** 3).toFixed(2) + ' GiB';
-}
 
 /** A deliberate, confirmed cleanup. Preview and deletion use the server's GitHub token, not browser credentials. */
 export function StorageCleanupButton() {
@@ -33,15 +31,7 @@ export function StorageCleanupButton() {
         setResult({ error: false, text: 'Nothing to clean. Newest APK releases are already protected.' });
         return;
       }
-      const confirmed = window.confirm(
-        `Clean GitHub storage for all apps?\n\n` +
-          `Delete ${preview.artifacts} old Actions artifacts (~${storageSize(preview.artifactBytes)}) and ` +
-          `${preview.releases} outdated APK releases.\n\n` +
-          `Keep the latest published APK release for each of ${preview.keptApps} apps. ` +
-          `Protect ${preview.protectedArtifacts} artifacts from unfinished workflow runs.\n` +
-          (preview.skippedArchivedRepos ? `Skip ${preview.skippedArchivedRepos} archived repositories.\n` : '') +
-          `This cannot be undone. No current build will be cancelled.`,
-      );
+      const confirmed = window.confirm(cleanupQuestion(preview));
       if (!confirmed) return;
       let finished = false;
       while (!finished) {
@@ -76,10 +66,9 @@ export function StorageCleanupButton() {
 
   return (
     <div className="storage-cleanup">
-      <button type="button" className="action danger" disabled={busy} onClick={clean}>
-        <Icon name="trash" />
+      <Button variant="danger" leadingIcon={<Icon name="trash" />} disabled={busy} onClick={clean}>
         {busy ? 'Cleaning GitHub storage…' : 'Clean old APK releases & artifacts'}
-      </button>
+      </Button>
       <span className="muted small">
         Keeps the newest APK release per app and skips artifacts used by active builds. Other releases are untouched.
       </span>

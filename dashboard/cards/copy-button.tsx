@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@workbench-soft/web-ui';
 import { Icon } from './icons';
 
 /** Copies a command for the person to paste into PowerShell, and says so for 2 s. */
@@ -16,9 +17,8 @@ export function CopyButton({ label, text }: { label: string; text: string }) {
     setTimeout(() => setCopied(null), 2000);
   };
   return (
-    <button type="button" className="action main" onClick={() => void copy()} title={text}>
-      <Icon name="copy" />
+    <Button variant="primary" leadingIcon={<Icon name="copy" />} onClick={() => void copy()} title={text}>
       <span aria-live="polite">{copied ? 'Copied' : copied === false ? 'Copy failed, select the line' : label}</span>
-    </button>
+    </Button>
   );
 }

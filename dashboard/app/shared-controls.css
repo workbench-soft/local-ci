@@ -1,0 +1,15 @@
+/* Shared controls take the dashboard palette. The product styles stay above this layer. */
+@import '@workbench-soft/web-ui/styles.css' layer(wbs-design);
+
+:root {
+  --wbs-color-canvas: var(--bg);
+  --wbs-color-surface: var(--panel);
+  --wbs-color-raised: var(--panel);
+  --wbs-color-text: var(--text);
+  --wbs-color-muted: var(--muted);
+  --wbs-color-border: var(--line);
+  --wbs-color-accent: var(--accent);
+  --wbs-color-on-accent: var(--accent-text);
+  --wbs-color-focus: var(--accent);
+  --wbs-color-danger: var(--danger);
+}

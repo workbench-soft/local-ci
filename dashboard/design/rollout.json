@@ -410,11 +410,6 @@
     },
     {
       "element": "button",
-      "className": "action main",
-      "reason": "same dense 32 px action as the plain one beside it"
-    },
-    {
-      "element": "button",
       "className": "action danger",
       "reason": "same dense 32 px action as the plain one beside it"
     },

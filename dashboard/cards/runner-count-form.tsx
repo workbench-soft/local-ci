@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { Button } from '@workbench-soft/web-ui';
 import { maxRunners, type RunnerCountInfo } from '@/status/runner-count';
 import { applyRunnerCount } from '@/status/runner-count-action';
 import { settled } from '@/status/settle';
@@ -49,21 +50,21 @@ export function RunnerCountForm({
           onChange={(event) => setValue(event.target.value)}
         />
       </label>
-      <button
+      <Button
         type="submit"
-        className="action"
+        variant="secondary"
         disabled={pending || !valid || (count === installed && (saved ?? installed) === installed)}
       >
         {pending ? 'Applying' : 'Apply'}
-      </button>
+      </Button>
       <span className="muted small">
         {cpus} logical processors and {memoryGb} GB of memory suit {recommended}{' '}
         {recommended === 1 ? 'runner' : 'runners'}.
       </span>
       {count !== recommended && (
-        <button type="button" className="action" onClick={() => setValue(String(recommended))}>
+        <Button variant="secondary" onClick={() => setValue(String(recommended))}>
           Use {recommended}
-        </button>
+        </Button>
       )}
       {note && (
         <span className={note.failed ? 'action-error small' : 'muted small'} role={note.failed ? 'alert' : 'status'}>

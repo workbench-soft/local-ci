@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './design-tokens.css';
+import './shared-controls.css';
 import './tokens.css';
 import './styles.css';
 import './trends.css';

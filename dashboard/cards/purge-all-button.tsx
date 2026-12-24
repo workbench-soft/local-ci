@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@workbench-soft/web-ui';
 import { Icon } from './icons';
 import { usePurgePlan } from './use-purge-plan';
 
@@ -15,20 +16,19 @@ export function PurgeAllButton({
   const { running, stopping, progress, note, start, stop } = usePurgePlan(onPurging);
   return (
     <div className="run-controls">
-      <button
-        type="button"
-        className="action danger"
+      <Button
+        variant="danger"
+        leadingIcon={<Icon name="trash" />}
         disabled={running || !runs.length}
         onClick={() => start(runs)}
         title="Review and purge only the currently loaded matching runs, with their logs and artifacts"
       >
-        <Icon name="trash" />
         {running ? `Purging ${progress?.purged ?? 0} of ${progress?.total ?? 0}` : `Purge loaded runs (${runs.length})`}
-      </button>
+      </Button>
       {running && (
-        <button type="button" className="action" disabled={stopping} onClick={stop}>
+        <Button variant="secondary" disabled={stopping} onClick={stop}>
           Stop remaining
-        </button>
+        </Button>
       )}
       {running && (
         <span className="muted small" role="status">
