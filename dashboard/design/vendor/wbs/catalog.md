@@ -70,7 +70,7 @@ Select one civil date without treating month and year navigation as a committed 
 Token roles: `semantic.border.focus`, `semantic.layout.controlGap`, `semantic.layout.dialogPadding`, `semantic.layout.groupGap`, `semantic.layout.sectionGap`, `semantic.radius.control`, `semantic.radius.dialog`, `semantic.size.androidTouchMinimum`, `semantic.size.controlMinimum`, `semantic.typography.body.size`, `semantic.typography.headingSmall.lineHeight`, `semantic.typography.headingSmall.size`, `semantic.typography.label.lineHeight`, `semantic.typography.label.size`
 
 - **calendar** — Pick a day without typing a date. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
-- **month** — Pick a whole month in one press. (android: planned; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android when it ships; web: implemented)
+- **month** — Pick a whole month in one press. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 
 ## dialog
 
@@ -183,7 +183,7 @@ Switch between closely related options without obscuring the current selection.
 
 Token roles: `component.button.androidMinimum`, `component.button.labelSize`, `component.button.minimum`, `component.button.radius`, `semantic.border.focus`, `semantic.layout.controlGap`, `semantic.layout.groupGap`, `semantic.motion.fast`, `semantic.motion.instant`, `semantic.size.icon`, `semantic.typography.label.lineHeight`
 
-- **chips** — Pick one or several separate choices that wrap or scroll sideways. (android: planned; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android when it ships; web: implemented)
+- **chips** — Pick one or several separate choices that wrap or scroll sideways. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 - **multiple** — Toggle independent choices within a related filter group. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 - **single** — Choose exactly one of a small set of mutually exclusive modes. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 

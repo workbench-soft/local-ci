@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { expoNewer, stackFiles } from "./snapshot-stacks.mjs";
+import { expoNewer } from "./snapshot-expo.mjs";
+import { stackFiles } from "./snapshot-stacks.mjs";
 
 const commonFiles = [
   "DESIGN.md",
@@ -15,6 +16,7 @@ const commonFiles = [
   "guide-tokens.md",
   "guide.md",
   "raw-values.mjs",
+  "snapshot-expo.mjs",
   "snapshot-stacks.mjs",
   "token-catalog.json",
   "token-catalog.md",
