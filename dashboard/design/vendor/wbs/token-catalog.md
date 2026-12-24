@@ -44,6 +44,12 @@ Value: `16 px`; alias: `semantic.radius.dialog`
 
 Use the shared dialog surface shape.
 
+## component.field.radius
+
+Value: `8 px`; alias: `semantic.radius.control`
+
+Keep one corner for text fields and selects. A product theme can map it apart from other controls.
+
 ## component.panel.gap
 
 Value: `12 px`; alias: `semantic.layout.groupGap`
@@ -421,6 +427,12 @@ Raw color building block. Use a semantic or component role in UI.
 Value: `#FFFFFF`
 
 Raw color building block. Use a semantic or component role in UI.
+
+## primitive.tracking.caps
+
+Value: `0.14`
+
+Raw number building block. Use a semantic or component role in UI.
 
 ## primitive.weight.bold
 
@@ -955,6 +967,12 @@ Separate major regions and provide the standard page gutter or dialog padding.
 Value: `4 px`; alias: `primitive.dimension.px4`
 
 Keep tightly related text, icons and units visually connected.
+
+## semantic.tracking.caps
+
+Value: `0.14`; alias: `primitive.tracking.caps`
+
+Open up capital letters in a product that shows its action labels in capitals. The value is a share of the text size.
 
 ## semantic.typography.body.lineHeight
 

@@ -76,6 +76,9 @@ export const tokens = {
     "semibold": 600,
     "bold": 700
   },
+  "tracking": {
+    "caps": 0.14
+  },
   "elevation": {
     "flat": 0,
     "raised": 1,
@@ -162,6 +165,9 @@ export const tokens = {
     "dialog": {
       "padding": 24,
       "radius": 16
+    },
+    "field": {
+      "radius": 8
     }
   }
 } as const;

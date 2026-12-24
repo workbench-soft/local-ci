@@ -42,6 +42,11 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
+/* A product theme can show its action labels in capitals. The text itself stays as written. */
+:root[data-wbs-label-case="uppercase"] .wbs-button-label {
+  letter-spacing: calc(var(--wbs-tracking-caps) * 1em);
+  text-transform: uppercase;
+}
 .wbs-button-icon {
   flex: none;
   inline-size: var(--wbs-size-icon);

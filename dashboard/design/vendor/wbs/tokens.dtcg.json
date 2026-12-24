@@ -146,6 +146,12 @@
         "$value": 700
       }
     },
+    "tracking": {
+      "caps": {
+        "$type": "number",
+        "$value": 0.14
+      }
+    },
     "elevation": {
       "flat": {
         "$type": "number",
@@ -799,6 +805,12 @@
         "$value": "{primitive.weight.bold}"
       }
     },
+    "tracking": {
+      "caps": {
+        "$type": "number",
+        "$value": "{primitive.tracking.caps}"
+      }
+    },
     "elevation": {
       "flat": {
         "$type": "number",
@@ -1083,6 +1095,12 @@
       "radius": {
         "$type": "dimension",
         "$value": "{semantic.radius.dialog}"
+      }
+    },
+    "field": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
       }
     }
   }
