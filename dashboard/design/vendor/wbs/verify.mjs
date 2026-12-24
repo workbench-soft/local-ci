@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stackFiles } from "./snapshot-stacks.mjs";
 
 const commonFiles = [
   "DESIGN.md",
@@ -14,20 +15,13 @@ const commonFiles = [
   "guide-tokens.md",
   "guide.md",
   "raw-values.mjs",
+  "snapshot-stacks.mjs",
   "token-catalog.json",
   "token-catalog.md",
   "tokens.dtcg.json",
   "tokens.dsds.json",
   "verify.mjs",
 ];
-const stackFiles = {
-  web: ["tokens.css", "tokens.ts", "web-button.css", "web-button.mjs"],
-  expo: ["tokens.ts"],
-  android: ["android-values.xml", "android-values-night.xml", "WbsTokens.kt"],
-  ios: ["WbsTokens.swift"],
-  json: ["tokens.json"],
-};
-
 export const hashText = (text) =>
   createHash("sha256").update(text.replace(/\r\n/g, "\n")).digest("hex");
 

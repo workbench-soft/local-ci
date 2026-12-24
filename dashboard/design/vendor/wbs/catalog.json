@@ -1,7 +1,572 @@
 {
   "schemaVersion": "1.0.0",
-  "sourceRevision": "4d55c759dc5085540a6a86b06ec892143684d9d8",
+  "sourceRevision": "fd8fa469dcd279dad3017bf58d643e123474d75f",
   "records": [
+    {
+      "accessibility": {
+        "accessibleName": "Give each header the visible name of its section.",
+        "announcements": [
+          "Expose the expanded or collapsed state on the header."
+        ],
+        "focus": "Keep focus on the activated header and let normal navigation reach the open panel.",
+        "keyboard": [
+          "Enter, Space or remote OK toggles the focused section."
+        ],
+        "role": "button"
+      },
+      "anatomy": [
+        {
+          "id": "header",
+          "purpose": "Name the section and toggle its body.",
+          "required": true
+        },
+        {
+          "id": "panel",
+          "purpose": "Hold the items revealed by the header.",
+          "required": true
+        }
+      ],
+      "examples": [
+        {
+          "path": "design/WbsAccordionExample.kt",
+          "platform": "android",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "a848ca0dcc13c21e1d81f5177653ea341f4e5e5d",
+          "scenario": "Bind labeled buttons to panels in an Android View layout.",
+          "state": "expanded",
+          "theme": "system",
+          "viewport": "flow layout"
+        },
+        {
+          "path": "design/web-accordion-example.html",
+          "platform": "web",
+          "repository": "workbench-soft/agent-skills-private",
+          "revision": "a848ca0dcc13c21e1d81f5177653ea341f4e5e5d",
+          "scenario": "Reveal drafts or published projects while all headers remain reachable.",
+          "state": "expanded",
+          "theme": "system",
+          "viewport": "flow layout"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Use Tabs when people switch between sibling views in a persistent panel.",
+        "compositionNotes": "Bind a native button or focusable Android View, or use the Compose or SwiftUI control with localized state names. Keep the header focused during refresh and hide the closed body from focus and accessibility navigation.",
+        "related": [
+          "button",
+          "tabs"
+        ],
+        "useWhen": "People need to reveal one group at a time within a list."
+      },
+      "id": "accordion",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Accordion",
+      "purpose": "Reveal related content sections in place while keeping every header reachable.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "collapsed": "The header remains available and the body is hidden.",
+        "expanded": "The body and its controls follow the expanded header."
+      },
+      "states": [
+        "focus-visible",
+        "collapsed",
+        "expanded"
+      ],
+      "summary": "Labeled sections with at most one body visible at a time.",
+      "tokenRoles": [
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.size.controlMinimum",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size"
+      ],
+      "variants": [
+        {
+          "id": "single",
+          "platforms": {
+            "android": {
+              "implementation": [
+                {
+                  "path": "design/WbsAccordion.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "a848ca0dcc13c21e1d81f5177653ea341f4e5e5d"
+                },
+                {
+                  "path": "design/native/WbsDisclosure.kt",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "a394d49a1f85533f119350f7b438872f698f4b17"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/native-adapters.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "a394d49a1f85533f119350f7b438872f698f4b17"
+                },
+                {
+                  "kind": "unit",
+                  "path": "design/sync.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "a848ca0dcc13c21e1d81f5177653ea341f4e5e5d"
+                }
+              ]
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "design/web-accordion.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "a848ca0dcc13c21e1d81f5177653ea341f4e5e5d"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/web-accordion.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "a848ca0dcc13c21e1d81f5177653ea341f4e5e5d"
+                }
+              ]
+            }
+          },
+          "purpose": "Open one section at a time and allow all sections to be closed."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Visible message communicates the status without relying on the icon or color; corrective action has its own accessible name.",
+        "announcements": [
+          "For dynamic updates, mount a stable message live region before setting its text; announce updates only when the message changes.",
+          "Use polite status by default for dynamic feedback and assertive alert only when immediate attention is necessary. Static content is silent until read normally."
+        ],
+        "focus": "The container, icon and message do not introduce tab stops. Only the optional action receives normal keyboard focus; displaying or changing an alert does not move focus.",
+        "keyboard": [
+          "Activate the optional corrective action using its native keyboard behavior."
+        ],
+        "role": "No live role for static content; role status for polite updates or role alert for urgent updates on the message only."
+      },
+      "anatomy": [
+        {
+          "id": "icon",
+          "purpose": "Distinct status symbol, decorative to assistive technology when the message conveys the status.",
+          "required": true
+        },
+        {
+          "id": "message",
+          "purpose": "Localized visible copy that explains both the status and its meaning independently of color.",
+          "required": true
+        },
+        {
+          "id": "action",
+          "purpose": "A separately named native corrective action when the user can resolve the condition.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/alert.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8",
+          "scenario": "A persistent failure exposes a native retry command and an explicit urgent message",
+          "state": "default",
+          "theme": "light, dark, lumiere-dark and paint-dark",
+          "viewport": "320 to 1280 CSS px; enlarged text and RTL"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/alert.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8",
+          "scenario": "Long localized text wraps and a native corrective link remains independently focusable",
+          "state": "default",
+          "theme": "light, dark, lumiere-dark and paint-dark",
+          "viewport": "320 to 1280 CSS px; enlarged text and RTL"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/alert.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8",
+          "scenario": "Saving changes an existing polite live region without moving focus",
+          "state": "default",
+          "theme": "light, dark, lumiere-dark and paint-dark",
+          "viewport": "320 to 1280 CSS px; enlarged text and RTL"
+        },
+        {
+          "path": "packages/web-ui/test/fixtures/alert.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8",
+          "scenario": "Static information remains passive and readable",
+          "state": "default",
+          "theme": "light, dark, lumiere-dark and paint-dark",
+          "viewport": "320 to 1280 CSS px; enlarged text and RTL"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "A decision requires a blocking confirmation, or a nonessential transient result does not need persistent space.",
+        "compositionNotes": "Use localized status-bearing text and a distinct decorative icon. Keep the alert present when action is required; do not auto-dismiss it. Render an optional corrective action as a separate native button or link. Allow copy and actions to wrap without clipping.",
+        "related": [
+          "button",
+          "dialog"
+        ],
+        "useWhen": "A condition or result needs to remain available near the affected content."
+      },
+      "id": "alert",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Alert",
+      "purpose": "Explain relevant status in the context of the affected task without stealing focus.",
+      "schemaVersion": "1.0.0",
+      "states": [
+        "default"
+      ],
+      "summary": "Persistent inline feedback about a condition or outcome.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.color.dark.border",
+        "semantic.color.dark.danger",
+        "semantic.color.dark.focus",
+        "semantic.color.dark.success",
+        "semantic.color.dark.surface",
+        "semantic.color.dark.text",
+        "semantic.color.dark.warning",
+        "semantic.color.light.border",
+        "semantic.color.light.danger",
+        "semantic.color.light.focus",
+        "semantic.color.light.success",
+        "semantic.color.light.surface",
+        "semantic.color.light.text",
+        "semantic.color.light.warning",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.danger",
+        "semantic.color.lumiereDark.focus",
+        "semantic.color.lumiereDark.success",
+        "semantic.color.lumiereDark.surface",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.lumiereDark.warning",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.danger",
+        "semantic.color.paintDark.focus",
+        "semantic.color.paintDark.success",
+        "semantic.color.paintDark.surface",
+        "semantic.color.paintDark.text",
+        "semantic.color.paintDark.warning",
+        "semantic.layout.controlGap",
+        "semantic.layout.panelPaddingMinimum",
+        "semantic.radius.control",
+        "semantic.size.controlMinimum",
+        "semantic.size.icon",
+        "semantic.spacing.sm",
+        "semantic.typography.body.lineHeight",
+        "semantic.typography.body.size",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size"
+      ],
+      "variants": [
+        {
+          "id": "danger",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/alert.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert-icon.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/alert-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/alert-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ]
+            }
+          },
+          "purpose": "Explain a failure or serious condition and, when possible, its corrective action."
+        },
+        {
+          "id": "info",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/alert.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert-icon.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/alert-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/alert-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ]
+            }
+          },
+          "purpose": "Explain a relevant condition or next step without suggesting failure."
+        },
+        {
+          "id": "success",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/alert.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert-icon.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/alert-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/alert-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ]
+            }
+          },
+          "purpose": "Confirm a completed outcome when persistent feedback is useful."
+        },
+        {
+          "id": "warning",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/alert.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert-icon.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "path": "packages/web-ui/src/alert.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/alert-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/alert.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                },
+                {
+                  "kind": "unit",
+                  "path": "packages/web-ui/test/alert-unit.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "6159f4ccabfa53b18eedf9a76b281dee8eb15cb8"
+                }
+              ]
+            }
+          },
+          "purpose": "Explain a risk or a condition that requires attention before continuing."
+        }
+      ]
+    },
     {
       "accessibility": {
         "accessibleName": "Required; use the visible action label.",
@@ -980,6 +1545,148 @@
     },
     {
       "accessibility": {
+        "accessibleName": "Each day has its full localized date.",
+        "announcements": [
+          "Announce the saved date as selected and expose the month and year controls by name."
+        ],
+        "focus": "Keep keyboard focus visible and let users reach Cancel without selecting a date.",
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space",
+          "Escape"
+        ],
+        "role": "Focused dialog with a visible heading and labeled buttons."
+      },
+      "anatomy": [
+        {
+          "id": "heading",
+          "purpose": "Name the date being picked.",
+          "required": true
+        },
+        {
+          "id": "month-and-year",
+          "purpose": "Open direct month, year, decade and century choices.",
+          "required": true
+        },
+        {
+          "id": "day",
+          "purpose": "Commit a day from the visible month and announce its full date.",
+          "required": true
+        },
+        {
+          "id": "cancel",
+          "purpose": "Dismiss the calendar and preserve the prior value.",
+          "required": true
+        }
+      ],
+      "examples": [
+        {
+          "path": "apps/mobile/src/ui/settings/FormerHomeDateFields.tsx",
+          "platform": "react-native",
+          "repository": "workbench-soft/memories",
+          "revision": "0e801dd1cb05fe7583e3e3f50b2a0682f5443131",
+          "scenario": "Former homes date fields with month and year navigation, cancellation and inclusive endpoints",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "The person can choose a relative period from a shorter list.",
+        "compositionNotes": "Compose one picker for each endpoint of a range. The consumer decides how to combine or validate endpoints.",
+        "related": [
+          "button",
+          "dialog",
+          "select"
+        ],
+        "useWhen": "A workflow accepts a known calendar date and needs a direct month and year jump."
+      },
+      "id": "date-picker",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Date Picker",
+      "purpose": "Select one civil date without treating month and year navigation as a committed value.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "focus-visible": "Keyboard focus has its own outline on selected and unselected controls.",
+        "selected": "The saved day, or current month or year while browsing, is visually distinct and announced."
+      },
+      "states": [
+        "default",
+        "pressed",
+        "selected",
+        "focus-visible"
+      ],
+      "summary": "Choose a calendar date with direct month and year navigation.",
+      "tokenRoles": [
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.layout.dialogPadding",
+        "semantic.layout.groupGap",
+        "semantic.layout.sectionGap",
+        "semantic.radius.control",
+        "semantic.radius.dialog",
+        "semantic.size.androidTouchMinimum",
+        "semantic.size.controlMinimum",
+        "semantic.typography.body.size",
+        "semantic.typography.headingSmall.lineHeight",
+        "semantic.typography.headingSmall.size",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size"
+      ],
+      "variants": [
+        {
+          "id": "calendar",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "implementation": [
+                {
+                  "path": "design/date-model.ts",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                },
+                {
+                  "path": "design/date-picker.tsx",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "unit",
+                  "path": "design/expo-calendar.test.mjs",
+                  "repository": "workbench-soft/agent-skills-private",
+                  "revision": "1a3e2feca20efa5c7e44f0fd32f925aa201608ff"
+                }
+              ]
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "status": "planned"
+            }
+          },
+          "purpose": "Pick a day without typing a date."
+        }
+      ]
+    },
+    {
+      "accessibility": {
         "accessibleName": "Required; use the visible title.",
         "announcements": [
           "Expose the title and description when the dialog opens."
@@ -1524,6 +2231,604 @@
             }
           },
           "purpose": "Action with a pressed state."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "The menu takes its name from the trigger.",
+        "announcements": [
+          "The trigger exposes whether the menu is open."
+        ],
+        "focus": "Escape returns focus to the trigger. Outside interaction may move focus to another control.",
+        "keyboard": [
+          "Arrow keys open the menu or move focus.",
+          "Enter or Space runs the focused command.",
+          "Escape closes the menu."
+        ],
+        "role": "menu"
+      },
+      "anatomy": [
+        {
+          "id": "trigger",
+          "purpose": "A named button opens the command list.",
+          "required": true
+        },
+        {
+          "id": "items",
+          "purpose": "Each item has a localized label and one command.",
+          "required": true
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/action-menu.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "7a7d887e81c20c5a52e038207b364ad15473b919",
+          "scenario": "Explore export options in a narrow viewport with enlarged labels.",
+          "state": "open",
+          "theme": "paint-dark",
+          "viewport": "320 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Use Select when the user chooses a value.",
+        "compositionNotes": "Move lower priority toolbar commands into the menu as space decreases.",
+        "related": [
+          "button",
+          "select"
+        ],
+        "useWhen": "Group commands behind a labeled trigger."
+      },
+      "id": "menu",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Menu",
+      "purpose": "Make secondary commands available without giving up workspace space.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "closed": "Close on Escape or interaction outside.",
+        "disabled": "Skip disabled commands during keyboard navigation.",
+        "open": "Keep the menu near the trigger and within the viewport."
+      },
+      "states": [
+        "disabled",
+        "closed",
+        "open"
+      ],
+      "summary": "A list of commands opened by a named control.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.color.dark.border",
+        "semantic.color.dark.focus",
+        "semantic.color.dark.muted",
+        "semantic.color.dark.raised",
+        "semantic.color.dark.text",
+        "semantic.color.light.border",
+        "semantic.color.light.focus",
+        "semantic.color.light.muted",
+        "semantic.color.light.raised",
+        "semantic.color.light.text",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.focus",
+        "semantic.color.lumiereDark.muted",
+        "semantic.color.lumiereDark.raised",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.focus",
+        "semantic.color.paintDark.muted",
+        "semantic.color.paintDark.raised",
+        "semantic.color.paintDark.text",
+        "semantic.elevation.overlay",
+        "semantic.layout.controlGap",
+        "semantic.radius.control",
+        "semantic.size.controlMinimum",
+        "semantic.spacing.sm",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size"
+      ],
+      "variants": [
+        {
+          "id": "action",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/action-menu.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                },
+                {
+                  "path": "packages/web-ui/src/action-menu.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/action-menu.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/action-menu.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/action-menu.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                }
+              ]
+            }
+          },
+          "purpose": "Open commands from a named trigger."
+        },
+        {
+          "id": "context",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "status": "planned"
+            }
+          },
+          "purpose": "Open commands for the selected content."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Supply an accessible name for the surface on every open; keep the visible or accessible name on the trigger.",
+        "announcements": [
+          "Opening and closing announce through the dialog role without stealing focus from essential work."
+        ],
+        "focus": "The information variant keeps focus on the trigger. The interactive variant moves focus into the surface without trapping it; Escape, outside activation or the explicit close returns focus to the trigger.",
+        "keyboard": [
+          "Escape dismisses the surface and restores focus to the trigger.",
+          "Tab moves through interactive content and leaves the surface without trapping focus."
+        ],
+        "role": "dialog"
+      },
+      "anatomy": [
+        {
+          "id": "trigger",
+          "purpose": "A focusable, independently named control that opens and closes the surface.",
+          "required": true
+        },
+        {
+          "id": "surface",
+          "purpose": "A bounded, raised panel positioned near the trigger and kept inside the viewport.",
+          "required": true
+        },
+        {
+          "id": "heading",
+          "purpose": "An optional title that names the surface for assistive technology through the accessible name.",
+          "required": false
+        },
+        {
+          "id": "content",
+          "purpose": "Plain information or interactive controls; interactive content requires an explicit close control.",
+          "required": true
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/popover.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b",
+          "scenario": "Information and interactive popovers anchored to named buttons, including an edge-aligned trigger in a themed portal.",
+          "state": "open",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "The decision blocks the task, the content is a single short description, or the panel needs to replace the workspace on a narrow screen.",
+        "compositionNotes": "Give every surface an accessible name. The information variant keeps focus on the trigger; the interactive variant moves focus into the surface and MUST offer an explicit close control.",
+        "related": [
+          "button",
+          "tooltip",
+          "dialog"
+        ],
+        "useWhen": "A trigger needs a bounded explanation or a small set of controls without leaving the current work."
+      },
+      "id": "popover",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Popover",
+      "purpose": "Show supplementary information or controls beside their trigger while keeping the underlying work visible.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "closed": "Escape, outside activation or the explicit close control dismisses the surface and returns focus to the trigger when focus was inside.",
+        "open": "The surface is visible beside the trigger and the underlying work stays usable."
+      },
+      "states": [
+        "default",
+        "closed",
+        "open"
+      ],
+      "summary": "A bounded, non-modal surface anchored to a named trigger.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.color.dark.border",
+        "semantic.color.dark.raised",
+        "semantic.color.dark.text",
+        "semantic.color.light.border",
+        "semantic.color.light.raised",
+        "semantic.color.light.text",
+        "semantic.elevation.overlay",
+        "semantic.layout.groupGap",
+        "semantic.layout.panelPadding",
+        "semantic.motion.normal",
+        "semantic.radius.panel",
+        "semantic.typography.body.lineHeight",
+        "semantic.typography.body.size",
+        "semantic.typography.headingSmall.lineHeight",
+        "semantic.typography.headingSmall.size",
+        "semantic.weight.semibold"
+      ],
+      "variants": [
+        {
+          "id": "information",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/popover.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                },
+                {
+                  "path": "packages/web-ui/src/popover.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/popover.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/popover-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/popover.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                }
+              ]
+            }
+          },
+          "purpose": "Explain a control or condition without interactive content."
+        },
+        {
+          "id": "interactive",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/popover.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                },
+                {
+                  "path": "packages/web-ui/src/popover.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/popover.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/popover-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/popover.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "f8f07e4e4cc5506dc67c13c925a5e68d72fe1a6b"
+                }
+              ]
+            }
+          },
+          "purpose": "Hold controls, links or form fields that act on the anchored task."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Name the native progress element with its visible task label.",
+        "announcements": [
+          "Expose a known value through the native element and keep optional status text passive."
+        ],
+        "focus": "The indicator does not add a tab stop.",
+        "keyboard": [],
+        "role": "progressbar"
+      },
+      "anatomy": [
+        {
+          "id": "label",
+          "purpose": "A visible label names the running task.",
+          "required": true
+        },
+        {
+          "id": "indicator",
+          "purpose": "A native progress element exposes the current state.",
+          "required": true
+        },
+        {
+          "id": "status",
+          "purpose": "An optional description identifies the current step.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/progress.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4",
+          "scenario": "Show known and unknown output for image export.",
+          "state": "loading",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Use Alert for a finished outcome or a failure.",
+        "compositionNotes": "Keep the task label visible and respect reduced motion.",
+        "related": [
+          "alert"
+        ],
+        "useWhen": "Show a task that is already running."
+      },
+      "id": "progress",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Progress",
+      "purpose": "Show how far a running task has progressed or indicate that its duration is unknown.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "loading": "Expose the known value or omit it when the duration is unknown."
+      },
+      "states": [
+        "loading"
+      ],
+      "summary": "A labeled indicator for work in progress.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.color.dark.border",
+        "semantic.color.dark.surface",
+        "semantic.color.dark.text",
+        "semantic.color.light.border",
+        "semantic.color.light.surface",
+        "semantic.color.light.text",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.surface",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.surface",
+        "semantic.color.paintDark.text",
+        "semantic.layout.controlGap",
+        "semantic.motion.slow",
+        "semantic.radius.pill",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size"
+      ],
+      "variants": [
+        {
+          "id": "determinate",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/progress.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                },
+                {
+                  "path": "packages/web-ui/src/progress.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/progress.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/progress-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/progress.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                }
+              ]
+            }
+          },
+          "purpose": "Show how much of a known amount of work has finished."
+        },
+        {
+          "id": "indeterminate",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/progress.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                },
+                {
+                  "path": "packages/web-ui/src/progress.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/progress.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/progress-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/progress.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "aa50b20af6407bcad61b0f11e09ed37af55e96c4"
+                }
+              ]
+            }
+          },
+          "purpose": "Show activity when the amount of work is unknown."
         }
       ]
     },
@@ -2496,6 +3801,232 @@
     },
     {
       "accessibility": {
+        "accessibleName": "Name the list and give each tab a visible label that names its panel.",
+        "announcements": [
+          "Expose the selected tab and its associated named panel."
+        ],
+        "focus": "Arrow keys, Home and End move through enabled tabs. Manual focus can differ from selection. The selected panel stays reachable with Tab.",
+        "keyboard": [
+          "Arrow keys move through enabled tabs in reading direction.",
+          "Home and End focus the first and last enabled tabs.",
+          "Enter or Space activates the focused tab in manual mode."
+        ],
+        "role": "tablist"
+      },
+      "anatomy": [
+        {
+          "id": "tab-list",
+          "purpose": "Name the group of sibling panel controls.",
+          "required": true
+        },
+        {
+          "id": "tab",
+          "purpose": "Move focus or choose the associated panel.",
+          "required": true
+        },
+        {
+          "id": "panel",
+          "purpose": "Show the content associated with the selected tab.",
+          "required": true
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/tabs.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69",
+          "scenario": "Manual project tabs and automatic RTL collection tabs with linked panels.",
+          "state": "selected",
+          "theme": "light and dark",
+          "viewport": "320 to 1280 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "The controls navigate to another page or choose a value without revealing a panel.",
+        "compositionNotes": "Name the list, connect each tab to its matching panel, and keep labels readable when they wrap. Use manual activation when panels need time to load.",
+        "related": [
+          "button",
+          "segmented-control"
+        ],
+        "useWhen": "One region presents distinct sibling panels."
+      },
+      "id": "tabs",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Tabs",
+      "purpose": "Present one sibling panel at a time within the same region.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "selected": "A visible underline denotes selection independently of the keyboard focus outline."
+      },
+      "states": [
+        "default",
+        "selected",
+        "focus-visible",
+        "disabled"
+      ],
+      "summary": "A named tab list for switching between sibling panels.",
+      "tokenRoles": [
+        "semantic.border.default",
+        "semantic.border.focus",
+        "semantic.color.dark.border",
+        "semantic.color.dark.focus",
+        "semantic.color.dark.muted",
+        "semantic.color.dark.raised",
+        "semantic.color.dark.surface",
+        "semantic.color.dark.text",
+        "semantic.color.light.border",
+        "semantic.color.light.focus",
+        "semantic.color.light.muted",
+        "semantic.color.light.raised",
+        "semantic.color.light.surface",
+        "semantic.color.light.text",
+        "semantic.color.lumiereDark.border",
+        "semantic.color.lumiereDark.focus",
+        "semantic.color.lumiereDark.muted",
+        "semantic.color.lumiereDark.raised",
+        "semantic.color.lumiereDark.surface",
+        "semantic.color.lumiereDark.text",
+        "semantic.color.paintDark.border",
+        "semantic.color.paintDark.focus",
+        "semantic.color.paintDark.muted",
+        "semantic.color.paintDark.raised",
+        "semantic.color.paintDark.surface",
+        "semantic.color.paintDark.text",
+        "semantic.layout.controlGap",
+        "semantic.layout.sectionGap",
+        "semantic.radius.control",
+        "semantic.size.controlMinimum",
+        "semantic.spacing.md",
+        "semantic.spacing.sm",
+        "semantic.typography.label.lineHeight",
+        "semantic.typography.label.size",
+        "semantic.weight.medium"
+      ],
+      "variants": [
+        {
+          "id": "automatic",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/tabs.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                },
+                {
+                  "path": "packages/web-ui/tabs.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/tabs.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/tabs-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/tabs.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                }
+              ]
+            }
+          },
+          "purpose": "Activate the focused tab when each panel is immediately available."
+        },
+        {
+          "id": "manual",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/tabs.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                },
+                {
+                  "path": "packages/web-ui/tabs.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/tabs.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/tabs-layout.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/tabs.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "53e5b356ad396c84e3d9e249707faee2569bcd69"
+                }
+              ]
+            }
+          },
+          "purpose": "Move focus among tabs and activate the panel with an explicit action."
+        }
+      ]
+    },
+    {
+      "accessibility": {
         "accessibleName": "A persistent visible label associated with a stable control ID.",
         "announcements": [
           "Required, invalid and read-only semantics through native attributes and ARIA.",
@@ -2854,6 +4385,159 @@
             }
           },
           "purpose": "Enter a short plain-text value."
+        }
+      ]
+    },
+    {
+      "accessibility": {
+        "accessibleName": "Label the group and the overflow trigger.",
+        "announcements": [],
+        "focus": "Move focus to the overflow trigger if the focused command moves into the menu.",
+        "keyboard": [
+          "Tab reaches visible commands and the overflow trigger."
+        ],
+        "role": "group"
+      },
+      "anatomy": [
+        {
+          "id": "group",
+          "purpose": "A named group contains the visible commands.",
+          "required": true
+        },
+        {
+          "id": "overflow",
+          "purpose": "A named action menu contains eligible secondary commands.",
+          "required": false
+        }
+      ],
+      "examples": [
+        {
+          "path": "packages/web-ui/test/fixtures/toolbar.jsx",
+          "platform": "web",
+          "repository": "workbench-soft/workspace",
+          "revision": "7a7d887e81c20c5a52e038207b364ad15473b919",
+          "scenario": "Resize an enlarged command group and reach every command once.",
+          "state": "overflow",
+          "theme": "light",
+          "viewport": "320 to 1600 CSS px"
+        }
+      ],
+      "guidance": {
+        "avoidWhen": "Use Tabs to switch among sibling panels.",
+        "compositionNotes": "List secondary commands by priority. Move required commands to a dedicated surface if the task stays crowded.",
+        "related": [
+          "button",
+          "menu",
+          "tabs"
+        ],
+        "useWhen": "Group persistent commands in an editor or player."
+      },
+      "id": "toolbar",
+      "kind": "primitive",
+      "lifecycle": "active",
+      "name": "Toolbar",
+      "purpose": "Keep essential commands reachable as workspace space changes.",
+      "schemaVersion": "1.0.0",
+      "stateDescriptions": {
+        "default": "Keep the actions in their supplied order.",
+        "overflow": "Move secondary commands into the menu when the toolbar would exceed two rows."
+      },
+      "states": [
+        "default",
+        "overflow"
+      ],
+      "summary": "A persistent group of commands that adapts to available width.",
+      "tokenRoles": [
+        "semantic.border.focus",
+        "semantic.layout.controlGap",
+        "semantic.size.controlMinimum"
+      ],
+      "variants": [
+        {
+          "id": "contextual",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "status": "planned"
+            }
+          },
+          "purpose": "Show commands for the current selection or task."
+        },
+        {
+          "id": "standard",
+          "platforms": {
+            "android": {
+              "status": "planned"
+            },
+            "desktop": {
+              "status": "planned"
+            },
+            "game": {
+              "status": "planned"
+            },
+            "ios": {
+              "status": "planned"
+            },
+            "react-native": {
+              "status": "planned"
+            },
+            "tv": {
+              "status": "planned"
+            },
+            "web": {
+              "implementation": [
+                {
+                  "path": "packages/web-ui/src/toolbar.tsx",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                },
+                {
+                  "path": "packages/web-ui/toolbar.css",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                }
+              ],
+              "status": "implemented",
+              "tests": [
+                {
+                  "kind": "accessibility",
+                  "path": "packages/web-ui/test/toolbar.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                },
+                {
+                  "kind": "geometry",
+                  "path": "packages/web-ui/test/toolbar.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                },
+                {
+                  "kind": "interaction",
+                  "path": "packages/web-ui/test/toolbar.test.mjs",
+                  "repository": "workbench-soft/workspace",
+                  "revision": "7a7d887e81c20c5a52e038207b364ad15473b919"
+                }
+              ]
+            }
+          },
+          "purpose": "Adapt a persistent command group to available width."
         }
       ]
     },

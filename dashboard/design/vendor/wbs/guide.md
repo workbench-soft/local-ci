@@ -17,6 +17,10 @@ The editable sources MUST stay in `agent-skills-private`, and a consumer repo MU
 | Rollout and per-repo state   | [the adoption register](../../specs/design-foundation-adoption.md) |
 | A consumer's copy            | `design/vendor/wbs/` in that repo, checked by `verify.mjs`         |
 
+The full generator emits `public-design-docs.json` and its checksum manifest.
+Review the pair before use on the public site. The snapshot carries variant
+status, accessibility guidance and published React signatures and examples.
+
 ## Token discovery
 
 Agents MUST consult the generated `token-catalog.json` or `token-catalog.md`
@@ -25,6 +29,10 @@ token entries MUST point at the DTCG source rather than define new values.
 Agents MUST run the pinned DSDS token validation in main lint when they change the generator or token metadata; a passing schema check MUST NOT be treated as component or platform acceptance.
 
 For a consumer, agents MUST check the source revision in `design/vendor/wbs/manifest.json`, then look up the exact ID and platform in `catalog.json` and the required roles in `token-catalog.json`. The Markdown catalogs MUST provide the equivalent readable reference. Agents MAY traverse `design.dsds.json` for component guidance and exact token dependencies, but MUST check the selected variant and platform status rather than assume every documented variant is implemented. Source rationale MUST stay beside the relevant implementation; generated files MUST NOT be edited. For changes to documentation, agents MUST follow the [DSDS/DTCG documentation contract](../../specs/design-documentation.md).
+
+In canonical output, an agent MUST follow React API references to the matching
+package inventory for signatures and source rationale. Platform support MUST
+come from the canonical variant record.
 
 ## The decision flow
 
@@ -114,6 +122,9 @@ A container MUST be the lightest one that does the job. The lighter the containe
 | Change a value in place                       | Inline control               | No context switch; the result shows where the eye already is |
 | Pick from a short list tied to one control    | Anchored popover or menu     | Keeps the trigger and the canvas in view                     |
 | Add a short description to a labeled control  | Tooltip                      | Keeps the trigger focus and exposes supplemental help        |
+| Explain a control with interactive content    | Popover                      | Keeps the work visible and restores focus on dismissal       |
+| Switch between sibling views within a region  | Tabs                         | Links each labeled tab to its panel                          |
+| Reveal sections within one list               | Accordion                    | Keeps each header visible and allows one open section        |
 | Browse parts or tools on a phone              | Bottom sheet, max 40% height | The canvas stays usable and selection returns to placement   |
 | Read help or goals while working              | Collapsible header or chip   | Reachable without covering the work                          |
 | See a secondary view beside the main one      | Side panel with close        | Wide screens have room; narrow ones MUST collapse it         |
@@ -130,6 +141,10 @@ Each screen MUST have at most one primary action per region. Two primary buttons
 | Other useful steps | Outline or tonal                     | Visible, but they do not compete                                                                          |
 | Rare or reversible | Text or icon with name               | Saves space; an accessible name MUST stay                                                                 |
 | Destructive action | Danger; confirm only if irreversible | Reversible actions SHOULD offer immediate undo; do not add a confirmation that merely interrupts recovery |
+
+Use the shared React ActionMenu for a group of commands. The shared
+React Toolbar keeps required commands visible and moves secondary commands
+to ActionMenu in priority order as space narrows.
 
 ## How many toolbar rows
 
@@ -148,7 +163,13 @@ A size MUST come from the person's context, not from the space left over.
 
 ## Component and token lifecycle
 
+Use the Expo Date Picker for a single civil date. Set range rules in the consuming feature and keep the saved date while the person browses months and years. Keep Cancel reachable while the day or year choices scroll.
+
 Before adding a new shared primitive, variant, pattern or token, check the [governance contract](../../specs/design-governance-lifecycle.md). Prefer composition over new variants and require a migration path before deprecation.
+
+## Feedback catalog
+
+The shared React Alert implements info, success, warning and danger in [Web UI 0.13.0](https://github.com/workbench-soft/workspace/releases/tag/web-ui-v0.13.0); all other platform adapters remain planned. Use localized status-bearing text and a distinct decorative icon, not color alone. Keep essential feedback available until resolved. Only the optional corrective action is focusable; static alerts do not announce automatically, and dynamic message regions announce politely unless the condition is urgent. Check the platform matrix and immutable package release before selecting an implementation.
 
 ## Component catalog
 
