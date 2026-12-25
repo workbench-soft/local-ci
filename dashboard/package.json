@@ -8,7 +8,7 @@
     "build": "pnpm run design:check && next build",
     "start": "next start -H 127.0.0.1 -p 4280",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"status/*.test.ts\"",
+    "test": "node --experimental-test-module-mocks --test \"status/*.test.ts\"",
     "lint": "pnpm run design:check && oxlint --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

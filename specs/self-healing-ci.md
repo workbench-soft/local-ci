@@ -129,3 +129,17 @@ repeated and does not stop deterministic recovery. The probe requires the
 installed Claude CLI to support restricted print mode and the dashboard
 account to have an active Claude login. It proves only the model-to-patch
 path, not the complete AI repair and release cycle.
+
+## Replay test
+
+`dashboard/status/self-heal-replay.test.ts` runs the real controller loop on a
+repo in memory, so no test touches GitHub.
+
+- **Repair** the real pinned formatter fixes a file in a throwaway Git repo. One
+  PR opens and merges.
+- **Repeat** the same failed run comes twice more and opens no second PR.
+- **Moved main** a repair is dropped, with no branch and no PR, when main moves
+  while the formatter runs. A failure of an older revision starts no repair.
+- **Limit** GitHub answers from the test's own table. The repair in
+  [local-ci #317](https://github.com/workbench-soft/local-ci/pull/317) is the
+  evidence for the live path.
