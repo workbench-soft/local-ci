@@ -6,7 +6,7 @@ export async function focusBrandByKeyboard(page: Page) {
   let reachedBrand = false;
   for (let press = 0; press < 12; press++) {
     await page.keyboard.press('Tab');
-    if (await brand.evaluate((element) => document.activeElement === element)) {
+    if ((await brand.and(page.locator(':focus')).count()) === 1) {
       reachedBrand = true;
       break;
     }

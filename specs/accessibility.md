@@ -132,3 +132,13 @@ acceptance remain unverified.
 - **Checks** a render of 4 fixture states at 320, 390, 768 and 1280 px, 100%
   and 200% text, light and dark: the shared buttons stay on the page, 44 px or
   taller, with no cut text. `status/text-size.test.ts` refuses a new px size.
+
+## 2026-12-26: one test for each page state (WBS-40)
+
+- **Package** accessibility-checks 0.2.11 replaces 0.1.6.
+- **States** each page state is its own `describe` with a `beforeEach` and one
+  `is accessible` test. The four theme and width pairs are Vitest projects, so
+  each state is written once. The states and assertions of the old matrix stay.
+- **Coverage** `pnpm a11y:coverage` checks `dashboard/a11y` in browser mode and all
+  of `dashboard` in DOM mode. The second check runs from the repo root, since a
+  status test imports the runner installer.
