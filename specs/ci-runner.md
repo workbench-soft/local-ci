@@ -969,7 +969,11 @@ runner. Repo-specific mise pins still govern individual jobs.
 - **Test** `dashboard/status/symlink-evaluation.test.ts`.
 - **Test** `dashboard/status/old-links.test.ts`.
 - [x] JUNC01: the preload, the cleanup and the test. Depends on: none.
-- [ ] JUNC02: a Release passes `pnpm install` on FENRIR. Depends on: JUNC01.
+- [x] JUNC02: a Release passes `pnpm install` on FENRIR. Depends on: JUNC01.
+      Evidence: suno-download
+      [Release run](https://github.com/workbench-soft/suno-download/actions/runs/51627927250) ran its
+      build job on FENRIR-4 on 2026-12-24, and `pnpm install --frozen-lockfile`
+      finished in 21 s.
 
 ### 2026-12-17 The PC's mise shims leave the job PATH
 
