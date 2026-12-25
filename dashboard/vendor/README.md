@@ -1,20 +1,16 @@
 # Accessibility checks release
 
-`workbench-soft-accessibility-checks-0.1.6.tgz` is the unchanged development
-package from [Workspace 0.1.6](https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.1.6).
+`workbench-soft-accessibility-checks-0.2.11.tgz` is the unchanged development
+package from [Workspace 0.2.11](https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.2.11).
 
-- Source commit: `4997aafd44c41e5bc80b8bb9ab97cfa11e5433e8`.
-- Package tree: `4a0b4e6336b3dc9a43dcdbf02c932e0149a7cd97`.
-- SHA-256: `a0f8c4d82ec37bc96be985d9ddddf2b2a0a116f377359c100440ad6a5e4b458d`.
-- Size: 347,262 bytes.
+- Source commit: `6b855ebab49c32092562df944eda166e3bede227`.
+- Package tree: `372d5e01f208ad735f01b8e500a5221828361e37`.
+- SHA-256: `ddf45b8813782c7a77b1e3142e6f13147b8d58035b59115a49f788e386a1f136`.
+- Size: 385,552 bytes.
 
 The adjacent digest and release manifest record the archive checksum and every
-packed file's source Git blob, content digests and mode. Workspace
-[main Checks](https://github.com/workbench-soft/workspace/actions/runs/47323856616)
-and [Release](https://github.com/workbench-soft/workspace/actions/runs/47324433159)
-passed. The archive was independently compared with the release asset digest and
-all 61 packed files were verified against that merged source before vendoring.
-The only package metadata normalization is pnpm removing `packageManager`.
+packed file's source Git blob, content digests and mode. The archive matched its
+release digest before vendoring.
 
 The archive is a development dependency, pinned in the package lock. Updates
 require a new immutable release, its proof files and a frozen installation.

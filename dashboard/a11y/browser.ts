@@ -1,48 +1,73 @@
-import { chromium, type Browser, type BrowserContext } from 'playwright';
-import { afterAll, beforeAll, expect } from 'vitest';
+import { chromium, type Browser, type Page } from 'playwright';
+import { afterAll, beforeAll, expect, inject, test as base } from 'vitest';
 
+import { recordEvents, type Answer, type PageEvents } from './page-events';
+import { saveScreenshot } from './screenshot';
 import { dashboardServer, type DashboardState } from './server';
 
-export type { DashboardState } from './server';
+let browser: Browser;
 
-export function dashboardPage(colorScheme: 'light' | 'dark', width: number) {
-  let browser: Browser;
-  let context: BrowserContext | undefined;
-  const server = dashboardServer();
-  const errors: string[] = [];
+beforeAll(async () => {
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
+});
 
-  beforeAll(async () => {
-    browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
-  });
+afterAll(async () => {
+  await browser?.close();
+});
 
-  afterAll(async () => {
+type Fixtures = {
+  colorScheme: 'light' | 'dark';
+  state: DashboardState;
+  answer: Answer;
+  /** File name of the picture to keep after the test. */
+  screenshot: string;
+  address: string;
+  events: PageEvents;
+  page: Page;
+};
+
+/** Each test gets its own server, so one scenario can't spend another's rolling API budget, and a fresh page. */
+export const test = base.extend<Fixtures>({
+  colorScheme: inject('colorScheme'),
+  state: 'busy',
+  answer: 'dismiss',
+  screenshot: '',
+  address: async ({ state }, provide) => {
+    const server = dashboardServer();
     try {
-      await context?.close();
+      await provide(await server.startServer(state));
     } finally {
-      try {
-        await browser?.close();
-      } finally {
-        await server.stopServer();
-      }
+      await server.stopServer();
     }
-    expect(errors, 'browser console and page errors').toEqual([]);
-  });
+  },
+  page: async ({ colorScheme, screenshot }, provide) => {
+    const viewport = { width: inject('width'), height: 900 };
+    const context = await browser.newContext({ colorScheme, reducedMotion: 'reduce', viewport });
+    try {
+      const page = await context.newPage();
+      page.setDefaultTimeout(20_000);
+      await provide(page);
+      if (screenshot) await saveScreenshot(page, screenshot);
+    } finally {
+      await context.close();
+    }
+  },
+  events: [
+    async ({ page, answer }, provide) => {
+      const events = recordEvents(page, answer);
+      await provide(events);
+      expect(events.errors, 'browser console and page errors').toEqual([]);
+    },
+    { auto: true },
+  ],
+});
 
-  return async (nextState: DashboardState = 'busy', query = '') => {
-    await context?.close();
-    // Separate synthetic scenarios should not spend one another's rolling API budget.
-    const address = await server.startServer(nextState);
-    context = await browser.newContext({ colorScheme, reducedMotion: 'reduce', viewport: { width, height: 900 } });
-    const page = await context.newPage();
-    page.setDefaultTimeout(20_000);
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text());
-    });
-    await page.goto(`${address}/${query}`);
-    await page
-      .getByRole('heading', { name: query.includes('trends') ? 'Runs a day' : 'Building on this PC', exact: true })
-      .waitFor();
-    return page;
-  };
+export async function openStatus(page: Page, address: string) {
+  await page.goto(address);
+  await page.getByRole('heading', { name: 'Building on this PC', exact: true }).waitFor();
+}
+
+export async function openTrends(page: Page, address: string, filters = '') {
+  await page.goto(`${address}/?tab=trends${filters}`);
+  await page.getByRole('heading', { name: 'Runs a day', exact: true }).waitFor();
 }

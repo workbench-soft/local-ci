@@ -41,9 +41,8 @@ export const healthyOrg: Route = (path) => {
   return { status: 200, body: { workflow_runs: [apiRun(1)] } };
 };
 
-// Each test drops the shared store and loads its own copy of the module, so the 20 s cache starts empty.
-let copy = 0;
-export const freshModule = () => import(`./org-status.ts?copy=${++copy}`) as Promise<typeof import('./org-status.ts')>;
+// The module keeps its state in the shared store, so dropping the store below starts each test with an empty cache.
+export const freshModule = () => import('./org-status.ts');
 
 beforeEach(() => {
   resetGitHubTestState();

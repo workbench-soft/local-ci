@@ -12,7 +12,7 @@
     "lint": "pnpm run design:check && oxlint --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "a11y:coverage": "wbs-a11y check browser app cards a11y",
+    "a11y:coverage": "wbs-a11y check browser a11y && cd .. && wbs-a11y check dom dashboard",
     "a11y:browser": "vitest run --config vitest.a11y.config.ts",
     "a11y": "pnpm a11y:coverage && pnpm build && pnpm a11y:browser"
   },
@@ -28,7 +28,7 @@
     "@types/node": "26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.6.tgz",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.2.11.tgz",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "playwright": "1.65.1",
