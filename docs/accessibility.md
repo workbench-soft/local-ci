@@ -39,7 +39,7 @@ automatic retries or rule exclusions.
 
 ## Package and delivery
 
-The development dependency is the unchanged Workspace accessibility-checks 0.2.11
+The development dependency is the unchanged Workspace accessibility-checks 0.2.16
 release. Its archive, digest and per-file source manifest are retained in
 `dashboard/vendor`, and its lockfile installs frozen. The provenance record is in
 [the vendor README](../dashboard/vendor/README.md).
