@@ -1,12 +1,12 @@
 # Accessibility checks release
 
-`workbench-soft-accessibility-checks-0.2.11.tgz` is the unchanged development
-package from [Workspace 0.2.11](https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.2.11).
+`workbench-soft-accessibility-checks-0.2.16.tgz` is the unchanged development
+package from [Workspace 0.2.16](https://github.com/workbench-soft/workspace/releases/tag/accessibility-checks-v0.2.16).
 
-- Source commit: `6b855ebab49c32092562df944eda166e3bede227`.
-- Package tree: `372d5e01f208ad735f01b8e500a5221828361e37`.
-- SHA-256: `ddf45b8813782c7a77b1e3142e6f13147b8d58035b59115a49f788e386a1f136`.
-- Size: 385,552 bytes.
+- Source commit: `5830526e741e4919652785df9d15baed7d497236`.
+- Package tree: `36f806e83392cbea27de10400e63350ea21a57bf`.
+- SHA-256: `5fc5e877b35de5506653b4d66ae73e8e1c9f2458d8aa8a93e49a2cfa163e2aa8`.
+- Size: 393,197 bytes.
 
 The adjacent digest and release manifest record the archive checksum and every
 packed file's source Git blob, content digests and mode. The archive matched its
