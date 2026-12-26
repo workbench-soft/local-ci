@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { runnerInstallSource } from './runner-install-source.ts';
 
 // The clean scripts repeat what runner/install.ps1 sets up. A change there that
 // misses them fails here, and AGENTS.md names the scripts to update.
@@ -9,7 +10,7 @@ const repo = join(import.meta.dirname, '..', '..');
 const read = (file: string) => readFileSync(join(repo, file), 'utf8');
 const line = (source: string, name: string) => new RegExp(`^\\$${name} = .*$`, 'm').exec(source)?.[0];
 
-const install = read('runner/install.ps1');
+const install = runnerInstallSource();
 const jobEnvironment = read('runner/job-environment.ps1');
 const cleanCi = read('windows/clean-ci.ps1');
 

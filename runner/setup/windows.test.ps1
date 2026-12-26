@@ -12,6 +12,8 @@ function Assert-SetupThrows([scriptblock]$Action, [string]$Pattern) {
 	throw "Expected an error matching $Pattern"
 }
 $files = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter 'windows*.ps1')
+$files += Get-ChildItem -LiteralPath $PSScriptRoot | Where-Object Name -match '^(runner|ci)-.*\.ps1$'
+$files += Get-Item (Join-Path $PSScriptRoot '..\install.ps1')
 $files += Get-Item (Join-Path $PSScriptRoot '..\..\setup-runner.ps1')
 foreach ($file in $files) {
 	$errors = $null
@@ -89,4 +91,5 @@ try {
 & { . (Join-Path $PSScriptRoot 'windows-hypervisor.test.ps1') }
 & { . (Join-Path $PSScriptRoot 'windows-entry.test.ps1') }
 & { . (Join-Path $PSScriptRoot 'windows-formatter.test.ps1') }
+& { . (Join-Path $PSScriptRoot 'windows-ci-tools.test.ps1') }
 Write-Host 'Windows bootstrap checks passed.'
