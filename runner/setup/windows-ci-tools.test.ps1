@@ -17,6 +17,10 @@ try {
 	Assert-SetupThrows { Invoke-WithCiToolsLock { throw 'mise failed' } $name 5 } 'mise failed'
 	Invoke-WithCiToolsLock { $script:ran++ } $name 5
 	Assert-SetupTest ($script:ran -eq 2) 'An error in the install frees the lock'
+	# An elevated owner without these rules shuts out each job, since a job runs with fewer rights.
+	$rules = Invoke-WithCiToolsLock { [Threading.Mutex]::OpenExisting($name, 'ReadPermissions').GetAccessControl().GetAccessRules($true, $false, [Security.Principal.SecurityIdentifier]) } $name 5
+	$jobs = @($rules | Where-Object { "$($_.IdentityReference)" -eq 'S-1-5-11' -and $_.MutexRights.HasFlag([Security.AccessControl.MutexRights]'Modify, Synchronize') })
+	Assert-SetupTest ($jobs.Count -eq 1) 'A job of another account or with fewer rights can take the lock'
 } finally {
 	Stop-Process -Id $holder.Id -Force -ErrorAction SilentlyContinue
 	Remove-Item -LiteralPath $ready -Force -ErrorAction SilentlyContinue
