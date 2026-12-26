@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **CI tools** The runner install waits for a job that installs its tools, and a job waits for the runner install. sccache is pinned to an exact version. `runner/install.ps1` loads its parts from `runner/setup/`.
 - **Accessibility tests** each page state of the dashboard has its own test, and CI checks every test file under `dashboard` with accessibility-checks 0.2.11.
 - **Larger text** the dashboard follows the text size set in the browser. Retry timings stays in view on a tablet-wide window, and the run filters fit a narrow phone.
 - **Design system** The pinned design snapshot moves to `e984ef92`. No token value changes, so no screen changes.

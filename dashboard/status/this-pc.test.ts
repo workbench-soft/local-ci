@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { runnerInstallSource } from './runner-install-source.ts';
 import { describeRunner, readThisPc, runnerNumber, runnerTaskName, type ThisPcStatus } from './this-pc.ts';
 
 test('runnerNumber reads the folders runner/install.ps1 makes', () => {
@@ -36,8 +37,7 @@ test(
   { skip: process.platform !== 'win32' },
   async () => {
     const { execFile } = await import('node:child_process');
-    const { readFile } = await import('node:fs/promises');
-    const source = await readFile(new URL('../../runner/install.ps1', import.meta.url), 'utf8');
+    const source = runnerInstallSource();
     const getRunner = /function Get-Runner\b[\s\S]*?\n\}/.exec(source)?.[0];
     assert.ok(getRunner, 'runner/install.ps1 has no Get-Runner function');
     const script = `$org = 'workbench-soft'; $workRoot = 'C:/ci'; ${getRunner}; 1..3 | ForEach-Object { $r = Get-Runner $_; "$(Split-Path $r.Dir -Leaf)|$($r.Task)" }`;

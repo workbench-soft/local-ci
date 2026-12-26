@@ -370,6 +370,10 @@ flowchart LR
 
 - **Picked** `install.ps1` and `runner/install.ps1` for Windows.
   `install.sh` and `runner/install.sh` for the Mac.
+- **Parts** `runner/install.ps1` runs the steps in order. The parts it loads sit
+  in `runner/setup/`: `runner-*.ps1` and `ci-tools*.ps1`.
+- **Shared tools** `ci-tools-lock.ps1` takes the lock that the setup action of
+  `workbench-soft/ci` takes, so one process at a time changes the tool folder.
 - **Why** an installer runs before Node exists on the machine. The org rule
   writes installers in POSIX sh. On Windows, winget, scheduled tasks and the
   Defender exclusions come through PowerShell.
