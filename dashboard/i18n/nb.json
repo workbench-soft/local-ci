@@ -22,5 +22,17 @@
   "prs": "Mine endringsforslag",
   "cloud": "Skykjørere",
   "stale": "Sist oppdatert",
-  "controls": "Handlinger"
+  "controls": "Handlinger",
+  "prioritize": "Prioriter utgivelse",
+  "withdraw": "Fjern prioritet",
+  "validating": "Sjekker…",
+  "preparing": "Starter midlertidig kjører…",
+  "watching": "Følger utgivelsen",
+  "memory": "Venter på 5 GiB ledig minne",
+  "busySlot": "Ekstra kjører opptatt",
+  "listening": "Klar. GitHub tildeler jobben.",
+  "workerError": "Sjekk Archon, kjører og GitHub.",
+  "unsupported": "Ingen passende jobb",
+  "staleRun": "Kjøringen er byttet eller ferdig",
+  "withdrawn": "Prioritet fjernet"
 }

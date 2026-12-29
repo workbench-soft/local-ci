@@ -1,3 +1,4 @@
+import { priorityStore } from '@/status/priority-store';
 import { CancellationHistory } from '@/cards/cancellation-history';
 import { CloudCard } from '@/cards/cloud-card';
 import { ColorKey } from '@/cards/machine-filter';
@@ -26,7 +27,10 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
             <TrendsView state={d.history} repo={d.trendRepo} days={d.trendDays} now={d.now} />
           ) : (
             <div className="stack">
-              <LiveJobsCard data={d.org.ok ? board(d.allLive, d.org.runs, d.pc) : null} now={d.now} />
+              <LiveJobsCard
+                data={d.org.ok ? board(d.allLive, d.org.runs, d.pc, priorityStore().current()) : null}
+                now={d.now}
+              />
               <div className="board-tools">
                 <BoardFold label="prs" count={d.pullRequestsError ? undefined : d.pullRequests.length}>
                   <PullRequestsCard

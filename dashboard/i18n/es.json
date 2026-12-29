@@ -22,5 +22,17 @@
   "prs": "Mis solicitudes de cambio",
   "cloud": "Ejecutores en la nube",
   "stale": "Última actualización",
-  "controls": "Acciones"
+  "controls": "Acciones",
+  "prioritize": "Priorizar versión",
+  "withdraw": "Quitar prioridad",
+  "validating": "Verificando…",
+  "preparing": "Iniciando ejecutor…",
+  "watching": "Siguiendo la versión",
+  "memory": "Esperando 5 GiB libres",
+  "busySlot": "Ejecutor ocupado",
+  "listening": "Listo. GitHub asigna la tarea.",
+  "workerError": "Revisa Archon, el ejecutor y GitHub.",
+  "unsupported": "Sin tareas compatibles",
+  "staleRun": "Ejecución reemplazada o terminada",
+  "withdrawn": "Prioridad retirada"
 }

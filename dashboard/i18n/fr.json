@@ -22,5 +22,17 @@
   "prs": "Mes demandes de fusion",
   "cloud": "Exécuteurs cloud",
   "stale": "Dernière mise à jour",
-  "controls": "Actions"
+  "controls": "Actions",
+  "prioritize": "Prioriser la version",
+  "withdraw": "Retirer la priorité",
+  "validating": "Vérification…",
+  "preparing": "Démarrage de l’exécuteur…",
+  "watching": "Suivi de la version",
+  "memory": "En attente de 5 Gio libres",
+  "busySlot": "Exécuteur occupé",
+  "listening": "Prêt. GitHub attribue la tâche.",
+  "workerError": "Vérifiez Archon, l’exécuteur et GitHub.",
+  "unsupported": "Aucune tâche compatible",
+  "staleRun": "Exécution remplacée ou terminée",
+  "withdrawn": "Priorité retirée"
 }

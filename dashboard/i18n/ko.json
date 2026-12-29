@@ -22,5 +22,17 @@
   "prs": "내 풀 리퀘스트",
   "cloud": "클라우드 러너",
   "stale": "마지막 업데이트",
-  "controls": "작업 메뉴"
+  "controls": "작업 메뉴",
+  "prioritize": "릴리스 우선 처리",
+  "withdraw": "우선 처리 취소",
+  "validating": "확인 중…",
+  "preparing": "임시 러너 시작 중…",
+  "watching": "릴리스 추적 중",
+  "memory": "여유 메모리 5 GiB 대기 중",
+  "busySlot": "임시 러너 사용 중",
+  "listening": "준비 완료. GitHub 할당 대기 중",
+  "workerError": "Archon, 러너 및 GitHub 권한을 확인하세요",
+  "unsupported": "호환 작업 없음",
+  "staleRun": "실행 변경 또는 종료됨",
+  "withdrawn": "우선 처리 취소됨"
 }

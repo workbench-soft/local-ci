@@ -238,6 +238,10 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   current step and elapsed time. A run can span multiple machines. Jobs
   with missing runner details stay separate. Expand the ordinary queue to
   see the labels each job requires. The board supports nine languages.
+- **Prioritize release** immediately requests an extra Windows runner for
+  an eligible release on main. See when memory or a busy slot delays it.
+  Selecting another release moves priority to that run. Removing priority
+  stops future requests and leaves existing work alone.
 - **Runners** a card beside Cloud runners with one entry per runner of the
   org. Each entry says Idle, Building, Stopped or Offline, whether it lives on
   this PC or another machine, and the job it builds, linked to the log, or

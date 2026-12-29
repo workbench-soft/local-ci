@@ -22,5 +22,17 @@
   "prs": "我的拉取请求",
   "cloud": "云运行器",
   "stale": "上次更新",
-  "controls": "操作"
+  "controls": "操作",
+  "prioritize": "优先发布",
+  "withdraw": "取消优先",
+  "validating": "正在检查…",
+  "preparing": "正在启动临时运行器…",
+  "watching": "正在跟踪发布",
+  "memory": "等待 5 GiB 可用内存",
+  "busySlot": "临时运行器忙碌",
+  "listening": "已就绪，等待 GitHub 分配",
+  "workerError": "检查 Archon、运行器和 GitHub 权限",
+  "unsupported": "无兼容任务",
+  "staleRun": "运行已替换或结束",
+  "withdrawn": "已取消优先"
 }

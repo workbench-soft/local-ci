@@ -22,5 +22,17 @@
   "prs": "自分のプルリクエスト",
   "cloud": "クラウドランナー",
   "stale": "最終更新",
-  "controls": "操作"
+  "controls": "操作",
+  "prioritize": "リリースを優先",
+  "withdraw": "優先を解除",
+  "validating": "確認中…",
+  "preparing": "一時ランナーを起動中…",
+  "watching": "リリースを追跡中",
+  "memory": "空きメモリ 5 GiB を待機中",
+  "busySlot": "一時ランナー使用中",
+  "listening": "準備完了。GitHub の割り当て待ち",
+  "workerError": "Archon、ランナー、GitHub の権限を確認してください",
+  "unsupported": "対応するジョブなし",
+  "staleRun": "実行が変更または終了しました",
+  "withdrawn": "優先を解除しました"
 }

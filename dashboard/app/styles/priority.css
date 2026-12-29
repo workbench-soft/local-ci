@@ -1,0 +1,32 @@
+.board-actions,
+.board-priority {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.board-actions:has(.board-priority) {
+  justify-content: space-between;
+}
+.board-priority {
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 18rem;
+}
+.board-row:has(.board-priority) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.board-row:has(.has-feedback) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.board-priority .small {
+  overflow-wrap: anywhere;
+}
+.board-actions .has-feedback {
+  flex-basis: 100%;
+}
+@media (max-width: 760px) {
+  .board-actions {
+    justify-content: space-between;
+  }
+}

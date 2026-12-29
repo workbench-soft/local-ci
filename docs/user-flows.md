@@ -123,6 +123,10 @@ flowchart TD
 4. Check queued releases, then read **Building on this PC** and **On other
    machines**. Each row names the runner when GitHub reports it. Open the
    repository link for the job log. Expand **My pull requests** for pipelines.
+   Press **Prioritize release** to request a temporary Windows runner for
+   this release. The message shows when it needs 5 GiB free or the shared
+   slot is busy. **Remove priority** stops new requests. An existing job
+   keeps running.
 5. Expand **System details** for AutoHeal status, runner health, and the
    advanced Latest runs table with search, sorting and filters.
 6. Press Stop on a run or a job to cancel its run. The button reads
