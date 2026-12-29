@@ -1,45 +1,53 @@
-import { formatAge } from '@/status/headline';
-import type { LiveJob } from '@/status/placement';
-import { kindNames } from '@/status/runner-kind';
-import { Icon, placeIcons } from './icons';
-import { JobProgress } from './job-progress';
+import { useTranslation } from 'react-i18next';
+import type { BoardJob } from '@/status/board';
 import { RunControls } from './run-controls';
 
-const labelWords = (labels: string[]) => labels.filter((label) => label !== 'self-hosted').join(', ');
+function elapsed(ms: number, lang: string) {
+  const minutes = Math.max(0, Math.floor(ms / 60000));
+  const unit = minutes >= 60 ? 'hour' : minutes ? 'minute' : 'second';
+  const amount = minutes >= 60 ? Math.floor(minutes / 60) : minutes || Math.max(0, Math.floor(ms / 1000));
+  return new Intl.NumberFormat(lang, { style: 'unit', unit, unitDisplay: 'short' }).format(amount);
+}
 
-export function LiveJobRow({ job, now }: { job: LiveJob; now: number }) {
-  const { icon, hint } = placeIcons[job.place];
-  const labels = labelWords(job.labels);
+export function LiveJobRow({ job, now }: { job: BoardJob; now: number }) {
+  const { t, i18n } = useTranslation();
+  const labels = job.labels.filter((l) => l !== 'self-hosted').join(', ');
   const where =
-    job.place === 'waiting'
-      ? `Waits for ${kindNames[job.kind]}${labels ? `, ${labels}` : ''}`
-      : job.place === 'local'
-        ? `This PC · ${job.runnerName}`
-        : kindNames[job.kind];
+    job.runnerName ||
+    (labels && job.place === 'waiting' && job.section !== 'unknown' ? t('need') + ' · ' + labels : t('missing'));
+  const steps = job.steps;
+  const distinct = job.name && job.name.toLowerCase() !== job.workflow.toLowerCase();
   return (
-    <li className={`job ${job.place}`}>
+    <li className="job board-row">
       <div className="job-main">
+        <span className={'pill ' + job.type}>{t(job.type)}</span>
         <div className="job-title">
           <a href={job.url} target="_blank" rel="noreferrer">
             {job.repo}
           </a>
-          <span className="muted">
+          <span className="small muted">
             {job.workflow}
-            {job.name && job.name.toLowerCase() !== job.workflow.toLowerCase() && ` · ${job.name}`}
+            {distinct && ' · ' + job.name}
           </span>
+          {steps?.current && (
+            <span className="small muted board-step">
+              {Math.min(steps.done + 1, steps.total)}/{steps.total} · {steps.current}
+            </span>
+          )}
         </div>
-        <div className="job-meta small">
-          <span className={`pill ${job.place === 'waiting' ? 'warn' : 'going'}`} title={hint}>
-            <Icon name={icon} />
-            {where}
-          </span>
-          <span className="muted">
-            {job.place === 'waiting' ? 'Queued' : 'Started'} {formatAge(job.since, now)}
-          </span>
-        </div>
-        {job.place !== 'waiting' && <JobProgress job={job} now={now} />}
+        <strong className="board-host">{where}</strong>
+        <time className="small muted" dateTime={job.since}>
+          {elapsed(now - Date.parse(job.since), i18n.language)}
+        </time>
       </div>
-      <RunControls repo={job.repo} runId={job.runId} active label={`the ${job.repo} / ${job.workflow} run`} />
+      <RunControls
+        repo={job.repo}
+        runId={job.runId}
+        active
+        showPurge={false}
+        stopText={t('stop')}
+        label={job.repo + ' / ' + job.workflow}
+      />
     </li>
   );
 }

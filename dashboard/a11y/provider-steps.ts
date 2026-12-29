@@ -5,6 +5,11 @@ type Name = 'Blacksmith' | 'Oracle';
 
 export const provider = (page: Page, name: Name) => page.getByRole('button', { name, exact: true });
 
+export async function openProviders(page: Page) {
+  const fold = page.locator('.board-fold.cloud');
+  if (!(await fold.evaluate((e) => e.hasAttribute('open')))) await fold.locator('summary').click();
+}
+
 export async function expectPressed(page: Page, name: Name, pressed: boolean) {
   await expect.poll(() => provider(page, name).getAttribute('aria-pressed')).toBe(String(pressed));
 }
@@ -45,6 +50,7 @@ export async function pauseOracle(page: Page) {
 
 export async function reload(page: Page, name: Name) {
   await page.reload();
+  await openProviders(page);
   await expectPressed(page, name, false);
   await expect.poll(() => provider(page, name).isEnabled()).toBe(true);
 }

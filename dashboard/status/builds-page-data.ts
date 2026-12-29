@@ -1,3 +1,4 @@
+import { temporaryRunner } from './temporary-runner';
 import { cookies } from 'next/headers';
 import { readCancels } from './cancel-log';
 import { cachedMyPullRequests } from './org-pull-requests';
@@ -36,6 +37,8 @@ export async function buildPageData(params: Promise<Query>) {
   const machine = machineOf(query.machine, jar.get(machineCookie)?.value);
   const now = Date.now();
   const local = localRunnerNames(pc);
+  const temporary = await temporaryRunner();
+  if (temporary) local.add(temporary);
   const allRuns = org.ok ? org.runs : [];
   const allLive = liveJobs(allRuns, local);
   const stuck = idleWhileQueued(org.ok ? org.runners : null, local, allLive, now);
@@ -47,6 +50,9 @@ export async function buildPageData(params: Promise<Query>) {
     return {
       ...row,
       tookMs: runDuration(run, now),
+      runnerNames: [
+        ...new Set(jobs.flatMap((j) => (j.runnerName && j.status === 'in_progress' ? [j.runnerName] : []))),
+      ],
       place: placeOfRun(run, local),
       release: releaseOf.get(run.id) ?? null,
       failure: failureOf(run),

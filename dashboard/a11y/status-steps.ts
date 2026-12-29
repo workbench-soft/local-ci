@@ -5,8 +5,9 @@ export async function openDetails(page: Page) {
 }
 
 export async function waitForPipelines(page: Page) {
+  await page.locator('.board-fold.prs summary').click();
   await page.getByRole('heading', { name: 'My pull requests' }).waitFor();
-  await page.getByRole('heading', { name: 'Other runners' }).waitFor();
+  await page.getByRole('heading', { name: 'On other machines' }).waitFor();
   await page.getByRole('link', { name: /spotthecam #27/ }).waitFor();
 }
 
@@ -39,6 +40,7 @@ export async function expandTimings(page: Page) {
 
 export async function explainRouting(page: Page) {
   await openDetails(page);
+  await page.locator('.board-fold.cloud summary').click();
   const title = page.getByText('How it routes', { exact: true });
   await title.click();
   await page.locator('details.fold[open]').filter({ has: title }).waitFor();

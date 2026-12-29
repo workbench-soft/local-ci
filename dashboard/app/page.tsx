@@ -1,7 +1,8 @@
 import { CancellationHistory } from '@/cards/cancellation-history';
 import { CloudCard } from '@/cards/cloud-card';
 import { ColorKey } from '@/cards/machine-filter';
-import { LiveJobsCard } from '@/cards/live-jobs-card';
+import { board } from '@/status/board';
+import { BoardFold, TrendsLink, LiveJobsCard } from '@/cards/live-jobs-card';
 import { PullRequestsCard } from '@/cards/pull-requests-card';
 import { StorageCleanupButton } from '@/cards/storage-cleanup-button';
 import { SystemDetails } from '@/cards/system-details';
@@ -25,31 +26,21 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
             <TrendsView state={d.history} repo={d.trendRepo} days={d.trendDays} now={d.now} />
           ) : (
             <div className="stack">
-              {d.org.ok ? (
-                <>
-                  <LiveJobsCard
-                    title="Building on this PC"
-                    jobs={d.allLive.filter((job) => job.place === 'local')}
-                    slots={[]}
+              <LiveJobsCard data={d.org.ok ? board(d.allLive, d.org.runs, d.pc) : null} now={d.now} />
+              <div className="board-tools">
+                <BoardFold label="prs" count={d.pullRequestsError ? undefined : d.pullRequests.length}>
+                  <PullRequestsCard
+                    pullRequests={d.pullRequests}
+                    runs={d.rows}
                     now={d.now}
-                    showSlots={false}
+                    error={d.pullRequestsError}
                   />
-                  <LiveJobsCard
-                    title="Other runners"
-                    jobs={d.allLive.filter((job) => job.place !== 'local')}
-                    slots={[]}
-                    now={d.now}
-                    showSlots={false}
-                  />
-                </>
-              ) : (
-                <section className="card" role="status">
-                  <h2>Build status unavailable</h2>
-                  <p className="muted">{d.org.error}</p>
-                </section>
-              )}
-              <PullRequestsCard pullRequests={d.pullRequests} runs={d.rows} now={d.now} error={d.pullRequestsError} />
-              <CloudCard state={routerState()} now={d.now} />
+                </BoardFold>
+                <BoardFold label="cloud">
+                  <CloudCard state={routerState()} now={d.now} />
+                </BoardFold>
+                <TrendsLink />
+              </div>
               <SystemDetails
                 problems={d.problems}
                 healing={d.healing}

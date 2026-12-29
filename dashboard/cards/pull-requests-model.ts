@@ -33,12 +33,16 @@ export function pipelineEta(run: RunRow, now: number): string {
   return `Started ${formatAge(run.startedAt ?? run.createdAt, now)}`;
 }
 
-export function pipelineLocation(run: RunRow): string {
+export function pipelineLocation(run: RunRow & { runnerNames?: string[] }): string {
+  if (run.runnerNames?.length) return run.runnerNames.join(', ');
   if (run.place === 'local') return 'This PC';
-  const machines = run.machines.map((kind) => kindNames[kind]).join(', ');
+  const machines = run.machines
+    .filter((kind) => kind !== 'other')
+    .map((kind) => kindNames[kind])
+    .join(', ');
   if (run.place === 'waiting') return `Waiting for ${machines || 'a runner'}`;
   if (run.place === 'done') return machines ? `Completed · ${machines}` : 'Completed';
-  return machines || 'Other runner';
+  return machines || 'Runner pending';
 }
 
 export function pipelineSummary(runs: RunRow[]): string {

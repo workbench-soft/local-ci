@@ -1,11 +1,12 @@
 import { expect } from 'vitest';
 import { openStatus, test } from './browser';
-import { expectPressed, expectSaved, pauseOracle, provider, reload } from './provider-steps';
+import { expectPressed, openProviders, expectSaved, pauseOracle, provider, reload } from './provider-steps';
 
 test.describe('Oracle on by default', () => {
   test.override({ colorScheme: 'dark', state: 'providers' });
   test.beforeEach(async ({ page, address }) => {
     await openStatus(page, address);
+    await openProviders(page);
     await expectPressed(page, 'Oracle', true);
   });
   test('is accessible', async ({ page }) => {
@@ -17,6 +18,7 @@ test.describe('Oracle paused', () => {
   test.override({ colorScheme: 'dark', state: 'providers' });
   test.beforeEach(async ({ page, address }) => {
     await openStatus(page, address);
+    await openProviders(page);
     await pauseOracle(page);
   });
   test('leaves Blacksmith paused', async ({ page }) => {
@@ -35,6 +37,7 @@ test.describe('Oracle still paused after a reload', () => {
   test.override({ colorScheme: 'dark', state: 'providers' });
   test.beforeEach(async ({ page, address }) => {
     await openStatus(page, address);
+    await openProviders(page);
     await pauseOracle(page);
     await reload(page, 'Oracle');
   });
@@ -47,6 +50,7 @@ test.describe('Oracle enabled again', () => {
   test.override({ colorScheme: 'dark', state: 'providers' });
   test.beforeEach(async ({ page, address }) => {
     await openStatus(page, address);
+    await openProviders(page);
     await pauseOracle(page);
     await reload(page, 'Oracle');
     await provider(page, 'Oracle').click();

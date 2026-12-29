@@ -233,18 +233,11 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   and branch, or a successful new build, resolves it. A cancelled callback
   keeps the failure visible and automatic retries stopped. LocalCI's guarded
   publication step counts only when it actually succeeds.
-- **Running now** one list: jobs on this PC, in the cloud, then waiting. A
-  row shows the repo, the workflow, where it builds or what it waits for, the
-  step, a bar and the time left, with Stop and Purge. The runners of this PC
-  follow as chips: building, idle or stopped.
-- **Progress** a running job gets a bar with its step, such as
-  `step 4 of 9: Build`, and `about 3 min left`. The time comes from the
-  same job in the 10 latest finished runs of its workflow. A successful job
-  counts its full time. A cancelled or failed one counts as at least the time
-  it ran, so 3 jobs cancelled at 10 min give 10 min. Each new run pushes the
-  oldest out, so more fast runs lower the time and more slow ones raise it. A
-  job past that time turns yellow and says how long over. A workflow with no
-  finished run yet fills the bar by finished steps.
+- **[Builds](../specs/ci-status-page.md)** separates queued releases and
+  deployments from live work. Each job shows its purpose, runner name,
+  current step and elapsed time. A run can span multiple machines. Jobs
+  with missing runner details stay separate. Expand the ordinary queue to
+  see the labels each job requires. The board supports nine languages.
 - **Runners** a card beside Cloud runners with one entry per runner of the
   org. Each entry says Idle, Building, Stopped or Offline, whether it lives on
   this PC or another machine, and the job it builds, linked to the log, or
@@ -293,7 +286,7 @@ icon: a white loop arrow round a check on a teal to violet gradient.
   includes the wait for a runner after the start. A click on the time opens
   a row with each job and step, its time and a bar in scale with the longest
   step. The row of an unfinished run updates on each refresh.
-- **Stop and Purge** buttons on each run and each live job. Stop cancels the
+- **Stop and Purge** Live jobs have Stop. The runs table adds Purge. Stop cancels the
   run on GitHub. The button reads Stopping at once, then Stopped when GitHub
   ends the run, and stays disabled the whole time. Purge asks to confirm, force cancels the run and deletes it
   with its logs and artifacts. A finished run gets Purge only. A job's

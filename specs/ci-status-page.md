@@ -37,10 +37,10 @@ worker or refused GitHub access must leave the original queue intact.
 
 ## What it does for the person
 
-`http://localhost:4280` shows three focused sections: what builds on this
-PC, what builds or waits on other runners, and the pipelines of the signed-in
-GitHub user's open PRs. Each active run has Stop and shows its location and
-estimated time left. The page starts with Windows and opens at each logon.
+`http://localhost:4280` shows queued releases and deployments first.
+Live jobs on this PC and on other machines show their runner names and
+purpose. Unassigned jobs and missing data stay separate. The page starts
+with Windows and opens at each logon.
 
 ## User flows
 
@@ -49,9 +49,8 @@ estimated time left. The page starts with Windows and opens at each logon.
    the app at boot.
 3. The browser opens `http://localhost:4280` after the build and at each
    logon. The page refreshes every 15 seconds on its own.
-4. The person sees local builds, other runners and their open PR pipelines
-   immediately. Each run shows status, runner location and remaining time
-   based on historical durations where available.
+4. Read the runner, job type, current step and elapsed time for each job.
+   Expand the ordinary queue, pull requests or cloud controls when needed.
 5. Stop is directly accessible beside every active build or PR pipeline.
    System details expands to show AutoHeal, runner diagnostics and the
    advanced sortable runs table, including Purge controls.

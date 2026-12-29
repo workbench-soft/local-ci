@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -9,6 +10,7 @@ const staleAfterMs = 3 * refreshMs;
 
 /** Asks the server for a fresh page every 15 s while the tab shows, and says when the shown one was made. */
 export function AutoRefresh({ renderedAt }: { renderedAt: string }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [now, setNow] = useState<number | null>(null);
   // A hidden tab skips its refreshes, so its age counts from when it showed again.
@@ -39,14 +41,14 @@ export function AutoRefresh({ renderedAt }: { renderedAt: string }) {
   if (now !== null && now - Math.max(Date.parse(renderedAt), shownAt) > staleAfterMs) {
     return (
       <span className="error" role="alert">
-        Not updated since {time}. Check that the local-ci dashboard task runs.
+        {t('stale')} {time}
       </span>
     );
   }
   return (
     // The server and the browser may format the time in different locales, so React keeps the browser's text.
     <span className="muted" suppressHydrationWarning>
-      Updated {time}, refreshes every {refreshMs / 1000} s
+      {t('updated')} {time} · {t('refresh')}
     </span>
   );
 }
