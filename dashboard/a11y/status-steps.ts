@@ -40,10 +40,10 @@ export async function expandTimings(page: Page) {
 
 export async function explainRouting(page: Page) {
   await openDetails(page);
-  await page.locator('.board-fold.cloud summary').click();
+  await page.locator('.board-fold.cloud > summary').click();
   const title = page.getByText('How it routes', { exact: true });
   await title.click();
-  await page.locator('details.fold[open]').filter({ has: title }).waitFor();
+  await page.locator('.board-fold.cloud details.fold[open]').filter({ has: title }).waitFor();
 }
 
 export async function showCancellations(page: Page) {

@@ -7,7 +7,7 @@ export const provider = (page: Page, name: Name) => page.getByRole('button', { n
 
 export async function openProviders(page: Page) {
   const fold = page.locator('.board-fold.cloud');
-  if (!(await fold.evaluate((e) => e.hasAttribute('open')))) await fold.locator('summary').click();
+  if (!(await fold.evaluate((e) => e.hasAttribute('open')))) await fold.locator(':scope > summary').click();
 }
 
 export async function expectPressed(page: Page, name: Name, pressed: boolean) {
