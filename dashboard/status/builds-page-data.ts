@@ -1,8 +1,6 @@
 import { temporaryRunner } from './temporary-runner';
 import { cookies } from 'next/headers';
 import { readCancels } from './cancel-log';
-import { cachedMyPullRequests } from './org-pull-requests';
-import type { MyPullRequest } from './org-types';
 import { fetchOrgStatus, failureOf } from './org-status';
 import { readThisPc, readRunnerCount } from './this-pc';
 import { readHealingSnapshot } from './self-heal-view';
@@ -21,7 +19,7 @@ export type Query = Record<string, string | string[] | undefined>;
 
 /** Fetch independent sources in parallel and calculate one consistent page snapshot. */
 export async function buildPageData(params: Promise<Query>) {
-  const [query, pc, org, count, cancels, jar, healing, history, prs] = await Promise.all([
+  const [query, pc, org, count, cancels, jar, healing, history] = await Promise.all([
     params,
     readThisPc(),
     fetchOrgStatus({ viewer: true }),
@@ -30,9 +28,6 @@ export async function buildPageData(params: Promise<Query>) {
     cookies(),
     readHealingSnapshot(),
     readRunHistory(),
-    cachedMyPullRequests()
-      .then((items) => ({ items, error: null }))
-      .catch((error: unknown) => ({ items: [] as MyPullRequest[], error: String(error) })),
   ]);
   const machine = machineOf(query.machine, jar.get(machineCookie)?.value);
   const now = Date.now();
@@ -50,9 +45,6 @@ export async function buildPageData(params: Promise<Query>) {
     return {
       ...row,
       tookMs: runDuration(run, now),
-      runnerNames: [
-        ...new Set(jobs.flatMap((j) => (j.runnerName && j.status === 'in_progress' ? [j.runnerName] : []))),
-      ],
       place: placeOfRun(run, local),
       release: releaseOf.get(run.id) ?? null,
       failure: failureOf(run),
@@ -78,8 +70,6 @@ export async function buildPageData(params: Promise<Query>) {
     history: trendHistory,
     failRate: recentFailRate(filtered, now),
     machines: computeMachineTrends(filtered, now, 14),
-    pullRequests: prs.items,
-    pullRequestsError: prs.error,
     trendDays: [7, 30, 90].includes(Number(query.days)) ? Number(query.days) : 30,
     trendRepo: typeof query.repo === 'string' && query.repo ? query.repo : null,
   };

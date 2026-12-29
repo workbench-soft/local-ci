@@ -57,7 +57,7 @@ export function BoardFold({
   count,
   children,
 }: {
-  label: 'prs' | 'cloud' | 'waiting';
+  label: 'cloud' | 'waiting';
   count?: number;
   children: ReactNode;
 }) {

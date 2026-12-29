@@ -4,13 +4,6 @@ export async function openDetails(page: Page) {
   await page.getByText('System details', { exact: true }).click();
 }
 
-export async function waitForPipelines(page: Page) {
-  await page.locator('.board-fold.prs summary').click();
-  await page.getByRole('heading', { name: 'My pull requests' }).waitFor();
-  await page.getByRole('heading', { name: 'On other machines' }).waitFor();
-  await page.getByRole('link', { name: /spotthecam #27/ }).waitFor();
-}
-
 export async function filterFailed(page: Page) {
   await openDetails(page);
   const failed = page.getByRole('group', { name: 'Filter runs' }).getByRole('button', { name: /^Failed/ });

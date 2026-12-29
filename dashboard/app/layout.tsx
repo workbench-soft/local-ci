@@ -8,7 +8,6 @@ import './tokens.css';
 import './styles.css';
 import './trends.css';
 import './run-recovery.css';
-import './pr-overview.css';
 import './accessibility-links.css';
 import './cloud-providers.css';
 

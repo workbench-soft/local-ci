@@ -122,7 +122,8 @@ flowchart TD
    again at each logon.
 4. Check queued releases, then read **Building on this PC** and **On other
    machines**. Each row names the runner when GitHub reports it. Open the
-   repository link for the job log. Expand **My pull requests** for pipelines.
+   repository link for the job log. For your open PRs, go to
+   **Code → My PRs** in Archon.
    Press **Prioritize release** to request a temporary Windows runner for
    this release. The message shows when it needs 5 GiB free or the shared
    slot is busy. **Remove priority** stops new requests. An existing job

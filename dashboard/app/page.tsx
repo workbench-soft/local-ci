@@ -4,7 +4,6 @@ import { CloudCard } from '@/cards/cloud-card';
 import { ColorKey } from '@/cards/machine-filter';
 import { board } from '@/status/board';
 import { BoardFold, TrendsLink, LiveJobsCard } from '@/cards/live-jobs-card';
-import { PullRequestsCard } from '@/cards/pull-requests-card';
 import { StorageCleanupButton } from '@/cards/storage-cleanup-button';
 import { SystemDetails } from '@/cards/system-details';
 import { TabBody, TabSwitch } from '@/cards/tab-switch';
@@ -32,14 +31,6 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
                 now={d.now}
               />
               <div className="board-tools">
-                <BoardFold label="prs" count={d.pullRequestsError ? undefined : d.pullRequests.length}>
-                  <PullRequestsCard
-                    pullRequests={d.pullRequests}
-                    runs={d.rows}
-                    now={d.now}
-                    error={d.pullRequestsError}
-                  />
-                </BoardFold>
                 <BoardFold label="cloud">
                   <CloudCard state={routerState()} now={d.now} />
                 </BoardFold>

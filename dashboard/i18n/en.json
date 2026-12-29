@@ -19,7 +19,6 @@
   "refresh": "Refresh every 15 s",
   "loading": "Loading builds…",
   "unavailable": "Build status unavailable",
-  "prs": "My pull requests",
   "cloud": "Cloud runners",
   "stale": "Last update",
   "controls": "Run actions",
