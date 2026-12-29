@@ -38,7 +38,7 @@ worker or refused GitHub access must leave the original queue intact.
 
 ## Move pull requests to Archon
 
-- [ ] **PRS02** Retire the My pull requests panel, author lookup and
+- [x] **PRS02** Retire the My pull requests panel, author lookup and
   dashboard PR search once Archon serves My PRs under Code. Preserve links
   from each run to its PR, PR number search, branch and fork checks, runner
   assignment and release priority. Verify the board in both languages and
@@ -62,11 +62,11 @@ release using the Archon worker. GitHub assigns a matching job.
 3. The browser opens `http://localhost:4280` after the build and at each
    logon. The page refreshes every 15 seconds on its own.
 4. Read the runner, job type, current step and elapsed time for each job.
-   Expand the ordinary queue, pull requests or cloud controls when needed.
+   Expand the ordinary queue or cloud controls when needed.
    Choose Prioritize release on an eligible Windows release. The board
    shows any wait for memory, capacity or GitHub assignment. Remove
    priority stops further requests without cancelling a run.
-5. Stop is directly accessible beside every active build or PR pipeline.
+5. Stop is directly accessible beside every active build.
    System details expands to show AutoHeal, runner diagnostics and the
    advanced sortable runs table, including Purge controls.
 6. A run that published a release links to it in the Release column. Apps
@@ -74,9 +74,8 @@ release using the Archon worker. GitHub assigns a matching job.
    Sites tabs.
 7. A failed run names its failed job and step under the result, with a link
    to that job's log.
-8. The branch of a run opens on GitHub, and so does its PR. The PR overview
-   shows the latest run of each workflow, with pass/fail/running/queued states;
-   failures and missing permissions are displayed without pretending success.
+8. The branch of a run opens on GitHub, and so does its PR.
+   Archon shows the signed-in user's open PRs under Code → My PRs.
 
 ## How it works: modules, files, data
 
@@ -90,13 +89,10 @@ release using the Archon worker. GitHub assigns a matching job.
   Windows hides its process path from the page. The path is the only link
   from a process to its folder.
 - **Org runners** `GET /orgs/workbench-soft/actions/runners` gives each runner
-  online or offline, busy or idle, with its labels. `GET /search/issues` lists
-  the authenticated author's open PRs. A `LOCALCI_PR_AUTHOR` setting in
-  `dashboard/.env.local` MAY pin the author for a headless Windows service;
-  without it the existing authenticated GitHub login is used.
+  online or offline, busy or idle, with its labels.
 - **Runners card** is under collapsed System details. A row joins both
   sources by runner name and explains mismatches. The default view contains
-  only local builds, other runners/queue, and My pull requests.
+  queued releases and deployments, then live jobs by runner.
 - **Runs** `GET /repos/{repo}/actions/runs?per_page=30` gives the latest
   runs of each org repo. The page keeps the latest 5 and every unfinished
   one. `GET /repos/{repo}/actions/runs/{id}/jobs` gives the jobs of each
@@ -111,10 +107,8 @@ release using the Archon worker. GitHub assigns a matching job.
   script writes from `gh auth token`. The task runs at boot without a
   password, so the gh login in the Windows credential store is out of its
   reach.
-- **Cache** the page keeps GitHub answers in memory for 20 seconds, the
-  selected author's open PR list for 20 seconds and detected login for five
-  minutes. The background sweep never performs an authored PR search. Several open tabs then share
-  requests rather than repeatedly spawning the GitHub CLI.
+- **Cache** Open tabs share the cached GitHub status. Loading the dashboard
+  no longer looks up a GitHub login or searches for authored PRs.
 - **`dashboard/install.ps1`** installs the packages and builds. Then it writes
   `.env.local` and registers the `local-ci dashboard` task at boot.
 - **Port** `4280`, on `127.0.0.1` only. `DASHBOARD_PORT` picks another one.

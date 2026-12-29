@@ -1,4 +1,4 @@
-import { org, ago, runners } from './fake-github-env.ts';
+import { org, runners } from './fake-github-env.ts';
 import { runs, down } from './fake-github-state.ts';
 import { apiRun, apiJobs, release } from './fake-github-api-data.ts';
 import { notes, logs } from './fake-github-diagnostics.ts';
@@ -6,32 +6,7 @@ import { notes, logs } from './fake-github-diagnostics.ts';
 export function answer(path: string): unknown {
   const url = new URL(path, 'https://api.github.com');
   const parts = url.pathname.split('/').filter(Boolean);
-  if (url.pathname === '/search/issues')
-    return {
-      items: [
-        {
-          number: 27,
-          title: 'Warn about the next camera',
-          html_url: 'https://github.com/acme-apps/spotthecam/pull/27',
-          updated_at: ago(2),
-          repository_url: 'https://api.github.com/repos/acme-apps/spotthecam',
-        },
-        {
-          number: 19,
-          title: 'Fix note moves',
-          html_url: 'https://github.com/acme-apps/keeppad/pull/19',
-          updated_at: ago(12),
-          repository_url: 'https://api.github.com/repos/acme-apps/keeppad',
-        },
-        {
-          number: 8,
-          title: 'Sort the weekly shop',
-          html_url: 'https://github.com/acme-apps/tickalot/pull/8',
-          updated_at: ago(15),
-          repository_url: 'https://api.github.com/repos/acme-apps/tickalot',
-        },
-      ],
-    };
+  if (url.pathname === '/search/issues') throw Error('The board must not search for authored PRs');
   if (url.pathname.endsWith('/actions/runners')) {
     return {
       runners: runners.map((name, i) => ({

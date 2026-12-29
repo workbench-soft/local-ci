@@ -19,7 +19,6 @@
   "refresh": "每 15 秒刷新",
   "loading": "正在加载构建…",
   "unavailable": "无法获取构建状态",
-  "prs": "我的拉取请求",
   "cloud": "云运行器",
   "stale": "上次更新",
   "controls": "操作",

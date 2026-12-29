@@ -218,7 +218,7 @@ scan of failed checks while retaining the same cancellation decisions.
   as cleaned HTML in `body_html`.
 - **Builds** at `/` uses `status/board.ts` to group individual jobs. Local
   runner names include the temporary Archon listener. Missing assignments
-  have a separate section. Pull requests, cloud controls, diagnostics and
+  have a separate section. Cloud controls, diagnostics and
   housekeeping expand in place. Trends links to `/?tab=trends`.
 - **Release priority** accepts same-origin localhost requests. The server
   verifies the selected run against the dashboard, then loads the installed
@@ -247,10 +247,8 @@ scan of failed checks while retaining the same cancellation decisions.
   and end of each step. The call shares the ETag of the jobs call, so an
   unchanged run costs no rate limit.
 - **PR and branch** `pull_requests` of a run gives its PR links. The branch
-  links to `/tree/<branch>`. `status/org-pull-requests.ts` loads the signed-in
-  account's open PRs only for viewer requests (never the cancellation sweep),
-  caches the PR list for 20 seconds and the login for five minutes. Missing PR
-  permission is shown as an error, not as an empty success.
+  links to `/tree/<branch>`. Archon handles the open PR list. Local CI uses
+  the PR links on each run and keeps its separate cleanup checks.
 - **Repo errors** a repo whose runs call fails drops out of the list, and the
   other repos still show.
 

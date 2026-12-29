@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Pull requests** Open Code → My PRs in Archon. Local CI now skips the author lookup and PR search when loading builds.
+
 - **Builds** See waiting releases first, then jobs on this PC and on named runners elsewhere. Each job shows its purpose, step and elapsed time.
 - **Prioritize release** Request a temporary Windows runner for a queued release on main. Removing priority leaves running jobs alone.
 

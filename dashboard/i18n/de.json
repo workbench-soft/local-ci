@@ -19,7 +19,6 @@
   "refresh": "Alle 15 s",
   "loading": "Builds werden geladen…",
   "unavailable": "Buildstatus nicht verfügbar",
-  "prs": "Meine Pull Requests",
   "cloud": "Cloud-Runner",
   "stale": "Letztes Update",
   "controls": "Aktionen",
