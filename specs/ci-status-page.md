@@ -1,5 +1,40 @@
 # CI status page
 
+## One-pager
+
+Show the runner and purpose of each live job on one screen.
+Give a waiting release extra capacity without dispatching a second release.
+Start with BOARD01 and follow with PRIORITY02.
+
+## Delivery plan for 2026-12-29
+
+Baseline a26633b groups jobs with missing details under other runners.
+The current page mixes the GitHub queue with work that already has a machine.
+The Apps launcher can already lend one Windows runner to a private repo.
+
+- [ ] **BOARD01** Show queued releases first. Split active tasks by actual
+  runner name. Keep unknown assignments separate and fold the ordinary queue.
+  Group by job so a single run can span machines. Show elapsed time and the
+  current step. Keep the log link and Stop. Move Purge to history. Keep PRs,
+  cloud controls and trends accessible through disclosure or a direct link.
+  Use browser language and a saved choice for the board. Cover nine locales.
+- [ ] **PRIORITY02** From a release row select that exact run on current main.
+  Use the existing Archon worker from the trusted workspace on Windows.
+  Recheck repository, workflow, run ID, head and supported labels before
+  lending capacity. Keep one selection, allow withdrawal, retry contention
+  and report actual state. A new selection replaces the watch, not a job.
+  Do not restart builds, cancel other runs or bypass gates. GitHub assigns
+  the matching job. Track the release through publication or replacement.
+
+**Verification** Exercise grouping, stale data, job identity, duplicate clicks,
+unsupported jobs and worker contention with fixtures. Run the dashboard type,
+design and browser checks. Test keyboard and narrow layouts. Verify main,
+the release tag and the installed dashboard. Do not trigger a test publication.
+
+**Continuation** Start BOARD01 in dashboard/app, cards and status on branch
+runner-board. Then connect PRIORITY02 using the workspace worker. An absent
+worker or refused GitHub access must leave the original queue intact.
+
 ## What it does for the person
 
 `http://localhost:4280` shows three focused sections: what builds on this
