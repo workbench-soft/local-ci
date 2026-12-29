@@ -1,0 +1,12 @@
+import en from './en.json' with { type: 'json' };
+import ru from './ru.json' with { type: 'json' };
+import de from './de.json' with { type: 'json' };
+import fr from './fr.json' with { type: 'json' };
+import es from './es.json' with { type: 'json' };
+import zh from './zh.json' with { type: 'json' };
+import ja from './ja.json' with { type: 'json' };
+import ko from './ko.json' with { type: 'json' };
+import nb from './nb.json' with { type: 'json' };
+export const catalogs = { en, ru, de, fr, es, zh, ja, ko, nb };
+export const languages = Object.keys(catalogs);
+export const resources = Object.fromEntries(Object.entries(catalogs).map(([k, translation]) => [k, { translation }]));

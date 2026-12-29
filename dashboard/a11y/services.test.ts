@@ -35,7 +35,7 @@ test.describe('Status of an empty organization', () => {
   test.override({ state: 'empty' });
   test.beforeEach(async ({ page, address }) => {
     await openStatus(page, address);
-    await page.getByText('Nothing is building on this PC.', { exact: true }).waitFor();
+    await page.locator('.board.here').getByText('No active jobs reported', { exact: true }).waitFor();
   });
   test('is accessible', async ({ page }) => {
     await expect(page).toBeAccessible();

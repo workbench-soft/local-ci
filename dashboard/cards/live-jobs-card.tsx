@@ -1,65 +1,81 @@
-import { placeOrder, type LiveJob, type RunnerSlot } from '@/status/placement';
-import { Icon } from './icons';
+'use client';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
+import type { board, Section } from '@/status/board';
 import { LiveJobRow } from './live-job-row';
-import { RunnerChips } from './runner-chips';
 
-/** What builds right now, on this PC first, then in the cloud, then the GitHub queue. The runners of this PC follow. */
-export function LiveJobsCard({
-  jobs,
-  slots,
-  now,
-  title = 'Running now',
-  showSlots = true,
-}: {
-  jobs: LiveJob[];
-  slots: RunnerSlot[];
-  now: number;
-  title?: string;
-  showSlots?: boolean;
-}) {
-  // Builds first, then the queue, so the queue reads as what comes next.
-  const rank = (job: LiveJob) => (job.place === 'waiting' ? 9 : placeOrder[job.place]);
-  const order = jobs.toSorted((a, b) => rank(a) - rank(b) || a.since.localeCompare(b.since));
-  const count = (place: LiveJob['place']) => jobs.filter((job) => job.place === place).length;
-  const summary = [
-    count('local') && `${count('local')} on this PC`,
-    count('elsewhere') && `${count('elsewhere')} in the cloud`,
-    count('waiting') && `${count('waiting')} waiting`,
-  ].filter(Boolean);
-  const titleId =
-    title === 'Building on this PC'
-      ? 'local-builds-title'
-      : title === 'Other runners'
-        ? 'other-builds-title'
-        : 'running-title';
-  const empty =
-    title === 'Building on this PC'
-      ? 'Nothing is building on this PC.'
-      : title === 'Other runners'
-        ? 'No builds on other runners.'
-        : 'Nothing builds right now.';
-  return (
-    <section className="card" aria-labelledby={titleId}>
-      <div className="card-head">
-        <h2 id={titleId}>{title}</h2>
-        <span className="muted small">{summary.length ? summary.join(' · ') : 'Nothing builds'}</span>
-      </div>
-      {order.length ? (
-        <ul className="rows">
-          {order.map((job) => (
-            <LiveJobRow key={job.key} job={job} now={now} />
-          ))}
-        </ul>
-      ) : (
-        <div className="empty">
-          <Icon name="inbox" />
-          <p>
-            <strong>{empty}</strong>{' '}
-            <span className="muted">New jobs appear here with their runner, current step and estimated time left.</span>
-          </p>
+export function LiveJobsCard({ data, now }: { data: ReturnType<typeof board> | null; now: number }) {
+  const { t } = useTranslation();
+  if (!data)
+    return (
+      <section className="card">
+        <h2>{t('here')}</h2>
+        <p className="banner warn" role="status">
+          {t('unavailable')}
+        </p>
+      </section>
+    );
+  return (['urgent', 'here', 'away', 'unknown', 'waiting'] as Section[]).map((section) => {
+    const jobs = data.rows.filter((j) => j.section === section);
+    const busy = section === 'here' ? data.busy : [];
+    const count = jobs.length + busy.length;
+    if (!count && section !== 'here' && section !== 'away') return null;
+    const list = (
+      <ul className="rows">
+        {jobs.map((job) => (
+          <LiveJobRow key={job.key} job={job} now={now} />
+        ))}
+        {busy.map((name) => (
+          <li className="job-title" key={name}>
+            <strong>{name}</strong>
+            <span className="muted">{t('busy')}</span>
+          </li>
+        ))}
+      </ul>
+    );
+    if (section === 'waiting')
+      return (
+        <BoardFold key={section} label="waiting" count={count}>
+          {list}
+        </BoardFold>
+      );
+    return (
+      <section className={'card board ' + section} key={section} aria-labelledby={'board-' + section}>
+        <div className="card-head">
+          <h2 id={'board-' + section}>{t(section)}</h2>
+          <span className="count">{count}</span>
         </div>
-      )}
-      {showSlots && <RunnerChips slots={slots} />}
-    </section>
+        {count ? list : <p className="muted">{t('empty')}</p>}
+      </section>
+    );
+  });
+}
+
+export function BoardFold({
+  label,
+  count,
+  children,
+}: {
+  label: 'prs' | 'cloud' | 'waiting';
+  count?: number;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <details className={'fold board-fold ' + label}>
+      <summary>
+        {t(label)} {count !== undefined && <span className="count">{count}</span>}
+      </summary>
+      {children}
+    </details>
+  );
+}
+export function TrendsLink() {
+  const { t } = useTranslation();
+  return (
+    <Link className="board-link" href="/?tab=trends">
+      {t('trends')}
+    </Link>
   );
 }

@@ -1,21 +1,11 @@
-/** Lightweight server placeholder while runner, PR and workflow snapshots load. */
+'use client';
+import { useTranslation } from 'react-i18next';
 export default function LoadingBuilds() {
+  const { t } = useTranslation();
   return (
-    <main className="stack" aria-busy="true" aria-live="polite">
-      <h1 className="sr-only">Loading builds</h1>
-      {['Building on this PC', 'Other runners', 'My pull requests'].map((label) => (
-        <section className="card" key={label} aria-label={label}>
-          <div className="card-head">
-            <h2>{label}</h2>
-            <span className="muted small">Loading…</span>
-          </div>
-          <div className="skeleton" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-        </section>
-      ))}
+    <main aria-busy="true" aria-live="polite">
+      <h1>{t('loading')}</h1>
+      <div className="card skeleton" aria-hidden="true" />
     </main>
   );
 }

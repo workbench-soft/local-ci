@@ -1,3 +1,5 @@
+import { language } from '@/i18n/language';
+import { BoardLanguage } from '@/i18n/board-language';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './design-tokens.css';
@@ -15,10 +17,13 @@ export const metadata: Metadata = {
   description: 'The self-hosted runner and the latest workflow runs of the org',
 };
 
-export default function AppShell({ children }: { children: ReactNode }) {
+export default async function AppShell({ children }: { children: ReactNode }) {
+  const lang = await language();
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang={lang}>
+      <body>
+        <BoardLanguage lang={lang}>{children}</BoardLanguage>
+      </body>
     </html>
   );
 }

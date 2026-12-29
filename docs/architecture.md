@@ -216,10 +216,10 @@ scan of failed checks while retaining the same cancellation decisions.
   `RELEASES_REPO` picks another repo. The call asks for
   `application/vnd.github.full+json`, so each release comes with its notes
   as cleaned HTML in `body_html`.
-- **Tabs** Builds at `/`, Trends at `/?tab=trends`. The default view shows
-  three cards (this PC, other runners, My pull requests); System details
-  contains advanced status, AutoHeal and run actions, while Housekeeping
-  contains cleanup and cancellation history. Any other tab opens Builds.
+- **Builds** at `/` uses `status/board.ts` to group individual jobs. Local
+  runner names include the temporary Archon listener. Missing assignments
+  have a separate section. Pull requests, cloud controls, diagnostics and
+  housekeeping expand in place. Trends links to `/?tab=trends`.
 - **Cancel reasons** `status/cancel-log.ts` appends each force cancel to
   `dashboard/cancel-reasons.jsonl`: repo, run id, the words and the time.
   The sweep writes `A newer commit started the same build` or

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Builds** See waiting releases first, then jobs on this PC and on named runners elsewhere. Each job shows its purpose, step and elapsed time.
+
 - **CI tools** A job without administrator rights can take the tool lock while the elevated runner install uses it.
 - **CI tools** The runner install waits for a job that installs its tools, and a job waits for the runner install. sccache is pinned to an exact version. `runner/install.ps1` loads its parts from `runner/setup/`.
 - **Accessibility tests** each page state of the dashboard has its own test, and CI checks every test file under `dashboard` with accessibility-checks 0.2.16.

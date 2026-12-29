@@ -120,10 +120,9 @@ flowchart TD
    `local-ci dashboard` task.
 3. The browser opens `http://localhost:4280` once the page answers. It opens
    again at each logon.
-4. Read **Building on this PC**, **Other runners**, and **My pull requests**.
-   Each active build has Stop, runner location, current step and an ETA when
-   historical data supports one. Each of your open PRs shows the latest
-   status of each pipeline, where it runs and how long it may take.
+4. Check queued releases, then read **Building on this PC** and **On other
+   machines**. Each row names the runner when GitHub reports it. Open the
+   repository link for the job log. Expand **My pull requests** for pipelines.
 5. Expand **System details** for AutoHeal status, runner health, and the
    advanced Latest runs table with search, sorting and filters.
 6. Press Stop on a run or a job to cancel its run. The button reads
@@ -165,7 +164,7 @@ flowchart TD
   H -- Stop --> I[Stopping: force cancel] --> I2[Stopped: the runner takes the next job]
   H -- Purge, confirmed --> J[force cancel, wait, delete the run]
   H -- Purge all, confirmed --> P[gray the rows, purge them 5 at a time, reload, repeat until none match]
-  F --> ST[Status tab, open by default: verdict, needs a hand, running now, latest runs, runners, cloud]
+  F --> ST[Builds, queued releases and live jobs by runner]
   ST -- Toggle cloud provider --> CP[save and read back organization policy]
   CP --> CR[active router applies routes and stops known paused Blacksmith jobs]
   CR --> ST
