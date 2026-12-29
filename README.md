@@ -326,6 +326,9 @@ once, from the main checkout:
   job, read the workflow, job type, runner name, current step and elapsed
   time. Jobs without a reported runner stay separate. Expand the other
   queued jobs, pull requests or cloud controls when you need them.
+- **Prioritize release** asks Archon for one extra Windows runner on this
+  PC. It follows the selected release on main. GitHub assigns a compatible
+  job from that repository. Remove priority stops further requests.
 - **Stop and Purge** each run gets a Stop button to force cancel it, so its
   runner is free at once. The button reads Stopping, then Stopped. A Purge
   button force cancels a run and deletes it from GitHub with its logs.

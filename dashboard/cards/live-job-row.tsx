@@ -1,3 +1,4 @@
+import { PriorityButton } from './priority-button';
 import { useTranslation } from 'react-i18next';
 import type { BoardJob } from '@/status/board';
 import { RunControls } from './run-controls';
@@ -40,14 +41,17 @@ export function LiveJobRow({ job, now }: { job: BoardJob; now: number }) {
           {elapsed(now - Date.parse(job.since), i18n.language)}
         </time>
       </div>
-      <RunControls
-        repo={job.repo}
-        runId={job.runId}
-        active
-        showPurge={false}
-        stopText={t('stop')}
-        label={job.repo + ' / ' + job.workflow}
-      />
+      <div className="board-actions">
+        {job.priority && <PriorityButton job={job} phase={job.priority} />}
+        <RunControls
+          repo={job.repo}
+          runId={job.runId}
+          active
+          showPurge={false}
+          stopText={t('stop')}
+          label={job.repo + ' / ' + job.workflow}
+        />
+      </div>
     </li>
   );
 }

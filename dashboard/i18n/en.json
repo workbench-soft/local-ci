@@ -22,5 +22,17 @@
   "prs": "My pull requests",
   "cloud": "Cloud runners",
   "stale": "Last update",
-  "controls": "Run actions"
+  "controls": "Run actions",
+  "prioritize": "Prioritize release",
+  "withdraw": "Remove priority",
+  "validating": "Checking release…",
+  "preparing": "Starting a temporary runner…",
+  "watching": "Following this release",
+  "memory": "Waiting for 5 GiB free",
+  "busySlot": "Waiting for the extra runner",
+  "listening": "Runner ready. GitHub assigns the job.",
+  "workerError": "Check Archon, runner and GitHub access.",
+  "unsupported": "No compatible local job",
+  "staleRun": "Run changed or finished",
+  "withdrawn": "Priority removed"
 }

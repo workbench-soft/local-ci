@@ -18,7 +18,7 @@ The Apps launcher can already lend one Windows runner to a private repo.
   current step. Keep the log link and Stop. Move Purge to history. Keep PRs,
   cloud controls and trends accessible through disclosure or a direct link.
   Use browser language and a saved choice for the board. Cover nine locales.
-- [ ] **PRIORITY02** From a release row select that exact run on current main.
+- [x] **PRIORITY02** From a release row select that exact run on current main.
   Use the existing Archon worker from the trusted workspace on Windows.
   Recheck repository, workflow, run ID, head and supported labels before
   lending capacity. Keep one selection, allow withdrawal, retry contention
@@ -32,7 +32,8 @@ design and browser checks. Test keyboard and narrow layouts. Verify main,
 the release tag and the installed dashboard. Do not trigger a test publication.
 
 **Continuation** BOARD01 passed 364 tests and all browser scenarios on branch
-runner-board. Then connect PRIORITY02 using the workspace worker. An absent
+runner-board. PRIORITY02 passed 371 tests and a keyboard check with a test
+worker on release-first. A live release was not triggered. An absent
 worker or refused GitHub access must leave the original queue intact.
 
 ## What it does for the person
@@ -41,6 +42,8 @@ worker or refused GitHub access must leave the original queue intact.
 Live jobs on this PC and on other machines show their runner names and
 purpose. Unassigned jobs and missing data stay separate. The page starts
 with Windows and opens at each logon.
+Prioritize release requests temporary capacity for the selected main
+release using the Archon worker. GitHub assigns a matching job.
 
 ## User flows
 
@@ -51,6 +54,9 @@ with Windows and opens at each logon.
    logon. The page refreshes every 15 seconds on its own.
 4. Read the runner, job type, current step and elapsed time for each job.
    Expand the ordinary queue, pull requests or cloud controls when needed.
+   Choose Prioritize release on an eligible Windows release. The board
+   shows any wait for memory, capacity or GitHub assignment. Remove
+   priority stops further requests without cancelling a run.
 5. Stop is directly accessible beside every active build or PR pipeline.
    System details expands to show AutoHeal, runner diagnostics and the
    advanced sortable runs table, including Purge controls.

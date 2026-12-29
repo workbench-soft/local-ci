@@ -22,5 +22,17 @@
   "prs": "Meine Pull Requests",
   "cloud": "Cloud-Runner",
   "stale": "Letztes Update",
-  "controls": "Aktionen"
+  "controls": "Aktionen",
+  "prioritize": "Release vorziehen",
+  "withdraw": "Priorität entfernen",
+  "validating": "Prüfe Release…",
+  "preparing": "Starte Runner…",
+  "watching": "Release wird beobachtet",
+  "memory": "Warte auf 5 GiB freien Speicher",
+  "busySlot": "Zusatzrunner belegt",
+  "listening": "Runner bereit. GitHub teilt zu.",
+  "workerError": "Archon, Runner und GitHub prüfen.",
+  "unsupported": "Kein passender Job",
+  "staleRun": "Lauf ersetzt oder beendet",
+  "withdrawn": "Priorität entfernt"
 }

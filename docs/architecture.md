@@ -220,6 +220,15 @@ scan of failed checks while retaining the same cancellation decisions.
   runner names include the temporary Archon listener. Missing assignments
   have a separate section. Pull requests, cloud controls, diagnostics and
   housekeeping expand in place. Trends links to `/?tab=trends`.
+- **Release priority** accepts same-origin localhost requests. The server
+  verifies the selected run against the dashboard, then loads the installed
+  Archon worker from the workspace. Archon checks the private repository,
+  latest main revision, run ID and Windows labels before registration.
+  The process holds one selection for up to two hours. A dashboard restart
+  clears it. Archon shares the extra runner slot with the Apps page.
+  The watcher retries memory and slot contention after eight seconds and
+  checks for the next stage after twenty seconds. GitHub assigns work
+  by repository and labels. A matching job can take the slot first.
 - **Cancel reasons** `status/cancel-log.ts` appends each force cancel to
   `dashboard/cancel-reasons.jsonl`: repo, run id, the words and the time.
   The sweep writes `A newer commit started the same build` or
