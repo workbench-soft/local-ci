@@ -12,7 +12,7 @@ Baseline a26633b groups jobs with missing details under other runners.
 The current page mixes the GitHub queue with work that already has a machine.
 The Apps launcher can already lend one Windows runner to a private repo.
 
-- [ ] **BOARD01** Show queued releases first. Split active tasks by actual
+- [x] **BOARD01** Show queued releases first. Split active tasks by actual
   runner name. Keep unknown assignments separate and fold the ordinary queue.
   Group by job so a single run can span machines. Show elapsed time and the
   current step. Keep the log link and Stop. Move Purge to history. Keep PRs,
@@ -31,7 +31,7 @@ unsupported jobs and worker contention with fixtures. Run the dashboard type,
 design and browser checks. Test keyboard and narrow layouts. Verify main,
 the release tag and the installed dashboard. Do not trigger a test publication.
 
-**Continuation** Start BOARD01 in dashboard/app, cards and status on branch
+**Continuation** BOARD01 passed 364 tests and all browser scenarios on branch
 runner-board. Then connect PRIORITY02 using the workspace worker. An absent
 worker or refused GitHub access must leave the original queue intact.
 
