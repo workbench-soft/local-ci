@@ -36,6 +36,15 @@ runner-board. PRIORITY02 passed 371 tests and a keyboard check with a test
 worker on release-first. A live release was not triggered. An absent
 worker or refused GitHub access must leave the original queue intact.
 
+## Move pull requests to Archon
+
+- [ ] **PRS02** Retire the My pull requests panel, author lookup and
+  dashboard PR search once Archon serves My PRs under Code. Preserve links
+  from each run to its PR, PR number search, branch and fork checks, runner
+  assignment and release priority. Verify the board in both languages and
+  check the installed page. The destination is tracked by PRS01 in
+  workspace/specs/archon-pulls.md.
+
 ## What it does for the person
 
 `http://localhost:4280` shows queued releases and deployments first.
